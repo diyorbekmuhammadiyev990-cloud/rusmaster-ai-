@@ -1221,7 +1221,20 @@ const questionBank = {
 
     let currentLevel = 'A1';
     let currentModule = 0;
+const levelOrder = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
+function isLevelUnlocked(level) {
+  const index = levelOrder.indexOf(level);
+
+  if (index <= 0) return true;
+
+  const previousLevel = levelOrder[index - 1];
+  const previousLessons = getLessons(previousLevel);
+
+  return previousLessons.every(lesson =>
+    completed.includes(lesson.id)
+  );
+}
     function getLessons(level) {
       return courses[level].modules.flatMap((module, mi) =>
         module[2].map((title, li) => ({
@@ -1291,9 +1304,9 @@ function showLessons(moduleIndex) {
     const lessonIndex = allLessons.findIndex(x => x.id === id);
     const previousLesson = allLessons[lessonIndex - 1];
 
-    const unlocked = lessonIndex === 0 ||
-      (previousLesson && completed.includes(previousLesson.id));
-
+  const unlocked = isLevelUnlocked(currentLevel) &&
+  (lessonIndex === 0 ||
+  (previousLesson && completed.includes(previousLesson.id)));
     const isCompleted = completed.includes(id);
 
     const btn = document.createElement('button');
@@ -1467,13 +1480,19 @@ function showContent(id, title) {
 }
 
 
-    root.querySelectorAll('.level-btn').forEach(btn => {
+ root.querySelectorAll('.level-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    currentLevel = btn.dataset.level;
+    const level = btn.dataset.level;
+
+    if (!isLevelUnlocked(level)) {
+      toast('Bu daraja oldingi bosqich tugatilgandan keyin ochiladi.');
+      return;
+    }
+
+    currentLevel = level;
     showModules();
   });
 });
-
     $('rm-back-modules').addEventListener('click', showModules);
     $('rm-back-lessons').addEventListener('click', () => showLessons(currentModule));
 
