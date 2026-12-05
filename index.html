@@ -1701,6 +1701,137 @@ day:'numeric',
 month:'long',
 year:'numeric'
 });
+// RUSMASTER AI — GOOGLE AUTHENTICATION
+(function initRusMasterAuth() {
+  const client = window.rmSupabase;
+
+  const loggedOut = document.getElementById('auth-logged-out');
+  const loggedIn = document.getElementById('auth-logged-in');
+  const loginBtn = document.getElementById('google-login-btn');
+  const logoutBtn = document.getElementById('google-logout-btn');
+  const message = document.getElementById('auth-message');
+
+  if (!client || !loggedOut || !loggedIn) {
+    console.error('RusMaster AI: Auth elementlari topilmadi.');
+    return;
+  }
+
+  function showMessage(text) {
+    if (message) message.textContent = text;
+  }
+
+  async function renderProfile(user) {
+    if (!user) {
+      loggedOut.hidden = false;
+      loggedIn.hidden = true;
+      window.rmIsAdmin = false;
+
+      const adminNav = document.getElementById('admin-nav');
+      if (adminNav) adminNav.style.display = 'none';
+
+      showMessage('');
+      return;
+    }
+
+    const { data: profile, error } = await client
+      .from('profiles')
+      .select('display_name, role')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Profilni olishda xatolik:', error);
+    }
+
+    const name =
+      profile?.display_name ||
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email?.split('@')[0] ||
+      'Foydalanuvchi';
+
+    const role = profile?.role || 'learner';
+
+    document.getElementById('profile-name').textContent = name;
+    document.getElementById('profile-email').textContent = user.email || '';
+    document.getElementById('profile-role').textContent =
+      role === 'admin' ? 'Administrator' : 'RusMaster AI o‘quvchisi';
+
+    document.getElementById('profile-avatar').textContent =
+      Array.from(name)[0]?.toUpperCase() || 'R';
+
+    loggedOut.hidden = true;
+    loggedIn.hidden = false;
+
+    window.rmIsAdmin = role === 'admin';
+
+    // Admin tugmasi faqat admin sahifasi ham yaratilgandan keyin ko‘rinadi.
+    const adminNav = document.getElementById('admin-nav');
+    const adminPage = document.getElementById('page-admin');
+
+    if (adminNav) {
+      adminNav.style.display =
+        window.rmIsAdmin && adminPage ? '' : 'none';
+    }
+
+    showMessage('');
+  }
+
+  // Google orqali kirish
+  if (loginBtn) {
+    loginBtn.addEventListener('click', async () => {
+      showMessage('Google orqali kirish oynasi ochilmoqda...');
+
+      const { error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo:
+            'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/'
+        }
+      });
+
+      if (error) {
+        console.error(error);
+        showMessage('Kirishda xatolik: ' + error.message);
+      }
+    });
+  }
+
+  // Hisobdan chiqish
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      showMessage('Hisobdan chiqilmoqda...');
+
+      const { error } = await client.auth.signOut();
+
+      if (error) {
+        console.error(error);
+        showMessage('Chiqishda xatolik: ' + error.message);
+        return;
+      }
+
+      await renderProfile(null);
+    });
+  }
+
+  // Login holati o‘zgarganda profilni yangilash
+  client.auth.onAuthStateChange((_event, session) => {
+    window.setTimeout(() => {
+      renderProfile(session?.user || null);
+    }, 0);
+  });
+
+  // Sahifa ochilganda mavjud sessiyani tekshirish
+  client.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      console.error('Sessiyani tekshirishda xatolik:', error);
+      showMessage('Hisobni tekshirishda xatolik yuz berdi.');
+      return;
+    }
+
+    renderProfile(data.session?.user || null);
+  });
+})();
 </script>
 </body>
 </html>
