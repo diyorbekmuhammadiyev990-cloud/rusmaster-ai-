@@ -1721,8 +1721,20 @@ function showContent(id, title) {
   </div>
 
   <div class="heading">
-    <h3>Darajani tanlang</h3>
+    
+
+<button type="button" class="rowitem" data-page="admin-lesson-create">
+  <div>
+    <b>➕ Yangi dars yaratish</b>
+    <small>Yangi dars qo‘shish va nashr qilish</small>
   </div>
+  <span>→</span>
+</button>
+
+<div class="heading">
+  <h3>Darajani tanlang</h3>
+</div>
+
 
   <div class="rowitem">
     <b>A1 — Boshlang‘ich</b>
@@ -1763,6 +1775,88 @@ function showContent(id, title) {
 
 </section>
 
+
+<!-- ADMIN: YANGI DARSLAR YARATISH -->
+<section class="section" id="page-admin-lesson-create">
+
+  <div class="heading">
+    <h1>➕ Yangi dars yaratish</h1>
+    <p>RusMaster AI akademiyasiga yangi dars qo‘shish</p>
+  </div>
+
+  <button type="button" data-page="admin-lessons">
+    ← Darslar boshqaruviga qaytish
+  </button>
+
+  <div class="rowitem">
+    <div>
+      <b>1. Asosiy ma'lumotlar</b>
+      <small>Dars nomi, darajasi va tartib raqami</small>
+    </div>
+  </div>
+
+  <label for="lesson-title">Dars nomi</label>
+  <input id="lesson-title" type="text"
+    placeholder="Masalan: Rus alifbosi">
+
+  <label for="lesson-level">Daraja</label>
+  <select id="lesson-level">
+    <option value="A1">A1 — Boshlang‘ich</option>
+    <option value="A2">A2 — Elementary</option>
+    <option value="B1">B1 — Intermediate</option>
+    <option value="B2">B2 — Upper Intermediate</option>
+    <option value="C1">C1 — Advanced</option>
+  </select>
+
+  <label for="lesson-number">Dars raqami</label>
+  <input id="lesson-number" type="number"
+    min="1" max="30" placeholder="1">
+
+  <label for="lesson-description">Dars tavsifi</label>
+  <textarea id="lesson-description"
+    placeholder="Dars haqida qisqacha ma'lumot..."></textarea>
+
+  <div class="rowitem">
+    <div>
+      <b>2. Nazariya</b>
+      <small>Grammatika va batafsil tushuntirish</small>
+    </div>
+  </div>
+
+  <textarea id="lesson-theory"
+    placeholder="Dars nazariyasini kiriting..."></textarea>
+
+  <div class="rowitem">
+    <div>
+      <b>3. Misollar va tarjimalar</b>
+      <small>Keyingi bosqichda qo‘shamiz</small>
+    </div>
+  </div>
+
+  <div class="rowitem">
+    <div>
+      <b>4. Lug‘at</b>
+      <small>Yangi ruscha so‘zlar</small>
+    </div>
+  </div>
+
+  <div class="rowitem">
+    <div>
+      <b>5. Video materiallar</b>
+      <small>Dars videolari</small>
+    </div>
+  </div>
+
+  <div class="rowitem">
+    <div>
+      <b>6. Mashqlar va 7. Testlar</b>
+      <small>Amaliy topshiriqlar va 20 ta test</small>
+    </div>
+  </div>
+
+  <p id="lesson-form-message" role="status"></p>
+
+</section>
 </main>
 </div>
 
