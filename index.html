@@ -607,6 +607,27 @@ gap:3px;
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(function () {
+  const SUPABASE_URL = 'https://omplcamozeyjgdwbxcpl.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable__ErzfFLjWK6ndwQaJUsMTA_Gy35mwXY'
+
+  if (!window.supabase) {
+    console.error('Supabase kutubxonasi yuklanmadi!');
+    return;
+  }
+
+  window.rmSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log('RusMaster AI Supabase bilan ulandi!');
+})();
+</script>
+
 </head>
 <body>
 <div class="app">
