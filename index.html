@@ -1582,8 +1582,57 @@ function showContent(id, title) {
 </section>
 
 <section class="section" id="page-profile">
-<div class="heading"><h1>Profil</h1><p>Shaxsiy hisobingiz.</p></div>
-<div class="rowitem"><div class="avatar">D</div><div><b>Diyorbek</b><small>RusMaster AI o‘quvchisi · A1</small></div></div>
+
+  <div class="heading">
+    <h1>Shaxsiy kabinet</h1>
+    <p>RusMaster AI hisobingiz va o‘quv faoliyatingiz.</p>
+  </div>
+
+  <!-- TIZIMGA KIRMAGAN FOYDALANUVCHI -->
+  <div id="auth-logged-out" class="rowitem">
+    <div>
+      <h3>RusMaster AI'ga xush kelibsiz!</h3>
+      <p>Shaxsiy hisobingizga Google orqali kiring.</p>
+      <button id="google-login-btn" type="button">
+        🌐 Google orqali kirish
+      </button>
+    </div>
+  </div>
+
+  <!-- TIZIMGA KIRGAN FOYDALANUVCHI -->
+  <div id="auth-logged-in" hidden>
+
+    <div class="rowitem">
+      <div class="avatar" id="profile-avatar">D</div>
+      <div>
+        <b id="profile-name">Foydalanuvchi</b>
+        <small id="profile-email">Email</small>
+        <small id="profile-role">O‘quvchi</small>
+      </div>
+    </div>
+
+    <div class="rowitem">
+      <div>
+        <b>📚 Ta'lim darajasi</b>
+        <small id="profile-level">A1</small>
+      </div>
+    </div>
+
+    <div class="rowitem">
+      <div>
+        <b>🛡️ Hisob xavfsizligi</b>
+        <small>Google orqali tasdiqlangan hisob</small>
+      </div>
+    </div>
+
+    <button id="google-logout-btn" type="button">
+      Hisobdan chiqish
+    </button>
+
+  </div>
+
+  <p id="auth-message" role="status"></p>
+
 </section>
 
 <section class="section" id="page-settings">
