@@ -1558,18 +1558,153 @@ function showContent(id, title) {
 </div>
 </section>
 
+
 <section class="section" id="page-speaking">
-<div class="heading">
-<h1>AI Speaking</h1>
-<p>Rus tilida gapirish mashqlari.</p>
-</div>
-<div class="panel" style="text-align:center;padding:55px 20px">
-<div style="font-size:64px">🎙️</div>
-<h2>Rus tilida suhbatga tayyormisiz?</h2>
-<p style="color:var(--muted)">AI suhbat funksiyasini keyingi bosqichda xavfsiz server orqali ulaymiz.</p>
-<button class="start" onclick="toast('AI suhbat keyingi bosqichda ulanadi')">Suhbatni boshlash</button>
-</div>
+  <div class="heading">
+    <h1>AI Speaking Studio 🎙️</h1>
+    <p>Shaxsiy AI ustozing bilan rus tilida suhbatlash.</p>
+  </div>
+
+  <div class="panel" style="padding:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <b>🤖 RusMaster AI Tutor</b>
+        <p style="color:var(--muted);margin:5px 0">Sening shaxsiy rus tili murabbiying</p>
+      </div>
+      <span id="speaking-status" style="color:#f0b44d">● Ulanishga tayyorlanmoqda</span>
+    </div>
+
+    <label for="speaking-level">Rus tili darajang</label>
+    <select id="speaking-level" style="width:100%;padding:12px;margin:8px 0 16px">
+      <option value="A1">A1 — Boshlang‘ich</option>
+      <option value="A2">A2 — Elementar</option>
+      <option value="B1">B1 — O‘rta</option>
+      <option value="B2">B2 — O‘rtadan yuqori</option>
+      <option value="C1">C1 — Ilg‘or</option>
+    </select>
+
+    <div id="speaking-chat" style="min-height:280px;max-height:420px;overflow-y:auto;padding:14px;background:rgba(0,0,0,.15);border-radius:14px">
+      <div style="padding:12px;background:rgba(30,130,255,.12);border-radius:12px;margin-bottom:12px">
+        <b>RusMaster AI</b>
+        <p>Привет! 👋 Я твой личный преподаватель русского языка. Давай начнём наше знакомство! Как тебя зовут?</p>
+        <small>Salom! Men sening shaxsiy rus tili ustozingman. Tanishuvdan boshlaymiz. Isming nima?</small>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <input id="speaking-input" type="text" placeholder="Rus tilida javob yoz..." style="flex:1;min-width:0;padding:13px;border-radius:12px" />
+      <button id="speaking-send" class="start" type="button" onclick="sendSpeakingMessage()">Yuborish ➤</button>
+    </div>
+
+    <p style="color:var(--muted);font-size:12px;margin-top:10px">
+      AI javoblari rus tilini o‘rganish darajangga moslashtiriladi.
+    </p>
+  </div>
 </section>
+
+<script>
+const speakingHistory = [];
+
+function addSpeakingMessage(role, message) {
+  const chat = document.getElementById('speaking-chat');
+  const bubble = document.createElement('div');
+
+  bubble.style.cssText =
+    'padding:12px;margin:10px 0;border-radius:12px;' +
+    (role === 'user'
+      ? 'background:rgba(20,100,255,.18);text-align:right;'
+      : 'background:rgba(30,130,255,.12);');
+
+  const name = document.createElement('b');
+  name.textContent = role === 'user' ? 'Sen' : 'RusMaster AI';
+
+  const content = document.createElement('p');
+  content.textContent = message;
+  content.style.margin = '8px 0 0';
+
+  bubble.append(name, content);
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
+
+  return bubble;
+}
+
+async function sendSpeakingMessage() {
+  const input = document.getElementById('speaking-input');
+  const sendButton = document.getElementById('speaking-send');
+  const status = document.getElementById('speaking-status');
+
+  const message = input.value.trim();
+  if (!message) return;
+
+  if (!window.rmSupabase) {
+    status.textContent = '● Supabase ulanmagan';
+    toast('Supabase ulanishini tekshirish kerak');
+    return;
+  }
+
+  input.value = '';
+  addSpeakingMessage('user', message);
+
+  sendButton.disabled = true;
+  sendButton.textContent = 'Kutilmoqda...';
+  status.textContent = '● AI javob bermoqda...';
+
+  const loading = addSpeakingMessage('assistant', 'Javob tayyorlanmoqda...');
+
+  try {
+    const level = document.getElementById('speaking-level').value;
+
+    const { data, error } = await window.rmSupabase.functions.invoke(
+      'rusmaster-coach',
+      {
+        body: {
+          message: message,
+          level: level,
+          history: speakingHistory
+        }
+      }
+    );
+
+    if (error) throw error;
+    if (!data || !data.answer) {
+      throw new Error(data?.error || 'AI javobi olinmadi');
+    }
+
+    loading.querySelector('p').textContent = data.answer;
+
+    speakingHistory.push(
+      { role: 'user', content: message },
+      { role: 'assistant', content: data.answer }
+    );
+
+    if (speakingHistory.length > 20) {
+      speakingHistory.splice(0, speakingHistory.length - 20);
+    }
+
+    status.textContent = '● AI ulandi';
+  } catch (error) {
+    console.error('RusMaster AI:', error);
+
+    loading.querySelector('p').textContent =
+      'Kechirasan, ulanishda xatolik yuz berdi. Qayta urinib ko‘r.';
+
+    status.textContent = '● Ulanishda xatolik';
+    toast('AI bilan bog‘lanishda xatolik yuz berdi');
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = 'Yuborish ➤';
+  }
+}
+
+document.getElementById('speaking-input').addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    sendSpeakingMessage();
+  }
+});
+</script>
+
 
 <section class="section" id="page-stats">
 <div class="heading"><h1>Statistika</h1><p>O‘rganish natijalaringiz.</p></div>
