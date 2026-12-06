@@ -1705,7 +1705,73 @@ document.getElementById('speaking-input').addEventListener('keydown', function(e
 });
 </script>
 
+<script>
+window.speakingHistory = [];
 
+window.addSpeakingMessage = function(role, message) {
+  const chat = document.getElementById('speaking-chat');
+  const bubble = document.createElement('div');
+
+  bubble.style.cssText = 'padding:12px;margin:10px 0;border-radius:12px;' +
+    (role === 'user'
+      ? 'background:rgba(20,100,255,.18);text-align:right;'
+      : 'background:rgba(30,130,255,.12);');
+
+  const name = document.createElement('b');
+  name.textContent = role === 'user' ? 'Sen' : 'RusMaster AI';
+
+  const content = document.createElement('p');
+  content.textContent = message;
+  bubble.append(name, content);
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
+  return bubble;
+};
+
+window.sendSpeakingMessage = async function() {
+  const input = document.getElementById('speaking-input');
+  const button = document.getElementById('speaking-send');
+  const status = document.getElementById('speaking-status');
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  input.value = '';
+  addSpeakingMessage('user', message);
+  button.disabled = true;
+  status.textContent = '● AI javob bermoqda...';
+  const loading = addSpeakingMessage('assistant', 'Javob tayyorlanmoqda...');
+
+  try {
+    const { data, error } = await window.rmSupabase.functions.invoke(
+      'rusmaster-coach',
+      {
+        body: {
+          message,
+          level: document.getElementById('speaking-level').value,
+          history: speakingHistory
+        }
+      }
+    );
+
+    if (error) throw error;
+    if (!data?.answer) throw new Error(data?.error || 'AI javobi olinmadi');
+
+    loading.querySelector('p').textContent = data.answer;
+    speakingHistory.push(
+      { role: 'user', content: message },
+      { role: 'assistant', content: data.answer }
+    );
+    status.textContent = '● AI ulandi';
+  } catch (error) {
+    console.error('RusMaster AI xatosi:', error);
+    loading.querySelector('p').textContent = 'Ulanishda xatolik: ' + error.message;
+    status.textContent = '● Ulanishda xatolik';
+  } finally {
+    button.disabled = false;
+  }
+};
+</script>
 <section class="section" id="page-stats">
 <div class="heading"><h1>Statistika</h1><p>O‘rganish natijalaringiz.</p></div>
 <div class="stats">
