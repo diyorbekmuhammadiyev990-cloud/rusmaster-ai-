@@ -627,7 +627,14 @@ gap:3px;
   console.log('RusMaster AI Supabase bilan ulandi!');
 })();
 </script>
-<script src="https://esm.sh/@google/genai@2.8.0"></script>
+<script type="module">
+  import { GoogleGenAI } from
+    "https://esm.sh/@google/genai@2.8.0";
+
+  window.GoogleGenAI = GoogleGenAI;
+
+  console.log("RusMaster AI: Google GenAI SDK yuklandi!");
+</script>
 </head>
 <body>
 <div class="app">
