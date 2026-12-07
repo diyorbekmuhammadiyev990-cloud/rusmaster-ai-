@@ -929,34 +929,36 @@ Dastlab rus tilida salomlash va o'quvchidan ismini so'ra.
           }
         },
 
-        callbacks: {
-          onopen: () => {
-            setLiveStatus("● Jonli suhbat boshlandi!");
-            if (startButton) startButton.style.display = "none";
-            if (stopButton) stopButton.style.display = "inline-block";
+       
+callbacks: {
+  onopen: () => {
+    setLiveStatus("● Jonli suhbat boshlandi!");
 
-            addTranscript(
-              "RusMaster AI",
-              "Привет! Давай познакомимся. Как тебя зовут?"
-            );
+    if (startButton) startButton.style.display = "none";
+    if (stopButton) stopButton.style.display = "inline-block";
 
-            startMicrophone();
-          },
+    addTranscript(
+      "RusMaster AI",
+      "Привет! Давай познакомимся. Как тебя зовут?"
+    );
+  },
 
-          onmessage: (message) => {
-            handleLiveMessage(message);
-          },
+  onmessage: (message) => {
+    handleLiveMessage(message);
+  },
 
-          onerror: (event) => {
-            console.error("Gemini Live xatosi:", event);
-            setLiveStatus("● Suhbatda xatolik yuz berdi.");
-          },
+  onerror: (event) => {
+    console.error("Gemini Live xatosi:", event);
+    setLiveStatus("● Suhbatda xatolik yuz berdi.");
+  },
 
-          onclose: () => {
-            setLiveStatus("● Suhbat yopildi.");
-          }
-        }
-      });
+  onclose: () => {
+    setLiveStatus("● Suhbat yopildi.");
+  }
+}
+});
+
+startMicrophone();
 
     } catch (error) {
       console.error("Live Speaking xatosi:", error);
