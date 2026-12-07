@@ -627,14 +627,423 @@ gap:3px;
   console.log('RusMaster AI Supabase bilan ulandi!');
 })();
 </script>
+
 <script type="module">
   import { GoogleGenAI } from
     "https://esm.sh/@google/genai@2.8.0";
 
   window.GoogleGenAI = GoogleGenAI;
 
-  console.log("RusMaster AI: Google GenAI SDK yuklandi!");
+  let liveSession = null;
+  let audioContext = null;
+  let microphoneStream = null;
+  let microphoneSource = null;
+  let audioProcessor = null;
+  let silentGain = null;
+  let playbackTime = 0;
+  let isLiveStarting = false;
+
+  const getElement = (id) => document.getElementById(id);
+
+  function setLiveStatus(message) {
+    const status = getElement("live-status");
+    if (status) status.textContent = message;
+  }
+
+  function addTranscript(speaker, message) {
+    const area = getElement("live-transcript");
+    if (!area || !message) return;
+
+    const line = document.createElement("p");
+    line.style.margin = "10px 0";
+    line.style.padding = "10px";
+    line.style.borderRadius = "10px";
+    line.style.background = "rgba(32,216,244,.08)";
+
+    const title = document.createElement("b");
+    title.textContent = speaker + ": ";
+
+    const content = document.createElement("span");
+    content.textContent = message;
+
+    line.append(title, content);
+    area.appendChild(line);
+    area.scrollTop = area.scrollHeight;
+  }
+
+  function floatToPCM16(samples) {
+    const buffer = new ArrayBuffer(samples.length * 2);
+    const view = new DataView(buffer);
+
+    for (let i = 0; i < samples.length; i++) {
+      const sample = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(
+        i * 2,
+        sample < 0 ? sample * 32768 : sample * 32767,
+        true
+      );
+    }
+
+    return new Uint8Array(buffer);
+  }
+
+  function downsample(samples, inputRate, outputRate) {
+    if (inputRate === outputRate) return samples;
+
+    const ratio = inputRate / outputRate;
+    const outputLength = Math.floor(samples.length / ratio);
+    const result = new Float32Array(outputLength);
+
+    for (let i = 0; i < outputLength; i++) {
+      const start = Math.floor(i * ratio);
+      const end = Math.min(
+        Math.floor((i + 1) * ratio),
+        samples.length
+      );
+
+      let total = 0;
+      for (let j = start; j < end; j++) {
+        total += samples[j];
+      }
+
+      result[i] = total / Math.max(1, end - start);
+    }
+
+    return result;
+  }
+
+  function toBase64(bytes) {
+    let binary = "";
+    const chunkSize = 8192;
+
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(
+        ...bytes.subarray(i, i + chunkSize)
+      );
+    }
+
+    return btoa(binary);
+  }
+
+  function playAudio(base64, mimeType) {
+    if (!audioContext) return;
+
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+
+    const sampleCount = Math.floor(bytes.length / 2);
+    if (!sampleCount) return;
+
+    const sampleRateMatch = mimeType.match(/rate=(\d+)/i);
+    const sampleRate = sampleRateMatch
+      ? Number(sampleRateMatch[1])
+      : 24000;
+
+    const pcm = new DataView(bytes.buffer);
+    const audioBuffer = audioContext.createBuffer(
+      1,
+      sampleCount,
+      sampleRate
+    );
+
+    const channel = audioBuffer.getChannelData(0);
+
+    for (let i = 0; i < sampleCount; i++) {
+      channel[i] = pcm.getInt16(i * 2, true) / 32768;
+    }
+
+    const source = audioContext.createBufferSource();
+    source.buffer = audioBuffer;
+    source.connect(audioContext.destination);
+
+    playbackTime = Math.max(
+      playbackTime,
+      audioContext.currentTime
+    );
+
+    source.start(playbackTime);
+    playbackTime += audioBuffer.duration;
+  }
+
+  function handleLiveMessage(message) {
+    const serverContent = message?.serverContent;
+    if (!serverContent) return;
+
+    const inputText = serverContent.inputTranscription?.text;
+    const outputText = serverContent.outputTranscription?.text;
+
+    if (inputText) {
+      addTranscript("Siz", inputText);
+    }
+
+    if (outputText) {
+      addTranscript("RusMaster AI", outputText);
+    }
+
+    const parts = serverContent.modelTurn?.parts || [];
+
+    for (const part of parts) {
+      if (
+        part.inlineData?.data &&
+        part.inlineData.mimeType?.startsWith("audio/pcm")
+      ) {
+        playAudio(
+          part.inlineData.data,
+          part.inlineData.mimeType
+        );
+      }
+    }
+  }
+
+  function startMicrophone() {
+    if (!audioContext || !microphoneStream || !liveSession) {
+      throw new Error("Mikrofon yoki Live sessiya tayyor emas.");
+    }
+
+    microphoneSource =
+      audioContext.createMediaStreamSource(microphoneStream);
+
+    audioProcessor = audioContext.createScriptProcessor(
+      2048,
+      1,
+      1
+    );
+
+    silentGain = audioContext.createGain();
+    silentGain.gain.value = 0;
+
+    audioProcessor.onaudioprocess = (event) => {
+      if (!liveSession) return;
+
+      const input = event.inputBuffer.getChannelData(0);
+      const resampled = downsample(
+        input,
+        audioContext.sampleRate,
+        16000
+      );
+
+      const pcm = floatToPCM16(resampled);
+
+      try {
+        liveSession.sendRealtimeInput({
+          audio: {
+            data: toBase64(pcm),
+            mimeType: "audio/pcm;rate=16000"
+          }
+        });
+      } catch (error) {
+        console.error("Mikrofon yuborish xatosi:", error);
+      }
+    };
+
+    microphoneSource.connect(audioProcessor);
+    audioProcessor.connect(silentGain);
+    silentGain.connect(audioContext.destination);
+  }
+
+  window.startRusMasterLive = async function () {
+    if (isLiveStarting || liveSession) return;
+
+    isLiveStarting = true;
+
+    const startButton = getElement("live-start-btn");
+    const stopButton = getElement("live-stop-btn");
+
+    if (startButton) startButton.disabled = true;
+    setLiveStatus("● Mikrofon va AI tayyorlanmoqda...");
+
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          "Mikrofon uchun HTTPS ulanishi yoki ruxsat kerak."
+        );
+      }
+
+      microphoneStream =
+        await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+
+      audioContext = new AudioContext({
+        sampleRate: 16000
+      });
+
+      await audioContext.resume();
+
+      setLiveStatus("● AI bilan xavfsiz ulanish yaratilmoqda...");
+
+      const { data, error } =
+        await window.rmSupabase.functions.invoke(
+          "rusmaster-live-token"
+        );
+
+      if (error) throw error;
+      if (!data?.token) {
+        throw new Error("Vaqtinchalik ulanish tokeni olinmadi.");
+      }
+
+      const ai = new GoogleGenAI({
+        apiKey: data.token,
+        httpOptions: {
+          apiVersion: "v1alpha"
+        }
+      });
+
+      liveSession = await ai.live.connect({
+        model: data.model,
+
+        config: {
+          responseModalities: ["AUDIO"],
+
+          inputAudioTranscription: {},
+          outputAudioTranscription: {},
+
+          systemInstruction: {
+            parts: [{
+              text: `
+Sen RusMaster AI nomli professional rus tili ustozisan.
+
+O'quvchi bilan jonli rus tilida suhbatlash.
+Asosan rus tilida gapir, lekin kerak bo'lsa o'zbek tilida
+qisqa va tushunarli izoh ber.
+
+O'quvchining darajasiga mos sodda yoki murakkab gaplardan foydalan.
+Bir vaqtning o'zida faqat bitta savol ber.
+O'quvchini ko'proq gapirishga unda.
+Xatolarini muloyim tuzat: to'g'ri ruscha variantni ayt,
+zarur bo'lsa o'zbekcha tushuntir.
+Suhbatni tabiiy, do'stona va qiziqarli olib bor.
+Uzoq ma'ruzalar qilma.
+Dastlab rus tilida salomlash va o'quvchidan ismini so'ra.
+              `
+            }]
+          }
+        },
+
+        callbacks: {
+          onopen: () => {
+            setLiveStatus("● Jonli suhbat boshlandi!");
+            if (startButton) startButton.style.display = "none";
+            if (stopButton) stopButton.style.display = "inline-block";
+
+            addTranscript(
+              "RusMaster AI",
+              "Привет! Давай познакомимся. Как тебя зовут?"
+            );
+
+            startMicrophone();
+          },
+
+          onmessage: (message) => {
+            handleLiveMessage(message);
+          },
+
+          onerror: (event) => {
+            console.error("Gemini Live xatosi:", event);
+            setLiveStatus("● Suhbatda xatolik yuz berdi.");
+          },
+
+          onclose: () => {
+            setLiveStatus("● Suhbat yopildi.");
+          }
+        }
+      });
+
+    } catch (error) {
+      console.error("Live Speaking xatosi:", error);
+
+      setLiveStatus(
+        "● Xatolik: " + (error.message || "Ulanib bo'lmadi")
+      );
+
+      await cleanupLive();
+    } finally {
+      isLiveStarting = false;
+      if (startButton && !liveSession) {
+        startButton.disabled = false;
+      }
+    }
+  };
+
+  async function cleanupLive() {
+    const oldSession = liveSession;
+    liveSession = null;
+
+    try {
+      if (audioProcessor) {
+        audioProcessor.disconnect();
+        audioProcessor.onaudioprocess = null;
+      }
+
+      if (microphoneSource) microphoneSource.disconnect();
+      if (silentGain) silentGain.disconnect();
+
+      if (microphoneStream) {
+        microphoneStream.getTracks().forEach(track => track.stop());
+      }
+
+      if (oldSession) {
+        try {
+          oldSession.close();
+        } catch (e) {
+          console.log("Sessiya yopildi.");
+        }
+      }
+
+      if (audioContext && audioContext.state !== "closed") {
+        await audioContext.close();
+      }
+    } catch (error) {
+      console.error("Tozalash xatosi:", error);
+    }
+
+    audioContext = null;
+    microphoneStream = null;
+    microphoneSource = null;
+    audioProcessor = null;
+    silentGain = null;
+    playbackTime = 0;
+
+    const startButton = getElement("live-start-btn");
+    const stopButton = getElement("live-stop-btn");
+
+    if (startButton) {
+      startButton.style.display = "inline-block";
+      startButton.disabled = false;
+    }
+
+    if (stopButton) stopButton.style.display = "none";
+  }
+
+  window.stopRusMasterLive = async function () {
+    setLiveStatus("● Suhbat tugatilmoqda...");
+
+    if (liveSession) {
+      try {
+        liveSession.sendRealtimeInput({
+          audioStreamEnd: true
+        });
+      } catch (error) {
+        console.log("Audio oqimi yakunlandi.");
+      }
+    }
+
+    await cleanupLive();
+    setLiveStatus("● Suhbat tugatildi.");
+  };
+
+  console.log("RusMaster AI: Live Speaking moduli tayyor!");
 </script>
+
 </head>
 <body>
 <div class="app">
