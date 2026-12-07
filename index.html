@@ -2052,110 +2052,373 @@ function showContent(id, title) {
 </section>
 
 
+
 <section class="section" id="page-speaking">
-  <div class="heading">
-    <h1>AI Speaking Studio 🎙️</h1>
-    <p>Shaxsiy AI ustozing bilan rus tilida suhbatlash.</p>
-  </div>
+  <style>
+    #page-speaking .live-world {
+      min-height: 620px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 50% 40%, #174ca0 0%, transparent 48%),
+        linear-gradient(145deg,#071b46,#030b22 70%);
+      border: 1px solid rgba(32,216,244,.35);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:space-between;
+      padding:24px 16px;
+      isolation:isolate;
+    }
 
-  <div class="panel" style="padding:22px">
-  <!-- RUSMASTER LIVE VOICE STUDIO -->
-<div id="live-speaking-studio" style="
-  margin:20px 0;
-  padding:25px;
-  border-radius:22px;
-  background:linear-gradient(145deg,#071b3b,#031027);
-  border:1px solid rgba(32,216,244,.25);
-  text-align:center;
-">
-  <div style="font-size:48px;margin-bottom:12px">🎙️</div>
+    #page-speaking .live-world:before,
+    #page-speaking .live-world:after {
+      content:"";
+      position:absolute;
+      width:280px;height:280px;
+      border-radius:50%;
+      background:#087cff;
+      filter:blur(100px);
+      opacity:.23;
+      z-index:-1;
+    }
 
-  <h2 style="color:#20d8f4;margin:0 0 8px">
-    Live Speaking Room
-  </h2>
+    #page-speaking .live-world:before {
+      top:10%;left:-100px;
+    }
 
-  <p style="color:#a9bfdc;margin-bottom:22px">
-    RusMaster AI bilan jonli ruscha suhbatlash.
-  </p>
+    #page-speaking .live-world:after {
+      bottom:0;right:-100px;
+      background:#20d8f4;
+    }
 
-  <div id="live-status" style="
-    color:#20d8f4;
-    margin-bottom:20px;
-    font-size:14px;
-  ">
-    ● Suhbat boshlanishini kutmoqda
-  </div>
+    #page-speaking .live-top {
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
 
-  <button id="live-start-btn" onclick="startRusMasterLive()" style="
-    background:linear-gradient(90deg,#075cf2,#20d8f4);
-    color:white;
-    border:0;
-    padding:15px 28px;
-    border-radius:14px;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-  ">
-    🎧 Jonli suhbatni boshlash
-  </button>
+    #page-speaking .live-pill {
+      padding:9px 14px;
+      border-radius:30px;
+      background:#082d53;
+      border:1px solid #20d8f4;
+      color:white;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1px;
+    }
 
-  <button id="live-stop-btn" onclick="stopRusMasterLive()" style="
-    display:none;
-    background:#d93650;
-    color:white;
-    border:0;
-    padding:15px 28px;
-    border-radius:14px;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-left:8px;
-  ">
-    ■ Suhbatni tugatish
-  </button>
+    #page-speaking .mascot-area {
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex:1;
+      min-height:390px;
+      position:relative;
+    }
 
-  <div id="live-transcript" style="
-    margin-top:22px;
-    color:#dceaff;
-    text-align:left;
-    font-size:14px;
-  "></div>
-</div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <div>
-        <b>🤖 RusMaster AI Tutor</b>
-        <p style="color:var(--muted);margin:5px 0">Sening shaxsiy rus tili murabbiying</p>
-      </div>
-      <span id="speaking-status" style="color:#f0b44d">● Ulanishga tayyorlanmoqda</span>
+    #page-speaking .mascot {
+      width:min(340px,85vw);
+      animation: mascotFloat 3s ease-in-out infinite;
+      transform-origin:center bottom;
+      filter:drop-shadow(0 22px 30px rgba(0,0,0,.35));
+    }
+
+    @keyframes mascotFloat {
+      0%,100% { transform:translateY(0) rotate(-1deg); }
+      50% { transform:translateY(-13px) rotate(1deg); }
+    }
+
+    #page-speaking .mascot-eye {
+      transform-box:fill-box;
+      transform-origin:center;
+      animation:mascotBlink 5s infinite;
+    }
+
+    @keyframes mascotBlink {
+      0%,45%,49%,100% { transform:scaleY(1); }
+      47% { transform:scaleY(.08); }
+    }
+
+    #page-speaking .mascot-mouth {
+      transform-box:fill-box;
+      transform-origin:center;
+      animation:mascotSmile 3s ease-in-out infinite;
+    }
+
+    @keyframes mascotSmile {
+      0%,100% { transform:scaleY(1); }
+      50% { transform:scaleY(.85); }
+    }
+
+    #page-speaking .mascot-shadow {
+      animation:shadowPulse 3s ease-in-out infinite;
+      transform-origin:center;
+    }
+
+    @keyframes shadowPulse {
+      0%,100% { transform:scaleX(1);opacity:.3; }
+      50% { transform:scaleX(.75);opacity:.15; }
+    }
+
+    #page-speaking .mascot-caption {
+      color:white;
+      text-align:center;
+      margin-top:-5px;
+    }
+
+    #page-speaking .mascot-caption h2 {
+      margin:0;
+      font-size:25px;
+      font-weight:900;
+      letter-spacing:.3px;
+    }
+
+    #page-speaking .mascot-caption p {
+      color:#8feaff;
+      margin:7px 0;
+      font-size:14px;
+    }
+
+    #page-speaking .live-controls {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:18px;
+      width:100%;
+      padding-top:15px;
+    }
+
+    #page-speaking .live-control-btn {
+      width:65px;height:65px;
+      border:0;border-radius:50%;
+      cursor:pointer;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:25px;
+      color:white;
+      box-shadow:0 0 25px rgba(32,216,244,.25);
+    }
+
+    #page-speaking #live-start-btn {
+      background:linear-gradient(135deg,#087cff,#20d8f4);
+    }
+
+    #page-speaking #live-stop-btn {
+      background:linear-gradient(135deg,#ff315b,#c90039);
+    }
+
+    #page-speaking .live-hint {
+      color:#91aacb;
+      font-size:12px;
+      text-align:center;
+      margin-top:14px;
+    }
+
+    #page-speaking .mascot-spark {
+      position:absolute;
+      color:#ffd34e;
+      font-size:25px;
+      animation:spark 2s ease-in-out infinite;
+    }
+
+    #page-speaking .spark-one { top:18%;left:15%; }
+    #page-speaking .spark-two { top:25%;right:13%;animation-delay:.8s; }
+    #page-speaking .spark-three { bottom:22%;left:17%;animation-delay:1.2s; }
+
+    @keyframes spark {
+      0%,100% { transform:scale(.7) rotate(0);opacity:.4; }
+      50% { transform:scale(1.25) rotate(25deg);opacity:1; }
+    }
+
+    @media(max-width:600px) {
+      #page-speaking .live-world {
+        min-height:calc(100vh - 150px);
+        border-radius:20px;
+        padding:18px 12px;
+      }
+      #page-speaking .mascot-area { min-height:330px; }
+      #page-speaking .mascot { width:min(300px,85vw); }
+    }
+  </style>
+
+  <div class="live-world" id="live-speaking-studio">
+
+    <div class="live-top">
+      <span class="live-pill">🟢 LIVE SESSION</span>
+      <span class="live-pill">🇷🇺 RusMaster AI</span>
     </div>
 
-    <label for="speaking-level">Rus tili darajang</label>
-    <select id="speaking-level" style="width:100%;padding:12px;margin:8px 0 16px">
-      <option value="A1">A1 — Boshlang‘ich</option>
-      <option value="A2">A2 — Elementar</option>
-      <option value="B1">B1 — O‘rta</option>
-      <option value="B2">B2 — O‘rtadan yuqori</option>
-      <option value="C1">C1 — Ilg‘or</option>
-    </select>
+    <div class="mascot-area">
+      <span class="mascot-spark spark-one">✦</span>
+      <span class="mascot-spark spark-two">✧</span>
+      <span class="mascot-spark spark-three">★</span>
 
-    <div id="speaking-chat" style="min-height:280px;max-height:420px;overflow-y:auto;padding:14px;background:rgba(0,0,0,.15);border-radius:14px">
-      <div style="padding:12px;background:rgba(30,130,255,.12);border-radius:12px;margin-bottom:12px">
-        <b>RusMaster AI</b>
-        <p>Привет! 👋 Я твой личный преподаватель русского языка. Давай начнём наше знакомство! Как тебя зовут?</p>
-        <small>Salom! Men sening shaxsiy rus tili ustozingman. Tanishuvdan boshlaymiz. Isming nima?</small>
-      </div>
+      <svg class="mascot" viewBox="0 0 360 420"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <linearGradient id="mascotHair" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#37eaff"/>
+            <stop offset=".5" stop-color="#176bff"/>
+            <stop offset="1" stop-color="#4927c9"/>
+          </linearGradient>
+          <linearGradient id="mascotBody" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#20e5ff"/>
+            <stop offset=".5" stop-color="#176bff"/>
+            <stop offset="1" stop-color="#1835a6"/>
+          </linearGradient>
+          <linearGradient id="mascotFace" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#ffe5bd"/>
+            <stop offset="1" stop-color="#ffb88e"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Headphones -->
+        <rect x="48" y="112" width="42" height="112" rx="19"
+              fill="#122b67" stroke="#20d8f4" stroke-width="7"/>
+        <rect x="270" y="112" width="42" height="112" rx="19"
+              fill="#122b67" stroke="#20d8f4" stroke-width="7"/>
+        <circle cx="69" cy="167" r="12" fill="#20d8f4"/>
+        <circle cx="291" cy="167" r="12" fill="#20d8f4"/>
+
+        <!-- Body -->
+        <path d="M85 330 Q90 270 140 263 L220 263 Q270 270 275 330
+                 L290 420 L70 420 Z"
+              fill="url(#mascotBody)" stroke="#63eaff" stroke-width="5"/>
+
+        <path d="M135 275 L180 315 L225 275 L245 420 L115 420 Z"
+              fill="#eafaff"/>
+
+        <path d="M145 312 L180 330 L215 312 L205 390 L155 390 Z"
+              fill="#123c9a"/>
+
+        <text x="180" y="370" text-anchor="middle"
+              font-size="38" font-weight="bold" fill="#20d8f4">R</text>
+
+        <!-- Neck -->
+        <rect x="150" y="235" width="60" height="48" rx="20"
+              fill="#f5b38d"/>
+
+        <!-- Ears -->
+        <circle cx="91" cy="177" r="22" fill="#ffbf9b"/>
+        <circle cx="269" cy="177" r="22" fill="#ffbf9b"/>
+
+        <!-- Face -->
+        <path d="M94 110 Q100 48 180 52 Q260 48 266 110
+                 L257 215 Q250 263 180 272
+                 Q110 263 103 215 Z"
+              fill="url(#mascotFace)"/>
+
+        <!-- Hair -->
+        <path d="M91 145 Q52 89 105 65
+                 Q93 12 154 39
+                 Q178 -3 207 36
+                 Q265 14 270 78
+                 Q314 97 272 151
+                 L255 105 Q220 126 190 83
+                 Q155 127 120 105 Z"
+              fill="url(#mascotHair)" stroke="#48dfff" stroke-width="4"/>
+
+        <path d="M112 91 Q137 30 171 69 Q184 25 213 61
+                 Q235 36 257 81 Q218 72 201 104
+                 Q163 78 142 111 Z"
+              fill="#55cfff"/>
+
+        <!-- Eyebrows -->
+        <path d="M119 142 Q142 128 160 143"
+              stroke="#553b49" stroke-width="9" fill="none"
+              stroke-linecap="round"/>
+        <path d="M200 143 Q220 128 241 142"
+              stroke="#553b49" stroke-width="9" fill="none"
+              stroke-linecap="round"/>
+
+        <!-- Eyes -->
+        <g class="mascot-eye">
+          <ellipse cx="140" cy="169" rx="23" ry="29" fill="white"/>
+          <ellipse cx="220" cy="169" rx="23" ry="29" fill="white"/>
+          <ellipse cx="144" cy="172" rx="14" ry="20" fill="#1265db"/>
+          <ellipse cx="216" cy="172" rx="14" ry="20" fill="#1265db"/>
+          <circle cx="149" cy="164" r="7" fill="white"/>
+          <circle cx="221" cy="164" r="7" fill="white"/>
+        </g>
+
+        <!-- Nose -->
+        <ellipse cx="180" cy="199" rx="8" ry="6" fill="#f39b82"/>
+
+        <!-- Smile -->
+        <g class="mascot-mouth">
+          <path d="M147 216 Q180 250 213 216 Q207 256 180 255
+                   Q153 255 147 216"
+                fill="#a52d48"/>
+          <path d="M154 220 Q180 238 206 220"
+                stroke="white" stroke-width="8" fill="none"
+                stroke-linecap="round"/>
+        </g>
+
+        <!-- Cheeks -->
+        <ellipse cx="117" cy="208" rx="14" ry="8" fill="#ff8294" opacity=".55"/>
+        <ellipse cx="243" cy="208" rx="14" ry="8" fill="#ff8294" opacity=".55"/>
+
+        <!-- Arms -->
+        <path d="M92 310 Q45 300 38 350"
+              stroke="#1677ef" stroke-width="28" fill="none"
+              stroke-linecap="round"/>
+        <path d="M268 310 Q315 300 322 350"
+              stroke="#1677ef" stroke-width="28" fill="none"
+              stroke-linecap="round"/>
+        <circle cx="38" cy="353" r="18" fill="#ffca9d"/>
+        <circle cx="322" cy="353" r="18" fill="#ffca9d"/>
+      </svg>
     </div>
 
-    <div style="display:flex;gap:8px;margin-top:14px">
-      <input id="speaking-input" type="text" placeholder="Rus tilida javob yoz..." style="flex:1;min-width:0;padding:13px;border-radius:12px" />
-      <button id="speaking-send" class="start" type="button" onclick="sendSpeakingMessage()">Yuborish ➤</button>
+    <div class="mascot-caption">
+      <h2>RusMaster AI</h2>
+      <p id="live-status">Salom! Men seni kutyapman 😊</p>
+      <span id="speaking-status" style="display:none">
+        ● Ulanishga tayyorlanmoqda
+      </span>
     </div>
 
-    <p style="color:var(--muted);font-size:12px;margin-top:10px">
-      AI javoblari rus tilini o‘rganish darajangga moslashtiriladi.
+    <div class="live-controls">
+      <button id="live-start-btn"
+        class="live-control-btn"
+        onclick="startRusMasterLive()"
+        title="Suhbatni boshlash">🎙️</button>
+
+      <button id="live-stop-btn"
+        class="live-control-btn"
+        onclick="stopRusMasterLive()"
+        title="Suhbatni tugatish"
+        style="display:none">☎️</button>
+    </div>
+
+    <p class="live-hint">
+      Mikrofonni bos va rus tilida gaplashishni boshlagin
     </p>
+
+    <!-- Eski JavaScript bilan moslik uchun yashirin elementlar -->
+    <div id="live-transcript" style="display:none"></div>
+    <select id="speaking-level" style="display:none">
+      <option value="A1">A1</option>
+      <option value="A2">A2</option>
+      <option value="B1">B1</option>
+      <option value="B2">B2</option>
+      <option value="C1">C1</option>
+    </select>
+    <div id="speaking-chat" style="display:none"></div>
+    <input id="speaking-input" type="hidden">
+    <button id="speaking-send" type="button" style="display:none"></button>
+
   </div>
 </section>
+
 
 <script>
 const speakingHistory = [];
