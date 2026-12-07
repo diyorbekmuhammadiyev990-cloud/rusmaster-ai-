@@ -1566,6 +1566,68 @@ function showContent(id, title) {
   </div>
 
   <div class="panel" style="padding:22px">
+  <!-- RUSMASTER LIVE VOICE STUDIO -->
+<div id="live-speaking-studio" style="
+  margin:20px 0;
+  padding:25px;
+  border-radius:22px;
+  background:linear-gradient(145deg,#071b3b,#031027);
+  border:1px solid rgba(32,216,244,.25);
+  text-align:center;
+">
+  <div style="font-size:48px;margin-bottom:12px">🎙️</div>
+
+  <h2 style="color:#20d8f4;margin:0 0 8px">
+    Live Speaking Room
+  </h2>
+
+  <p style="color:#a9bfdc;margin-bottom:22px">
+    RusMaster AI bilan jonli ruscha suhbatlash.
+  </p>
+
+  <div id="live-status" style="
+    color:#20d8f4;
+    margin-bottom:20px;
+    font-size:14px;
+  ">
+    ● Suhbat boshlanishini kutmoqda
+  </div>
+
+  <button id="live-start-btn" onclick="startRusMasterLive()" style="
+    background:linear-gradient(90deg,#075cf2,#20d8f4);
+    color:white;
+    border:0;
+    padding:15px 28px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+  ">
+    🎧 Jonli suhbatni boshlash
+  </button>
+
+  <button id="live-stop-btn" onclick="stopRusMasterLive()" style="
+    display:none;
+    background:#d93650;
+    color:white;
+    border:0;
+    padding:15px 28px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-left:8px;
+  ">
+    ■ Suhbatni tugatish
+  </button>
+
+  <div id="live-transcript" style="
+    margin-top:22px;
+    color:#dceaff;
+    text-align:left;
+    font-size:14px;
+  "></div>
+</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div>
         <b>🤖 RusMaster AI Tutor</b>
