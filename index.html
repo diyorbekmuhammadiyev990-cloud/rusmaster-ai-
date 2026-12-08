@@ -1831,14 +1831,60 @@ function isLevelUnlocked(level) {
       );
     }
 
-    function updateProgress() {
-      const lessons = getLessons(currentLevel);
-      const count = lessons.filter(x => completed.includes(x.id)).length;
-      const percent = lessons.length ? Math.round(count / lessons.length * 100) : 0;
-      $('rm-progress-bar').style.width = percent + '%';
-      $('rm-progress-text').textContent = count + ' / ' + lessons.length;
-    }
+   function updateProgress() {
+  const lessons = getLessons(currentLevel);
+  const count = lessons.filter(x => completed.includes(x.id)).length;
+  const percent = lessons.length ? Math.round(count / lessons.length * 100) : 0;
 
+  $('rm-progress-bar').style.width = percent + '%';
+  $('rm-progress-text').textContent = count + ' / ' + lessons.length;
+
+  updateHomeProgress();
+}
+function updateHomeProgress() {
+  const allLessons = levelOrder.reduce(
+    (list, level) => list.concat(getLessons(level)),
+    []
+  );
+
+  const completedCount = allLessons.filter(
+    lesson => completed.includes(lesson.id)
+  ).length;
+
+  const totalCount = allLessons.length;
+
+  const percent = totalCount
+    ? Math.round(completedCount / totalCount * 100)
+    : 0;
+
+  function setHomeValue(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
+
+  setHomeValue('home-progress-percent', percent + '%');
+  setHomeValue(
+    'home-progress-lessons',
+    completedCount + ' / ' + totalCount + ' dars yakunlandi'
+  );
+
+  setHomeValue('home-today-lessons', completedCount);
+
+  const a1Lessons = getLessons('A1');
+  const a1Completed = a1Lessons.filter(
+    lesson => completed.includes(lesson.id)
+  ).length;
+
+  let a1Status = 'Boshlanmagan';
+
+  if (a1Completed === a1Lessons.length) {
+    a1Status = 'Yakunlangan';
+  } else if (a1Completed > 0) {
+    a1Status = 'Boshlangan';
+  }
+
+  setHomeValue('home-a1-status', a1Status);
+}
     function showModules() {
       $('rm-module-view').hidden = false;
       $('rm-lesson-view').hidden = true;
@@ -3056,7 +3102,10 @@ console.log("RUSMASTER AUTH SCRIPT ISHLADI");
       'Foydalanuvchi';
 
     const role = profile?.role || 'learner';
-
+const homeUserName = document.getElementById('home-user-name');
+if (homeUserName) {
+  homeUserName.textContent = name;
+}
     document.getElementById('profile-name').textContent = name;
     document.getElementById('profile-email').textContent = user.email || '';
     document.getElementById('profile-role').textContent =
