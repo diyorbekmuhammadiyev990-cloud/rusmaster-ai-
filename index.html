@@ -623,6 +623,49 @@ gap:3px;
 .hero h1 { font-size:27px; }
 .goal b { font-size:13px; }
 }
+/* RUSMASTER — POWDER BURST EFFECT */
+
+.rm-powder-particle {
+  position: fixed;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--particle-color);
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  filter: blur(var(--blur));
+  box-shadow: 0 0 9px var(--particle-color);
+  animation: rmPowderFly 950ms cubic-bezier(.15,.65,.3,1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes rmPowderFly {
+  0% {
+    transform: translate3d(0,0,0) scale(.2);
+    opacity: 0;
+  }
+ 12% {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1.3);
+}
+  100% {
+    transform: translate3d(var(--dx),var(--dy),0)
+      scale(.15) rotate(var(--rotation));
+    opacity: 0;
+  }
+}
+
+.word-learn-toggle.is-learned {
+  background: linear-gradient(135deg,#087b45,#12b76a) !important;
+  color: #ffffff !important;
+  border: 1px solid #42f5a0 !important;
+  box-shadow: 0 0 18px rgba(18,183,106,.5);
+  transform: scale(1.04);
+  transition: all .25s ease;
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3106,11 +3149,17 @@ function rmRenderVocabularyProgress() {
 
     const learned = rmLearnedWordIds.has(row.dataset.wordId);
 
-    button.textContent = learned ? '✓ O‘rganildi' : 'O‘rgandim';
+    button.classList.toggle('is-learned', learned);
+
+    button.textContent = learned
+      ? '✓ O‘rganildi 🎉'
+      : 'O‘rgandim';
+
     button.setAttribute('aria-pressed', String(learned));
   });
 
   const countElement = document.getElementById('home-words-count');
+
   if (countElement) {
     countElement.textContent = rmLearnedWordIds.size;
   }
@@ -3151,6 +3200,58 @@ async function rmLoadVocabularyProgress() {
   }
 }
 
+
+const rmVocabularySavingIds = new Set();
+
+function rmPlayPowderBurst(button) {
+  const rect = button.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  const colors = [
+    '#35f59b',
+    '#20d8f4',
+    '#ffe66d',
+    '#ffffff',
+    '#73ffce'
+  ];
+
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < 55; i++) {
+    const particle = document.createElement('span');
+    particle.className = 'rm-powder-particle';
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 45 + Math.random() * 100;
+
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance - 20;
+
+    const size = 3 + Math.random() * 7;
+    const color = colors[
+      Math.floor(Math.random() * colors.length)
+    ];
+
+    particle.style.setProperty('--x', `${centerX}px`);
+    particle.style.setProperty('--y', `${centerY}px`);
+    particle.style.setProperty('--dx', `${dx}px`);
+    particle.style.setProperty('--dy', `${dy}px`);
+    particle.style.setProperty('--size', `${size}px`);
+    particle.style.setProperty('--particle-color', color);
+    particle.style.setProperty('--blur', `${Math.random() * 1.5}px`);
+    particle.style.setProperty('--rotation', `${Math.random() * 360}deg`);
+
+    particle.addEventListener('animationend', () => {
+      particle.remove();
+    }, { once: true });
+
+    fragment.appendChild(particle);
+  }
+
+  document.body.appendChild(fragment);
+}
+
 document.getElementById('words')?.addEventListener('click', async event => {
   const button = event.target.closest('.word-learn-toggle');
   if (!button) return;
@@ -3158,36 +3259,38 @@ document.getElementById('words')?.addEventListener('click', async event => {
   const row = button.closest('.rowitem');
   const wordId = row?.dataset.wordId;
 
-  if (!wordId) return;
+  if (!wordId || rmVocabularySavingIds.has(wordId)) return;
 
   const client = window.rmSupabase;
-  if (!client) return;
 
-  button.disabled = true;
+  if (!client) {
+    alert('Supabase bilan aloqa mavjud emas.');
+    return;
+  }
+
+  const wasLearned = rmLearnedWordIds.has(wordId);
+  const willLearn = !wasLearned;
+
+  rmVocabularySavingIds.add(wordId);
+
+  // Ekranni darhol yangilash
+  if (willLearn) {
+    rmLearnedWordIds.add(wordId);
+    rmPlayPowderBurst(button);
+  } else {
+    rmLearnedWordIds.delete(wordId);
+  }
+
+  rmRenderVocabularyProgress();
 
   try {
     const { data: { user }, error: authError } =
       await client.auth.getUser();
 
     if (authError) throw authError;
+    if (!user) throw new Error('Avval tizimga kiring.');
 
-    if (!user) {
-      alert('So‘zlarni saqlash uchun avval tizimga kiring.');
-      return;
-    }
-
-    if (rmLearnedWordIds.has(wordId)) {
-      const { error } = await client
-        .from('user_vocabulary_progress')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('word_id', wordId);
-
-      if (error) throw error;
-
-      rmLearnedWordIds.delete(wordId);
-
-    } else {
+    if (willLearn) {
       const { error } = await client
         .from('user_vocabulary_progress')
         .insert({
@@ -3197,18 +3300,33 @@ document.getElementById('words')?.addEventListener('click', async event => {
 
       if (error) throw error;
 
+    } else {
+      const { error } = await client
+        .from('user_vocabulary_progress')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('word_id', wordId);
+
+      if (error) throw error;
+    }
+
+  } catch (error) {
+    if (wasLearned) {
       rmLearnedWordIds.add(wordId);
+    } else {
+      rmLearnedWordIds.delete(wordId);
     }
 
     rmRenderVocabularyProgress();
 
-  } catch (error) {
-    console.error('So‘zni saqlashda xatolik:', error);
-    alert('So‘zni saqlashda xatolik yuz berdi. Qayta urinib ko‘ring.');
+    console.error('Lug‘at saqlash xatosi:', error);
+    alert('Saqlashda xatolik. Internetni tekshirib qayta urinib ko‘ring.');
+
   } finally {
-    button.disabled = false;
+    rmVocabularySavingIds.delete(wordId);
   }
 });
+
 
 if (window.rmSupabase) {
   window.rmSupabase.auth.onAuthStateChange(event => {
