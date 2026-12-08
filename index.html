@@ -666,6 +666,139 @@ gap:3px;
   transform: scale(1.04);
   transition: all .25s ease;
 }
+
+/* RUSMASTER — PREMIUM POWDER BURST */
+
+.rm-powder-particle {
+  position: fixed;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--shape, 50%);
+  background: var(--particle-color);
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  filter: blur(var(--blur, 0px));
+  box-shadow: 0 0 var(--glow, 10px) var(--particle-color);
+  mix-blend-mode: screen;
+  animation: rmPowderFly var(--duration, 1200ms)
+    cubic-bezier(.12,.68,.2,1) var(--delay, 0ms) forwards;
+  will-change: transform, opacity;
+}
+
+.rm-powder-particle.is-dust {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    var(--particle-color) 35%,
+    transparent 75%
+  );
+}
+
+.rm-powder-particle.is-spark {
+  border-radius: 2px;
+}
+
+.rm-powder-wave {
+  position: fixed;
+  left: var(--x);
+  top: var(--y);
+  width: 20px;
+  height: 20px;
+  border: 2px solid #48ffb0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999998;
+  box-shadow: 0 0 18px #20d8f4;
+  transform: translate(-50%, -50%) scale(.2);
+  animation: rmPowderWave 750ms ease-out forwards;
+}
+
+.rm-powder-flash {
+  position: fixed;
+  left: var(--x);
+  top: var(--y);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999997;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,.95) 0%,
+    rgba(53,245,155,.55) 25%,
+    rgba(32,216,244,.2) 50%,
+    transparent 75%
+  );
+  transform: translate(-50%, -50%) scale(.1);
+  animation: rmPowderFlash 550ms ease-out forwards;
+}
+
+@keyframes rmPowderFly {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) scale(.1) rotate(0deg);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translate(0,0) scale(1.4) rotate(20deg);
+  }
+
+  48% {
+    opacity: .95;
+    transform: translate(
+      calc(var(--dx) * .55),
+      calc(var(--dy) * .55)
+    ) scale(var(--peak-scale,1.2)) rotate(130deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx),var(--dy))
+      scale(.05) rotate(var(--rotation));
+  }
+}
+
+@keyframes rmPowderWave {
+  0% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(13);
+  }
+}
+
+@keyframes rmPowderFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.1);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(2.8);
+  }
+}
+
+.word-learn-toggle.is-learned {
+  animation: rmLearnedPop 550ms cubic-bezier(.18,.89,.32,1.45);
+}
+
+@keyframes rmLearnedPop {
+  0% { transform: scale(.82); }
+  55% { transform: scale(1.17); }
+  78% { transform: scale(.96); }
+  100% { transform: scale(1.04); }
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3203,35 +3336,63 @@ async function rmLoadVocabularyProgress() {
 
 const rmVocabularySavingIds = new Set();
 
+
 function rmPlayPowderBurst(button) {
   const rect = button.getBoundingClientRect();
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
 
   const colors = [
-    '#35f59b',
-    '#20d8f4',
-    '#ffe66d',
-    '#ffffff',
-    '#73ffce'
+    '#35f59b', '#20d8f4', '#ffe66d',
+    '#ffffff', '#73ffce', '#00ffa3'
   ];
 
   const fragment = document.createDocumentFragment();
 
-  for (let i = 0; i < 55; i++) {
+  // Yorqin portlash markazi
+  const flash = document.createElement('span');
+  flash.className = 'rm-powder-flash';
+  flash.style.setProperty('--x', `${centerX}px`);
+  flash.style.setProperty('--y', `${centerY}px`);
+  flash.addEventListener('animationend', () => flash.remove(), { once: true });
+  fragment.appendChild(flash);
+
+  // Ikki tarqaluvchi halqa
+  for (let i = 0; i < 2; i++) {
+    const wave = document.createElement('span');
+    wave.className = 'rm-powder-wave';
+    wave.style.setProperty('--x', `${centerX}px`);
+    wave.style.setProperty('--y', `${centerY}px`);
+    wave.style.animationDelay = `${i * 100}ms`;
+    wave.addEventListener('animationend', () => wave.remove(), { once: true });
+    fragment.appendChild(wave);
+  }
+
+  // 96 ta kukun zarrachasi va uchqun
+  for (let i = 0; i < 96; i++) {
     const particle = document.createElement('span');
-    particle.className = 'rm-powder-particle';
+
+    const type = i < 48
+      ? 'is-dust'
+      : i < 76
+        ? 'is-spark'
+        : '';
+
+    particle.className = 'rm-powder-particle ' + type;
 
     const angle = Math.random() * Math.PI * 2;
-    const distance = 45 + Math.random() * 100;
+    const distance = type === 'is-spark'
+      ? 90 + Math.random() * 150
+      : 55 + Math.random() * 135;
 
     const dx = Math.cos(angle) * distance;
-    const dy = Math.sin(angle) * distance - 20;
+    const dy = Math.sin(angle) * distance - 45;
+    const size = type === 'is-spark'
+      ? 2 + Math.random() * 3
+      : 3 + Math.random() * 8;
 
-    const size = 3 + Math.random() * 7;
-    const color = colors[
-      Math.floor(Math.random() * colors.length)
-    ];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const duration = 900 + Math.random() * 650;
 
     particle.style.setProperty('--x', `${centerX}px`);
     particle.style.setProperty('--y', `${centerY}px`);
@@ -3239,8 +3400,12 @@ function rmPlayPowderBurst(button) {
     particle.style.setProperty('--dy', `${dy}px`);
     particle.style.setProperty('--size', `${size}px`);
     particle.style.setProperty('--particle-color', color);
-    particle.style.setProperty('--blur', `${Math.random() * 1.5}px`);
-    particle.style.setProperty('--rotation', `${Math.random() * 360}deg`);
+    particle.style.setProperty('--blur', `${Math.random() * 2}px`);
+    particle.style.setProperty('--glow', `${5 + Math.random() * 15}px`);
+    particle.style.setProperty('--rotation', `${Math.random() * 900}deg`);
+    particle.style.setProperty('--duration', `${duration}ms`);
+    particle.style.setProperty('--delay', `${Math.random() * 100}ms`);
+    particle.style.setProperty('--peak-scale', `${0.8 + Math.random() * 1.1}`);
 
     particle.addEventListener('animationend', () => {
       particle.remove();
@@ -3250,7 +3415,19 @@ function rmPlayPowderBurst(button) {
   }
 
   document.body.appendChild(fragment);
+
+  // Tugmaning o‘zida ham sakrash effekti
+  button.animate([
+    { transform: 'scale(1)' },
+    { transform: 'scale(1.17)' },
+    { transform: 'scale(.96)' },
+    { transform: 'scale(1.04)' }
+  ], {
+    duration: 420,
+    easing: 'cubic-bezier(.2,.8,.3,1)'
+  });
 }
+
 
 document.getElementById('words')?.addEventListener('click', async event => {
   const button = event.target.closest('.word-learn-toggle');
