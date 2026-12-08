@@ -2144,12 +2144,39 @@ function showContent(id, title) {
 
 <input type="search" id="search" placeholder="So‘z qidirish...">
 
+
 <div class="list" id="words">
-<div class="rowitem" data-word="привет salom"><span class="symbol">🇷🇺</span><div><b>Привет</b><small>Salom</small></div><button onclick="say('Привет')">🔊</button></div>
-<div class="rowitem" data-word="спасибо rahmat"><span class="symbol">🇷🇺</span><div><b>Спасибо</b><small>Rahmat</small></div><button onclick="say('Спасибо')">🔊</button></div>
-<div class="rowitem" data-word="пожалуйста iltimos marhamat"><span class="symbol">🇷🇺</span><div><b>Пожалуйста</b><small>Iltimos / Marhamat</small></div><button onclick="say('Пожалуйста')">🔊</button></div>
-<div class="rowitem" data-word="книга kitob"><span class="symbol">🇷🇺</span><div><b>Книга</b><small>Kitob</small></div><button onclick="say('Книга')">🔊</button></div>
+
+  <div class="rowitem" data-word-id="privet" data-word="привет salom">
+    <span class="symbol">🇷🇺</span>
+    <div><b>Привет</b><small>Salom</small></div>
+    <button onclick="say('Привет')">🔊</button>
+    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  </div>
+
+  <div class="rowitem" data-word-id="spasibo" data-word="спасибо rahmat">
+    <span class="symbol">🇷🇺</span>
+    <div><b>Спасибо</b><small>Rahmat</small></div>
+    <button onclick="say('Спасибо')">🔊</button>
+    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  </div>
+
+  <div class="rowitem" data-word-id="pozhaluysta" data-word="пожалуйста iltimos marhamat">
+    <span class="symbol">🇷🇺</span>
+    <div><b>Пожалуйста</b><small>Iltimos / Marhamat</small></div>
+    <button onclick="say('Пожалуйста')">🔊</button>
+    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  </div>
+
+  <div class="rowitem" data-word-id="kniga" data-word="книга kitob">
+    <span class="symbol">🇷🇺</span>
+    <div><b>Книга</b><small>Kitob</small></div>
+    <button onclick="say('Книга')">🔊</button>
+    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  </div>
+
 </div>
+
 </section>
 
 <section class="section" id="page-games">
@@ -3051,6 +3078,128 @@ day:'numeric',
 month:'long',
 year:'numeric'
 });
+
+const rmLearnedWordIds = new Set();
+
+function rmRenderVocabularyProgress() {
+  document.querySelectorAll('#words .rowitem').forEach(row => {
+    const button = row.querySelector('.word-learn-toggle');
+    if (!button) return;
+
+    const learned = rmLearnedWordIds.has(row.dataset.wordId);
+
+    button.textContent = learned ? '✓ O‘rganildi' : 'O‘rgandim';
+    button.setAttribute('aria-pressed', String(learned));
+  });
+
+  const countElement = document.getElementById('home-words-count');
+  if (countElement) {
+    countElement.textContent = rmLearnedWordIds.size;
+  }
+}
+
+async function rmLoadVocabularyProgress() {
+  const client = window.rmSupabase;
+  if (!client) return;
+
+  try {
+    const { data: { user }, error: authError } =
+      await client.auth.getUser();
+
+    if (authError) throw authError;
+
+    rmLearnedWordIds.clear();
+
+    if (!user) {
+      rmRenderVocabularyProgress();
+      return;
+    }
+
+    const { data, error } = await client
+      .from('user_vocabulary_progress')
+      .select('word_id')
+      .eq('user_id', user.id);
+
+    if (error) throw error;
+
+    (data || []).forEach(item => {
+      rmLearnedWordIds.add(item.word_id);
+    });
+
+    rmRenderVocabularyProgress();
+
+  } catch (error) {
+    console.error('Lug‘at progressini olishda xatolik:', error);
+  }
+}
+
+document.getElementById('words')?.addEventListener('click', async event => {
+  const button = event.target.closest('.word-learn-toggle');
+  if (!button) return;
+
+  const row = button.closest('.rowitem');
+  const wordId = row?.dataset.wordId;
+
+  if (!wordId) return;
+
+  const client = window.rmSupabase;
+  if (!client) return;
+
+  button.disabled = true;
+
+  try {
+    const { data: { user }, error: authError } =
+      await client.auth.getUser();
+
+    if (authError) throw authError;
+
+    if (!user) {
+      alert('So‘zlarni saqlash uchun avval tizimga kiring.');
+      return;
+    }
+
+    if (rmLearnedWordIds.has(wordId)) {
+      const { error } = await client
+        .from('user_vocabulary_progress')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('word_id', wordId);
+
+      if (error) throw error;
+
+      rmLearnedWordIds.delete(wordId);
+
+    } else {
+      const { error } = await client
+        .from('user_vocabulary_progress')
+        .insert({
+          user_id: user.id,
+          word_id: wordId
+        });
+
+      if (error) throw error;
+
+      rmLearnedWordIds.add(wordId);
+    }
+
+    rmRenderVocabularyProgress();
+
+  } catch (error) {
+    console.error('So‘zni saqlashda xatolik:', error);
+    alert('So‘zni saqlashda xatolik yuz berdi. Qayta urinib ko‘ring.');
+  } finally {
+    button.disabled = false;
+  }
+});
+
+if (window.rmSupabase) {
+  window.rmSupabase.auth.onAuthStateChange(event => {
+    if (['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT'].includes(event)) {
+      setTimeout(rmLoadVocabularyProgress, 0);
+    }
+  });
+}
+
 console.log("RUSMASTER AUTH SCRIPT ISHLADI");
 // RUSMASTER AI — GOOGLE AUTHENTICATION
 (function initRusMasterAuth() {
