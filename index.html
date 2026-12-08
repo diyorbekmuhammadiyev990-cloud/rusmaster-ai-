@@ -456,6 +456,24 @@ border:1px solid var(--line);
 border-radius:16px;
 background:#081e40;
 }
+.rowitem {
+  flex-wrap: wrap;
+}
+
+.rowitem > div {
+  flex: 1 1 100px;
+  min-width: 0;
+}
+
+.rowitem .word-learn-toggle {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 9px 12px;
+}
 
 .rowitem .symbol { font-size:25px; }
 .rowitem div:nth-child(2) { flex:1; }
