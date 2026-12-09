@@ -798,7 +798,60 @@ gap:3px;
   78% { transform: scale(.96); }
   100% { transform: scale(1.04); }
 }
+/* VOCABULARY EXAMPLE DESIGN */
 
+.vocab-word-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vocab-word-russian {
+  color: #f2f8ff;
+  font-size: 16px;
+}
+
+.vocab-word-translation {
+  color: #9ab1d0;
+  font-size: 12px;
+}
+
+.vocab-word-example {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-left: 2px solid #20d8f4;
+  border-radius: 0 9px 9px 0;
+  background: rgba(32,216,244,.06);
+}
+
+.vocab-example-ru {
+  color: #e7f4ff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vocab-example-uz {
+  margin-top: 4px;
+  color: #91abc9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.vocab-example-pronounce {
+  border: 1px solid #1c628c;
+  border-radius: 10px;
+  background: #0b2850;
+  color: #69e5ff;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.vocab-example-pronounce:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3928,40 +3981,52 @@ function rmCreateVocabularyWord(word) {
   const row = document.createElement('div');
   row.className = 'rowitem';
   row.dataset.wordId = word.word_id;
-  row.dataset.word =
-    `${word.word_ru} ${word.word_uz}`.toLowerCase();
+  row.dataset.word = `${word.word_ru} ${word.word_uz}`.toLowerCase();
 
   const symbol = document.createElement('span');
   symbol.className = 'symbol';
   symbol.textContent = '🇷🇺';
 
   const info = document.createElement('div');
+  info.className = 'vocab-word-info';
 
   const russian = document.createElement('b');
+  russian.className = 'vocab-word-russian';
   russian.textContent = word.word_ru;
 
   const translation = document.createElement('small');
+  translation.className = 'vocab-word-translation';
   translation.textContent =
     word.word_uz + (word.level ? ' · ' + word.level : '');
 
-  info.append(russian, translation);
+  const example = document.createElement('div');
+  example.className = 'vocab-word-example';
 
-  const audio = document.createElement('button');
-  audio.type = 'button';
-  audio.className = 'vocab-pronounce';
-  audio.dataset.sayWord = word.word_ru;
-  audio.textContent = '🔊';
+  const exampleRu = document.createElement('div');
+  exampleRu.className = 'vocab-example-ru';
+  exampleRu.textContent = word.example_ru || 'Misol gap hali kiritilmagan.';
 
-  const learned = document.createElement('button');
-  learned.type = 'button';
-  learned.className = 'word-learn-toggle';
-  learned.textContent = 'O‘rgandim';
+ example.append(exampleRu, exampleUz);
+info.append(russian, translation, example);
 
-  row.append(symbol, info, audio, learned);
+const audio = document.createElement('button');
+audio.type = 'button';
+audio.className = 'vocab-pronounce';
+audio.dataset.sayWord = word.word_ru;
+audio.title = 'So‘z talaffuzini tinglash';
+audio.textContent = '🔊';
+
+const exampleAudio = document.createElement('button');
+exampleAudio.type = 'button';
+exampleAudio.className = 'vocab-example-pronounce';
+exampleAudio.dataset.sayExample = word.example_ru || '';
+exampleAudio.title = 'Misol gapni tinglash';
+exampleAudio.textContent = '🎧';
+exampleAudio.disabled = !word.example_ru;
+  row.append(symbol, info, audio, exampleAudio, learned);
 
   return row;
 }
-
 // Kategoriyadagi so‘zlarni yuklash: 50 tadan
 async function rmLoadVocabularyWords(reset = false) {
   const category = rmActiveVocabularyCategory;
@@ -4117,15 +4182,25 @@ document.getElementById('vocab-load-more')
 // So‘z talaffuzini tinglash
 document.getElementById('words')
   ?.addEventListener('click', event => {
-    const audio = event.target.closest('.vocab-pronounce');
-    if (!audio) return;
+ document.getElementById('words')?.addEventListener('click', event => {
+  const audio = event.target.closest('.vocab-pronounce');
+  const exampleAudio = event.target.closest('.vocab-example-pronounce');
 
+  if (audio) {
     const word = audio.dataset.sayWord;
-
     if (typeof say === 'function') {
       say(word);
     }
-  });
+    return;
+  }
+
+  if (exampleAudio) {
+    const sentence = exampleAudio.dataset.sayExample;
+    if (sentence && typeof say === 'function') {
+      say(sentence);
+    }
+  }
+});
 
 // Sahifa ishga tushganda kategoriyalarni yuklash
 rmLoadVocabularyCategories();
