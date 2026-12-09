@@ -4179,28 +4179,30 @@ document.getElementById('vocab-load-more')
     rmLoadVocabularyWords(false);
   });
 
-// So‘z talaffuzini tinglash
+// So‘z va misol gap talaffuzini tinglash
 document.getElementById('words')
   ?.addEventListener('click', event => {
- document.getElementById('words')?.addEventListener('click', event => {
-  const audio = event.target.closest('.vocab-pronounce');
-  const exampleAudio = event.target.closest('.vocab-example-pronounce');
 
-  if (audio) {
-    const word = audio.dataset.sayWord;
-    if (typeof say === 'function') {
-      say(word);
-    }
-    return;
-  }
+    const audio = event.target.closest('.vocab-pronounce');
+    const exampleAudio = event.target.closest('.vocab-example-pronounce');
 
-  if (exampleAudio) {
-    const sentence = exampleAudio.dataset.sayExample;
-    if (sentence && typeof say === 'function') {
-      say(sentence);
+    if (audio) {
+      const word = audio.dataset.sayWord;
+
+      if (typeof say === 'function') {
+        say(word);
+      }
+      return;
     }
-  }
-});
+
+    if (exampleAudio) {
+      const sentence = exampleAudio.dataset.sayExample;
+
+      if (sentence && typeof say === 'function') {
+        say(sentence);
+      }
+    }
+  });
 
 // Sahifa ishga tushganda kategoriyalarni yuklash
 rmLoadVocabularyCategories();
