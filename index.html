@@ -2330,46 +2330,94 @@ function showContent(id, title) {
 
 
 
+
 <section class="section" id="page-vocab">
-<div class="heading">
-<h1>Lug‘at</h1>
-<p>Ruscha so‘zlarni qidiring va talaffuzini tinglang.</p>
-</div>
 
-<input type="search" id="search" placeholder="So‘z qidirish...">
-
-
-<div class="list" id="words">
-
-  <div class="rowitem" data-word-id="privet" data-word="привет salom">
-    <span class="symbol">🇷🇺</span>
-    <div><b>Привет</b><small>Salom</small></div>
-    <button onclick="say('Привет')">🔊</button>
-    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  <div class="heading">
+    <h1>📚 RusMaster Lug‘at markazi</h1>
+    <p>Rus tilidagi so‘zlarni mavzular va darajalar bo‘yicha o‘rganing.</p>
   </div>
 
-  <div class="rowitem" data-word-id="spasibo" data-word="спасибо rahmat">
-    <span class="symbol">🇷🇺</span>
-    <div><b>Спасибо</b><small>Rahmat</small></div>
-    <button onclick="say('Спасибо')">🔊</button>
-    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  <div class="vocab-global-search">
+    <span>🔍</span>
+    <input
+      type="search"
+      id="vocab-category-search"
+      placeholder="Lug‘at bo‘limini qidiring..."
+    >
   </div>
 
-  <div class="rowitem" data-word-id="pozhaluysta" data-word="пожалуйста iltimos marhamat">
-    <span class="symbol">🇷🇺</span>
-    <div><b>Пожалуйста</b><small>Iltimos / Marhamat</small></div>
-    <button onclick="say('Пожалуйста')">🔊</button>
-    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  <div id="vocab-category-view">
+
+    <div class="vocab-section">
+      <div class="vocab-section-heading">
+        <div>
+          <h2>🌍 Kundalik hayot</h2>
+          <p>Haqiqiy vaziyatlarda ishlatiladigan so‘zlar</p>
+        </div>
+      </div>
+      <div class="vocab-card-grid" id="vocab-topic-cards"></div>
+    </div>
+
+    <div class="vocab-section">
+      <div class="vocab-section-heading">
+        <div>
+          <h2>🔥 Eng ko‘p ishlatiladigan so‘zlar</h2>
+          <p>TOP lug‘aviy to‘plamlar</p>
+        </div>
+      </div>
+      <div class="vocab-card-grid" id="vocab-collection-cards"></div>
+    </div>
+
+    <div class="vocab-section">
+      <div class="vocab-section-heading">
+        <div>
+          <h2>🧩 So‘z turkumlari</h2>
+          <p>Rus tili grammatikasi bo‘yicha lug‘atlar</p>
+        </div>
+      </div>
+      <div class="vocab-card-grid" id="vocab-pos-cards"></div>
+    </div>
+
+    <div class="vocab-section">
+      <div class="vocab-section-heading">
+        <div>
+          <h2>🎯 CEFR darajalari</h2>
+          <p>A1 dan C1 gacha bosqichma-bosqich</p>
+        </div>
+      </div>
+      <div class="vocab-card-grid" id="vocab-level-cards"></div>
+    </div>
+
   </div>
 
-  <div class="rowitem" data-word-id="kniga" data-word="книга kitob">
-    <span class="symbol">🇷🇺</span>
-    <div><b>Книга</b><small>Kitob</small></div>
-    <button onclick="say('Книга')">🔊</button>
-    <button type="button" class="word-learn-toggle">O‘rgandim</button>
+  <div id="vocab-words-view" hidden>
+
+    <button type="button" class="vocab-back" id="vocab-back">
+      ← Barcha lug‘atlar
+    </button>
+
+    <div class="vocab-active-heading">
+      <h2 id="vocab-active-title">Lug‘at</h2>
+      <p id="vocab-active-description"></p>
+      <span id="vocab-active-count"></span>
+    </div>
+
+    <input
+      type="search"
+      id="search"
+      placeholder="Ruscha yoki o‘zbekcha so‘z qidirish..."
+    >
+
+    <div class="list" id="words"></div>
+
+    <button type="button" id="vocab-load-more" hidden>
+      Yana so‘zlarni ko‘rsatish
+    </button>
+
   </div>
 
-</div>
+  <div id="vocab-message" hidden></div>
 
 </section>
 
@@ -2581,6 +2629,222 @@ function showContent(id, title) {
       #page-speaking .mascot-area { min-height:330px; }
       #page-speaking .mascot { width:min(300px,85vw); }
     }
+  
+/* =====================================
+   RUSMASTER AI — VOCABULARY CENTER
+===================================== */
+
+.vocab-global-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 16px;
+  margin: 22px 0 32px;
+  border: 1px solid #174578;
+  border-radius: 15px;
+  background: #081e40;
+}
+
+.vocab-global-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  padding: 13px 0;
+  font-size: 15px;
+}
+
+.vocab-section {
+  margin: 0 0 38px;
+}
+
+.vocab-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.vocab-section-heading h2 {
+  margin: 0;
+  color: #f1f7ff;
+  font-size: 21px;
+}
+
+.vocab-section-heading p {
+  margin: 6px 0 0;
+  color: #8da8ca;
+  font-size: 13px;
+}
+
+.vocab-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(210px,1fr));
+  gap: 18px;
+}
+
+.vocab-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  min-width: 0;
+  text-align: left;
+  border: 1px solid #153d6b;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#0b2850,#07172f);
+  cursor: pointer;
+  transition: transform .25s ease,
+              border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+.vocab-category-card:hover {
+  transform: translateY(-5px);
+  border-color: #20d8f4;
+  box-shadow: 0 12px 30px rgba(0,170,255,.16);
+}
+
+.vocab-card-image {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  background: #102b50;
+}
+
+.vocab-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .45s ease;
+}
+
+.vocab-category-card:hover .vocab-card-image img {
+  transform: scale(1.07);
+}
+
+.vocab-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent,rgba(4,15,34,.65));
+  pointer-events: none;
+}
+
+.vocab-card-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.vocab-card-title {
+  color: #f2f8ff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.vocab-card-description {
+  color: #9ab1d0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.vocab-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+  color: #29d9f5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vocab-back {
+  margin: 5px 0 22px;
+  padding: 10px 16px;
+  border: 1px solid #1b5585;
+  border-radius: 11px;
+  background: #0b2850;
+  color: #66dcff;
+  cursor: pointer;
+}
+
+.vocab-active-heading {
+  margin-bottom: 22px;
+}
+
+.vocab-active-heading h2 {
+  color: #f2f8ff;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.vocab-active-heading p,
+#vocab-active-count {
+  color: #94b0d1;
+  font-size: 13px;
+}
+
+#vocab-words-view > input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #174578;
+  border-radius: 13px;
+  background: #081e40;
+  color: white;
+  outline: none;
+}
+
+#vocab-load-more {
+  display: block;
+  margin: 22px auto;
+  padding: 12px 24px;
+  border: 1px solid #147bba;
+  border-radius: 12px;
+  background: #0d3c73;
+  color: #72e4ff;
+  cursor: pointer;
+}
+
+#vocab-load-more[hidden],
+#vocab-words-view[hidden],
+#vocab-message[hidden] {
+  display: none !important;
+}
+
+@media(max-width:600px) {
+  .vocab-card-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 11px;
+  }
+
+  .vocab-card-image {
+    height: 112px;
+  }
+
+  .vocab-card-content {
+    padding: 11px;
+  }
+
+  .vocab-card-title {
+    font-size: 14px;
+  }
+
+  .vocab-section-heading h2 {
+    font-size: 18px;
+  }
+}
+
   </style>
 
   <div class="live-world" id="live-speaking-studio">
@@ -3512,6 +3776,359 @@ if (window.rmSupabase) {
     }
   });
 }
+
+/* ==========================================
+   RUSMASTER AI — DATABASE VOCABULARY CENTER
+========================================== */
+
+let rmVocabCategories = [];
+let rmActiveVocabularyCategory = null;
+let rmVocabularyOffset = 0;
+let rmVocabularyRequestToken = 0;
+const rmVocabularyPageSize = 50;
+let rmVocabularySearchTimer = null;
+
+function rmVocabShowMessage(message) {
+  const box = document.getElementById('vocab-message');
+  if (!box) return;
+
+  box.textContent = message;
+  box.hidden = !message;
+}
+
+function rmCreateVocabCard(category) {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'vocab-category-card';
+  card.dataset.categoryId = category.category_id;
+  card.dataset.search =
+    `${category.title} ${category.description}`.toLowerCase();
+
+  const imageBox = document.createElement('div');
+  imageBox.className = 'vocab-card-image';
+
+  const img = document.createElement('img');
+  img.src = category.image_url || '';
+  img.alt = category.image_alt || category.title;
+  img.loading = 'lazy';
+
+  img.onerror = () => {
+    img.remove();
+    imageBox.style.background =
+      'linear-gradient(135deg,#075cf2,#20d8f4,#071b3b)';
+  };
+
+  imageBox.appendChild(img);
+
+  const content = document.createElement('div');
+  content.className = 'vocab-card-content';
+
+  const title = document.createElement('div');
+  title.className = 'vocab-card-title';
+  title.textContent =
+    `${category.icon || '📚'} ${category.title}`;
+
+  const description = document.createElement('div');
+  description.className = 'vocab-card-description';
+  description.textContent = category.description || '';
+
+  const footer = document.createElement('div');
+  footer.className = 'vocab-card-footer';
+
+  const count = Number(category.word_count || 0);
+  footer.textContent = count.toLocaleString('uz-UZ') + ' ta so‘z →';
+
+  content.append(title, description, footer);
+  card.append(imageBox, content);
+
+  return card;
+}
+
+function rmRenderVocabCategories() {
+  const targets = {
+    topic: 'vocab-topic-cards',
+    collection: 'vocab-collection-cards',
+    part_of_speech: 'vocab-pos-cards',
+    level: 'vocab-level-cards'
+  };
+
+  Object.values(targets).forEach(id => {
+    const grid = document.getElementById(id);
+    if (grid) grid.replaceChildren();
+  });
+
+  rmVocabCategories.forEach(category => {
+    const targetId = targets[category.category_type];
+    const grid = document.getElementById(targetId);
+
+    if (grid) {
+      grid.appendChild(rmCreateVocabCard(category));
+    }
+  });
+}
+
+async function rmLoadVocabularyCategories() {
+  const client = window.rmSupabase;
+
+  if (!client) {
+    rmVocabShowMessage('Supabase bilan aloqa mavjud emas.');
+    return;
+  }
+
+  rmVocabShowMessage('Lug‘at bo‘limlari yuklanmoqda...');
+
+  try {
+    const { data, error } = await client
+      .from('vocabulary_category_catalog')
+      .select('*')
+      .order('sort_order', { ascending: true });
+
+    if (error) throw error;
+
+    rmVocabCategories = data || [];
+    rmRenderVocabCategories();
+    rmVocabShowMessage('');
+
+  } catch (error) {
+    console.error('Lug‘at kategoriyalarini yuklash xatosi:', error);
+    rmVocabShowMessage('Lug‘at bo‘limlarini yuklab bo‘lmadi.');
+  }
+}
+
+// Kategoriyani ochish
+async function rmOpenVocabularyCategory(categoryId) {
+  const category = rmVocabCategories.find(
+    item => item.category_id === categoryId
+  );
+
+  if (!category) return;
+
+  rmActiveVocabularyCategory = category;
+
+  document.getElementById('vocab-category-view').hidden = true;
+  document.getElementById('vocab-words-view').hidden = false;
+
+  document.getElementById('vocab-active-title').textContent =
+    category.title;
+
+  document.getElementById('vocab-active-description').textContent =
+    category.description || '';
+
+  document.getElementById('vocab-active-count').textContent =
+    (category.word_count || 0).toLocaleString('uz-UZ') + ' ta so‘z';
+
+  const search = document.getElementById('search');
+  search.value = '';
+
+  await rmLoadVocabularyWords(true);
+}
+
+// So‘z kartasini yaratish
+function rmCreateVocabularyWord(word) {
+  const row = document.createElement('div');
+  row.className = 'rowitem';
+  row.dataset.wordId = word.word_id;
+  row.dataset.word =
+    `${word.word_ru} ${word.word_uz}`.toLowerCase();
+
+  const symbol = document.createElement('span');
+  symbol.className = 'symbol';
+  symbol.textContent = '🇷🇺';
+
+  const info = document.createElement('div');
+
+  const russian = document.createElement('b');
+  russian.textContent = word.word_ru;
+
+  const translation = document.createElement('small');
+  translation.textContent =
+    word.word_uz + (word.level ? ' · ' + word.level : '');
+
+  info.append(russian, translation);
+
+  const audio = document.createElement('button');
+  audio.type = 'button';
+  audio.className = 'vocab-pronounce';
+  audio.dataset.sayWord = word.word_ru;
+  audio.textContent = '🔊';
+
+  const learned = document.createElement('button');
+  learned.type = 'button';
+  learned.className = 'word-learn-toggle';
+  learned.textContent = 'O‘rgandim';
+
+  row.append(symbol, info, audio, learned);
+
+  return row;
+}
+
+// Kategoriyadagi so‘zlarni yuklash: 50 tadan
+async function rmLoadVocabularyWords(reset = false) {
+  const category = rmActiveVocabularyCategory;
+  const client = window.rmSupabase;
+
+  if (!category || !client) return;
+
+  const token = ++rmVocabularyRequestToken;
+
+  const wordsBox = document.getElementById('words');
+  const loadMore = document.getElementById('vocab-load-more');
+  const search = document.getElementById('search');
+
+  if (reset) {
+    rmVocabularyOffset = 0;
+    wordsBox.replaceChildren();
+    loadMore.hidden = true;
+  }
+
+  const queryText = search.value.trim();
+
+  if (rmVocabularyOffset === 0) {
+    wordsBox.textContent = 'So‘zlar yuklanmoqda...';
+  }
+
+  loadMore.disabled = true;
+
+  try {
+    let query = client
+      .from('vocabulary_category_items')
+      .select(
+        'category_id,word_id,word_ru,word_uz,level,topic,part_of_speech,pronunciation,example_ru,example_uz,sort_order',
+        { count: 'exact' }
+      )
+      .eq('category_id', category.category_id)
+      .order('sort_order', { ascending: true })
+      .order('word_ru', { ascending: true })
+      .range(
+        rmVocabularyOffset,
+        rmVocabularyOffset + rmVocabularyPageSize - 1
+      );
+
+    if (queryText) {
+      query = query.ilike('search_text', `%${queryText}%`);
+    }
+
+    const { data, error, count } = await query;
+
+    if (token !== rmVocabularyRequestToken) return;
+    if (error) throw error;
+
+    if (reset) {
+      wordsBox.replaceChildren();
+    }
+
+    if (!data || data.length === 0) {
+      if (reset) {
+        wordsBox.textContent = queryText
+          ? 'Bu so‘z bo‘yicha natija topilmadi.'
+          : 'Bu bo‘limga hali so‘zlar kiritilmagan.';
+      }
+    } else {
+      const fragment = document.createDocumentFragment();
+
+      data.forEach(word => {
+        fragment.appendChild(rmCreateVocabularyWord(word));
+      });
+
+      wordsBox.appendChild(fragment);
+
+      rmVocabularyOffset += data.length;
+    }
+
+    document.getElementById('vocab-active-count').textContent =
+      (count || 0).toLocaleString('uz-UZ') + ' ta so‘z';
+
+    loadMore.hidden =
+      !data ||
+      data.length < rmVocabularyPageSize ||
+      rmVocabularyOffset >= (count || 0);
+
+    rmRenderVocabularyProgress();
+
+  } catch (error) {
+    if (token !== rmVocabularyRequestToken) return;
+
+    console.error('So‘zlarni yuklash xatosi:', error);
+    wordsBox.textContent = 'So‘zlarni yuklab bo‘lmadi. Qayta urinib ko‘ring.';
+    loadMore.hidden = true;
+
+  } finally {
+    if (token === rmVocabularyRequestToken) {
+      loadMore.disabled = false;
+    }
+  }
+}
+
+// Kategoriya kartalarini bosish
+document.getElementById('vocab-category-view')
+  ?.addEventListener('click', event => {
+    const card = event.target.closest('.vocab-category-card');
+    if (!card) return;
+
+    rmOpenVocabularyCategory(card.dataset.categoryId);
+  });
+
+// Kategoriyalar bo‘yicha qidirish
+document.getElementById('vocab-category-search')
+  ?.addEventListener('input', event => {
+    const q = event.target.value.trim().toLowerCase();
+
+    document.querySelectorAll('.vocab-category-card')
+      .forEach(card => {
+        card.hidden = !card.dataset.search.includes(q);
+      });
+
+    document.querySelectorAll('#vocab-category-view .vocab-section')
+      .forEach(section => {
+        const visible = Array.from(
+          section.querySelectorAll('.vocab-category-card')
+        ).some(card => !card.hidden);
+
+        section.hidden = !visible;
+      });
+  });
+
+// Kategoriya ichidagi so‘zlarni qidirish
+document.getElementById('search')
+  ?.addEventListener('input', () => {
+    clearTimeout(rmVocabularySearchTimer);
+
+    rmVocabularySearchTimer = setTimeout(() => {
+      rmLoadVocabularyWords(true);
+    }, 350);
+  });
+
+// Orqaga qaytish
+document.getElementById('vocab-back')
+  ?.addEventListener('click', () => {
+    rmVocabularyRequestToken++;
+    rmActiveVocabularyCategory = null;
+
+    document.getElementById('vocab-words-view').hidden = true;
+    document.getElementById('vocab-category-view').hidden = false;
+  });
+
+// Keyingi 50 ta so‘z
+document.getElementById('vocab-load-more')
+  ?.addEventListener('click', () => {
+    rmLoadVocabularyWords(false);
+  });
+
+// So‘z talaffuzini tinglash
+document.getElementById('words')
+  ?.addEventListener('click', event => {
+    const audio = event.target.closest('.vocab-pronounce');
+    if (!audio) return;
+
+    const word = audio.dataset.sayWord;
+
+    if (typeof say === 'function') {
+      say(word);
+    }
+  });
+
+// Sahifa ishga tushganda kategoriyalarni yuklash
+rmLoadVocabularyCategories();
 
 console.log("RUSMASTER AUTH SCRIPT ISHLADI");
 // RUSMASTER AI — GOOGLE AUTHENTICATION
