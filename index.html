@@ -4005,6 +4005,9 @@ function rmCreateVocabularyWord(word) {
   const exampleRu = document.createElement('div');
   exampleRu.className = 'vocab-example-ru';
   exampleRu.textContent = word.example_ru || 'Misol gap hali kiritilmagan.';
+    const exampleUz = document.createElement('div');
+  exampleUz.className = 'vocab-example-uz';
+  exampleUz.textContent = word.example_uz || '';
 
  example.append(exampleRu, exampleUz);
 info.append(russian, translation, example);
@@ -4023,6 +4026,10 @@ exampleAudio.dataset.sayExample = word.example_ru || '';
 exampleAudio.title = 'Misol gapni tinglash';
 exampleAudio.textContent = '🎧';
 exampleAudio.disabled = !word.example_ru;
+const learned = document.createElement('button');
+learned.type = 'button';
+learned.className = 'word-learn-toggle';
+learned.textContent = 'O‘rgandim';
   row.append(symbol, info, audio, exampleAudio, learned);
 
   return row;
