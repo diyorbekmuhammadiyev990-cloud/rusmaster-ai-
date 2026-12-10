@@ -3977,6 +3977,8 @@ async function rmOpenVocabularyCategory(categoryId) {
 }
 
 // So‘z kartasini yaratish
+
+// So‘z kartasini yaratish
 function rmCreateVocabularyWord(word) {
   const row = document.createElement('div');
   row.className = 'rowitem';
@@ -4004,36 +4006,41 @@ function rmCreateVocabularyWord(word) {
 
   const exampleRu = document.createElement('div');
   exampleRu.className = 'vocab-example-ru';
-  exampleRu.textContent = word.example_ru || 'Misol gap hali kiritilmagan.';
-    const exampleUz = document.createElement('div');
+  exampleRu.textContent =
+    word.example_ru || 'Misol gap hali kiritilmagan.';
+
+  const exampleUz = document.createElement('div');
   exampleUz.className = 'vocab-example-uz';
   exampleUz.textContent = word.example_uz || '';
 
- example.append(exampleRu, exampleUz);
-info.append(russian, translation, example);
+  example.append(exampleRu, exampleUz);
+  info.append(russian, translation, example);
 
-const audio = document.createElement('button');
-audio.type = 'button';
-audio.className = 'vocab-pronounce';
-audio.dataset.sayWord = word.word_ru;
-audio.title = 'So‘z talaffuzini tinglash';
-audio.textContent = '🔊';
+  const audio = document.createElement('button');
+  audio.type = 'button';
+  audio.className = 'vocab-pronounce';
+  audio.dataset.sayWord = word.word_ru;
+  audio.title = 'So‘z talaffuzini tinglash';
+  audio.textContent = '🔊';
 
-const exampleAudio = document.createElement('button');
-exampleAudio.type = 'button';
-exampleAudio.className = 'vocab-example-pronounce';
-exampleAudio.dataset.sayExample = word.example_ru || '';
-exampleAudio.title = 'Misol gapni tinglash';
-exampleAudio.textContent = '🎧';
-exampleAudio.disabled = !word.example_ru;
-const learned = document.createElement('button');
-learned.type = 'button';
-learned.className = 'word-learn-toggle';
-learned.textContent = 'O‘rgandim';
+  const exampleAudio = document.createElement('button');
+  exampleAudio.type = 'button';
+  exampleAudio.className = 'vocab-example-pronounce';
+  exampleAudio.dataset.sayExample = word.example_ru || '';
+  exampleAudio.title = 'Misol gapni tinglash';
+  exampleAudio.textContent = '🎧';
+  exampleAudio.disabled = !word.example_ru;
+
+  const learned = document.createElement('button');
+  learned.type = 'button';
+  learned.className = 'word-learn-toggle';
+  learned.textContent = 'O‘rgandim';
+
   row.append(symbol, info, audio, exampleAudio, learned);
 
   return row;
 }
+
 // Kategoriyadagi so‘zlarni yuklash: 50 tadan
 async function rmLoadVocabularyWords(reset = false) {
   const category = rmActiveVocabularyCategory;
