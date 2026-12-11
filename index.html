@@ -852,6 +852,10 @@ gap:3px;
   opacity: .4;
   cursor: not-allowed;
 }
+
+#page-admin-vocabulary .stat { min-height:82px; height:auto; }
+#page-admin-vocabulary .panel h2 { margin-top:0; }
+#page-admin-vocabulary .search { appearance:auto; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3368,6 +3372,51 @@ window.sendSpeakingMessage = async function() {
     <span>Sozlamalar</span>
   </div>
 
+
+  <button type="button" class="rowitem" data-page="admin-vocabulary">
+    <div>
+      <b>📖 49 997 ta so‘zni tayyorlash</b>
+      <small>AI tarjima, talaffuz, misollar va A1–C1 darajalari</small>
+    </div>
+    <span>→</span>
+  </button>
+
+</section>
+
+
+<!-- ADMIN: LUG‘ATNI BOYITISH -->
+<section class="section" id="page-admin-vocabulary">
+  <div class="heading">
+    <h1>📖 Lug‘atni tayyorlash markazi</h1>
+    <p>49 997 ta so‘z 100 ta partiyaga ajratilgan. Har bir ishga tushirish 100 tagacha so‘zni AI orqali boyitadi.</p>
+  </div>
+
+  <button type="button" data-page="admin">← Admin panelga qaytish</button>
+
+  <div class="panel" style="margin-top:16px">
+    <div class="panel-head"><h2>Umumiy jarayon</h2><button type="button" class="link" id="rm-vocab-refresh">Yangilash</button></div>
+    <div style="height:12px;background:#102b50;border-radius:20px;overflow:hidden">
+      <div id="rm-vocab-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#08c9ee,#075cf2);transition:width .3s"></div>
+    </div>
+    <p id="rm-vocab-progress-text" style="color:#c4d8f4">Jarayon ma’lumotlari yuklanmoqda...</p>
+    <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="stat"><div class="stat-ico">📚</div><div><strong id="rm-vocab-total">49 997</strong><small>Jami so‘z</small></div></div>
+      <div class="stat"><div class="stat-ico">✅</div><div><strong id="rm-vocab-enriched">0</strong><small>AI boyitgan</small></div></div>
+      <div class="stat"><div class="stat-ico">🧐</div><div><strong id="rm-vocab-review">0</strong><small>Tekshiruv kutilmoqda</small></div></div>
+      <div class="stat"><div class="stat-ico">⏳</div><div><strong id="rm-vocab-pending">49 997</strong><small>Navbatda</small></div></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2>AI orqali so‘zlarni tayyorlash</h2>
+    <p style="color:#b8cde9;line-height:1.6">Har bir bosishda tanlangan partiyadan 100 tagacha so‘z tarjima qilinadi. Natijalar avval tekshiruv holatida saqlanadi; ular tasdiqlanmaguncha o‘quvchilarga nashr qilinmaydi.</p>
+    <label for="rm-vocab-batch" style="display:block;margin:12px 0 7px;color:#c9dcf5">Partiya raqami (1–100)</label>
+    <select id="rm-vocab-batch" class="search" style="margin:0 0 12px">
+      ${Array.from({length:100},(_,i)=>'<option value="'+(i+1)+'">Partiya '+(i+1)+'</option>').join('')}
+    </select>
+    <button type="button" class="start" id="rm-vocab-run-100" style="width:100%">⚡ 100 ta so‘zni tayyorlash</button>
+    <p id="rm-vocab-run-status" role="status" style="color:#a9c3e8;line-height:1.5;margin-top:12px">Tayyor.</p>
+  </div>
 </section>
 
 
@@ -4356,6 +4405,66 @@ if (homeUserName) {
     renderProfile(data.session?.user || null);
   });
 })();
+
+/* RUSMASTER AI — ADMIN VOCABULARY ENRICHMENT */
+(function initVocabularyEnrichmentAdmin() {
+  const runButton = document.getElementById('rm-vocab-run-100');
+  const refreshButton = document.getElementById('rm-vocab-refresh');
+  const status = document.getElementById('rm-vocab-run-status');
+  if (!runButton || !window.rmSupabase) return;
+
+  const fmt = value => Number(value || 0).toLocaleString('uz-UZ');
+
+  async function refreshProgress() {
+    const { data, error } = await window.rmSupabase.rpc('rm_vocab_enrichment_progress');
+    if (error) {
+      const el = document.getElementById('rm-vocab-progress-text');
+      if (el) el.textContent = 'Progressni olishda xatolik: ' + error.message;
+      return;
+    }
+    const total = Number(data.total_words || 0);
+    const enriched = Number(data.enriched_words || 0);
+    const percent = total ? Math.round(enriched / total * 100) : 0;
+    document.getElementById('rm-vocab-total').textContent = fmt(total);
+    document.getElementById('rm-vocab-enriched').textContent = fmt(enriched);
+    document.getElementById('rm-vocab-review').textContent = fmt(data.review_needed);
+    document.getElementById('rm-vocab-pending').textContent = fmt(data.pending_words);
+    document.getElementById('rm-vocab-progress-bar').style.width = percent + '%';
+    document.getElementById('rm-vocab-progress-text').textContent =
+      percent + '% tayyor · ' + fmt(data.completed_batches) + ' / ' + fmt(data.total_batches) + ' partiya to‘liq boyitilgan';
+  }
+
+  runButton.addEventListener('click', async () => {
+    const batchNo = Number(document.getElementById('rm-vocab-batch').value);
+    runButton.disabled = true;
+    let totalProcessed = 0;
+    try {
+      for (let i = 0; i < 5; i++) {
+        status.textContent = 'Partiya ' + batchNo + ': ' + (i + 1) + '/5 — AI 20 ta so‘zni tayyorlamoqda...';
+        const { data, error } = await window.rmSupabase.functions.invoke(
+          'rusmaster-vocab-enrich',
+          { body: { batch_no: batchNo, limit: 20 } }
+        );
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+        const done = Number(data?.processed || 0);
+        totalProcessed += done;
+        if (done === 0) break;
+      }
+      status.textContent = 'Bajarildi: ' + fmt(totalProcessed) + ' ta so‘z boyitildi. Ular inson tekshiruvi uchun saqlandi.';
+      await refreshProgress();
+    } catch (error) {
+      console.error('Lug‘atni boyitish xatosi:', error);
+      status.textContent = 'Xatolik: ' + (error.message || String(error)) + '. Qayta urinib ko‘ring.';
+    } finally {
+      runButton.disabled = false;
+    }
+  });
+
+  refreshButton?.addEventListener('click', refreshProgress);
+  refreshProgress();
+})();
+
 </script>
 </body>
 </html>
