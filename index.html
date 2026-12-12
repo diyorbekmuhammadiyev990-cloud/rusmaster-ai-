@@ -3516,6 +3516,21 @@ window.sendSpeakingMessage = async function() {
     <button type="button" class="start" id="rm-vocab-run-100" style="width:100%">⚡ 100 ta so‘zni tayyorlash</button>
     <p id="rm-vocab-run-status" role="status" style="color:#a9c3e8;line-height:1.5;margin-top:12px">Tayyor.</p>
   </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="panel-head">
+      <h2>🧐 AI tayyorlagan so‘zlarni tekshirish</h2>
+      <button type="button" class="link" id="rm-vocab-review-refresh">Yangilash</button>
+    </div>
+    <p style="color:#b8cde9;line-height:1.5">Har bir so‘zni ko‘rib chiqing. To‘g‘ri bo‘lsa tasdiqlang; noto‘g‘ri bo‘lsa rad eting. Tasdiqlangan so‘zlar asosiy Lug‘at bazasiga nashr qilingan holda qo‘shiladi.</p>
+    <div id="rm-vocab-review-list" style="display:grid;gap:12px"></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+      <button type="button" id="rm-vocab-review-prev" class="link">← Oldingi</button>
+      <span id="rm-vocab-review-page" style="color:#b8cde9">1-sahifa</span>
+      <button type="button" id="rm-vocab-review-next" class="link">Keyingi →</button>
+    </div>
+    <p id="rm-vocab-review-status" role="status" style="color:#a9c3e8"></p>
+  </div>
+
 </section>
 
 
@@ -4562,6 +4577,81 @@ if (homeUserName) {
 
   refreshButton?.addEventListener('click', refreshProgress);
   refreshProgress();
+})();
+
+
+/* ADMIN VOCABULARY REVIEW */
+(function initVocabularyReview() {
+  const root = document.getElementById('rm-vocab-review-list');
+  if (!root || !window.rmSupabase) return;
+  const client = window.rmSupabase;
+  const status = document.getElementById('rm-vocab-review-status');
+  let page = 0;
+  const pageSize = 20;
+  const el = id => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  async function load() {
+    status.textContent = 'Tekshiruvdagi so‘zlar yuklanmoqda...';
+    root.replaceChildren();
+    const { data, error } = await client.rpc('rm_get_vocab_review', {
+      p_limit: pageSize, p_offset: page * pageSize
+    });
+    if (error) {
+      status.textContent = 'Yuklashda xatolik: ' + error.message;
+      return;
+    }
+    if (!data || !data.length) {
+      root.append(make('p', 'Bu sahifada tekshiriladigan so‘z yo‘q.'));
+      status.textContent = 'Tekshiruv ro‘yxati yakunlandi.';
+      return;
+    }
+    data.forEach(item => {
+      const card = make('article');
+      card.style.cssText = 'padding:16px;border:1px solid rgba(32,216,244,.25);border-radius:14px;background:#071b36;display:grid;gap:7px';
+      const title = make('h3', item.word_ru + '  —  ' + (item.word_uz || 'Tarjima yo‘q'));
+      title.style.margin = '0';
+      card.append(title);
+      card.append(make('small', 'Daraja: ' + (item.level || '—') + ' · So‘z turkumi: ' + (item.part_of_speech_uz || '—') + ' · Talaffuz: ' + (item.pronunciation || '—')));
+      card.append(make('p', '🇷🇺 ' + (item.example_ru || 'Misol yo‘q'), 'vocab-example-ru'));
+      card.append(make('p', '🇺🇿 ' + (item.example_uz || 'Tarjima yo‘q'), 'vocab-example-uz'));
+      const actions = make('div');
+      actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:6px';
+      const approve = make('button', '✓ Tasdiqlash');
+      approve.type = 'button'; approve.style.cssText = 'background:#087c65;color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer';
+      approve.addEventListener('click', async () => {
+        approve.disabled = true;
+        const { error } = await client.rpc('rm_approve_vocab_word', { p_source_key: item.source_key });
+        if (error) { status.textContent = 'Tasdiqlashda xatolik: ' + error.message; approve.disabled = false; return; }
+        status.textContent = item.word_ru + ' Lug‘at bo‘limiga qo‘shildi.';
+        await load();
+      });
+      const reject = make('button', '✕ Rad etish');
+      reject.type = 'button'; reject.style.cssText = 'background:#713b48;color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer';
+      reject.addEventListener('click', async () => {
+        reject.disabled = true;
+        const { error } = await client.rpc('rm_reject_vocab_word', { p_source_key: item.source_key, p_note: 'Admin tekshiruvida rad etildi; qayta boyitish kerak.' });
+        if (error) { status.textContent = 'Rad etishda xatolik: ' + error.message; reject.disabled = false; return; }
+        status.textContent = item.word_ru + ' rad etildi.';
+        await load();
+      });
+      actions.append(approve, reject);
+      card.append(actions);
+      root.append(card);
+    });
+    el('rm-vocab-review-page').textContent = (page + 1) + '-sahifa';
+    el('rm-vocab-review-prev').disabled = page === 0;
+    el('rm-vocab-review-next').disabled = data.length < pageSize;
+    status.textContent = data.length + ' ta so‘z ko‘rsatildi. Tasdiqlash yoki rad etish mumkin.';
+  }
+  el('rm-vocab-review-refresh').addEventListener('click', () => { page = 0; load(); });
+  el('rm-vocab-review-prev').addEventListener('click', () => { if (page > 0) { page--; load(); } });
+  el('rm-vocab-review-next').addEventListener('click', () => { page++; load(); });
+  load();
 })();
 
 </script>
