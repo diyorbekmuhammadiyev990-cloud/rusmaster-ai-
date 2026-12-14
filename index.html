@@ -1860,6 +1860,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #55e6f1;outline-offse
   <button data-page="lessons"><span class="ic">🎓</span>Darslar</button>
   <button data-page="vocab"><span class="ic">📖</span>Lug‘at</button>
   <button data-page="games"><span class="ic">🎮</span>O‘yinlar</button>
+  <button data-page="cinema"><span class="ic">🎬</span>Kinolar</button>
   <button data-page="speaking"><span class="ic">🎙</span>AI Speaking</button>
   <button data-page="stats"><span class="ic">▥</span>Statistika</button>
   <button data-page="profile"><span class="ic">◉</span>Profil</button>
@@ -3810,6 +3811,63 @@ window.sendSpeakingMessage = async function() {
 </div>
 </section>
 
+
+<section class="section" id="page-cinema">
+  <div class="heading">
+    <h1>🎬 Ruscha kinolar</h1>
+    <p>Tomosha qiling, tinglang va rus tilini tabiiy suhbatlar orqali o‘rganing.</p>
+  </div>
+
+  <div class="rm-cinema-hero">
+    <div>
+      <span class="rm-cinema-kicker">RUSMASTER CINEMA</span>
+      <h2>Tilni tomosha qilib o‘rganing</h2>
+      <p>Ruscha audio, o‘zbekcha subtitr va tushunish uchun tarjima bilan o‘rganishga mo‘ljallangan videolar.</p>
+      <div class="rm-cinema-tags"><span>🇷🇺 Ruscha audio</span><span>🇺🇿 O‘zbekcha subtitr qidiruvi</span><span>🎧 Tinglab tushunish</span></div>
+    </div>
+    <div class="rm-cinema-visual">🎞️<span>▶</span></div>
+  </div>
+
+  <div class="rm-cinema-tools">
+    <input id="rm-cinema-search" type="search" placeholder="Film yoki multfilm nomini qidiring..." aria-label="Film qidirish">
+    <div class="rm-cinema-filters" role="group" aria-label="Til darajasi">
+      <button class="active" type="button" data-cinema-level="all">Barchasi</button>
+      <button type="button" data-cinema-level="A1">A1 · Boshlang‘ich</button>
+      <button type="button" data-cinema-level="A2">A2 · O‘rta</button>
+      <button type="button" data-cinema-level="B1">B1 · Yuqoriroq</button>
+    </div>
+  </div>
+
+  <div class="rm-cinema-grid" id="rm-cinema-grid">
+    <article class="rm-cinema-card" data-level="A1" data-title="Маша и Медведь masha i medved multfilm">
+      <div class="rm-cinema-art art-masha"><span>🐻</span><b>Маша и Медведь</b><small>MULTFILM · A1</small></div>
+      <div class="rm-cinema-info"><span class="rm-cinema-level">A1 · Boshlang‘ich</span><h3>Маша и Медведь</h3><p>Qisqa dialoglar, kundalik iboralar va sodda talaffuz.</p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=%D0%9C%D0%B0%D1%88%D0%B0+%D0%B8+%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C+%D1%83%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B5+%D1%81%D1%83%D0%B1%D1%82%D0%B8%D1%82%D1%80%D1%8B">YouTube’da izlash ↗</a></div>
+    </article>
+    <article class="rm-cinema-card" data-level="A1" data-title="простоквашино prostokvashino multfilm">
+      <div class="rm-cinema-art art-prosto"><span>🏡</span><b>Простоквашино</b><small>MULTFILM · A1</small></div>
+      <div class="rm-cinema-info"><span class="rm-cinema-level">A1 · Boshlang‘ich</span><h3>Простоквашино</h3><p>Oila, uy-ro‘zg‘or va kundalik hayotga oid so‘zlar.</p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%BA%D0%B2%D0%B0%D1%88%D0%B8%D0%BD%D0%BE+%D1%83%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B5+%D1%81%D1%83%D0%B1%D1%82%D0%B8%D1%82%D1%80%D1%8B">YouTube’da izlash ↗</a></div>
+    </article>
+    <article class="rm-cinema-card" data-level="A2" data-title="смешарики smeshariki multfilm">
+      <div class="rm-cinema-art art-smes"><span>🌈</span><b>Смешарики</b><small>MULTFILM · A2</small></div>
+      <div class="rm-cinema-info"><span class="rm-cinema-level">A2 · O‘rta</span><h3>Смешарики</h3><p>Qiziqarli suhbatlar, savol-javoblar va yangi iboralar.</p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=%D0%A1%D0%BC%D0%B5%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%B8+%D1%83%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B5+%D1%81%D1%83%D0%B1%D1%82%D0%B8%D1%82%D1%80%D1%8B">YouTube’da izlash ↗</a></div>
+    </article>
+    <article class="rm-cinema-card" data-level="A2" data-title="фиксики fixiki multfilm">
+      <div class="rm-cinema-art art-fix"><span>🔧</span><b>Фиксики</b><small>MULTFILM · A2</small></div>
+      <div class="rm-cinema-info"><span class="rm-cinema-level">A2 · O‘rta</span><h3>Фиксики</h3><p>Texnika, buyumlar va jarayonlarni tushuntiruvchi dialoglar.</p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=%D0%A4%D0%B8%D0%BA%D1%81%D0%B8%D0%BA%D0%B8+%D1%83%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B5+%D1%81%D1%83%D0%B1%D1%82%D0%B8%D1%82%D1%80%D1%8B">YouTube’da izlash ↗</a></div>
+    </article>
+    <article class="rm-cinema-card" data-level="B1" data-title="чебурашка cheburashka kino">
+      <div class="rm-cinema-art art-cheb"><span>🎩</span><b>Чебурашка</b><small>KINO · B1</small></div>
+      <div class="rm-cinema-info"><span class="rm-cinema-level">B1 · Yuqoriroq</span><h3>Чебурашка</h3><p>Uzunroq suhbatlar, hissiyotlar va tabiiy nutq.</p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=%D0%A7%D0%B5%D0%B1%D1%83%D1%80%D0%B0%D1%88%D0%BA%D0%B0+%D1%84%D0%B8%D0%BB%D1%8C%D0%BC+%D1%83%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B5+%D1%81%D1%83%D0%B1%D1%82%D0%B8%D1%82%D1%80%D1%8B">YouTube’da izlash ↗</a></div>
+    </article>
+    <article class="rm-cinema-card" data-level="B1" data-title="иван васильевич меняет профессию kino">
+      <div class="rm-cinema-art art-ivan"><span>🎭</span><b>Иван Васильевич меняет профессию</b><small>KINO · B1</small></div>
+      <div class="rm-cinema-info"><span class="rm-cinema-level">B1 · Yuqoriroq</span><h3>Иван Васильевич меняет профессию</h3><p>Hazil, tezkor dialoglar va kundalik ruscha nutq.</p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=%D0%98%D0%B2%D0%B0%D0%BD+%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%B5%D0%B2%D0%B8%D1%87+%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D1%82+%D0%BF%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D1%8E+%D1%83%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B5+%D1%81%D1%83%D0%B1%D1%82%D0%B8%D1%82%D1%80%D1%8B">YouTube’da izlash ↗</a></div>
+    </article>
+  </div>
+  <p id="rm-cinema-empty" hidden style="text-align:center;color:#73819a;padding:24px">Bu so‘rov bo‘yicha film topilmadi.</p>
+  <div class="rm-cinema-note"><b>💡 Qanday o‘rganish kerak?</b><span>Avval ruscha audioni tinglang. Keyin o‘zbekcha subtitr bilan mazmunini tekshiring. Yangi iboralarni lug‘atga yozib boring. YouTube natijalarida subtitr mavjudligini videoni ochib tekshiring.</span></div>
+</section>
+
 <section class="section" id="page-profile">
 
   <div class="heading">
@@ -4245,6 +4303,7 @@ window.sendSpeakingMessage = async function() {
 <button data-page="lessons"><span>🎓</span>Darslar</button>
 <button data-page="vocab"><span>📖</span>Lug‘at</button>
 <button data-page="games"><span>🎮</span>O‘yinlar</button>
+<button data-page="cinema"><span>🎬</span>Kinolar</button>
 <button data-page="profile"><span>◉</span>Profil</button>
 </nav>
 
@@ -6048,5 +6107,57 @@ body .game h3, body .rowitem b, body .quick b {
 }
 </style>
 
+
+<style id="rm-cinema-section-style">
+#page-cinema .rm-cinema-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:26px 30px;margin-bottom:20px;border-radius:22px;background:linear-gradient(115deg,#101d35,#183b67);color:#fff;overflow:hidden;position:relative}
+#page-cinema .rm-cinema-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#49d5df}
+#page-cinema .rm-cinema-hero h2{font:800 clamp(22px,3vw,32px) Manrope;margin:9px 0;color:#fff}
+#page-cinema .rm-cinema-hero p{max-width:650px;color:#c4d2e5;margin:0 0 15px}
+#page-cinema .rm-cinema-tags{display:flex;gap:8px;flex-wrap:wrap}
+#page-cinema .rm-cinema-tags span{font-size:11px;font-weight:700;color:#e7f4ff;background:#ffffff16;border:1px solid #ffffff25;border-radius:30px;padding:7px 10px}
+#page-cinema .rm-cinema-visual{width:130px;height:130px;min-width:130px;border-radius:28px;background:linear-gradient(145deg,#2864f0,#49d5df);display:grid;place-items:center;font-size:58px;position:relative;box-shadow:0 14px 32px #0003;transform:rotate(5deg)}
+#page-cinema .rm-cinema-visual span{position:absolute;right:-4px;bottom:-5px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#2864f0;font-size:16px;border:3px solid #183b67}
+#page-cinema .rm-cinema-tools{display:grid;gap:12px;margin:18px 0}
+#page-cinema #rm-cinema-search{width:100%;padding:13px 16px;border:1px solid #dce4ef;border-radius:13px;background:#fff;color:#14243b;font:600 14px 'DM Sans',sans-serif}
+#page-cinema .rm-cinema-filters{display:flex;gap:8px;flex-wrap:wrap}
+#page-cinema .rm-cinema-filters button{padding:9px 14px;border:1px solid #dce4ef;border-radius:30px;background:#fff;color:#66748a;font-size:12px;font-weight:800}
+#page-cinema .rm-cinema-filters button.active{background:#edf3ff;color:#2864f0;border-color:#b9cefa}
+#page-cinema .rm-cinema-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#page-cinema .rm-cinema-card{overflow:hidden;border:1px solid #e4eaf3;border-radius:18px;background:#fff;box-shadow:0 7px 22px #1b31500a;transition:transform .2s,box-shadow .2s}
+#page-cinema .rm-cinema-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #1b315018}
+#page-cinema .rm-cinema-art{height:150px;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;color:#fff;text-align:center;position:relative;overflow:hidden}
+#page-cinema .rm-cinema-art:before,#page-cinema .rm-cinema-art:after{content:"";position:absolute;border:1px solid #ffffff28;border-radius:50%;width:170px;height:170px;right:-45px;top:-100px}
+#page-cinema .rm-cinema-art:after{width:115px;height:115px;left:-30px;right:auto;top:auto;bottom:-75px}
+#page-cinema .rm-cinema-art span{font-size:42px;filter:drop-shadow(0 5px 8px #0003)}
+#page-cinema .rm-cinema-art b{font:800 16px Manrope;max-width:95%;position:relative}
+#page-cinema .rm-cinema-art small{font-size:9px;letter-spacing:1.5px;font-weight:800;opacity:.85}
+#page-cinema .art-masha{background:linear-gradient(135deg,#df6b91,#764ca7)}
+#page-cinema .art-prosto{background:linear-gradient(135deg,#e6a34a,#347d9b)}
+#page-cinema .art-smes{background:linear-gradient(135deg,#3d9ec2,#5368c8)}
+#page-cinema .art-fix{background:linear-gradient(135deg,#13a58e,#2763a5)}
+#page-cinema .art-cheb{background:linear-gradient(135deg,#b36b43,#654a81)}
+#page-cinema .art-ivan{background:linear-gradient(135deg,#485b83,#9a5d45)}
+#page-cinema .rm-cinema-info{padding:15px}
+#page-cinema .rm-cinema-level{display:inline-block;border-radius:30px;background:#edf3ff;color:#2864f0;padding:5px 9px;font-size:10px;font-weight:800}
+#page-cinema .rm-cinema-info h3{font:800 16px Manrope;color:#14243b;margin:10px 0 6px}
+#page-cinema .rm-cinema-info p{font-size:12px;line-height:1.55;color:#73819a;min-height:38px;margin:0 0 13px}
+#page-cinema .rm-cinema-info a{display:inline-flex;text-decoration:none;background:#2864f0;color:#fff;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800}
+#page-cinema .rm-cinema-note{display:flex;flex-direction:column;gap:6px;margin-top:18px;padding:16px 18px;border-radius:15px;background:#f0f7ff;border:1px solid #dce9fa;color:#40536e;font-size:12px;line-height:1.6}
+#page-cinema .rm-cinema-note b{color:#1c3d70;font-size:13px}
+@media(max-width:1050px){#page-cinema .rm-cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#page-cinema .rm-cinema-hero{padding:20px;min-height:180px}#page-cinema .rm-cinema-visual{width:75px;height:75px;min-width:75px;font-size:35px;border-radius:20px}#page-cinema .rm-cinema-grid{grid-template-columns:1fr 1fr;gap:10px}#page-cinema .rm-cinema-art{height:115px;padding:10px}#page-cinema .rm-cinema-art span{font-size:31px}#page-cinema .rm-cinema-art b{font-size:12px}#page-cinema .rm-cinema-info{padding:11px}#page-cinema .rm-cinema-info h3{font-size:13px}#page-cinema .rm-cinema-info p{font-size:11px;min-height:55px}#page-cinema .rm-cinema-info a{font-size:10px;padding:9px}#page-cinema .rm-cinema-tags span{font-size:9px}}
+</style>
+
+<script>
+(function(){
+ let level="all";
+ const search=document.getElementById("rm-cinema-search");
+ const cards=[...document.querySelectorAll("#rm-cinema-grid .rm-cinema-card")];
+ const empty=document.getElementById("rm-cinema-empty");
+ function filter(){const q=(search?.value||"").trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const okLevel=level==="all"||card.dataset.level===level;const okText=(card.dataset.title+" "+card.textContent).toLocaleLowerCase().includes(q);card.hidden=!(okLevel&&okText);if(!card.hidden)shown++;});if(empty)empty.hidden=shown!==0;}
+ search?.addEventListener("input",filter);
+ document.querySelectorAll("[data-cinema-level]").forEach(btn=>btn.addEventListener("click",()=>{level=btn.dataset.cinemaLevel;document.querySelectorAll("[data-cinema-level]").forEach(x=>x.classList.toggle("active",x===btn));filter();}));
+})();
+</script>
 </body>
 </html>
