@@ -1705,6 +1705,48 @@ button:not(.nav button){transition:transform .18s,border-color .18s,box-shadow .
 @media(max-width:760px){#page-profile .rm-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .rm-profile-columns{grid-template-columns:1fr}}
 @media(max-width:480px){#page-profile .rm-profile-welcome{padding:20px}#page-profile .rm-profile-welcome h2{font-size:20px}#page-profile .rm-profile-progress-foot{flex-direction:column}}
 </style>
+
+<style id="rm-global-readable-contrast">
+/* Improve legibility across all light UI surfaces */
+:root{--muted:#53657b!important;--soft:#42566f!important;--ink:#102943!important}
+body{color:#18324d}
+main,main p,.content p,.page p{color:#435a73}
+small,.muted,.subtle,.hint,.description,.helper-text{color:#596d84}
+input,select,textarea{color:#152e49!important}
+input::placeholder,textarea::placeholder{color:#718198!important;opacity:1!important}
+.card,.panel,.stat,.quick,.rowitem,.game,
+#page-lessons .module-card,#page-lessons .lesson-item,
+#page-lessons .lesson-content,#page-lessons .lesson-quiz label,
+#page-vocabulary .rowitem,#page-games .game,
+#page-profile .rm-profile-panel,#page-profile .rm-profile-metrics article,
+.rm-game-stage{
+ color:#172f49!important;
+}
+.card :is(p,small,label,span:not(.icon)),.panel :is(p,small,label),
+.stat :is(p,small,label),.quick :is(p,small,label),
+#page-lessons .module-card :is(p,small,label),
+#page-lessons .lesson-item :is(p,small,label),
+#page-lessons .lesson-content :is(p,small,label),
+#page-profile .rm-profile-panel :is(p,small,label),
+#page-profile .rm-profile-metrics small,
+.rm-game-stage :is(p,small,label){
+ color:#53677f!important;opacity:1!important
+}
+.card h1,.card h2,.card h3,.card h4,
+.panel h1,.panel h2,.panel h3,.panel h4,
+.stat strong,.quick b,.rowitem b,.game h1,.game h2,.game h3,
+#page-lessons .module-card h3,#page-lessons .lesson-item b,
+#page-profile .rm-profile-panel h3{
+ color:#102943!important;opacity:1!important
+}
+#page-games .rm-game-card h3{color:#102943!important}
+#page-games .rm-game-card p{color:#53677f!important}
+#page-profile .rm-profile-info span{color:#53677f!important}
+#page-profile .rm-profile-info b{color:#173653!important}
+#page-profile .rm-profile-feed-item{color:#24415e!important}
+button,a{ text-shadow:none }
+:disabled{opacity:.72}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
