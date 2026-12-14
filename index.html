@@ -3453,9 +3453,9 @@ window.sendSpeakingMessage = async function() {
 
       <div style="border:1px solid #1b5a91;border-radius:16px;padding:16px;background:#061a35">
         <h3 style="margin-top:0">📥 CSV orqali ommaviy yuklash</h3>
-        <p style="color:#b9cdeb;font-size:13px;line-height:1.55">CSV faylda kamida <b>word_ru</b> va <b>word_uz</b> ustunlari bo‘lsin. Excel faylini CSV UTF-8 formatida saqlang.</p>
+        <p style="color:#b9cdeb;font-size:13px;line-height:1.55">CSV yoki Excel (.xlsx, .xls) faylini yuklang. Birinchi qatorda kamida <b>word_ru</b> va <b>word_uz</b> ustunlari bo‘lishi kerak.</p>
         <button type="button" class="link" id="rm-vb-template">CSV namunasini olish</button>
-        <input id="rm-vb-file" type="file" accept=".csv,text/csv" class="search" style="margin-top:14px">
+        <input id="rm-vb-file" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="search" style="margin-top:14px">
         <div id="rm-vb-preview" style="color:#c7dcf4;font-size:13px;line-height:1.5"></div>
         <button type="button" class="start" id="rm-vb-import" disabled style="width:100%;margin-top:10px">Tekshirilgan so‘zlarni yuklash</button>
         <p id="rm-vb-import-status" role="status" style="color:#a9c3e8"></p>
@@ -4804,7 +4804,20 @@ if (homeUserName) {
     state.selectedFileRows=[];state.importReady=false;$('rm-vb-import').disabled=true;
     if(!file){$('rm-vb-preview').textContent='';return;}
     try{
-      const rows=parseCsv(await file.text());
+      let rows;
+      if (/\\.xlsx?$/i.test(file.name)) {
+        if (!window.XLSX) throw new Error('Excel faylini o‘qish kutubxonasi yuklanmadi. CSV formatidan foydalaning.');
+        const workbook = window.XLSX.read(await file.arrayBuffer(), {type:'array'});
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const matrix = window.XLSX.utils.sheet_to_json(firstSheet, {header:1, defval:''});
+        const csvText = matrix.map(row => row.map(value => {
+          const cell = String(value ?? '').replace(/"/g,'""');
+          return /[",\\n;]/.test(cell) ? '"' + cell + '"' : cell;
+        }).join(',')).join('\\n');
+        rows = parseCsv(csvText);
+      } else {
+        rows = parseCsv(await file.text());
+      }
       const seen=new Set(); let valid=0,invalid=0;
       rows.forEach(r=>{
         const key=r.word_ru.toLocaleLowerCase();
