@@ -5785,13 +5785,21 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       .maybeSingle();
     if (error) console.error('Profilni olishda xatolik:', error);
 
-    // Ism bo‘lmasa email loginini ko‘rsatmaymiz — hurmat bilan murojaat qilamiz.
-    const name = String(
-      profile?.display_name ||
-      user.user_metadata?.full_name ||
-      user.user_metadata?.name ||
-      ''
-    ).trim() || 'Hurmatli foydalanuvchi';
+    // Faqat haqiqiy ismni ko‘rsatamiz; email yoki email-login ism sifatida ishlatilmaydi.
+    const metadata = user.user_metadata || {};
+    const emailLogin = String(user.email || '').split('@')[0].trim().toLowerCase();
+    const metadataFullName = [metadata.given_name, metadata.family_name].filter(Boolean).join(' ').trim();
+    const nameCandidates = [
+      metadata.full_name,
+      metadata.name,
+      metadata.display_name,
+      metadataFullName,
+      profile?.display_name
+    ];
+    const name = nameCandidates
+      .map(value => String(value || '').trim())
+      .find(value => value && !value.includes('@') && value.toLowerCase() !== emailLogin)
+      || 'Hurmatli foydalanuvchi';
     const role = profile?.role || 'learner';
     const homeUserName = byId('home-user-name');
     if (homeUserName) homeUserName.textContent = name;
