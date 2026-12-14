@@ -6411,5 +6411,80 @@ body :where(input,select,textarea) {
 }
 </style>
 
+
+<style id="rm-mobile-bottom-nav-one-row">
+@media (max-width:760px) {
+  #main-mobile-nav.mobile {
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    align-items:stretch !important;
+    gap:2px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom)) !important;
+    overflow:hidden !important;
+    background:rgba(3,14,34,.97) !important;
+    border-top:1px solid rgba(57,136,255,.42) !important;
+    box-shadow:0 -8px 28px rgba(0,12,34,.28) !important;
+    backdrop-filter:blur(18px) !important;
+  }
+  #main-mobile-nav.mobile button {
+    min-width:0 !important;
+    width:100% !important;
+    min-height:54px !important;
+    height:auto !important;
+    padding:5px 1px !important;
+    margin:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:3px !important;
+    border:1px solid transparent !important;
+    border-radius:12px !important;
+    color:#b6c9e2 !important;
+    background:transparent !important;
+    font-size:clamp(9px,2.5vw,11px) !important;
+    line-height:1.1 !important;
+    font-weight:800 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:clip !important;
+    transition:background .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease !important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #main-mobile-nav.mobile button span {
+    display:block !important;
+    font-size:19px !important;
+    line-height:1 !important;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1) !important;
+  }
+  #main-mobile-nav.mobile button.active {
+    color:#62efff !important;
+    background:linear-gradient(145deg,rgba(16,91,190,.38),rgba(19,191,215,.13)) !important;
+    border-color:rgba(65,211,255,.3) !important;
+    box-shadow:0 0 16px rgba(32,216,244,.12),inset 0 0 12px rgba(32,216,244,.08) !important;
+    animation:rmNavGlow 2.4s ease-in-out infinite;
+  }
+  #main-mobile-nav.mobile button.active span {
+    transform:translateY(-2px) scale(1.12);
+    animation:rmNavIconFloat 2s ease-in-out infinite;
+  }
+  #main-mobile-nav.mobile button:active { transform:scale(.91) !important; }
+}
+@keyframes rmNavGlow {
+  0%,100% { box-shadow:0 0 10px rgba(32,216,244,.09),inset 0 0 8px rgba(32,216,244,.05); }
+  50% { box-shadow:0 0 18px rgba(32,216,244,.22),inset 0 0 14px rgba(32,216,244,.1); }
+}
+@keyframes rmNavIconFloat {
+  0%,100% { transform:translateY(-1px) scale(1.08); }
+  50% { transform:translateY(-4px) scale(1.16); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #main-mobile-nav.mobile button.active,
+  #main-mobile-nav.mobile button.active span { animation:none !important; }
+}
+</style>
+
 </body>
 </html>
