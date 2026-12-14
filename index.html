@@ -1569,6 +1569,81 @@ button:not(.nav button){transition:transform .18s,border-color .18s,box-shadow .
 @media(max-width:420px){.main{padding-left:11px!important;padding-right:11px!important}.hero h1,.hero .home-greeting-title{font-size:24px!important}.stat{padding:12px!important}.stat strong{font-size:23px!important}.nav button{padding:0 8px!important}.user{gap:5px!important}}
 
 </style>
+
+<style id="rm-contrast-repair">
+/* CONTRAST REPAIR: light surfaces and readable text on previously dark cards */
+.rowitem,
+.game,
+#page-lessons .module-card,
+#page-lessons .lesson-item,
+#page-lessons .lesson-content,
+#page-lessons .lesson-quiz label,
+#page-lessons .course-hero,
+#page-lessons .level-btn,
+#page-lessons .lesson-video,
+#page-vocabulary .rowitem,
+#page-games .game {
+  background:#ffffff !important;
+  color:#14243b !important;
+  border-color:#d9e3ef !important;
+  box-shadow:0 5px 18px rgba(16,36,59,.06) !important;
+}
+.rowitem *,
+.game *,
+#page-lessons .module-card *,
+#page-lessons .lesson-item *,
+#page-lessons .lesson-content *,
+#page-lessons .lesson-quiz label *,
+#page-lessons .course-hero *,
+#page-lessons .level-btn * {
+  color:#14243b;
+}
+.rowitem small,
+.game p,
+#page-lessons .module-card small,
+#page-lessons .lesson-item small,
+#page-lessons .lesson-video,
+#page-lessons .course-hero p,
+#page-lessons .lesson-content small {
+  color:#5c6e84 !important;
+}
+.rowitem button,
+#page-lessons .lesson-back,
+#page-lessons .level-btn,
+#page-lessons .lesson-quiz button,
+#page-vocabulary button:not(.word-learn-toggle),
+#page-games .game button {
+  background:#ffffff !important;
+  color:#12345a !important;
+  border:1px solid #cbd8e8 !important;
+  box-shadow:0 2px 7px rgba(16,36,59,.07) !important;
+}
+.rowitem button:hover,
+#page-lessons .lesson-back:hover,
+#page-lessons .level-btn:hover,
+#page-vocabulary button:not(.word-learn-toggle):hover,
+#page-games .game button:hover {
+  background:#edf6ff !important;
+  border-color:#5ba9f5 !important;
+  color:#0756b8 !important;
+}
+#page-lessons .level-btn.active,
+#page-lessons .level-btn.selected {
+  background:#e8f3ff !important;
+  color:#0756b8 !important;
+  border-color:#1685ef !important;
+}
+#page-lessons .lesson-number {
+  background:#e8f3ff !important;
+  color:#0756b8 !important;
+}
+#page-lessons .lesson-video {
+  background:#f7faff !important;
+  color:#53677f !important;
+  border-color:#cbd8e8 !important;
+}
+</style>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
