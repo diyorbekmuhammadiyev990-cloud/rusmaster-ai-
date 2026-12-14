@@ -1374,7 +1374,65 @@ startMicrophone();
 
 </head>
 <body>
-<div class="app">
+<section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
+  <div style="width:min(100%,520px);">
+    <div style="text-align:center;margin-bottom:22px">
+      <div style="width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#087cf0,#13cde0);box-shadow:0 12px 36px rgba(10,143,245,.28)">🇷🇺</div>
+      <div style="font-size:12px;letter-spacing:3px;color:#43dff1;font-weight:800">LEARN · SPEAK · MASTER</div>
+      <h1 style="font-size:clamp(27px,5vw,36px);margin:9px 0 6px">RusMaster <span style="color:#28d8f1">AI</span></h1>
+      <p style="margin:0;color:#a9c3e8">Rus tilini o‘rganish sayohatingiz shu yerdan boshlanadi.</p>
+    </div>
+    <!-- RO‘YXATDAN O‘TISH VA TIZIMGA KIRISH -->
+  <div id="auth-logged-out" class="panel" style="padding:20px;border:1px solid rgba(32,216,244,.25);background:linear-gradient(145deg,#081f43,#06152e)">
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:34px">🇷🇺</div>
+      <h2 style="margin:8px 0;color:#fff">RusMaster AI hisobingiz</h2>
+      <p style="color:#a9c3e8;margin:0">Ro‘yxatdan o‘ting va rus tilini o‘rganishni boshlang.</p>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:18px">
+      <button id="auth-show-signup" type="button" style="flex:1;background:#087cf0;color:white;border:0;border-radius:10px;padding:12px;font-weight:700">Ro‘yxatdan o‘tish</button>
+      <button id="auth-show-login" type="button" style="flex:1;background:#102b50;color:#c5dcf5;border:1px solid #24527e;border-radius:10px;padding:12px;font-weight:700">Kirish</button>
+    </div>
+
+    <form id="auth-signup-form" style="display:grid;gap:12px">
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Ism va familiya
+        <input id="auth-signup-name" type="text" autocomplete="name" maxlength="80" required placeholder="Masalan: Diyorbek Muhammadiyev" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Telefon raqam
+        <input id="auth-signup-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+998 90 123 45 67" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
+        <input id="auth-signup-email" type="email" autocomplete="email" maxlength="254" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodi (parol)
+        <input id="auth-signup-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 ta belgi" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodini takrorlang
+        <input id="auth-signup-confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <button id="auth-signup-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Hisob yaratish →</button>
+    </form>
+
+    <form id="auth-login-form" style="display:none;gap:12px">
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
+        <input id="auth-login-email" type="email" autocomplete="email" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodi (parol)
+        <input id="auth-login-password" type="password" autocomplete="current-password" required placeholder="Parolingiz" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <button id="auth-login-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Akkauntga kirish →</button>
+    </form>
+
+    <div style="display:flex;align-items:center;gap:10px;margin:18px 0;color:#7796bd;font-size:12px"><span style="height:1px;background:#24466e;flex:1"></span>YOKI<span style="height:1px;background:#24466e;flex:1"></span></div>
+    <button id="google-login-btn" type="button" style="width:100%;background:#102b50;color:#fff;border:1px solid #31577e;border-radius:10px;padding:12px">🌐 Google orqali kirish</button>
+  </div>
+      <p id="auth-message" role="status"></p>
+    <p style="text-align:center;color:#6484aa;font-size:12px;margin:16px 0 0">Shaxsiy hisobingiz orqali barcha darslar va imkoniyatlardan foydalaning.</p>
+  </div>
+</section>
+
+<div class="app" id="main-app" style="display:none">
 
 <aside class="sidebar">
 <div class="brand">
@@ -3263,52 +3321,6 @@ window.sendSpeakingMessage = async function() {
     <p>RusMaster AI hisobingiz va o‘quv faoliyatingiz.</p>
   </div>
 
-  <!-- RO‘YXATDAN O‘TISH VA TIZIMGA KIRISH -->
-  <div id="auth-logged-out" class="panel" style="padding:20px;border:1px solid rgba(32,216,244,.25);background:linear-gradient(145deg,#081f43,#06152e)">
-    <div style="text-align:center;margin-bottom:18px">
-      <div style="font-size:34px">🇷🇺</div>
-      <h2 style="margin:8px 0;color:#fff">RusMaster AI hisobingiz</h2>
-      <p style="color:#a9c3e8;margin:0">Ro‘yxatdan o‘ting va rus tilini o‘rganishni boshlang.</p>
-    </div>
-
-    <div style="display:flex;gap:8px;margin-bottom:18px">
-      <button id="auth-show-signup" type="button" style="flex:1;background:#087cf0;color:white;border:0;border-radius:10px;padding:12px;font-weight:700">Ro‘yxatdan o‘tish</button>
-      <button id="auth-show-login" type="button" style="flex:1;background:#102b50;color:#c5dcf5;border:1px solid #24527e;border-radius:10px;padding:12px;font-weight:700">Kirish</button>
-    </div>
-
-    <form id="auth-signup-form" style="display:grid;gap:12px">
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Ism va familiya
-        <input id="auth-signup-name" type="text" autocomplete="name" maxlength="80" required placeholder="Masalan: Diyorbek Muhammadiyev" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Telefon raqam
-        <input id="auth-signup-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+998 90 123 45 67" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
-        <input id="auth-signup-email" type="email" autocomplete="email" maxlength="254" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodi (parol)
-        <input id="auth-signup-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 ta belgi" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodini takrorlang
-        <input id="auth-signup-confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <button id="auth-signup-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Hisob yaratish →</button>
-    </form>
-
-    <form id="auth-login-form" style="display:none;gap:12px">
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
-        <input id="auth-login-email" type="email" autocomplete="email" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodi (parol)
-        <input id="auth-login-password" type="password" autocomplete="current-password" required placeholder="Parolingiz" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <button id="auth-login-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Akkauntga kirish →</button>
-    </form>
-
-    <div style="display:flex;align-items:center;gap:10px;margin:18px 0;color:#7796bd;font-size:12px"><span style="height:1px;background:#24466e;flex:1"></span>YOKI<span style="height:1px;background:#24466e;flex:1"></span></div>
-    <button id="google-login-btn" type="button" style="width:100%;background:#102b50;color:#fff;border:1px solid #31577e;border-radius:10px;padding:12px">🌐 Google orqali kirish</button>
-  </div>
-
   <!-- TIZIMGA KIRGAN FOYDALANUVCHI -->
   <div id="auth-logged-in" hidden>
 
@@ -3348,7 +3360,7 @@ window.sendSpeakingMessage = async function() {
 
   </div>
 
-  <p id="auth-message" role="status"></p>
+
 
 </section>
 
@@ -3677,7 +3689,7 @@ window.sendSpeakingMessage = async function() {
 </main>
 </div>
 
-<nav class="mobile">
+<nav class="mobile" id="main-mobile-nav" style="display:none">
 <button class="active" data-page="home"><span>⌂</span>Bosh sahifa</button>
 <button data-page="lessons"><span>🎓</span>Darslar</button>
 <button data-page="vocab"><span>📖</span>Lug‘at</button>
@@ -3688,6 +3700,11 @@ window.sendSpeakingMessage = async function() {
 <div class="toast" id="toast"></div>
 <script>
 function go(p) {
+  if (!window.rmAuthenticated && p !== 'profile') {
+    const screen = document.getElementById('auth-screen');
+    if (screen) screen.style.display = 'flex';
+    return;
+  }
 document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
 document.getElementById('page-' + p)?.classList.add('active');
 
@@ -4374,6 +4391,15 @@ console.log("RUSMASTER AUTH SCRIPT ISHLADI");
   const loggedOut = document.getElementById('auth-logged-out');
   const loggedIn = document.getElementById('auth-logged-in');
   const message = document.getElementById('auth-message');
+  const authScreen = document.getElementById('auth-screen');
+  const mainApp = document.getElementById('main-app');
+  const mobileNav = document.getElementById('main-mobile-nav');
+  function showMainApplication(visible) {
+    if (authScreen) authScreen.style.display = visible ? 'none' : 'flex';
+    if (mainApp) mainApp.style.display = visible ? '' : 'none';
+    if (mobileNav) mobileNav.style.display = visible ? '' : 'none';
+    document.body.style.overflow = visible ? '' : 'auto';
+  }
   if (!client || !loggedOut || !loggedIn) {
     console.error('RusMaster AI: Auth elementlari topilmadi.');
     return;
@@ -4414,8 +4440,10 @@ console.log("RUSMASTER AUTH SCRIPT ISHLADI");
 
   async function renderProfile(user) {
     if (!user) {
+      showMainApplication(false);
       loggedOut.hidden = false;
       loggedIn.hidden = true;
+      window.rmAuthenticated = false;
       window.rmIsAdmin = false;
       const adminNav = byId('admin-nav');
       if (adminNav) adminNav.style.display = 'none';
@@ -4455,6 +4483,8 @@ console.log("RUSMASTER AUTH SCRIPT ISHLADI");
 
     loggedOut.hidden = true;
     loggedIn.hidden = false;
+    window.rmAuthenticated = true;
+    showMainApplication(true);
     window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
     const adminNav = byId('admin-nav');
     const adminPage = byId('page-admin');
