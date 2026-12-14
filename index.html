@@ -22,25 +22,51 @@
 
 * { box-sizing:border-box; }
 
+html {
+width:100%;
+min-height:100%;
+-webkit-text-size-adjust:100%;
+}
+
 body {
 margin:0;
+width:100%;
+min-width:320px;
 background:radial-gradient(ellipse at 60% -20%,#063e9c 0,transparent 42%),
 linear-gradient(120deg,#020b1d,#041735 65%,#020b1d);
 color:var(--white);
 font-family:'DM Sans',sans-serif;
 min-height:100vh;
+overflow-x:hidden;
 }
 
 button { font:inherit; cursor:pointer; }
 
+/* Barqaror asosiy oyna: kontent ichida aylansin, butun maket sakramasin. */
 .app {
+width:100%;
 min-height:100vh;
 display:grid;
 grid-template-columns:252px minmax(0,1fr);
+align-items:stretch;
+overflow-x:clip;
+}
+
+.app > .main {
+min-width:0;
+width:100%;
+max-width:none;
+margin:0;
+}
+
+.app .section {
+width:100%;
+min-width:0;
 }
 
 .sidebar {
 height:100vh;
+min-height:100vh;
 position:sticky;
 top:0;
 padding:20px 19px 18px;
