@@ -4557,7 +4557,8 @@ window.rmLoadAdminMembers = async function () {
       meta.textContent = (member.phone || 'Telefon ko‘rsatilmagan') + ' · ' +
         fmt(member.lessons_completed) + ' dars · ' +
         fmt(member.words_learned) + ' so‘z · o‘rtacha ' +
-        fmt(member.average_score) + '%';
+        fmt(member.average_score) + '% · eng yuqori ' +
+        fmt(member.best_score) + '%';
       meta.style.cssText = 'display:block;margin-top:5px;color:#9bb9dc;line-height:1.5';
       const activity = document.createElement('small');
       activity.textContent = 'Oxirgi faollik: ' +
