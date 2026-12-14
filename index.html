@@ -1820,6 +1820,157 @@ button:focus-visible,input:focus-visible{outline:2px solid #55e6f1;outline-offse
 }
 </style>
 
+
+<style id="rm-visual-refresh-v1">
+/* RM_VISUAL_REFRESH_V1 — readable typography and refined visual system */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg:#061329;
+  --panel:#0b2040;
+  --line:#244b79;
+  --blue:#1677ff;
+  --cyan:#39d9f2;
+  --muted:#b7c9e2;
+  --white:#f5f9ff;
+  --gold:#ffc94a;
+  --rm-surface:rgba(12,34,66,.88);
+  --rm-surface-raised:rgba(17,47,86,.92);
+  --rm-border:rgba(91,157,226,.24);
+  --rm-shadow:0 16px 42px rgba(0,7,22,.28);
+}
+
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Inter',sans-serif;
+  color:#f5f8ff;
+  line-height:1.58;
+  letter-spacing:.005em;
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(15,105,220,.22),transparent 34%),
+    radial-gradient(ellipse at 92% 26%,rgba(20,190,220,.10),transparent 30%),
+    linear-gradient(135deg,#040e20 0%,#071a35 52%,#041126 100%);
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,h5,.brand h2,.heading,.panel-head,.progress-title,.home-greeting-title {
+  font-family:'Manrope','Inter',sans-serif;
+  letter-spacing:-.035em;
+  line-height:1.2;
+}
+h1 { font-size:clamp(1.8rem,3vw,2.65rem); }
+h2 { font-size:clamp(1.35rem,2.2vw,1.8rem); }
+h3 { font-size:1.12rem; }
+p { line-height:1.68; }
+small,.muted,.date,.hero-sub { color:#b7c9e2; }
+button,input,select,textarea { font-family:'Inter',sans-serif; }
+button { letter-spacing:.005em; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:3px solid rgba(57,217,242,.78);
+  outline-offset:3px;
+}
+::selection { background:#168cff; color:#fff; }
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track { background:#061329; }
+::-webkit-scrollbar-thumb { background:#24558a; border:2px solid #061329; border-radius:20px; }
+::-webkit-scrollbar-thumb:hover { background:#2b91d8; }
+
+/* More depth and separation without changing the page structure */
+.panel,.stat,.hero,.goal,.progress,.quick,.level,.course-hero,.lesson-content,
+.vocab-card,.rm-game-card,.rm-profile-panel,.rm-cinema-card {
+  border-color:var(--rm-border);
+  box-shadow:var(--rm-shadow);
+}
+.panel,.stat,.quick,.level,.lesson-content,.vocab-card,.rm-profile-panel {
+  background:linear-gradient(145deg,rgba(16,43,79,.96),rgba(7,25,51,.96));
+  border-radius:20px;
+}
+.panel { padding:clamp(17px,2vw,25px); }
+.panel-head { font-size:1.08rem; font-weight:800; color:#f4f8ff; }
+.heading { font-size:clamp(1.25rem,2.1vw,1.75rem); font-weight:800; color:#f5f9ff; }
+.hero {
+  background:
+    radial-gradient(circle at 82% 15%,rgba(51,219,245,.20),transparent 28%),
+    linear-gradient(120deg,#0b3974 0%,#0a2860 52%,#09234a 100%);
+  border:1px solid rgba(87,190,255,.35);
+  border-radius:26px;
+}
+.eyebrow,.live-pill,.rm-cinema-kicker {
+  letter-spacing:.12em;
+  font-weight:800;
+}
+.stat {
+  background:linear-gradient(145deg,rgba(17,51,92,.98),rgba(8,29,58,.98));
+  border:1px solid rgba(91,157,226,.25);
+  border-radius:18px;
+}
+.stat-ico { filter:drop-shadow(0 4px 12px rgba(32,190,255,.24)); }
+.stat b,.stat strong { color:#fff; font-variant-numeric:tabular-nums; }
+.quick,.level,.rm-game-card {
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.quick:hover,.level:hover,.rm-game-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(57,217,242,.58);
+  box-shadow:0 18px 38px rgba(0,8,25,.38),0 0 0 1px rgba(57,217,242,.08);
+}
+.nav button { font-size:14px; letter-spacing:.005em; }
+.nav button.active {
+  background:linear-gradient(105deg,#168cff,#0754d9);
+  box-shadow:0 8px 24px rgba(7,103,245,.28),inset 0 1px rgba(255,255,255,.18);
+}
+.nav button:hover:not(.active) { color:#f5fbff; border-color:rgba(69,169,255,.18); }
+
+/* Clear, legible form controls */
+input,select,textarea {
+  color:#f4f8ff;
+  background:#081b35;
+  border:1px solid #31577f;
+  border-radius:12px;
+  font-size:15px;
+  line-height:1.5;
+}
+input::placeholder,textarea::placeholder { color:#8fa9c9; opacity:1; }
+input:focus,select:focus,textarea:focus {
+  border-color:#35ccef;
+  box-shadow:0 0 0 3px rgba(35,190,235,.14);
+}
+button:not(.nav button) { transition:filter .18s ease,transform .18s ease,box-shadow .18s ease; }
+button:not(.nav button):active { transform:translateY(1px) scale(.985); }
+a { color:#6edfff; text-underline-offset:3px; }
+a:hover { color:#b2f3ff; }
+
+/* Reading comfort for lesson and vocabulary content */
+.lesson-content,.lesson-quiz,.vocab-section,.vocab-card,.rowitem {
+  line-height:1.68;
+}
+.lesson-content p,.lesson-content li,.vocab-card p,.rowitem {
+  font-size:15px;
+}
+.lesson-content strong,.vocab-card strong { color:#fff; }
+.mascot-spark { filter:drop-shadow(0 0 10px rgba(48,211,245,.35)); }
+
+@media (min-width:1200px) {
+  body { font-size:15.5px; }
+  .app { grid-template-columns:264px minmax(0,1fr); }
+}
+@media (max-width:760px) {
+  body { font-size:14.5px; line-height:1.58; }
+  .panel,.stat,.quick,.level,.lesson-content,.vocab-card,.rm-profile-panel {
+    border-radius:17px;
+  }
+  .panel { padding:16px; }
+  .heading { font-size:1.28rem; }
+  .panel-head { font-size:1rem; }
+  .lesson-content p,.lesson-content li,.vocab-card p,.rowitem { font-size:14px; }
+  input,select,textarea { font-size:16px; } /* prevents mobile browser auto-zoom */
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
+</style>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
