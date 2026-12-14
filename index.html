@@ -889,6 +889,48 @@ gap:3px;
 #page-admin-vocabulary .stat { min-height:82px; height:auto; }
 #page-admin-vocabulary .panel h2 { margin-top:0; }
 #page-admin-vocabulary .search { appearance:auto; }
+
+/* HOME HERO COMPACT FIX */
+#page-home .hero {
+  height: 185px !important;
+  min-height: 0 !important;
+}
+#page-home .hero-copy {
+  padding: 18px 24px !important;
+  max-width: 100%;
+}
+#page-home .hero .home-greeting-title {
+  font-size: clamp(24px, 2.2vw, 32px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.7px !important;
+  margin: 8px 0 0 !important;
+  overflow-wrap: anywhere;
+}
+#page-home #home-user-name {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#page-home #home-greeting-details { margin-top: 8px; }
+#page-home .hero-sub {
+  font-size: 16px !important;
+  line-height: 1.25 !important;
+  margin: 8px 0 10px !important;
+}
+#page-home .goal {
+  padding: 7px 12px !important;
+  border-radius: 13px !important;
+  gap: 10px !important;
+}
+#page-home .goal .target { font-size: 25px !important; }
+#page-home .goal b { font-size: 15px !important; }
+#page-home .goal small { font-size: 11px !important; }
+@media(max-width:760px) {
+  #page-home .hero { height:auto !important; min-height:125px !important; }
+  #page-home .hero-copy { padding:15px 16px !important; }
+  #page-home .hero .home-greeting-title { font-size:24px !important; }
+  #page-home .hero-sub { font-size:14px !important; }
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
