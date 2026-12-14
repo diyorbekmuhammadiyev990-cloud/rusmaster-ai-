@@ -5800,7 +5800,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    client.from('user_xp').select('total_xp').eq('user_id',user.id).maybeSingle(),
    client.from('course_lesson_progress').select('lesson_key,level,score,completed,updated_at').eq('user_id',user.id),
    client.from('user_vocabulary_progress').select('word_id').eq('user_id',user.id),
-   client.from('user_achievements').select('achievement_key,unlocked_at').eq('user_id',user.id).order('unlocked_at',{ascending:false}).limit(5),
+   client.from('user_achievements').select('achievement_key,unlocked_at').eq('user_id',user.id).order('unlocked_at',{ascending:false}),
    client.from('xp_transactions').select('event_type,xp_amount,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(6)
   ]);
   const val=i=>tasks[i].status==='fulfilled'&&!tasks[i].value.error?tasks[i].value.data:null;
@@ -5816,7 +5816,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   set('rm-profile-progress-detail',done.length+' ta dars yakunlangan');
   set('rm-profile-avg-score','O‘rtacha natija: '+(scores.length?avg+'%':'—'));
   if(el('rm-profile-progress-bar'))el('rm-profile-progress-bar').style.width=percent+'%';
-  if(el('rm-profile-achievement-list'))el('rm-profile-achievement-list').innerHTML=achievements.length?achievements.map(a=>'<div class="rm-profile-feed-item"><span>🏅 '+safe(a.achievement_key.replace(/[_-]/g,' '))+'</span><small>'+date(a.unlocked_at)+'</small></div>').join(''):'<small style="color:#718198">Hozircha yutuqlar ochilmagan. O‘qishni davom ettiring!</small>';
+  if(el('rm-profile-achievement-list'))el('rm-profile-achievement-list').innerHTML=achievements.length?achievements.slice(0,5).map(a=>'<div class="rm-profile-feed-item"><span>🏅 '+safe(a.achievement_key.replace(/[_-]/g,' '))+'</span><small>'+date(a.unlocked_at)+'</small></div>').join(''):'<small style="color:#718198">Hozircha yutuqlar ochilmagan. O‘qishni davom ettiring!</small>';
   const labels={vocabulary_word:'Yangi so‘z o‘rganildi',course_lesson:'Dars yakunlandi',lesson:'Dars yakunlandi'};
   if(el('rm-profile-xp-history'))el('rm-profile-xp-history').innerHTML=history.length?history.map(x=>'<div class="rm-profile-feed-item"><span>✨ '+safe(labels[x.event_type]||String(x.event_type||'Faollik').replace(/[_-]/g,' '))+' <small>'+date(x.created_at)+'</small></span><b>+'+Number(x.xp_amount||0)+' XP</b></div>').join(''):'<small style="color:#718198">XP tarixi hozircha bo‘sh.</small>';
   const failed=tasks.some(t=>t.status==='rejected'||(t.status==='fulfilled'&&t.value.error));
