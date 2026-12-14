@@ -1671,6 +1671,40 @@ button:not(.nav button){transition:transform .18s,border-color .18s,box-shadow .
 .rm-game-back{margin-left:8px;background:#edf3fa;color:#27435f}
 @media(max-width:700px){#page-games .rm-game-grid{gap:14px}.rm-game-board{grid-template-columns:1fr 1fr}.rm-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rm-game-stage{padding:15px}}
 </style>
+
+<style id="rm-profile-dashboard-style">
+#page-profile .rm-profile-dashboard{display:grid;gap:18px;margin-top:20px}
+#page-profile .rm-profile-welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:25px 28px;border-radius:22px;background:linear-gradient(120deg,#08264c,#0b4b82);color:#fff;box-shadow:0 14px 32px #092b4a20}
+#page-profile .rm-profile-kicker{font-size:10px;font-weight:900;letter-spacing:1.7px;color:#70e7f5}
+#page-profile .rm-profile-welcome h2{margin:7px 0;color:#fff;font-size:24px}
+#page-profile .rm-profile-welcome p{margin:0;color:#c4d9ee;font-size:13px}
+#page-profile .rm-profile-level{display:grid;place-items:center;min-width:68px;height:68px;border-radius:20px;background:#fff;color:#075ac0;font-size:22px;font-weight:900;box-shadow:0 6px 20px #001b3d55}
+#page-profile .rm-profile-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#page-profile .rm-profile-metrics article{display:flex;flex-direction:column;gap:5px;padding:18px;border:1px solid #dce6f1;border-radius:17px;background:#fff;box-shadow:0 6px 20px #102b4610}
+#page-profile .rm-profile-metrics article span{font-size:22px}
+#page-profile .rm-profile-metrics strong{font-size:25px;color:#102c4d}
+#page-profile .rm-profile-metrics small{font-size:12px;color:#718198}
+#page-profile .rm-profile-panel{padding:20px;border:1px solid #dce6f1;border-radius:18px;background:#fff;box-shadow:0 6px 20px #102b460c;color:#19344f}
+#page-profile .rm-profile-panel h3{margin:0 0 5px;color:#173653;font-size:17px}
+#page-profile .rm-profile-panel p{margin:0;color:#718198;font-size:12px}
+#page-profile .rm-profile-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#page-profile .rm-profile-panel-head>b{font-size:20px;color:#0874df}
+#page-profile .rm-profile-progress{height:11px;border-radius:20px;background:#eaf0f7;overflow:hidden}
+#page-profile .rm-profile-progress span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#087cff,#20c8df);transition:width .5s}
+#page-profile .rm-profile-progress-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#718198;font-size:12px}
+#page-profile .rm-profile-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#page-profile .rm-profile-info{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf1f6;font-size:13px}
+#page-profile .rm-profile-info:last-child{border:0}
+#page-profile .rm-profile-info span{color:#718198}
+#page-profile .rm-profile-info b{color:#193c60;text-align:right}
+#page-profile .rm-profile-feed{display:grid;gap:9px}
+#page-profile .rm-profile-feed-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#f5f9fd;color:#24415e;font-size:13px}
+#page-profile .rm-profile-feed-item small{color:#7a8ca1}
+#page-profile .rm-profile-feed-item b{color:#08734d;white-space:nowrap}
+#page-profile .rm-profile-status{margin:0;color:#718198;font-size:11px}
+@media(max-width:760px){#page-profile .rm-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .rm-profile-columns{grid-template-columns:1fr}}
+@media(max-width:480px){#page-profile .rm-profile-welcome{padding:20px}#page-profile .rm-profile-welcome h2{font-size:20px}#page-profile .rm-profile-progress-foot{flex-direction:column}}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -3735,6 +3769,30 @@ window.sendSpeakingMessage = async function() {
       </div>
     </div>
 
+    <div id="rm-profile-dashboard" class="rm-profile-dashboard">
+      <div class="rm-profile-welcome">
+        <div><span class="rm-profile-kicker">SHAXSIY NATIJALAR</span><h2>O‘quv faoliyatingiz</h2><p>Har bir qadam — rus tilida yangi marraga yaqinlashish.</p></div>
+        <div class="rm-profile-level" id="rm-profile-level-badge">A1</div>
+      </div>
+      <div class="rm-profile-metrics">
+        <article><span>🪙</span><strong id="rm-profile-xp">—</strong><small>Jami XP</small></article>
+        <article><span>🎓</span><strong id="rm-profile-lessons">—</strong><small>Tugatilgan darslar</small></article>
+        <article><span>📖</span><strong id="rm-profile-words">—</strong><small>O‘rganilgan so‘zlar</small></article>
+        <article><span>🏅</span><strong id="rm-profile-achievements">—</strong><small>Yutuqlar</small></article>
+      </div>
+      <div class="rm-profile-panel">
+        <div class="rm-profile-panel-head"><div><h3>📈 O‘quv rivojlanishi</h3><p>RusMaster AI’dagi shaxsiy progress</p></div><b id="rm-profile-progress-label">0%</b></div>
+        <div class="rm-profile-progress"><span id="rm-profile-progress-bar"></span></div>
+        <div class="rm-profile-progress-foot"><span id="rm-profile-progress-detail">0 ta dars yakunlangan</span><span id="rm-profile-avg-score">O‘rtacha natija: —</span></div>
+      </div>
+      <div class="rm-profile-columns">
+        <div class="rm-profile-panel"><h3>🧾 Hisob ma’lumotlari</h3><div class="rm-profile-info"><span>Ro‘yxatdan o‘tgan</span><b id="rm-profile-joined">—</b></div><div class="rm-profile-info"><span>Oxirgi faollik</span><b id="rm-profile-lastseen">—</b></div><div class="rm-profile-info"><span>Hisob turi</span><b id="rm-profile-account-type">Bepul</b></div></div>
+        <div class="rm-profile-panel"><h3>✨ So‘nggi yutuqlar</h3><div id="rm-profile-achievement-list" class="rm-profile-feed"><small>Ma’lumot yuklanmoqda...</small></div></div>
+      </div>
+      <div class="rm-profile-panel"><div class="rm-profile-panel-head"><div><h3>🪙 XP tarixi</h3><p>O‘quv harakatlaringiz uchun olingan ballar</p></div></div><div id="rm-profile-xp-history" class="rm-profile-feed"><small>Ma’lumot yuklanmoqda...</small></div></div>
+      <p id="rm-profile-status" class="rm-profile-status" role="status">Statistika yuklanmoqda...</p>
+    </div>
+
     <button id="google-logout-btn" type="button">
       Hisobdan chiqish
     </button>
@@ -5001,7 +5059,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
 
     const { data: profile, error } = await client
       .from('profiles')
-      .select('display_name, role, phone')
+      .select('display_name, role, phone, created_at, last_seen_at')
       .eq('id', user.id)
       .maybeSingle();
     if (error) console.error('Profilni olishda xatolik:', error);
@@ -5036,6 +5094,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     showMainApplication(true);
     window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
     window.rmLoadUserXP?.();
+    window.rmRenderProfileDashboard?.(user, profile);
     window.rmLoadPublicMemberCounts?.();
     window.rmStartPresence?.();
     window.rmSyncCourseProgress?.(user.id);
@@ -5720,6 +5779,49 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   if(e.target.closest('[data-rm-next-pairs]'))start('pairs');
  });
  document.querySelectorAll('[data-rm-game]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-rm-game]').forEach(b=>b.blur());start(btn.dataset.rmGame);stage.scrollIntoView({behavior:'smooth',block:'start'});}));
+})();
+</script>
+
+<script id="rm-profile-dashboard-script">
+(function(){
+ const el=id=>document.getElementById(id);
+ const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const date=v=>v?new Date(v).toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'}):'—';
+ const set=(id,v)=>{if(el(id))el(id).textContent=v;};
+ window.rmRenderProfileDashboard=async function(user,profile){
+  const root=el('rm-profile-dashboard');if(!root||!user)return;
+  const client=window.rmSupabase;if(!client)return;
+  set('rm-profile-level-badge','A1');
+  set('rm-profile-joined',date(profile?.created_at||user.created_at));
+  set('rm-profile-lastseen',profile?.last_seen_at?date(profile.last_seen_at):'Hozir faol');
+  set('rm-profile-account-type','Bepul hisob');
+  set('rm-profile-status','Shaxsiy statistikangiz yuklanmoqda...');
+  const tasks=await Promise.allSettled([
+   client.from('user_xp').select('total_xp').eq('user_id',user.id).maybeSingle(),
+   client.from('course_lesson_progress').select('lesson_key,level,score,completed,updated_at').eq('user_id',user.id),
+   client.from('user_vocabulary_progress').select('word_id').eq('user_id',user.id),
+   client.from('user_achievements').select('achievement_key,unlocked_at').eq('user_id',user.id).order('unlocked_at',{ascending:false}).limit(5),
+   client.from('xp_transactions').select('event_type,xp_amount,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(6)
+  ]);
+  const val=i=>tasks[i].status==='fulfilled'&&!tasks[i].value.error?tasks[i].value.data:null;
+  const wallet=val(0),lessons=val(1)||[],vocab=val(2)||[],achievements=val(3)||[],history=val(4)||[];
+  const xp=Number(wallet?.total_xp||0),done=lessons.filter(x=>x.completed),scores=done.map(x=>Number(x.score)).filter(Number.isFinite);
+  const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+  const levels=['A1','A2','B1','B2','C1'];let current='A1';
+  for(const lv of levels){if(done.some(x=>x.level===lv))current=lv;}
+  const totalCourse=150,percent=Math.min(100,Math.round(done.length/totalCourse*100));
+  set('rm-profile-xp',xp.toLocaleString('uz-UZ'));set('rm-profile-lessons',done.length.toLocaleString('uz-UZ'));
+  set('rm-profile-words',vocab.length.toLocaleString('uz-UZ'));set('rm-profile-achievements',achievements.length.toLocaleString('uz-UZ'));
+  set('rm-profile-level-badge',current);set('rm-profile-progress-label',percent+'%');
+  set('rm-profile-progress-detail',done.length+' ta dars yakunlangan');
+  set('rm-profile-avg-score','O‘rtacha natija: '+(scores.length?avg+'%':'—'));
+  if(el('rm-profile-progress-bar'))el('rm-profile-progress-bar').style.width=percent+'%';
+  if(el('rm-profile-achievement-list'))el('rm-profile-achievement-list').innerHTML=achievements.length?achievements.map(a=>'<div class="rm-profile-feed-item"><span>🏅 '+safe(a.achievement_key.replace(/[_-]/g,' '))+'</span><small>'+date(a.unlocked_at)+'</small></div>').join(''):'<small style="color:#718198">Hozircha yutuqlar ochilmagan. O‘qishni davom ettiring!</small>';
+  const labels={vocabulary_word:'Yangi so‘z o‘rganildi',course_lesson:'Dars yakunlandi',lesson:'Dars yakunlandi'};
+  if(el('rm-profile-xp-history'))el('rm-profile-xp-history').innerHTML=history.length?history.map(x=>'<div class="rm-profile-feed-item"><span>✨ '+safe(labels[x.event_type]||String(x.event_type||'Faollik').replace(/[_-]/g,' '))+' <small>'+date(x.created_at)+'</small></span><b>+'+Number(x.xp_amount||0)+' XP</b></div>').join(''):'<small style="color:#718198">XP tarixi hozircha bo‘sh.</small>';
+  const failed=tasks.some(t=>t.status==='rejected'||(t.status==='fulfilled'&&t.value.error));
+  set('rm-profile-status',failed?'Ayrim statistika ma’lumotlarini yuklashda xatolik yuz berdi. Qayta kirib ko‘ring.':'Ma’lumotlar yangilandi. Statistika shaxsiy akkauntingizdan olinadi.');
+ };
 })();
 </script>
 </body>
