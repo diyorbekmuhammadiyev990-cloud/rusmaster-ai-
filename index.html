@@ -2758,42 +2758,58 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 
 <div class="lower">
 
-  <div class="panel">
-    <div class="panel-head">
-      <h2>🎓 O‘quv yo‘lingiz</h2>
-      <button class="link" onclick="go('lessons')">Davom ettirish →</button>
+  <div class="panel rm-learning-path">
+    <div class="rm-path-heading">
+      <div>
+        <span class="rm-path-kicker"><i></i> SIZNING TA’LIM MARSHRUTINGIZ</span>
+        <h2>🎓 O‘quv yo‘lingiz</h2>
+        <p>Rus tilini noldan mukammal darajagacha bosqichma-bosqich egallang.</p>
+      </div>
+      <button class="rm-path-all" onclick="go('lessons')">Barcha darslar <span>↗</span></button>
     </div>
 
-    <div class="levels">
+    <div class="rm-path-summary">
+      <div class="rm-path-summary-icon">🚀</div>
+      <div><b>A1 dan C1 gacha — katta maqsad sari!</b><small>Har bir bosqich sizni erkin ruscha muloqotga yaqinlashtiradi.</small></div>
+      <span class="rm-path-total">5 DARAJA</span>
+    </div>
+
+    <div class="levels rm-path-levels">
       <div class="level active">
-        <div class="circle">A1</div>
-        <span id="home-a1-status">Boshlanmagan</span>
+        <div class="rm-path-node"><div class="circle">A1</div><span class="rm-path-check">●</span></div>
+        <b class="rm-path-level-name">Boshlang‘ich</b>
+        <span id="home-a1-status" class="rm-path-status">Boshlanmagan</span>
       </div>
       <div class="level">
-        <div class="circle">A2</div>
-        <span class="lock">🔒</span>
+        <div class="rm-path-node"><div class="circle">A2</div><span class="rm-path-lock">🔒</span></div>
+        <b class="rm-path-level-name">Elementar</b>
+        <span class="rm-path-status">Keyingi bosqich</span>
       </div>
       <div class="level">
-        <div class="circle">B1</div>
-        <span class="lock">🔒</span>
+        <div class="rm-path-node"><div class="circle">B1</div><span class="rm-path-lock">🔒</span></div>
+        <b class="rm-path-level-name">O‘rta</b>
+        <span class="rm-path-status">Keyingi bosqich</span>
       </div>
       <div class="level">
-        <div class="circle">B2</div>
-        <span class="lock">🔒</span>
+        <div class="rm-path-node"><div class="circle">B2</div><span class="rm-path-lock">🔒</span></div>
+        <b class="rm-path-level-name">Yuqori o‘rta</b>
+        <span class="rm-path-status">Keyingi bosqich</span>
       </div>
       <div class="level">
-        <div class="circle">C1</div>
-        <span class="lock">🔒</span>
+        <div class="rm-path-node"><div class="circle">C1</div><span class="rm-path-lock">🔒</span></div>
+        <b class="rm-path-level-name">Mukammal</b>
+        <span class="rm-path-status">Maqsad</span>
       </div>
     </div>
 
-    <div class="current">
-      <span class="book">📘</span>
+    <div class="current rm-path-next">
+      <div class="rm-path-book">📚</div>
       <div class="current-info">
-        <small>Keyingi dars:</small>
+        <small><span class="rm-path-live-dot"></span> SIZNI KUTAYOTGAN DARS</small>
         <b>Rus alifbosi va talaffuz</b>
+        <span class="rm-path-hint">Birinchi qadamni bugun boshlang</span>
       </div>
-      <button class="start" onclick="go('lessons')">▶ &nbsp; Darsni boshlash</button>
+      <button class="start" onclick="go('lessons')">Darsni boshlash <span>→</span></button>
     </div>
   </div>
 
@@ -7464,6 +7480,86 @@ body :where(input,select,textarea) {
   #main-mobile-nav.mobile button.active,
   #main-mobile-nav.mobile button.active span { animation:none !important; }
 }
+</style>
+
+
+<style id="rm-learning-path-redesign">
+/* RusMaster — learning journey redesign */
+.rm-learning-path{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:25px!important;border:1px solid #d9e7f8!important;
+  border-radius:25px!important;
+  background:radial-gradient(ellipse at 92% 0%,rgba(255,190,89,.16),transparent 32%),linear-gradient(145deg,#fff 0%,#f5f9ff 100%)!important;
+  box-shadow:0 15px 38px rgba(38,83,139,.09)!important;
+}
+.rm-learning-path:after{content:"";position:absolute;right:-75px;top:-105px;width:245px;height:245px;border:1px solid rgba(36,124,240,.09);border-radius:50%;box-shadow:0 0 0 22px rgba(36,124,240,.025),0 0 0 45px rgba(36,124,240,.02);z-index:-1;pointer-events:none}
+.rm-path-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:19px}
+.rm-path-kicker{display:flex;align-items:center;gap:8px;color:#2877d8;font-size:10px;font-weight:900;letter-spacing:1.25px}
+.rm-path-kicker i,.rm-path-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20bd91;box-shadow:0 0 0 4px #20bd9120}
+.rm-path-heading h2{margin:8px 0 5px!important;font:850 24px Manrope!important;letter-spacing:-.7px;color:#172f50!important}
+.rm-path-heading p{margin:0;color:#778aa3;font-size:12px;line-height:1.5}
+.rm-path-all{border:1px solid #d8e7f8!important;background:#fff!important;color:#216bd1!important;border-radius:12px!important;padding:10px 14px!important;font-weight:800;font-size:12px;white-space:nowrap}
+.rm-path-all span{font-size:16px;margin-left:5px}
+.rm-path-summary{display:flex;align-items:center;gap:12px;padding:13px 15px;margin-bottom:20px;border:1px solid #e1edfb;border-radius:16px;background:linear-gradient(100deg,#edf5ff,#fff 78%)}
+.rm-path-summary-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#dcecff,#fff);font-size:22px;box-shadow:0 4px 12px #2877d81a}
+.rm-path-summary div:nth-child(2){min-width:0;flex:1}
+.rm-path-summary b{display:block;color:#234365;font-size:13px;font-weight:850}
+.rm-path-summary small{display:block;margin-top:3px;color:#7b8da4;font-size:11px;line-height:1.4}
+.rm-path-total{padding:7px 9px;border-radius:9px;background:#fff;color:#2473d6;font-size:9px;font-weight:900;letter-spacing:.6px;border:1px solid #dceafa;white-space:nowrap}
+.rm-path-levels{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px!important;padding:0!important;margin:0!important;align-items:start}
+.rm-path-levels:before{left:9%!important;right:9%!important;top:30px!important;height:4px!important;border-radius:9px;background:linear-gradient(90deg,#2a8cf2 0%,#8fc2fa 26%,#e3ebf5 75%)!important}
+.rm-path-levels .level{width:auto!important;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;padding:0 4px 12px!important;border:0!important;background:transparent!important;text-align:center}
+.rm-path-node{height:62px;position:relative;display:grid;place-items:center;width:100%;z-index:1}
+.rm-path-levels .circle{width:54px!important;height:54px!important;margin:0!important;border:3px solid #e0e9f5!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f2f6fc)!important;color:#8b9bb0!important;font:900 17px Manrope!important;box-shadow:0 5px 13px rgba(38,74,120,.07)!important;transition:transform .25s,box-shadow .25s}
+.rm-path-levels .level.active .circle{border:3px solid #fff!important;background:linear-gradient(145deg,#42a0ff,#1766dd)!important;color:#fff!important;box-shadow:0 0 0 3px #cfe5ff,0 8px 20px rgba(28,111,220,.25)!important;transform:translateY(-3px)}
+.rm-path-check{position:absolute;right:calc(50% - 32px);top:0;width:17px;height:17px;border-radius:50%;display:grid!important;place-items:center;background:#20bd91;color:#fff!important;font-size:8px!important;border:2px solid #fff}
+.rm-path-lock{position:absolute;right:calc(50% - 32px);top:0;width:18px;height:18px;border-radius:50%;display:grid!important;place-items:center;background:#edf2f8;color:#8d9db1;font-size:9px!important;border:2px solid #fff}
+.rm-path-level-name{margin-top:8px;color:#344e6d;font-size:11px;font-weight:850;line-height:1.3}
+.rm-path-status{margin-top:4px!important;color:#8b9bb0!important;font-size:9px!important;line-height:1.3}
+.rm-path-levels .level.active .rm-path-level-name{color:#176bd5}
+.rm-path-levels .level.active .rm-path-status{color:#239a7b!important;font-weight:800}
+.rm-path-next{margin-top:15px!important;padding:14px 15px!important;gap:13px!important;border:1px solid #dce9f8!important;border-radius:17px!important;background:linear-gradient(105deg,#f1f7ff,#fff 75%)!important}
+.rm-path-book{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#dcecff,#fff);font-size:22px}
+.rm-path-next .current-info small{display:flex;align-items:center;gap:7px;color:#2784d9!important;font-size:9px!important;font-weight:900;letter-spacing:.8px}
+.rm-path-live-dot{width:6px;height:6px;box-shadow:0 0 0 3px #20bd911a}
+.rm-path-next .current-info b{margin-top:4px;font-size:14px!important;color:#203b5c!important}
+.rm-path-hint{display:block;margin-top:3px;color:#8999ad;font-size:10px}
+.rm-path-next .start{padding:12px 16px!important;border-radius:11px!important;background:linear-gradient(105deg,#2688f3,#145bd0)!important;box-shadow:0 7px 16px rgba(28,105,210,.18)!important;font-size:11px;white-space:nowrap}
+.rm-path-next .start span{font-size:16px;margin-left:5px}
+@media(max-width:650px){
+ .rm-learning-path{padding:17px!important;border-radius:20px!important}
+ .rm-path-heading{align-items:flex-start}
+ .rm-path-heading h2{font-size:20px!important}
+ .rm-path-heading p{max-width:260px}
+ .rm-path-all{padding:9px 10px!important;font-size:10px}
+ .rm-path-summary{padding:11px;margin-bottom:17px}
+ .rm-path-summary b{font-size:11px}
+ .rm-path-summary small{font-size:9px}
+ .rm-path-total{font-size:8px;padding:6px}
+ .rm-path-levels{gap:3px!important}
+ .rm-path-levels:before{top:25px!important;left:8%!important;right:8%!important}
+ .rm-path-node{height:52px}
+ .rm-path-levels .circle{width:43px!important;height:43px!important;border-radius:14px!important;font-size:14px!important}
+ .rm-path-check,.rm-path-lock{right:calc(50% - 27px);width:15px;height:15px;font-size:8px!important}
+ .rm-path-level-name{font-size:9px}
+ .rm-path-status{font-size:8px!important}
+ .rm-path-next{flex-wrap:wrap!important}
+ .rm-path-next .current-info{min-width:calc(100% - 60px)}
+ .rm-path-next .start{width:100%;margin-top:2px}
+}
+@media(max-width:380px){
+ .rm-path-level-name{font-size:8px}
+ .rm-path-levels .circle{width:38px!important;height:38px!important}
+ .rm-path-node{height:48px}
+ .rm-path-levels:before{top:23px!important}
+ .rm-path-total{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rm-path-levels .level.active .circle{animation:rmPathPulse 3s ease-in-out infinite}
+ .rm-path-all,.rm-path-next .start{transition:transform .2s,box-shadow .2s}
+ .rm-path-all:hover,.rm-path-next .start:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(28,105,210,.2)!important}
+}
+@keyframes rmPathPulse{0%,100%{box-shadow:0 0 0 3px #cfe5ff,0 8px 20px rgba(28,111,220,.2)}50%{box-shadow:0 0 0 6px #cfe5ff88,0 10px 25px rgba(28,111,220,.25)}}
 </style>
 
 </body>
