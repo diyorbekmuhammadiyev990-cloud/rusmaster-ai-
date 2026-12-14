@@ -6334,5 +6334,82 @@ body :where(input,select,textarea) {
 }
 </style>
 
+
+<style id="rm-mobile-touch-optimization">
+/* Telefon ekranlari: tugmalar, matn va boshqaruv elementlari */
+@media (max-width: 760px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { overflow-x:hidden; }
+  .main { min-width:0 !important; }
+  .section { min-width:0 !important; }
+  .section h1, .heading h1 { font-size:clamp(23px,6vw,28px) !important; line-height:1.2 !important; }
+  .section h2, .panel-head h2 { font-size:20px !important; line-height:1.3 !important; }
+  .section h3 { font-size:17px !important; line-height:1.35 !important; }
+  body :where(p,li,label,.muted,.hint,.description,.subtitle,.subtext,.helper-text) {
+    font-size:15px !important; line-height:1.55 !important;
+  }
+  body :where(small,.date small,.version,figcaption) {
+    font-size:13px !important; line-height:1.45 !important;
+  }
+  body :where(button,[role="button"],.btn,.button,.start,.link,
+    input[type="button"],input[type="submit"]) {
+    min-height:44px !important;
+    padding:10px 14px !important;
+    font-size:15px !important;
+    line-height:1.25 !important;
+    font-weight:800 !important;
+    border-radius:12px !important;
+    touch-action:manipulation;
+    white-space:normal !important;
+  }
+  body :where(input:not([type="checkbox"]):not([type="radio"]),
+    select,textarea) {
+    min-height:46px !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+    padding:11px 13px !important;
+    font-size:16px !important;
+    line-height:1.4 !important;
+    border-radius:12px !important;
+  }
+  body textarea { min-height:100px !important; }
+  body :where(.rowitem,.card,.panel,.game,.stat,.quick,
+    .lesson-item,.module-card,.lesson-content) {
+    min-width:0 !important;
+    overflow-wrap:anywhere;
+  }
+  body .rowitem { gap:10px !important; padding:13px !important; }
+  body .rowitem b { font-size:17px !important; line-height:1.4 !important; }
+  body .rowitem small { font-size:14px !important; }
+  body .nav button { min-height:42px !important; font-size:13px !important; }
+  body .mobile button { min-height:48px !important; font-size:12px !important; }
+  #page-vocab #words .vocab-word-russian { font-size:21px !important; }
+  #page-vocab #words .vocab-word-translation { font-size:17px !important; }
+  #page-cinema .rm-cinema-info h3 { font-size:15px !important; }
+  #page-cinema .rm-cinema-info p { font-size:13px !important; line-height:1.45 !important; min-height:0 !important; }
+  #page-cinema .rm-cinema-info a,
+  #page-cinema .rm-cinema-card-actions button { min-height:42px !important; font-size:13px !important; }
+  #page-cinema .rm-cinema-form label { font-size:14px !important; }
+  #page-cinema .rm-cinema-form input:not([type=checkbox]),
+  #page-cinema .rm-cinema-form textarea,
+  #page-cinema .rm-cinema-form select { font-size:16px !important; }
+  .rm-game-stage button, .rm-game-card button { min-height:48px !important; font-size:15px !important; }
+  table { display:block; max-width:100%; overflow-x:auto; }
+}
+@media (max-width:420px) {
+  .main { padding-left:10px !important; padding-right:10px !important; }
+  body :where(button,[role="button"],.btn,.button,.start,.link) {
+    font-size:14px !important; padding:10px 11px !important;
+  }
+  body :where(p,li,label,.muted,.hint,.description,.subtitle,.subtext) {
+    font-size:14px !important;
+  }
+  body .rowitem { padding:11px !important; gap:8px !important; }
+  body .rowitem b { font-size:16px !important; }
+  #page-cinema .rm-cinema-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+</style>
+
 </body>
 </html>
