@@ -3263,15 +3263,50 @@ window.sendSpeakingMessage = async function() {
     <p>RusMaster AI hisobingiz va o‘quv faoliyatingiz.</p>
   </div>
 
-  <!-- TIZIMGA KIRMAGAN FOYDALANUVCHI -->
-  <div id="auth-logged-out" class="rowitem">
-    <div>
-      <h3>RusMaster AI'ga xush kelibsiz!</h3>
-      <p>Shaxsiy hisobingizga Google orqali kiring.</p>
-      <button id="google-login-btn" type="button">
-        🌐 Google orqali kirish
-      </button>
+  <!-- RO‘YXATDAN O‘TISH VA TIZIMGA KIRISH -->
+  <div id="auth-logged-out" class="panel" style="padding:20px;border:1px solid rgba(32,216,244,.25);background:linear-gradient(145deg,#081f43,#06152e)">
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:34px">🇷🇺</div>
+      <h2 style="margin:8px 0;color:#fff">RusMaster AI hisobingiz</h2>
+      <p style="color:#a9c3e8;margin:0">Ro‘yxatdan o‘ting va rus tilini o‘rganishni boshlang.</p>
     </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:18px">
+      <button id="auth-show-signup" type="button" style="flex:1;background:#087cf0;color:white;border:0;border-radius:10px;padding:12px;font-weight:700">Ro‘yxatdan o‘tish</button>
+      <button id="auth-show-login" type="button" style="flex:1;background:#102b50;color:#c5dcf5;border:1px solid #24527e;border-radius:10px;padding:12px;font-weight:700">Kirish</button>
+    </div>
+
+    <form id="auth-signup-form" style="display:grid;gap:12px">
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Ism va familiya
+        <input id="auth-signup-name" type="text" autocomplete="name" maxlength="80" required placeholder="Masalan: Diyorbek Muhammadiyev" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Telefon raqam
+        <input id="auth-signup-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+998 90 123 45 67" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
+        <input id="auth-signup-email" type="email" autocomplete="email" maxlength="254" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodi (parol)
+        <input id="auth-signup-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 ta belgi" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodini takrorlang
+        <input id="auth-signup-confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <button id="auth-signup-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Hisob yaratish →</button>
+    </form>
+
+    <form id="auth-login-form" style="display:none;gap:12px">
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
+        <input id="auth-login-email" type="email" autocomplete="email" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Akkaunt kodi (parol)
+        <input id="auth-login-password" type="password" autocomplete="current-password" required placeholder="Parolingiz" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
+      </label>
+      <button id="auth-login-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Akkauntga kirish →</button>
+    </form>
+
+    <div style="display:flex;align-items:center;gap:10px;margin:18px 0;color:#7796bd;font-size:12px"><span style="height:1px;background:#24466e;flex:1"></span>YOKI<span style="height:1px;background:#24466e;flex:1"></span></div>
+    <button id="google-login-btn" type="button" style="width:100%;background:#102b50;color:#fff;border:1px solid #31577e;border-radius:10px;padding:12px">🌐 Google orqali kirish</button>
   </div>
 
   <!-- TIZIMGA KIRGAN FOYDALANUVCHI -->
@@ -4326,23 +4361,48 @@ document.getElementById('words')
 rmLoadVocabularyCategories();
 
 console.log("RUSMASTER AUTH SCRIPT ISHLADI");
-// RUSMASTER AI — GOOGLE AUTHENTICATION
+// RUSMASTER AI — EMAIL/PASSWORD + GOOGLE AUTHENTICATION
 (function initRusMasterAuth() {
   const client = window.rmSupabase;
-
   const loggedOut = document.getElementById('auth-logged-out');
   const loggedIn = document.getElementById('auth-logged-in');
-  const loginBtn = document.getElementById('google-login-btn');
-  const logoutBtn = document.getElementById('google-logout-btn');
   const message = document.getElementById('auth-message');
-
   if (!client || !loggedOut || !loggedIn) {
     console.error('RusMaster AI: Auth elementlari topilmadi.');
     return;
   }
 
-  function showMessage(text) {
-    if (message) message.textContent = text;
+  const byId = id => document.getElementById(id);
+  const showMessage = text => { if (message) message.textContent = text; };
+  const setBusy = (id, busy, label) => {
+    const button = byId(id);
+    if (!button) return;
+    button.disabled = busy;
+    if (label) button.textContent = label;
+    button.style.opacity = busy ? '.65' : '1';
+  };
+
+  function setAuthMode(mode) {
+    const signup = mode === 'signup';
+    byId('auth-signup-form').style.display = signup ? 'grid' : 'none';
+    byId('auth-login-form').style.display = signup ? 'none' : 'grid';
+    byId('auth-show-signup').style.background = signup ? '#087cf0' : '#102b50';
+    byId('auth-show-login').style.background = signup ? '#102b50' : '#087cf0';
+    byId('auth-show-signup').style.color = signup ? '#fff' : '#c5dcf5';
+    byId('auth-show-login').style.color = '#fff';
+    showMessage('');
+  }
+  byId('auth-show-signup')?.addEventListener('click', () => setAuthMode('signup'));
+  byId('auth-show-login')?.addEventListener('click', () => setAuthMode('login'));
+
+  function normalizePhone(value) {
+    let digits = String(value || '').replace(/\D/g, '');
+    if (digits.startsWith('00')) digits = digits.slice(2);
+    if (digits.length === 9) digits = '998' + digits;
+    if (digits.length < 9 || digits.length > 15) {
+      throw new Error('Telefon raqamni xalqaro formatda kiriting. Masalan: +998901234567');
+    }
+    return '+' + digits;
   }
 
   async function renderProfile(user) {
@@ -4350,113 +4410,129 @@ console.log("RUSMASTER AUTH SCRIPT ISHLADI");
       loggedOut.hidden = false;
       loggedIn.hidden = true;
       window.rmIsAdmin = false;
-
-      const adminNav = document.getElementById('admin-nav');
+      const adminNav = byId('admin-nav');
       if (adminNav) adminNav.style.display = 'none';
-
-      showMessage('');
       return;
     }
 
     const { data: profile, error } = await client
       .from('profiles')
-      .select('display_name, role')
+      .select('display_name, role, phone')
       .eq('id', user.id)
       .maybeSingle();
+    if (error) console.error('Profilni olishda xatolik:', error);
 
-    if (error) {
-      console.error('Profilni olishda xatolik:', error);
-    }
-
-    const name =
-      profile?.display_name ||
+    const name = profile?.display_name ||
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
       user.email?.split('@')[0] ||
       'Foydalanuvchi';
-
     const role = profile?.role || 'learner';
-const homeUserName = document.getElementById('home-user-name');
-if (homeUserName) {
-  homeUserName.textContent = name;
-}
-    document.getElementById('profile-name').textContent = name;
-    document.getElementById('profile-email').textContent = user.email || '';
-    document.getElementById('profile-role').textContent =
-      (role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550') ? 'Administrator' : 'RusMaster AI o‘quvchisi';
-
-    document.getElementById('profile-avatar').textContent =
+    const homeUserName = byId('home-user-name');
+    if (homeUserName) homeUserName.textContent = name;
+    if (byId('profile-name')) byId('profile-name').textContent = name;
+    if (byId('profile-email')) byId('profile-email').textContent = user.email || '';
+    if (byId('profile-role')) byId('profile-role').textContent =
+      (role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550')
+        ? 'Administrator' : 'RusMaster AI o‘quvchisi';
+    if (byId('profile-avatar')) byId('profile-avatar').textContent =
       Array.from(name)[0]?.toUpperCase() || 'R';
+    const phoneLabel = byId('profile-phone');
+    if (phoneLabel) phoneLabel.textContent = profile?.phone || 'Telefon raqam kiritilmagan';
+    const securityLabel = byId('profile-security');
+    if (securityLabel) securityLabel.textContent = 'Email va parol bilan himoyalangan hisob';
 
     loggedOut.hidden = true;
     loggedIn.hidden = false;
-
     window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
-
-    // Admin tugmasi faqat admin sahifasi ham yaratilgandan keyin ko‘rinadi.
-    const adminNav = document.getElementById('admin-nav');
-    const adminPage = document.getElementById('page-admin');
-
-    if (adminNav) {
-      adminNav.style.display =
-        window.rmIsAdmin && adminPage ? '' : 'none';
-    }
-
+    const adminNav = byId('admin-nav');
+    const adminPage = byId('page-admin');
+    if (adminNav) adminNav.style.display = window.rmIsAdmin && adminPage ? '' : 'none';
     showMessage('');
   }
 
-  // Google orqali kirish
-  if (loginBtn) {
-    loginBtn.addEventListener('click', async () => {
-      showMessage('Google orqali kirish oynasi ochilmoqda...');
-
-      const { error } = await client.auth.signInWithOAuth({
-        provider: 'google',
+  byId('auth-signup-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = 'auth-signup-submit';
+    try {
+      const name = byId('auth-signup-name').value.trim().replace(/\s+/g, ' ');
+      const phone = normalizePhone(byId('auth-signup-phone').value);
+      const email = byId('auth-signup-email').value.trim().toLowerCase();
+      const password = byId('auth-signup-password').value;
+      const confirm = byId('auth-signup-confirm').value;
+      if (name.length < 2) throw new Error('Ism va familiyani to‘liq kiriting.');
+      if (password.length < 8) throw new Error('Akkaunt kodi kamida 8 ta belgidan iborat bo‘lsin.');
+      if (password !== confirm) throw new Error('Ikki marta kiritilgan akkaunt kodi mos emas.');
+      setBusy(button, true, 'Hisob yaratilmoqda...');
+      showMessage('Ma’lumotlar tekshirilmoqda va hisob yaratilmoqda...');
+      const { data, error } = await client.auth.signUp({
+        email,
+        password,
         options: {
-          redirectTo:
-            'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/'
+          emailRedirectTo: 'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/',
+          data: { full_name: name, phone }
         }
       });
-
-      if (error) {
-        console.error(error);
-        showMessage('Kirishda xatolik: ' + error.message);
+      if (error) throw error;
+      if (data.session?.user) {
+        showMessage('Hisob muvaffaqiyatli yaratildi. Xush kelibsiz, ' + name + '!');
+        await renderProfile(data.session.user);
+      } else {
+        showMessage('Hisob yaratildi. Email manzilingizga tasdiqlash xabari yuborildi. Pochtangizni tasdiqlagach, “Kirish” bo‘limidan akkauntingizga kiring.');
+        setAuthMode('login');
+        byId('auth-login-email').value = email;
       }
-    });
-  }
-
-  // Hisobdan chiqish
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', async () => {
-      showMessage('Hisobdan chiqilmoqda...');
-
-      const { error } = await client.auth.signOut();
-
-      if (error) {
-        console.error(error);
-        showMessage('Chiqishda xatolik: ' + error.message);
-        return;
-      }
-
-      await renderProfile(null);
-    });
-  }
-
-  // Login holati o‘zgarganda profilni yangilash
-  client.auth.onAuthStateChange((_event, session) => {
-    window.setTimeout(() => {
-      renderProfile(session?.user || null);
-    }, 0);
+    } catch (error) {
+      console.error('Ro‘yxatdan o‘tish xatosi:', error);
+      showMessage('Ro‘yxatdan o‘tishda xatolik: ' + (error.message || String(error)));
+    } finally {
+      setBusy(button, false, 'Hisob yaratish →');
+    }
   });
 
-  // Sahifa ochilganda mavjud sessiyani tekshirish
-  client.auth.getSession().then(({ data, error }) => {
-    if (error) {
-      console.error('Sessiyani tekshirishda xatolik:', error);
-      showMessage('Hisobni tekshirishda xatolik yuz berdi.');
-      return;
+  byId('auth-login-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = 'auth-login-submit';
+    try {
+      const email = byId('auth-login-email').value.trim().toLowerCase();
+      const password = byId('auth-login-password').value;
+      setBusy(button, true, 'Kirilmoqda...');
+      showMessage('Akkaunt tekshirilmoqda...');
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await renderProfile(data.user);
+      showMessage('Xush kelibsiz, ' + (data.user.user_metadata?.full_name || data.user.email) + '!');
+    } catch (error) {
+      console.error('Kirish xatosi:', error);
+      showMessage('Kirishda xatolik: ' + (error.message || String(error)));
+    } finally {
+      setBusy(button, false, 'Akkauntga kirish →');
     }
+  });
 
+  const googleButton = byId('google-login-btn');
+  googleButton?.addEventListener('click', async () => {
+    showMessage('Google orqali kirish oynasi ochilmoqda...');
+    const { error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: 'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/' }
+    });
+    if (error) showMessage('Google orqali kirishda xatolik: ' + error.message);
+  });
+
+  byId('google-logout-btn')?.addEventListener('click', async () => {
+    showMessage('Hisobdan chiqilmoqda...');
+    const { error } = await client.auth.signOut();
+    if (error) { showMessage('Chiqishda xatolik: ' + error.message); return; }
+    await renderProfile(null);
+    showMessage('Hisobdan muvaffaqiyatli chiqildi.');
+  });
+
+  client.auth.onAuthStateChange((_event, session) => {
+    window.setTimeout(() => renderProfile(session?.user || null), 0);
+  });
+  client.auth.getSession().then(({ data, error }) => {
+    if (error) { showMessage('Sessiyani tekshirishda xatolik: ' + error.message); return; }
     renderProfile(data.session?.user || null);
   });
 })();
