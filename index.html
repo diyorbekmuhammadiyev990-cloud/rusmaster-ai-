@@ -2347,6 +2347,39 @@ a{color:#1769e8}
  .quick{min-height:96px!important;padding:11px!important}
  .heading h1{font-size:25px!important}
 }
+
+/* READABILITY FIX — stronger contrast, crisp type and clearer hierarchy */
+body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!important;text-rendering:optimizeLegibility!important}
+:where(.main,.sidebar,.section,.panel,.card,.modal,.drawer){
+ color:#172b45!important;
+}
+.main :where(p,small,label,li,.muted,.description,.hint,.subtitle,.meta,.date small,.stat small,.quick small,.heading p){
+ color:#526780!important;opacity:1!important;
+}
+.main :where(h1,h2,h3,h4,h5,strong,b,.title,.panel-head){
+ color:#142943!important;opacity:1!important;
+}
+.main :where(p,li,label,button,input,select,textarea,a,span){
+ text-shadow:none!important;
+}
+.main :where(p,li,label,.description,.hint,.subtitle,.meta){font-weight:500!important}
+.main :where(small,.muted){font-weight:500!important;color:#5d718a!important}
+.main :where(button,a){font-weight:700!important}
+.main :where(input,select,textarea){font-size:15px!important;font-weight:500!important}
+.main :where(input,select,textarea)::placeholder{color:#788ba3!important;opacity:1!important}
+.sidebar .nav button{font-weight:700!important;color:#4c627d!important}
+.sidebar .brand small,.version{color:#687d96!important}
+.hero-sub{color:#f2f8ff!important;font-weight:600!important}
+.hero .goal small{color:#f2f8ff!important}
+.stat small,.quick small{color:#526780!important;font-weight:600!important}
+.progress small{color:#586f89!important}
+.section :where(p,small,.muted){color:#526780!important;opacity:1!important}
+.section :where(h1,h2,h3,h4,h5,label){color:#172d49!important;opacity:1!important}
+.section :where(button,a){font-weight:700!important}
+@media(max-width:760px){
+ .main :where(p,li,label,small,.muted){font-size:13px!important;line-height:1.5!important}
+ .main :where(h1,h2,h3){letter-spacing:-.25px!important}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
