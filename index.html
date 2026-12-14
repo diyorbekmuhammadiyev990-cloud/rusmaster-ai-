@@ -201,14 +201,11 @@ font-size:18px;
 border:2px solid #258cff;
 }
 
-.home-greeting-toggle{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #54caff;border-radius:12px;background:#062b61;color:#fff;font:700 17px Manrope;cursor:pointer;max-width:100%}
-.home-greeting-toggle span:first-child{overflow-wrap:anywhere}
-.home-greeting-toggle span:last-child{color:#7ee7ff}
-.home-greeting-toggle:hover,.home-stats-toggle:hover{filter:brightness(1.15)}
-.home-stats-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 16px;padding:12px 15px;border:1px solid #1d5689;border-radius:13px;background:#0a2344;color:#eaf7ff;font:700 14px Manrope;cursor:pointer;text-align:left}
-.home-stats-toggle span{color:#7edfff;font-size:12px}
-#home-greeting-details{margin-top:12px}
-.hero{height:155px}
+.home-greeting-title{font:800 clamp(22px,2.2vw,30px) Manrope;margin:12px 0 0;letter-spacing:-.6px;overflow-wrap:anywhere}
+#home-greeting-details{margin-top:8px}
+.hero{height:185px}
+.hero-copy{padding:22px 25px}
+@media(max-width:760px){.hero{height:auto;min-height:125px}.hero-copy{padding:17px 16px}.home-greeting-title{font-size:22px}}
 .hero-copy{padding:22px 25px}
 @media(max-width:760px){.hero{height:auto;min-height:105px}.hero-copy{padding:17px 16px}.home-greeting-toggle{font-size:15px}}
 .hero-row {
@@ -1524,8 +1521,8 @@ startMicrophone();
   <div class="hero">
     <div class="hero-copy">
       <div class="eyebrow">Rus tilini o‘rganish platformasi</div>
-      <button type="button" id="home-greeting-toggle" class="home-greeting-toggle" aria-expanded="false">👋 Salom, <span id="home-user-name">Foydalanuvchi</span> <span aria-hidden="true">⌄</span></button>
-      <div id="home-greeting-details" hidden>
+      <h1 class="home-greeting-title">👋 Salom, <span id="home-user-name">Foydalanuvchi</span></h1>
+      <div id="home-greeting-details">
       <p class="hero-sub">Bugun ham rus tilida bir qadam oldinga!</p>
 
       <div class="goal">
@@ -1548,8 +1545,7 @@ startMicrophone();
 
 </div>
 
-<button type="button" id="home-stats-toggle" class="home-stats-toggle" aria-expanded="false">📊 Shaxsiy natijalar <span>Ko‘rish⌄</span></button>
-<div id="home-personal-stats" hidden>
+<div id="home-personal-stats">
 <div class="stats">
 
   <div class="stat">
@@ -4552,23 +4548,6 @@ window.rmLoadUserXP = async function () {
     console.error('XP hamyonini yuklashda xatolik:', error);
   }
 };
-
-// Bosh sahifadagi ma’lumotlar faqat tugma bosilganda ochiladi.
-document.getElementById('home-greeting-toggle')?.addEventListener('click', function () {
-  const panel = document.getElementById('home-greeting-details');
-  const open = panel?.hasAttribute('hidden');
-  if (!panel) return;
-  panel.toggleAttribute('hidden', !open);
-  this.setAttribute('aria-expanded', String(!!open));
-});
-document.getElementById('home-stats-toggle')?.addEventListener('click', function () {
-  const panel = document.getElementById('home-personal-stats');
-  const open = panel?.hasAttribute('hidden');
-  if (!panel) return;
-  panel.toggleAttribute('hidden', !open);
-  this.setAttribute('aria-expanded', String(!!open));
-  this.querySelector('span').textContent = open ? 'Yashirish⌃' : 'Ko‘rish⌄';
-});
 
 // Ommaviy hamjamiyat statistikasi: faqat agregat sonlar, shaxsiy ma’lumot ko‘rsatilmaydi.
 window.rmLoadPublicMemberCounts = async function () {
