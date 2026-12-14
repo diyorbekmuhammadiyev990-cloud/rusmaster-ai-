@@ -2385,8 +2385,8 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 <style id="rm-daily-mission-layout">
 /* Keng salomlashuv bloki va aniq ko‘rinadigan kunlik missiya tugmasi */
 #page-home .hero-row{grid-template-columns:minmax(0,1fr) 280px!important;gap:18px!important}
-#page-home .hero{min-width:0!important;overflow:visible!important}
-#page-home .hero-copy{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding-right:clamp(24px,3vw,44px)!important}
+#page-home .hero{min-width:0!important;min-height:340px!important;height:auto!important;overflow:visible!important}
+#page-home .hero-copy{width:100%!important;max-width:none!important;min-height:340px!important;box-sizing:border-box!important;padding:42px 34px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
 #page-home .home-greeting-title{max-width:100%!important;line-height:1.18!important;overflow-wrap:anywhere!important}
 #page-home .rm-daily-mission-button{
  display:flex!important;align-items:center!important;gap:13px!important;
@@ -2408,7 +2408,8 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 #page-vocab #vocab-words-view .vocab-active-heading{margin-bottom:16px}
 @media(max-width:760px){
  #page-home .hero-row{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
- #page-home .hero-copy{padding:24px 19px!important}
+ #page-home .hero{min-height:300px!important;height:auto!important}
+ #page-home .hero-copy{min-height:300px!important;padding:28px 20px!important}
  #page-home .home-greeting-title{font-size:clamp(23px,6.5vw,31px)!important}
  #page-home .rm-daily-mission-button{width:100%!important;justify-content:flex-start!important;min-height:64px!important;margin-top:16px!important}
  #page-home .rm-daily-mission-arrow{margin-left:auto!important}
