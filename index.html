@@ -4383,7 +4383,7 @@ if (homeUserName) {
     document.getElementById('profile-name').textContent = name;
     document.getElementById('profile-email').textContent = user.email || '';
     document.getElementById('profile-role').textContent =
-      role === 'admin' ? 'Administrator' : 'RusMaster AI o‘quvchisi';
+      (role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550') ? 'Administrator' : 'RusMaster AI o‘quvchisi';
 
     document.getElementById('profile-avatar').textContent =
       Array.from(name)[0]?.toUpperCase() || 'R';
@@ -4391,7 +4391,7 @@ if (homeUserName) {
     loggedOut.hidden = true;
     loggedIn.hidden = false;
 
-    window.rmIsAdmin = role === 'admin';
+    window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
 
     // Admin tugmasi faqat admin sahifasi ham yaratilgandan keyin ko‘rinadi.
     const adminNav = document.getElementById('admin-nav');
@@ -4597,6 +4597,7 @@ if (homeUserName) {
 
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 /* RUSMASTER AI — ADMIN VOCABULARY BLOCK MANAGER */
 (function initVocabularyBlockManager() {
@@ -4805,15 +4806,15 @@ if (homeUserName) {
     if(!file){$('rm-vb-preview').textContent='';return;}
     try{
       let rows;
-      if (/\\.xlsx?$/i.test(file.name)) {
+      if (/\.xlsx?$/i.test(file.name)) {
         if (!window.XLSX) throw new Error('Excel faylini o‘qish kutubxonasi yuklanmadi. CSV formatidan foydalaning.');
         const workbook = window.XLSX.read(await file.arrayBuffer(), {type:'array'});
         const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
         const matrix = window.XLSX.utils.sheet_to_json(firstSheet, {header:1, defval:''});
         const csvText = matrix.map(row => row.map(value => {
           const cell = String(value ?? '').replace(/"/g,'""');
-          return /[",\\n;]/.test(cell) ? '"' + cell + '"' : cell;
-        }).join(',')).join('\\n');
+          return /[",\n;]/.test(cell) ? '"' + cell + '"' : cell;
+        }).join(',')).join('\n');
         rows = parseCsv(csvText);
       } else {
         rows = parseCsv(await file.text());
