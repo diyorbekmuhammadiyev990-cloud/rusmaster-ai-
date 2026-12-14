@@ -6260,19 +6260,33 @@ body .game h3, body .rowitem b, body .quick b {
 </style>
 
 <style id="rm-vocabulary-word-typography">
-/* Lug'atdagi ruscha so'z va tarjima: yirik, qalin va tiniq */
-#page-vocabulary #words .vocab-word-russian {
-  font-size: 21px !important;
-  line-height: 1.35 !important;
-  font-weight: 850 !important;
-  color: #102b50 !important;
-  letter-spacing: .1px;
+/* Barcha lug'at so'zlari: ruscha yozuv va o'zbekcha tarjima */
+#page-vocab #words .vocab-word-russian,
+#page-vocab #words .rowitem .vocab-word-russian,
+#page-vocab #words .rowitem b {
+  display:block !important;
+  color:#102b50 !important;
+  font-size:22px !important;
+  line-height:1.4 !important;
+  font-weight:900 !important;
+  letter-spacing:.15px !important;
+  -webkit-font-smoothing:antialiased;
+  text-shadow:0 0 .01px currentColor;
 }
-#page-vocabulary #words .vocab-word-translation {
-  font-size: 17px !important;
-  line-height: 1.45 !important;
-  font-weight: 800 !important;
-  color: #1b3c68 !important;
+#page-vocab #words .vocab-word-translation,
+#page-vocab #words .rowitem .vocab-word-translation {
+  display:block !important;
+  color:#173d70 !important;
+  font-size:18px !important;
+  line-height:1.5 !important;
+  font-weight:850 !important;
+  opacity:1 !important;
+}
+#page-vocab #words .vocab-word-example,
+#page-vocab #words .vocab-example-ru,
+#page-vocab #words .vocab-example-uz {
+  color:#29496f !important;
+  font-weight:650 !important;
 }
 </style>
 
