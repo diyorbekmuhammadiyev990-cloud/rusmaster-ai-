@@ -2512,6 +2512,42 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
  @keyframes rmOrbitFloat{from{transform:translate3d(0,0,0) rotate(-24deg)}to{transform:translate3d(-9px,12px,0) rotate(-14deg)}}
 }
 </style>
+<style id="rm-learning-dynamics-design">
+#page-home .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(210px,270px)!important;align-items:stretch!important;gap:12px!important}
+#page-home .hero-copy{min-width:0!important}
+#page-home .rm-motivation-tag{white-space:nowrap!important;letter-spacing:.55px!important;font-size:9px!important;word-break:keep-all!important;overflow-wrap:normal!important;flex:0 0 auto!important}
+#page-home .rm-learning-dynamics{
+ align-self:center!important;justify-self:stretch!important;position:relative!important;z-index:2!important;
+ margin:24px 22px 24px 0!important;padding:18px 17px 15px!important;min-width:0!important;
+ border:1px solid rgba(218,242,255,.3)!important;border-radius:20px!important;
+ background:linear-gradient(150deg,rgba(2,31,82,.62),rgba(3,54,116,.42))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 12px 26px rgba(0,23,69,.17)!important;
+ backdrop-filter:blur(8px)!important;color:#fff!important;
+}
+#page-home .rm-dynamics-top{display:flex!important;align-items:center!important;gap:8px!important}
+#page-home .rm-dynamics-icon{font-size:20px!important}
+#page-home .rm-dynamics-label{font-size:10px!important;letter-spacing:1px!important;font-weight:900!important;color:#d7f1ff!important}
+#page-home .rm-dynamics-change{margin-top:13px!important;font-size:clamp(22px,2vw,29px)!important;line-height:1.12!important;font-weight:900!important;letter-spacing:-.7px!important;color:#ffe18a!important}
+#page-home .rm-dynamics-change.is-down{color:#ffb6a8!important}
+#page-home .rm-dynamics-change.is-neutral{color:#e5f5ff!important;font-size:19px!important}
+#page-home .rm-dynamics-caption{margin-top:6px!important;min-height:31px!important;font-size:10px!important;line-height:1.45!important;color:#d3eaff!important}
+#page-home .rm-dynamics-chart{height:65px!important;display:flex!important;align-items:end!important;gap:7px!important;margin:13px 0 10px!important;padding:0 2px!important;border-bottom:1px solid rgba(255,255,255,.25)!important}
+#page-home .rm-dynamics-chart i{display:block!important;flex:1 1 0!important;min-height:4px!important;border-radius:6px 6px 2px 2px!important;background:linear-gradient(180deg,#ffe08b,#ffb84e)!important;box-shadow:0 0 10px rgba(255,198,91,.16)!important;transition:height .4s ease!important}
+#page-home .rm-dynamics-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}
+#page-home .rm-dynamics-footer span{font-size:9px!important;letter-spacing:.8px!important;color:#c8e8ff!important;font-weight:800!important}
+#page-home .rm-dynamics-footer b{font-size:12px!important;color:#fff!important;white-space:nowrap!important}
+@media(max-width:760px){
+ #page-home .hero{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ #page-home .rm-learning-dynamics{margin:0 19px 22px!important;padding:15px 16px 13px!important}
+ #page-home .rm-dynamics-chart{height:48px!important;margin:9px 0 8px!important}
+ #page-home .rm-dynamics-change{font-size:24px!important}
+ #page-home .rm-motivation-tag{white-space:normal!important;max-width:100%!important}
+}
+@media(min-width:761px) and (max-width:1050px){
+ #page-home .hero{grid-template-columns:minmax(0,1fr) 220px!important}
+ #page-home .rm-learning-dynamics{margin-right:16px!important;padding:15px 13px!important}
+}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -2645,9 +2681,21 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
       <div class="rm-motivation-line" aria-label="Motivatsion eslatma">
         <span class="rm-motivation-spark">✦</span>
         <span>Har kuni ozgina o‘rganing — ertaga natijangiz katta bo‘ladi.</span>
-        <span class="rm-motivation-tag">SIZ BUNI UD D A L A Y S I Z</span>
+        <span class="rm-motivation-tag">SIZ BUNI UDDALAYSIZ</span>
       </div>
     </div>
+    <aside class="rm-learning-dynamics" aria-label="O‘rganish dinamikasi">
+      <div class="rm-dynamics-top">
+        <span class="rm-dynamics-icon">📈</span>
+        <span class="rm-dynamics-label">O‘RGANISH DINAMIKASI</span>
+      </div>
+      <div class="rm-dynamics-change" id="rm-dynamics-change">Hisoblanmoqda…</div>
+      <div class="rm-dynamics-caption" id="rm-dynamics-caption">So‘nggi 7 kun avvalgi 7 kun bilan taqqoslanmoqda</div>
+      <div class="rm-dynamics-chart" id="rm-dynamics-chart" aria-label="Oxirgi yetti kunlik o‘rganish grafigi">
+        <i style="height:12%"></i><i style="height:22%"></i><i style="height:18%"></i><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:68%"></i>
+      </div>
+      <div class="rm-dynamics-footer"><span>OXIRGI 7 KUN</span><b id="rm-dynamics-total">— ta so‘z</b></div>
+    </aside>
     <span class="rm-hero-orbit rm-hero-orbit-one" aria-hidden="true"></span>
     <span class="rm-hero-orbit rm-hero-orbit-two" aria-hidden="true"></span>
     <span class="rm-hero-glow" aria-hidden="true"></span>
@@ -5108,6 +5156,58 @@ function rmRenderVocabularyProgress() {
   }
 }
 
+function rmRenderLearningDynamics(records) {
+  const changeEl = document.getElementById('rm-dynamics-change');
+  const captionEl = document.getElementById('rm-dynamics-caption');
+  const totalEl = document.getElementById('rm-dynamics-total');
+  const chartEl = document.getElementById('rm-dynamics-chart');
+  if (!changeEl || !captionEl || !totalEl || !chartEl) return;
+
+  const now = Date.now();
+  const dayMs = 86400000;
+  const currentStart = now - 7 * dayMs;
+  const previousStart = now - 14 * dayMs;
+  const valid = (records || []).filter(item => item.learned_at && Number.isFinite(Date.parse(item.learned_at)));
+  const current = valid.filter(item => Date.parse(item.learned_at) >= currentStart && Date.parse(item.learned_at) <= now);
+  const previous = valid.filter(item => Date.parse(item.learned_at) >= previousStart && Date.parse(item.learned_at) < currentStart);
+  const currentCount = current.length;
+  const previousCount = previous.length;
+
+  changeEl.classList.remove('is-down', 'is-neutral');
+  if (previousCount > 0) {
+    const difference = Math.round(((currentCount - previousCount) / previousCount) * 100);
+    if (difference > 0) {
+      changeEl.textContent = difference + '% yaxshiroq';
+    } else if (difference < 0) {
+      changeEl.textContent = Math.abs(difference) + '% yomonroq';
+      changeEl.classList.add('is-down');
+    } else {
+      changeEl.textContent = 'Bir xil natija';
+      changeEl.classList.add('is-neutral');
+    }
+    captionEl.textContent = 'Avvalgi 7 kunga nisbatan o‘zgarish';
+  } else if (currentCount > 0) {
+    changeEl.textContent = 'Ajoyib boshlanish!';
+    changeEl.classList.add('is-neutral');
+    captionEl.textContent = 'Taqqoslash uchun avvalgi davrda ma’lumot yo‘q';
+  } else {
+    changeEl.textContent = 'Bugun boshlang!';
+    changeEl.classList.add('is-neutral');
+    captionEl.textContent = 'Birinchi so‘zlaringizni o‘rganing — dinamika shu yerdan boshlanadi';
+  }
+
+  totalEl.textContent = currentCount + ' ta so‘z';
+  const daily = Array(7).fill(0);
+  current.forEach(item => {
+    const index = Math.floor((Date.parse(item.learned_at) - currentStart) / dayMs);
+    if (index >= 0 && index < 7) daily[index]++;
+  });
+  const max = Math.max(1, ...daily);
+  chartEl.innerHTML = daily.map(count =>
+    '<i title="' + count + ' ta so‘z" style="height:' + Math.max(7, Math.round(count / max * 100)) + '%"></i>'
+  ).join('');
+}
+
 async function rmLoadVocabularyProgress() {
   const client = window.rmSupabase;
   if (!client) return;
@@ -5127,7 +5227,7 @@ async function rmLoadVocabularyProgress() {
 
     const { data, error } = await client
       .from('user_vocabulary_progress')
-      .select('word_id')
+      .select('word_id,learned_at')
       .eq('user_id', user.id);
 
     if (error) throw error;
@@ -5137,6 +5237,7 @@ async function rmLoadVocabularyProgress() {
     });
 
     rmRenderVocabularyProgress();
+    rmRenderLearningDynamics(data || []);
 
   } catch (error) {
     console.error('Lug‘at progressini olishda xatolik:', error);
