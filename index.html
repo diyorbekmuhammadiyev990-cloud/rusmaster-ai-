@@ -5785,11 +5785,13 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       .maybeSingle();
     if (error) console.error('Profilni olishda xatolik:', error);
 
-    const name = profile?.display_name ||
+    // Ism bo‘lmasa email loginini ko‘rsatmaymiz — hurmat bilan murojaat qilamiz.
+    const name = String(
+      profile?.display_name ||
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
-      user.email?.split('@')[0] ||
-      'Foydalanuvchi';
+      ''
+    ).trim() || 'Hurmatli foydalanuvchi';
     const role = profile?.role || 'learner';
     const homeUserName = byId('home-user-name');
     if (homeUserName) homeUserName.textContent = name;
@@ -5875,7 +5877,8 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await renderProfile(data.user);
-      showMessage('Xush kelibsiz, ' + (data.user.user_metadata?.full_name || data.user.email) + '!');
+      const greetingName = byId('home-user-name')?.textContent || 'Hurmatli foydalanuvchi';
+      showMessage('Xush kelibsiz, ' + greetingName + '!');
     } catch (error) {
       console.error('Kirish xatosi:', error);
       showMessage('Kirishda xatolik: ' + (error.message || String(error)));
