@@ -5907,45 +5907,53 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
 </script>
 
 <style id="rm-universal-legibility-repair">
-/* Universal readability repair: text must remain above decorative layers. */
-:where(main,section,article,aside,nav,header,footer,div,span,p,small,label,strong,b,em,h1,h2,h3,h4,h5,h6,a,li)
-{ text-rendering:optimizeLegibility; }
-:where(p,small,label,.muted,.hint,.description,.subtitle,.subtext,.secondary-text,.text-muted)
-{ opacity:1 !important; }
-:where(button,[role="button"],.btn,.button,.action-btn,.nav-link,.tab-button,.game-card,.quick-link)
-{ position:relative; isolation:isolate; }
+/* Safe contrast rules: preserve each control's intended foreground/background pairing. */
+:where(p,small,label,.muted,.hint,.description,.subtitle,.subtext,.secondary-text,.text-muted) {
+  opacity:1 !important;
+}
+:where(button,[role="button"],.btn,.button,.action-btn,.nav-link,.tab-button) {
+  text-shadow:none !important;
+}
 :where(button,[role="button"],.btn,.button,.action-btn,.nav-link,.tab-button)::before,
-:where(button,[role="button"],.btn,.button,.action-btn,.nav-link,.tab-button)::after
-{ pointer-events:none !important; }
-:where(button,[role="button"],.btn,.button,.action-btn,.nav-link,.tab-button) > *
-{ position:relative; z-index:2; opacity:1 !important; visibility:visible !important; }
-:where(button,.btn,.button,.action-btn)
-{ min-height:40px; font-weight:650 !important; text-shadow:none !important; }
-:where(button,.btn,.button,.action-btn):not(.light):not(.btn-light):not(.is-light):not(.outline-light)
-{ color:#fff !important; }
-:where(button,.btn,.button,.action-btn):disabled
-{ opacity:.78 !important; color:#fff !important; cursor:not-allowed; }
-:where(button,.btn,.button,.action-btn) :where(span,b,strong,small,svg,i)
-{ color:inherit !important; opacity:1 !important; visibility:visible !important; }
-:where(input,textarea,select)
-{ color:#10243d !important; opacity:1 !important; }
-:where(input,textarea,select)::placeholder
-{ color:#64748b !important; opacity:1 !important; }
-/* Light surfaces always use dark, high-contrast typography. */
-:where(.card,.panel,.modal,.popover,.dropdown-menu,.menu-panel,.white-card,.stat-card,.lesson-card,.profile-card,.game-card,.quick-link,.empty-state,.settings-card)
-:where(h1,h2,h3,h4,h5,h6,p,small,label,span,strong,b,li,a)
-{ opacity:1 !important; text-shadow:none; }
-:where(.card,.panel,.modal,.popover,.dropdown-menu,.menu-panel,.white-card,.stat-card,.lesson-card,.profile-card,.game-card,.quick-link,.empty-state,.settings-card)[style*="background: white"],
-:where(.card,.panel,.modal,.popover,.dropdown-menu,.menu-panel,.white-card,.stat-card,.lesson-card,.profile-card,.game-card,.quick-link,.empty-state,.settings-card)[style*="background:#fff"],
-:where(.card,.panel,.modal,.popover,.dropdown-menu,.menu-panel,.white-card,.stat-card,.lesson-card,.profile-card,.game-card,.quick-link,.empty-state,.settings-card)[style*="background: #fff"]
-{ color:#142b45 !important; }
-:where(.card,.panel,.modal,.popover,.dropdown-menu,.menu-panel,.white-card,.stat-card,.lesson-card,.profile-card,.game-card,.quick-link,.empty-state,.settings-card)[style*="background: white"]
-:where(h1,h2,h3,h4,h5,h6,p,small,label,span,strong,b,li,a),
-:where(.card,.panel,.modal,.popover,.dropdown-menu,.menu-panel,.white-card,.stat-card,.lesson-card,.profile-card,.game-card,.quick-link,.empty-state,.settings-card)[style*="background:#fff"]
-:where(h1,h2,h3,h4,h5,h6,p,small,label,span,strong,b,li,a),
-:where(.card,.panel,.modal,.popover,.dropdown-menu,.menu-panel,.white-card,.stat-card,.lesson-card,.profile-card,.game-card,.quick-link,.empty-state,.settings-card)[style*="background: #fff"]
-:where(h1,h2,h3,h4,h5,h6,p,small,label,span,strong,b,li,a)
-{ color:#142b45 !important; }
+:where(button,[role="button"],.btn,.button,.action-btn,.nav-link,.tab-button)::after {
+  pointer-events:none !important;
+}
+:where(button,[role="button"],.btn,.button,.action-btn,.nav-link,.tab-button) > * {
+  position:relative;
+  z-index:2;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+/* White sidebar and navigation controls */
+.sidebar .nav button { color:#53647b !important; }
+.sidebar .nav button.active { color:#fff !important; }
+.sidebar .premium button { background:linear-gradient(90deg,#ffe37a,#ffb91e) !important; color:#241900 !important; }
+/* Light-background controls */
+#page-games .rm-game-choice,
+#page-games .rm-memory-card,
+#page-games .rm-game-back,
+#page-lessons .lesson-back,
+#page-lessons .level-btn:not(.active):not(.selected),
+#page-vocabulary button:not(.word-learn-toggle) {
+  color:#18334f !important;
+}
+#page-games .rm-game-choice.correct { color:#087944 !important; }
+#page-games .rm-game-choice.wrong { color:#b42323 !important; }
+#page-games .rm-game-choice.selected,
+#page-games .rm-memory-card.open,
+#page-lessons .level-btn.active,
+#page-lessons .level-btn.selected { color:#0756b8 !important; }
+/* Keep dark/gradient primary actions readable */
+#page-games .rm-game-action,
+#page-games .rm-game-card button,
+#page-games .game button,
+#page-profile button.primary,
+#page-vocabulary button.primary,
+button.start,.start {
+  color:#fff !important;
+}
+:where(input,textarea,select) { color:#10243d !important; opacity:1 !important; }
+:where(input,textarea,select)::placeholder { color:#64748b !important; opacity:1 !important; }
 </style>
 
 </body>
