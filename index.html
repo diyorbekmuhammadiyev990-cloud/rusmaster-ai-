@@ -1572,6 +1572,28 @@ startMicrophone();
 
 </div>
 
+<div class="panel" id="rm-public-community" style="margin:0 0 18px;padding:16px 20px;border-color:#17618a;background:linear-gradient(110deg,#082b4c,#071a35 75%)">
+  <div class="panel-head" style="margin-bottom:12px">
+    <div>
+      <b style="font-size:16px;color:#eaf7ff">🌐 RusMaster hamjamiyati</b>
+      <p style="margin:4px 0 0;color:#9fc5df;font-size:12px">Platformadagi o‘quvchilar faolligi</p>
+    </div>
+    <span style="font-size:11px;color:#8ce7c3">● Jonli statistika</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">
+    <div class="stat" style="background:#0b3155;border:1px solid #1b5b83">
+      <span class="stat-ico">👥</span><div><strong id="rm-public-members-total">—</strong><small>Foydalanuvchilar soni</small></div>
+    </div>
+    <div class="stat" style="background:#0b3155;border:1px solid #1b5b83">
+      <span class="stat-ico">🟢</span><div><strong id="rm-public-members-online">—</strong><small>Ayni paytda online</small></div>
+    </div>
+    <div class="stat" style="background:#0b3155;border:1px solid #1b5b83">
+      <span class="stat-ico">📅</span><div><strong id="rm-public-members-month">—</strong><small>Shu oy qo‘shilganlar</small></div>
+    </div>
+  </div>
+  <small id="rm-public-members-updated" style="display:block;margin-top:9px;color:#789fbe">Ma’lumot yangilanmoqda...</small>
+</div>
+
 <div class="panel" style="margin:0 0 18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-color:#b88625;background:linear-gradient(110deg,#302510,#0a2144 72%)">
   <div>
     <b style="font-size:16px;color:#ffda67">🪙 XP hamyon</b>
@@ -4516,6 +4538,59 @@ window.rmLoadUserXP = async function () {
   }
 };
 
+// Ommaviy hamjamiyat statistikasi: faqat agregat sonlar, shaxsiy ma’lumot ko‘rsatilmaydi.
+window.rmLoadPublicMemberCounts = async function () {
+  const client = window.rmSupabase;
+  if (!client) return;
+  const fmt = value => Number(value || 0).toLocaleString('uz-UZ');
+  try {
+    const { data, error } = await client.rpc('rm_public_member_counts');
+    if (error) throw error;
+    const total = document.getElementById('rm-public-members-total');
+    const online = document.getElementById('rm-public-members-online');
+    const month = document.getElementById('rm-public-members-month');
+    const updated = document.getElementById('rm-public-members-updated');
+    if (total) total.textContent = fmt(data.members_total);
+    if (online) online.textContent = fmt(data.members_online);
+    if (month) month.textContent = fmt(data.members_this_month);
+    if (updated) updated.textContent = 'Oxirgi yangilanish: ' + new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});
+  } catch (error) {
+    console.error('Hamjamiyat statistikasini yuklashda xatolik:', error);
+    const updated = document.getElementById('rm-public-members-updated');
+    if (updated) updated.textContent = 'Statistikani yuklash imkoni bo‘lmadi.';
+  }
+};
+
+window.rmStartPresence = async function () {
+  const client = window.rmSupabase;
+  if (!client) return;
+  const touch = async () => {
+    if (document.visibilityState === 'hidden') return;
+    try {
+      const { error } = await client.rpc('rm_touch_presence');
+      if (error) throw error;
+      await window.rmLoadPublicMemberCounts?.();
+    } catch (error) {
+      console.warn('Online holatini yangilashda xatolik:', error.message || error);
+    }
+  };
+  await touch();
+  if (window.rmPresenceTimer) clearInterval(window.rmPresenceTimer);
+  window.rmPresenceTimer = setInterval(touch, 60000);
+  if (!window.rmPresenceVisibilityHandler) {
+    window.rmPresenceVisibilityHandler = () => {
+      if (document.visibilityState === 'visible' && window.rmAuthenticated) touch();
+    };
+    document.addEventListener('visibilitychange', window.rmPresenceVisibilityHandler);
+  }
+};
+
+window.rmStopPresence = function () {
+  if (window.rmPresenceTimer) clearInterval(window.rmPresenceTimer);
+  window.rmPresenceTimer = null;
+  // Serverdagi oxirgi belgi qoladi, 5 daqiqadan keyin online hisobidan avtomatik chiqadi.
+};
+
 // Faqat administrator chaqira oladigan server funksiyasidan a’zolar reytingi.
 window.rmLoadAdminMembers = async function () {
   const client = window.rmSupabase;
@@ -4638,6 +4713,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       loggedIn.hidden = true;
       window.rmAuthenticated = false;
       window.rmIsAdmin = false;
+      window.rmStopPresence?.();
       const adminNav = byId('admin-nav');
       if (adminNav) adminNav.style.display = 'none';
       return;
@@ -4680,6 +4756,8 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     showMainApplication(true);
     window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
     window.rmLoadUserXP?.();
+    window.rmLoadPublicMemberCounts?.();
+    window.rmStartPresence?.();
     window.rmSyncCourseProgress?.(user.id);
     const adminNav = byId('admin-nav');
     const adminPage = byId('page-admin');
