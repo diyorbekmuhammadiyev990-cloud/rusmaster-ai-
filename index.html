@@ -1417,7 +1417,7 @@ startMicrophone();
 <div class="right">
 <button class="bell" onclick="toast('Yangi bildirishnomalar yo‘q')">♧</button>
 <div class="user">
-<div class="avatar">D</div>Diyorbek⌄
+<div class="avatar" id="top-user-avatar">R</div><span id="top-user-name">Foydalanuvchi</span>⌄
 </div>
 </div>
 </header>
@@ -4437,6 +4437,10 @@ console.log("RUSMASTER AUTH SCRIPT ISHLADI");
     const role = profile?.role || 'learner';
     const homeUserName = byId('home-user-name');
     if (homeUserName) homeUserName.textContent = name;
+    const topUserName = byId('top-user-name');
+    if (topUserName) topUserName.textContent = name;
+    const topUserAvatar = byId('top-user-avatar');
+    if (topUserAvatar) topUserAvatar.textContent = Array.from(name)[0]?.toUpperCase() || 'R';
     if (byId('profile-name')) byId('profile-name').textContent = name;
     if (byId('profile-email')) byId('profile-email').textContent = user.email || '';
     if (byId('profile-role')) byId('profile-role').textContent =
