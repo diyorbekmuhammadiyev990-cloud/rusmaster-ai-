@@ -2879,10 +2879,10 @@ function showContent(id, title) {
         const { data: authData, error: authError } = await client.auth.getUser();
         if (authError) throw authError;
         if (!authData?.user) throw new Error('XP olish uchun akkauntga kiring.');
-        const { data: reward, error: rewardError } = await client.rpc('rm_complete_course_lesson', {
+        const { data: reward, error: rewardError } = await client.rpc('rm_submit_course_test', {
           p_lesson_key: id,
           p_level: currentLevel,
-          p_score: percent
+          p_answers: answers.map(answer => Number(answer.value))
         });
         if (rewardError) throw rewardError;
 
