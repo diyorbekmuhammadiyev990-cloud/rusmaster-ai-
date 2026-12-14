@@ -6133,9 +6133,22 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   const mainApp = document.getElementById('main-app');
   const mobileNav = document.getElementById('main-mobile-nav');
   function showMainApplication(visible) {
-    if (authScreen) authScreen.style.display = visible ? 'none' : 'flex';
-    if (mainApp) mainApp.style.display = visible ? '' : 'none';
-    if (mobileNav) mobileNav.style.display = visible ? '' : 'none';
+    // Mobil brauzerlarda CSS display qoidalari auth oynasini qayta ko‘rsatib yubormasligi uchun
+    // ko‘rinish holatini inline !important bilan boshqaramiz.
+    if (authScreen) {
+      authScreen.hidden = !!visible;
+      authScreen.style.setProperty('display', visible ? 'none' : 'flex', 'important');
+      authScreen.setAttribute('aria-hidden', visible ? 'true' : 'false');
+    }
+    if (mainApp) {
+      mainApp.hidden = !visible;
+      if (visible) mainApp.style.removeProperty('display');
+      else mainApp.style.setProperty('display', 'none', 'important');
+    }
+    if (mobileNav) {
+      if (visible) mobileNav.style.removeProperty('display');
+      else mobileNav.style.setProperty('display', 'none', 'important');
+    }
     document.body.style.overflow = visible ? '' : 'auto';
   }
   if (!client || !loggedOut || !loggedIn) {
@@ -6176,7 +6189,9 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     return '+' + digits;
   }
 
+  let authRenderSequence = 0;
   async function renderProfile(user) {
+    const renderSequence = ++authRenderSequence;
     if (!user) {
       showMainApplication(false);
       loggedOut.hidden = false;
@@ -6194,6 +6209,8 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       .select('display_name, role, phone, created_at, last_seen_at')
       .eq('id', user.id)
       .maybeSingle();
+    // Eski sessiya so‘rovi kechikib tugasa, yangi login/logout holatini bosib ketmasin.
+    if (renderSequence !== authRenderSequence) return;
     if (error) console.error('Profilni olishda xatolik:', error);
 
     // Faqat haqiqiy ismni ko‘rsatamiz; email yoki email-login ism sifatida ishlatilmaydi.
