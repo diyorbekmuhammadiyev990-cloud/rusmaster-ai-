@@ -5445,9 +5445,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       const title = make('h3', item.word_ru + '  —  ' + (item.word_uz || 'Tarjima yo‘q'));
       title.style.margin = '0';
       card.append(title);
-      card.append(make('small', 'Daraja: ' + (item.level || '—') + ' · So‘z turkumi: ' + (item.part_of_speech_uz || '—') + ' · Talaffuz: ' + (item.pronunciation || '—')));
-      card.append(make('p', '🇷🇺 ' + (item.example_ru || 'Misol yo‘q'), 'vocab-example-ru'));
-      card.append(make('p', '🇺🇿 ' + (item.example_uz || 'Tarjima yo‘q'), 'vocab-example-uz'));
+      card.append(make('small', 'Manba: ' + (item.translation_source_name || 'Ko‘rsatilmagan') + ' · Holat: ' + (item.review_status || 'Tekshiruvda')));
       const actions = make('div');
       actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:6px';
       const approve = make('button', '✓ Tasdiqlash');
