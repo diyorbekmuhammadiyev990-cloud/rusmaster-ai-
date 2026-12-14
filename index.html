@@ -2382,6 +2382,38 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<style id="rm-daily-mission-layout">
+/* Keng salomlashuv bloki va aniq ko‘rinadigan kunlik missiya tugmasi */
+#page-home .hero-row{grid-template-columns:minmax(0,1fr) 280px!important;gap:18px!important}
+#page-home .hero{min-width:0!important;overflow:visible!important}
+#page-home .hero-copy{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding-right:clamp(24px,3vw,44px)!important}
+#page-home .home-greeting-title{max-width:100%!important;line-height:1.18!important;overflow-wrap:anywhere!important}
+#page-home .rm-daily-mission-button{
+ display:flex!important;align-items:center!important;gap:13px!important;
+ width:fit-content!important;max-width:100%!important;min-height:66px!important;
+ margin-top:20px!important;padding:12px 16px!important;box-sizing:border-box!important;
+ border:1px solid rgba(255,255,255,.42)!important;border-radius:16px!important;
+ background:linear-gradient(105deg,rgba(255,255,255,.24),rgba(255,255,255,.12))!important;
+ color:#fff!important;text-align:left!important;cursor:pointer!important;
+ box-shadow:0 8px 22px rgba(9,47,112,.16)!important;
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+#page-home .rm-daily-mission-button:hover{transform:translateY(-2px)!important;box-shadow:0 12px 26px rgba(9,47,112,.22)!important;background:rgba(255,255,255,.28)!important}
+#page-home .rm-daily-mission-button .target{font-size:27px!important;flex:0 0 auto!important}
+#page-home .rm-daily-mission-copy{display:grid!important;gap:3px!important;min-width:0!important}
+#page-home .rm-daily-mission-copy small{font-size:12px!important;font-weight:800!important;letter-spacing:.35px!important;color:#f3f8ff!important}
+#page-home .rm-daily-mission-copy b{font-size:17px!important;font-weight:850!important;white-space:nowrap!important;color:#fff!important}
+#page-home .rm-daily-mission-arrow{font-size:12px!important;font-weight:800!important;color:#fff!important;white-space:nowrap!important;margin-left:6px!important}
+#page-vocab #vocab-words-view #words .rowitem{max-width:100%}
+#page-vocab #vocab-words-view .vocab-active-heading{margin-bottom:16px}
+@media(max-width:760px){
+ #page-home .hero-row{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #page-home .hero-copy{padding:24px 19px!important}
+ #page-home .home-greeting-title{font-size:clamp(23px,6.5vw,31px)!important}
+ #page-home .rm-daily-mission-button{width:100%!important;justify-content:flex-start!important;min-height:64px!important;margin-top:16px!important}
+ #page-home .rm-daily-mission-arrow{margin-left:auto!important}
+}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -2503,14 +2535,14 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
       <div id="home-greeting-details">
       <p class="hero-sub">Bugun ham rus tilida bir qadam oldinga!</p>
 
-      <div class="goal">
-        <span class="target">🎯</span>
-        <div>
-          <small>Kunlik maqsad:</small>
+      <button class="goal rm-daily-mission-button" id="rm-daily-mission-btn" type="button" aria-label="Kunlik missiyani boshlash: 15 ta yangi so‘z">
+        <span class="target" aria-hidden="true">🎯</span>
+        <span class="rm-daily-mission-copy">
+          <small>Kunlik missiya</small>
           <b>15 ta yangi so‘z</b>
-        </div>
-        <b>›</b>
-      </div>
+        </span>
+        <span class="rm-daily-mission-arrow" aria-hidden="true">Boshlash&nbsp; ›</span>
+      </button>
       </div>
     </div>
   </div>
@@ -5573,6 +5605,119 @@ document.getElementById('words')
       }
     }
   });
+
+// Kunlik missiya: har bir foydalanuvchiga har kuni avval o‘rganmagan 15 ta so‘z.
+async function rmStartDailyMission() {
+  const client = window.rmSupabase;
+  if (!client) { toast('Lug‘at bazasiga ulanish topilmadi.'); return; }
+
+  const wordsView = document.getElementById('vocab-words-view');
+  const categoryView = document.getElementById('vocab-category-view');
+  const wordsBox = document.getElementById('words');
+  const searchBox = document.getElementById('search');
+  const title = document.getElementById('vocab-active-title');
+  const description = document.getElementById('vocab-active-description');
+  const count = document.getElementById('vocab-active-count');
+  const loadMore = document.getElementById('vocab-load-more');
+  if (!wordsView || !categoryView || !wordsBox) return;
+
+  go('vocab');
+  categoryView.hidden = true;
+  wordsView.hidden = false;
+  loadMore.hidden = true;
+  searchBox.value = '';
+  searchBox.hidden = true;
+  title.textContent = '🎯 Bugungi kunlik missiya';
+  description.textContent = 'Bugun uchun tanlangan 15 ta yangi ruscha so‘zni o‘rganing.';
+  count.textContent = '15 ta so‘zlik maqsad';
+  wordsBox.textContent = 'Bugungi so‘zlar tayyorlanmoqda...';
+
+  try {
+    const { data: auth, error: authError } = await client.auth.getUser();
+    if (authError) throw authError;
+    const user = auth?.user;
+    if (!user) throw new Error('Kunlik missiyani boshlash uchun tizimga kiring.');
+
+    await rmLoadVocabularyProgress();
+
+    const todayKey = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tashkent', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+    const storageKey = 'rmDailyMissionV1:' + user.id + ':' + todayKey;
+    let savedIds = [];
+    try { savedIds = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (_) {}
+
+    const { data: available, error } = await client
+      .from('vocabulary')
+      .select('word_id,word_ru,word_uz,level,topic,part_of_speech,pronunciation,example_ru,example_uz')
+      .eq('is_published', true)
+      .limit(5000);
+    if (error) throw error;
+
+    const pool = (available || []).filter(w =>
+      w.word_id && w.word_ru && w.word_uz
+    );
+    if (!pool.length) {
+      wordsBox.textContent = 'Hozircha nashr qilingan lug‘at so‘zlari mavjud emas. Admin tomonidan tasdiqlangan so‘zlar qo‘shilgach, kunlik missiya shu yerda ishlaydi.';
+      count.textContent = '0/15';
+      return;
+    }
+
+    let selectedIds = Array.isArray(savedIds)
+      ? savedIds.filter(id => pool.some(w => w.word_id === id))
+      : [];
+
+    if (!selectedIds.length) {
+      const fresh = pool.filter(w => !rmLearnedWordIds.has(w.word_id));
+      // Kun va foydalanuvchi IDsi asosida takrorlanmaydigan, barqaror kunlik aralashma.
+      let seed = Array.from(user.id + todayKey).reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 2166136261);
+      const random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      for (let i = fresh.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1));
+        [fresh[i], fresh[j]] = [fresh[j], fresh[i]];
+      }
+      selectedIds = fresh.slice(0, 15).map(w => w.word_id);
+      localStorage.setItem(storageKey, JSON.stringify(selectedIds));
+    }
+
+    const byId = new Map(pool.map(w => [w.word_id, w]));
+    const selected = selectedIds.map(id => byId.get(id)).filter(Boolean);
+    wordsBox.replaceChildren();
+    if (!selected.length) {
+      wordsBox.textContent = 'Bugungi yangi so‘zlar qolmadi. Ertaga yangi missiya ochiladi!';
+      count.textContent = '15/15';
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    selected.forEach(word => fragment.appendChild(rmCreateVocabularyWord(word)));
+    wordsBox.appendChild(fragment);
+    rmRenderVocabularyProgress();
+
+    const updateMissionCount = () => {
+      const done = selected.filter(w => rmLearnedWordIds.has(w.word_id)).length;
+      count.textContent = done + '/' + selected.length + ' ta o‘rganildi';
+      description.textContent = done === selected.length
+        ? '🏆 Ajoyib! Bugungi 15 ta so‘zlik missiyani bajardingiz.'
+        : 'Bugun ' + selected.length + ' ta yangi so‘z. Yana ' + (selected.length - done) + ' tasi qoldi.';
+    };
+    updateMissionCount();
+    wordsBox.addEventListener('click', event => {
+      if (event.target.closest('.word-learn-toggle')) {
+        setTimeout(updateMissionCount, 250);
+      }
+    });
+  } catch (error) {
+    console.error('Kunlik missiya xatosi:', error);
+    wordsBox.textContent = error.message || 'Kunlik missiyani yuklab bo‘lmadi.';
+    count.textContent = 'Qayta urinib ko‘ring';
+  }
+}
+
+document.getElementById('rm-daily-mission-btn')
+  ?.addEventListener('click', rmStartDailyMission);
 
 // Sahifa ishga tushganda kategoriyalarni yuklash
 rmLoadVocabularyCategories();
