@@ -1786,6 +1786,41 @@ button:focus-visible,input:focus-visible{outline:2px solid #55e6f1;outline-offse
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @media(max-width:760px){.hero:before{right:-120px}.stat:hover,.quick:hover,.game:hover{transform:none}.main{padding-bottom:100px}}
 </style>
+
+<style id="rm-home-profile-shortcut">
+.top .right { display:flex; align-items:center; gap:12px; }
+.top .rm-home-profile-shortcut {
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  gap:9px !important; min-height:44px !important; padding:5px 12px 5px 6px !important;
+  border:1px solid rgba(72,151,255,.42) !important; border-radius:15px !important;
+  color:#eaf4ff !important; background:linear-gradient(135deg,#102e59,#0756ad) !important;
+  box-shadow:0 5px 18px rgba(0,80,190,.2) !important; cursor:pointer;
+  font-size:13px !important; font-weight:850 !important; white-space:nowrap;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.top .rm-home-profile-shortcut:hover {
+  transform:translateY(-2px); border-color:#36d9ff !important;
+  box-shadow:0 8px 22px rgba(32,216,244,.22) !important;
+}
+.top .rm-home-profile-shortcut .avatar {
+  width:32px !important; height:32px !important; min-width:32px !important;
+  display:grid !important; place-items:center; border-radius:11px !important;
+  background:linear-gradient(145deg,#20d8f4,#1765d8) !important;
+  color:#03152d !important; font-size:15px !important; font-weight:900 !important;
+}
+.rm-profile-chevron { color:#75eaff; font-size:16px; }
+@media(max-width:760px) {
+  .top .right { gap:7px; }
+  .top .rm-home-profile-shortcut {
+    min-height:42px !important; padding:4px 8px 4px 5px !important;
+    gap:5px !important; font-size:11px !important;
+  }
+  .top .rm-home-profile-shortcut .avatar {
+    width:30px !important; height:30px !important; min-width:30px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -1889,9 +1924,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #55e6f1;outline-offse
 </div>
 <div class="right">
 <button class="bell" onclick="toast('Yangi bildirishnomalar yo‘q')">♧</button>
-<div class="user">
-<div class="avatar" id="top-user-avatar">R</div><span id="top-user-name">Foydalanuvchi</span>⌄
-</div>
+<button class="user rm-home-profile-shortcut" type="button" data-page="profile" aria-label="Profil bo‘limini ochish" title="Profil">
+<div class="avatar" id="top-user-avatar">R</div><span id="top-user-name">Foydalanuvchi</span><span class="rm-profile-chevron">⌄</span>
+</button>
 </div>
 </header>
 
