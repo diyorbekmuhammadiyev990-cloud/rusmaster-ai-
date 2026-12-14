@@ -5359,6 +5359,7 @@ async function rmOpenVocabularyCategory(categoryId) {
     (category.word_count || 0).toLocaleString('uz-UZ') + ' ta so‘z';
 
   const search = document.getElementById('search');
+  search.hidden = false;
   search.value = '';
 
   await rmLoadVocabularyWords(true);
@@ -5704,11 +5705,7 @@ async function rmStartDailyMission() {
         : 'Bugun ' + selected.length + ' ta yangi so‘z. Yana ' + (selected.length - done) + ' tasi qoldi.';
     };
     updateMissionCount();
-    wordsBox.addEventListener('click', event => {
-      if (event.target.closest('.word-learn-toggle')) {
-        setTimeout(updateMissionCount, 250);
-      }
-    });
+    window.rmDailyMissionUpdateCount = updateMissionCount;
   } catch (error) {
     console.error('Kunlik missiya xatosi:', error);
     wordsBox.textContent = error.message || 'Kunlik missiyani yuklab bo‘lmadi.';
@@ -5718,6 +5715,12 @@ async function rmStartDailyMission() {
 
 document.getElementById('rm-daily-mission-btn')
   ?.addEventListener('click', rmStartDailyMission);
+
+document.getElementById('words')?.addEventListener('click', event => {
+  if (event.target.closest('.word-learn-toggle')) {
+    setTimeout(() => window.rmDailyMissionUpdateCount?.(), 250);
+  }
+});
 
 // Sahifa ishga tushganda kategoriyalarni yuklash
 rmLoadVocabularyCategories();
