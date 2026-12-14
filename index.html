@@ -6290,5 +6290,49 @@ body .game h3, body .rowitem b, body .quick b {
 }
 </style>
 
+
+<style id="rm-global-readable-typography">
+/* Sayt bo'ylab barcha bo'limlardagi matnlarni ravshanlashtirish */
+body :where(p,li,label,small,span,a,td,th,dt,dd,figcaption,
+  .muted,.hint,.description,.subtitle,.subtext,.helper-text,
+  .nav button,.mobile button,.tab,.chip,.badge) {
+  font-weight:700 !important;
+  opacity:1 !important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body :where(p,li,label,a,td,th,dt,dd,.muted,.hint,.description,
+  .subtitle,.subtext,.helper-text) {
+  font-size:16px !important;
+  line-height:1.55 !important;
+}
+body :where(small,figcaption,.meta,.date,.version) {
+  font-size:14px !important;
+  line-height:1.45 !important;
+  font-weight:700 !important;
+}
+body :where(h1,h2,h3,h4,h5,h6,b,strong,
+  .title,.heading,.stat strong,.quick b) {
+  font-weight:850 !important;
+  -webkit-font-smoothing:antialiased;
+}
+body :where(button,[role="button"],.btn,.button,input,select,textarea) {
+  font-weight:750 !important;
+}
+body :where(input,select,textarea) {
+  font-size:16px !important;
+  line-height:1.45 !important;
+}
+@media(max-width:760px) {
+  body :where(p,li,label,a,td,th,.muted,.hint,.description,
+    .subtitle,.subtext,.helper-text) {
+    font-size:15px !important;
+  }
+  body :where(small,figcaption,.meta,.date,.version) {
+    font-size:13px !important;
+  }
+}
+</style>
+
 </body>
 </html>
