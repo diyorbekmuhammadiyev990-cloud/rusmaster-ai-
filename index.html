@@ -4858,10 +4858,26 @@ if (homeUserName) {
         if(existingSet.has(r.word_ru.toLocaleLowerCase())){skipped++;return false;}
         return true;
       });
-      for(let i=0;i<fresh.length;i++){
-        try{await addWordToCategory(fresh[i],categoryId);added++;}
-        catch(error){failed++;console.error('CSV import qatori xatosi',fresh[i].rowNumber,error);}
-        $('rm-vb-import-status').textContent='Jarayon: '+(i+1)+'/'+fresh.length+' · Qo‘shildi: '+added+' · O‘tkazildi: '+skipped+' · Xato: '+failed;
+      for(let i=0;i<fresh.length;i+=100){
+        const batch=fresh.slice(i,i+100);
+        const records=batch.map(row=>({
+          word_id:'w-'+slug(row.word_ru).slice(0,42)+'-'+Math.random().toString(36).slice(2,10),
+          word_ru:row.word_ru,word_uz:row.word_uz,
+          level:row.level || state.categories.find(c=>c.category_id===categoryId)?.level_code || 'A1',
+          topic:row.topic || state.categories.find(c=>c.category_id===categoryId)?.title || 'Umumiy',
+          part_of_speech:row.part_of_speech || null,
+          pronunciation:row.pronunciation || null,
+          is_published:true
+        }));
+        const {error:wordError}=await client.from('vocabulary').insert(records);
+        if(wordError){failed+=batch.length;console.error('CSV batch insert xatosi',wordError);}
+        else{
+          const links=records.map(record=>({category_id:categoryId,word_id:record.word_id}));
+          const {error:linkError}=await client.from('vocabulary_category_words').insert(links);
+          if(linkError){failed+=batch.length;console.error('CSV block-link xatosi',linkError);}
+          else added+=batch.length;
+        }
+        $('rm-vb-import-status').textContent='Jarayon: '+Math.min(i+batch.length,fresh.length)+'/'+fresh.length+' · Qo‘shildi: '+added+' · O‘tkazildi: '+skipped+' · Xato: '+failed;
       }
       message('rm-vb-import-status','Yakunlandi. Qo‘shildi: '+added+' · Bazada borligi uchun o‘tkazildi: '+skipped+' · Xato: '+failed,failed>0);
       await loadCategories();await loadBlockWords(categoryId);
