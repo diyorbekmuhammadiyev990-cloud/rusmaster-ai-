@@ -1572,6 +1572,14 @@ startMicrophone();
 
 </div>
 
+<div class="panel" style="margin:0 0 18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-color:#b88625;background:linear-gradient(110deg,#302510,#0a2144 72%)">
+  <div>
+    <b style="font-size:16px;color:#ffda67">🪙 XP hamyon</b>
+    <p style="margin:5px 0 0;color:#c7d8ee;font-size:12px">Har o‘rganilgan yangi so‘z +1 XP · Har bir darsni birinchi marta muvaffaqiyatli tugatish +30 XP.</p>
+  </div>
+  <strong id="home-xp-balance" style="font:800 25px Manrope;color:#ffe17b">0 XP</strong>
+</div>
+
 <div class="lower">
 
   <div class="panel">
@@ -2176,6 +2184,24 @@ function isLevelUnlocked(level) {
 
   updateHomeProgress();
 }
+window.rmSyncCourseProgress = async function (userId) {
+  try {
+    const client = window.rmSupabase;
+    if (!client || !userId) return;
+    const { data, error } = await client.from('course_lesson_progress')
+      .select('lesson_key').eq('user_id', userId).eq('completed', true);
+    if (error) throw error;
+    completed = (data || []).map(row => row.lesson_key);
+    localStorage.setItem(storageKey, JSON.stringify(completed));
+    updateProgress();
+    if (root.querySelector('#rm-module-view') && !root.querySelector('#rm-module-view').hidden) {
+      showModules();
+    }
+  } catch (error) {
+    console.error('Dars progressini yuklashda xatolik:', error);
+  }
+};
+
 function updateHomeProgress() {
   const allLessons = levelOrder.reduce(
     (list, level) => list.concat(getLessons(level)),
@@ -2374,7 +2400,9 @@ function showContent(id, title) {
     </div>
   `).join('');
 
-  $('rm-submit-test').addEventListener('click', () => {
+  $('rm-submit-test').addEventListener('click', async () => {
+    const submitButton = $('rm-submit-test');
+    submitButton.disabled = true;
     const answers = questions.map((q, i) =>
       root.querySelector(`input[name="rmquiz-${i}"]:checked`)
     );
@@ -2384,6 +2412,7 @@ function showContent(id, title) {
     if (unanswered > 0) {
       $('rm-test-result').textContent =
         `${unanswered} ta savol javobsiz qoldi. Barchasiga javob bering.`;
+      submitButton.disabled = false;
       return;
     }
 
@@ -2417,13 +2446,37 @@ function showContent(id, title) {
     $('rm-submit-test').disabled = true;
 
     if (correct >= 17) {
-      if (!completed.includes(id)) {
-        completed.push(id);
-        localStorage.setItem(storageKey, JSON.stringify(completed));
-      }
+      try {
+        const client = window.rmSupabase;
+        const { data: authData, error: authError } = await client.auth.getUser();
+        if (authError) throw authError;
+        if (!authData?.user) throw new Error('XP olish uchun akkauntga kiring.');
+        const { data: reward, error: rewardError } = await client.rpc('rm_complete_course_lesson', {
+          p_lesson_key: id,
+          p_level: currentLevel,
+          p_score: percent
+        });
+        if (rewardError) throw rewardError;
 
-      updateProgress();
-      $('rm-next-lesson').hidden = false;
+        if (!completed.includes(id)) {
+          completed.push(id);
+          localStorage.setItem(storageKey, JSON.stringify(completed));
+        }
+        updateProgress();
+        $('rm-next-lesson').hidden = false;
+        const earned = Number(reward?.xp_awarded || 0);
+        $('rm-test-result').insertAdjacentHTML('beforeend',
+          '<p style="color:#ffda67;font-weight:800">🪙 +' + earned + ' XP ' +
+          (earned ? 'hamyoningizga qo‘shildi!' : '— bu dars uchun mukofot avval olingan.') + '</p>');
+        window.rmLoadUserXP?.();
+      } catch (error) {
+        console.error('Dars natijasini saqlash xatosi:', error);
+        $('rm-test-result').insertAdjacentHTML('beforeend',
+          '<p style="color:#ff9eaa">Natijani saqlashda xatolik: ' +
+          String(error.message || error).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])) +
+          '</p><p>Internetni tekshirib, testni qayta yuboring.</p>');
+        submitButton.disabled = false;
+      }
     } else {
       $('rm-retry-test').hidden = false;
     }
@@ -3420,13 +3473,13 @@ window.sendSpeakingMessage = async function() {
     <span>Video boshqaruvi</span>
   </div>
 
-  <div class="rowitem">
+  <button type="button" class="rowitem" data-page="admin-members">
     <div>
-      <b>👨‍🎓 O‘quvchilar</b>
-      <small>Foydalanuvchilar va natijalar</small>
+      <b>👨‍🎓 A’zolar va XP reytingi</b>
+      <small>A’zolar soni, darslar, test ballari va XP tangalari</small>
     </div>
-    <span>O‘quvchilar bazasi</span>
-  </div>
+    <span>Ko‘rish →</span>
+  </button>
 
   <div class="rowitem">
     <div>
@@ -3463,6 +3516,37 @@ window.sendSpeakingMessage = async function() {
 
 </section>
 
+
+<!-- ADMIN: A’ZOLAR, O‘QUV NATIJALARI VA XP -->
+<section class="section" id="page-admin-members">
+  <div class="heading">
+    <h1>👨‍🎓 A’zolar va XP reytingi</h1>
+    <p>Ro‘yxatdan o‘tgan a’zolar, o‘quv faolligi va yig‘ilgan tangalar.</p>
+  </div>
+  <button type="button" class="link" data-page="admin">← Admin panelga qaytish</button>
+  <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px">
+    <div class="stat"><span class="stat-ico">👥</span><div><strong id="rm-admin-member-count">—</strong><small>Jami a’zolar</small></div></div>
+    <div class="stat"><span class="stat-ico">🟢</span><div><strong id="rm-admin-active-count">—</strong><small>7 kunda faol</small></div></div>
+    <div class="stat"><span class="stat-ico">🪙</span><div><strong id="rm-admin-total-xp">—</strong><small>Jami XP tangalar</small></div></div>
+    <div class="stat"><span class="stat-ico">🎓</span><div><strong id="rm-admin-lessons-count">—</strong><small>Yakunlangan darslar</small></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="panel-head">
+      <h2>🏆 O‘quvchilar reytingi</h2>
+      <button type="button" class="link" id="rm-admin-members-refresh">Yangilash ↻</button>
+    </div>
+    <p id="rm-admin-members-status" role="status" style="color:#a9c3e8">Ma’lumot yuklanmoqda...</p>
+    <div id="rm-admin-members-list" style="display:grid;gap:10px"></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h2>🪙 XP mukofotlari</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+      <div class="rowitem"><b>📖 Yangi so‘z</b><strong style="color:#ffda67">+1 XP</strong></div>
+      <div class="rowitem"><b>🎓 Darsni birinchi tugatish</b><strong style="color:#ffda67">+30 XP</strong></div>
+    </div>
+    <p style="color:#91aacb;font-size:12px;line-height:1.5">Bir xil so‘z yoki dars uchun XP faqat bir marta beriladi. Keyingi vazifalar uchun mukofotlar ham shu tizimga ulanadi.</p>
+  </div>
+</section>
 
 <!-- ADMIN: LUG‘AT BLOKLARINI BOSHQARISH -->
 <section class="section" id="page-admin-vocabulary">
@@ -3733,6 +3817,7 @@ function go(p) {
   }
 document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
 document.getElementById('page-' + p)?.classList.add('active');
+if (p === 'admin-members') window.rmLoadAdminMembers?.();
 
 document.querySelectorAll('[data-page]').forEach(x => {
 x.classList.toggle('active', x.dataset.page === p);
@@ -3982,6 +4067,7 @@ document.getElementById('words')?.addEventListener('click', async event => {
         });
 
       if (error) throw error;
+      window.rmLoadUserXP?.();
 
     } else {
       const { error } = await client
@@ -4411,6 +4497,86 @@ document.getElementById('words')
 rmLoadVocabularyCategories();
 
 console.log("RUSMASTER AUTH SCRIPT ISHLADI");
+
+// XP hamyonini joriy foydalanuvchi uchun yuklash.
+window.rmLoadUserXP = async function () {
+  const client = window.rmSupabase;
+  if (!client) return;
+  try {
+    const { data: authData } = await client.auth.getUser();
+    if (!authData?.user) return;
+    const { data, error } = await client.from('user_xp')
+      .select('total_xp').eq('user_id', authData.user.id).maybeSingle();
+    if (error) throw error;
+    const value = Number(data?.total_xp || 0);
+    const el = document.getElementById('home-xp-balance');
+    if (el) el.textContent = value.toLocaleString('uz-UZ') + ' XP';
+  } catch (error) {
+    console.error('XP hamyonini yuklashda xatolik:', error);
+  }
+};
+
+// Faqat administrator chaqira oladigan server funksiyasidan a’zolar reytingi.
+window.rmLoadAdminMembers = async function () {
+  const client = window.rmSupabase;
+  const status = document.getElementById('rm-admin-members-status');
+  const list = document.getElementById('rm-admin-members-list');
+  if (!client || !status || !list) return;
+  if (!window.rmIsAdmin) {
+    status.textContent = 'Bu bo‘lim faqat administrator uchun.';
+    return;
+  }
+  status.textContent = 'A’zolar ma’lumoti yuklanmoqda...';
+  list.replaceChildren();
+  try {
+    const { data, error } = await client.rpc('rm_admin_member_stats');
+    if (error) throw error;
+    const fmt = value => Number(value || 0).toLocaleString('uz-UZ');
+    document.getElementById('rm-admin-member-count').textContent = fmt(data.member_count);
+    document.getElementById('rm-admin-active-count').textContent = fmt(data.active_count);
+    document.getElementById('rm-admin-total-xp').textContent = fmt(data.total_xp);
+    document.getElementById('rm-admin-lessons-count').textContent = fmt(data.lessons_completed);
+    const members = Array.isArray(data.members) ? data.members : [];
+    if (!members.length) {
+      status.textContent = 'Hozircha a’zolar topilmadi.';
+      return;
+    }
+    status.textContent = members.length + ' ta a’zo topildi. Reyting XP bo‘yicha saralangan.';
+    members.forEach((member, index) => {
+      const card = document.createElement('div');
+      card.style.cssText = 'display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid #174d82;border-radius:15px;background:linear-gradient(110deg,#0a2549,#071831)';
+      const rank = document.createElement('div');
+      rank.textContent = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : String(index + 1);
+      rank.style.cssText = 'font-size:22px;text-align:center;font-weight:900;color:#a9c3e8';
+      const details = document.createElement('div');
+      details.style.minWidth = '0';
+      const name = document.createElement('b');
+      name.textContent = member.display_name || 'Nomsiz a’zo';
+      name.style.cssText = 'display:block;overflow-wrap:anywhere;color:#f4f8ff';
+      const meta = document.createElement('small');
+      meta.textContent = (member.phone || 'Telefon ko‘rsatilmagan') + ' · ' +
+        fmt(member.lessons_completed) + ' dars · ' +
+        fmt(member.words_learned) + ' so‘z · o‘rtacha ' +
+        fmt(member.average_score) + '%';
+      meta.style.cssText = 'display:block;margin-top:5px;color:#9bb9dc;line-height:1.5';
+      const activity = document.createElement('small');
+      activity.textContent = 'Oxirgi faollik: ' +
+        (member.last_activity ? new Date(member.last_activity).toLocaleDateString('uz-UZ') : 'hali yo‘q');
+      activity.style.cssText = 'display:block;margin-top:3px;color:#718eaf;font-size:11px';
+      details.append(name,meta,activity);
+      const xp = document.createElement('strong');
+      xp.textContent = '🪙 ' + fmt(member.total_xp) + ' XP';
+      xp.style.cssText = 'white-space:nowrap;color:#ffda67;font-size:14px';
+      card.append(rank,details,xp);
+      list.append(card);
+    });
+  } catch (error) {
+    console.error('A’zolar statistikasini yuklash xatosi:', error);
+    status.textContent = 'Ma’lumotni yuklab bo‘lmadi: ' + (error.message || error);
+  }
+};
+document.getElementById('rm-admin-members-refresh')?.addEventListener('click', () => window.rmLoadAdminMembers());
+
 // RUSMASTER AI — EMAIL/PASSWORD + GOOGLE AUTHENTICATION
 (function initRusMasterAuth() {
   const client = window.rmSupabase;
@@ -4512,6 +4678,8 @@ console.log("RUSMASTER AUTH SCRIPT ISHLADI");
     window.rmAuthenticated = true;
     showMainApplication(true);
     window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
+    window.rmLoadUserXP?.();
+    window.rmSyncCourseProgress?.(user.id);
     const adminNav = byId('admin-nav');
     const adminPage = byId('page-admin');
     if (adminNav) adminNav.style.display = window.rmIsAdmin && adminPage ? '' : 'none';
