@@ -1644,6 +1644,33 @@ button:not(.nav button){transition:transform .18s,border-color .18s,box-shadow .
 }
 </style>
 
+
+<style id="rm-games-functional-style">
+#page-games .rm-game-grid{gap:26px;align-items:stretch}
+#page-games .rm-game-card{background:#fff!important;color:#14243b!important;border:1px solid #dce6f1!important;border-radius:22px!important;padding:25px!important;box-shadow:0 10px 28px rgba(13,39,71,.08)!important;transition:transform .2s,box-shadow .2s}
+#page-games .rm-game-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(13,80,150,.14)!important}
+#page-games .rm-game-card h3{color:#102b4b!important;font-size:20px;margin:14px 0 8px}
+#page-games .rm-game-card p{color:#60738a!important;line-height:1.55;min-height:44px}
+#page-games .rm-game-card button{margin-top:10px;background:linear-gradient(110deg,#087cff,#0755d9)!important;color:#fff!important;border:0!important;border-radius:12px;padding:12px 18px;font-weight:800;box-shadow:0 6px 15px #087cff35}
+.rm-game-stage{margin-top:26px;border:1px solid #dce6f1;border-radius:22px;background:#fff;padding:24px;min-height:160px;box-shadow:0 10px 28px rgba(13,39,71,.06);color:#14243b}
+.rm-game-empty{min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center}
+.rm-game-empty span{font-size:30px}.rm-game-empty b{font-size:19px;color:#183858}.rm-game-empty small{color:#718198}
+.rm-game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.rm-game-top h2{margin:0;color:#142f50;font-size:21px}.rm-game-score{font-weight:800;color:#075cc8;background:#edf6ff;padding:9px 13px;border-radius:12px}
+.rm-game-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rm-game-choice,.rm-memory-card{border:1px solid #d4e0ed;background:#f7faff;color:#18334f;border-radius:13px;padding:14px 12px;font-weight:700;min-height:54px;cursor:pointer;transition:.15s}
+.rm-game-choice:hover,.rm-memory-card:hover{border-color:#1784ee;background:#edf6ff}
+.rm-game-choice.selected,.rm-memory-card.open{background:#e6f3ff;border-color:#1684ee;color:#0756b8}
+.rm-game-choice.correct{background:#e8fff3;border-color:#19ae68;color:#087944}
+.rm-game-choice.wrong{background:#fff0f0;border-color:#e36a6a;color:#b42323}
+.rm-memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rm-memory-card{min-height:90px;font-size:17px}
+.rm-memory-card small{display:block;font-size:11px;color:#718198;margin-top:5px}
+.rm-game-feedback{margin-top:15px;color:#52677f;font-weight:700;min-height:24px}
+.rm-game-action{margin-top:16px;border:0;border-radius:12px;background:#075ce4;color:#fff;padding:12px 18px;font-weight:800;cursor:pointer}
+.rm-game-back{margin-left:8px;background:#edf3fa;color:#27435f}
+@media(max-width:700px){#page-games .rm-game-grid{gap:14px}.rm-game-board{grid-template-columns:1fr 1fr}.rm-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rm-game-stage{padding:15px}}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -2872,10 +2899,13 @@ function showContent(id, title) {
 <p>Bilimingizni qiziqarli mashqlar bilan mustahkamlang.</p>
 </div>
 
-<div class="gamegrid">
-<div class="game"><span class="symbol">🧩</span><h3>So‘z juftligi</h3><p>So‘zlarni tarjimasi bilan moslang.</p><button onclick="toast('O‘yin keyingi bosqichda ulanadi')">O‘ynash →</button></div>
-<div class="game"><span class="symbol">⚡</span><h3>Tezkor test</h3><p>Vaqtga qarshi bilimingizni sinang.</p><button onclick="toast('Test keyingi bosqichda ulanadi')">Boshlash →</button></div>
-<div class="game"><span class="symbol">🧠</span><h3>Xotira kartalari</h3><p>Yangi so‘zlarni eslab qoling.</p><button onclick="toast('Kartalar keyingi bosqichda ulanadi')">O‘ynash →</button></div>
+<div class="gamegrid rm-game-grid">
+<div class="game rm-game-card"><span class="symbol">🧩</span><h3>So‘z juftligi</h3><p>Ruscha so‘zni uning o‘zbekcha tarjimasi bilan moslang.</p><button type="button" data-rm-game="pairs">O‘yinni boshlash →</button></div>
+<div class="game rm-game-card"><span class="symbol">⚡</span><h3>Tezkor test</h3><p>30 soniyada imkon qadar ko‘proq savolga javob bering.</p><button type="button" data-rm-game="speed">Testni boshlash →</button></div>
+<div class="game rm-game-card"><span class="symbol">🧠</span><h3>Xotira kartalari</h3><p>Kartalarni ochib, ruscha so‘z va tarjimasini yodda saqlang.</p><button type="button" data-rm-game="memory">Kartalarni ochish →</button></div>
+</div>
+<div id="rm-game-stage" class="rm-game-stage" aria-live="polite">
+<div class="rm-game-empty"><span>🎯</span><b>O‘yinni tanlang</b><small>Har bir mashq lug‘at bazangizdagi so‘zlardan tuziladi.</small></div>
 </div>
 </section>
 
@@ -5619,5 +5649,78 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
 }
 </style>
 
+
+<script id="rm-games-functional-script">
+(function(){
+ const stage=document.getElementById('rm-game-stage');
+ if(!stage)return;
+ const $=id=>document.getElementById(id);
+ let words=[],mode='',score=0,question=0,timer=null,seconds=30,matched=new Set(),opened=[],busy=false;
+ const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function loadWords(){
+  const client=window.rmSupabase;
+  if(!client)throw new Error('Lug‘at bazasiga ulanish topilmadi.');
+  const {data,error}=await client.from('vocabulary').select('word_id,word_ru,word_uz').eq('is_published',true).limit(300);
+  if(error)throw error;
+  const seen=new Set();
+  words=(data||[]).filter(w=>w.word_ru&&w.word_uz&&!seen.has(w.word_id)&&(seen.add(w.word_id),true));
+  if(words.length<4)throw new Error('O‘yin uchun bazada kamida 4 ta nashr qilingan so‘z bo‘lishi kerak.');
+ }
+ function header(title,sub){return '<div class="rm-game-top"><div><h2>'+title+'</h2><small style="color:#718198">'+sub+'</small></div><div class="rm-game-score" id="rm-game-score">Ball: '+score+'</div></div>';}
+ function showError(e){stage.innerHTML='<div class="rm-game-empty"><b>O‘yinni yuklab bo‘lmadi</b><small>'+esc(e.message)+'</small><button class="rm-game-action" data-rm-retry="'+mode+'">Qayta urinish</button></div>';}
+ async function start(which){
+  mode=which;score=0;question=0;matched.clear();opened=[];busy=false;
+  if(timer){clearInterval(timer);timer=null;}
+  stage.innerHTML='<div class="rm-game-empty"><span>⏳</span><b>Lug‘at tayyorlanmoqda...</b></div>';
+  try{await loadWords();if(which==='pairs')renderPairs();if(which==='speed')startSpeed();if(which==='memory')renderMemory();}
+  catch(e){showError(e);}
+ }
+ function renderPairs(){
+  const set=shuffle(words).slice(0,5);matched.clear();
+  const left=shuffle(set.map((w,i)=>({id:String(i),label:w.word_ru})));
+  const right=shuffle(set.map((w,i)=>({id:String(i),label:w.word_uz})));
+  stage.innerHTML=header('🧩 So‘z juftligi','Ruscha so‘z va mos tarjimasini tanlang.')+
+   '<div class="rm-game-board" id="rm-pair-board">'+left.map(x=>'<button class="rm-game-choice" data-pair="'+x.id+'">'+esc(x.label)+'</button>').join('')+
+   right.map(x=>'<button class="rm-game-choice" data-pair="'+x.id+'">'+esc(x.label)+'</button>').join('')+'</div><div class="rm-game-feedback" id="rm-game-feedback">Mos juftliklarni toping: 0/5</div><button class="rm-game-action" data-rm-next-pairs>Yangi raund</button>';
+  let selected=null;
+  stage.querySelectorAll('[data-pair]').forEach(btn=>btn.addEventListener('click',()=>{
+   if(btn.disabled||matched.has(btn.dataset.pair))return;
+   if(!selected){selected=btn;btn.classList.add('selected');return;}
+   if(selected===btn){btn.classList.remove('selected');selected=null;return;}
+   if(selected.dataset.pair===btn.dataset.pair){selected.classList.remove('selected');selected.classList.add('correct');btn.classList.add('correct');selected.disabled=btn.disabled=true;matched.add(btn.dataset.pair);score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Ajoyib! '+matched.size+'/5 juftlik topildi.';if(matched.size===5)$('rm-game-feedback').textContent='🏆 Barcha juftliklar topildi! Ball: '+score;}
+   else{const a=selected;selected=null;a.classList.remove('selected');a.classList.add('wrong');btn.classList.add('wrong');setTimeout(()=>{a.classList.remove('wrong');btn.classList.remove('wrong')},500);}
+   selected=null;
+  }));
+ }
+ function startSpeed(){
+  const pool=shuffle(words);let idx=0;seconds=30;score=0;
+  function draw(){
+   if(seconds<=0){finish();return;}
+   const w=pool[idx%pool.length];const opts=shuffle([w,...shuffle(words.filter(x=>x.word_id!==w.word_id)).slice(0,3)]);
+   stage.innerHTML=header('⚡ Tezkor test','To‘g‘ri tarjimani tanlang.')+'<div class="rm-game-top"><b style="color:#b33">Vaqt: <span id="rm-speed-time">'+seconds+'</span>s</b><span style="color:#718198">Savol '+(idx+1)+'</span></div><h2 style="color:#173858;font-size:28px;margin:20px 0">'+esc(w.word_ru)+'</h2><div class="rm-game-board">'+opts.map((x,i)=>'<button class="rm-game-choice" data-answer="'+(x.word_id===w.word_id)+'">'+esc(x.word_uz)+'</button>').join('')+'</div><div class="rm-game-feedback" id="rm-game-feedback">Javobni tanlang.</div>';
+   stage.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;busy=true;const ok=b.dataset.answer==='true';if(ok){score+=10;b.classList.add('correct')}else{b.classList.add('wrong');stage.querySelector('[data-answer="true"]')?.classList.add('correct')}$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent=ok?'To‘g‘ri! +10 ball':'Noto‘g‘ri. To‘g‘ri javob yashil rangda.';setTimeout(()=>{idx++;busy=false;draw()},650)}));
+  }
+  function finish(){clearInterval(timer);timer=null;stage.innerHTML='<div class="rm-game-empty"><span>🏁</span><b>Vaqt tugadi!</b><small>Natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="speed">Qayta o‘ynash</button></div>';}
+  draw();timer=setInterval(()=>{seconds--;const el=$('rm-speed-time');if(el)el.textContent=seconds;if(seconds<=0)finish()},1000);
+ }
+ function renderMemory(){
+  const set=shuffle(words).slice(0,8);opened=[];matched=new Set();busy=false;
+  const cards=shuffle(set.flatMap((w,i)=>[{id:String(i),side:'ru',label:w.word_ru},{id:String(i),side:'uz',label:w.word_uz}]));
+  stage.innerHTML=header('🧠 Xotira kartalari','Bir xil raqamli juftliklarni toping.')+'<div class="rm-memory-grid">'+cards.map(c=>'<button class="rm-memory-card" data-memory="'+c.id+'" data-side="'+c.side+'">❔<small>Kartani ochish</small></button>').join('')+'</div><div class="rm-game-feedback" id="rm-game-feedback">Topildi: 0/8</div>';
+  stage.querySelectorAll('[data-memory]').forEach(btn=>btn.addEventListener('click',()=>{
+   if(busy||btn.classList.contains('open')||matched.has(btn.dataset.memory))return;
+   const card=cards.find(c=>c.id===btn.dataset.memory&&c.side===btn.dataset.side);
+   btn.classList.add('open');btn.innerHTML=esc(card.label);opened.push({btn,id:card.id});
+   if(opened.length===2){busy=true;const [a,b]=opened;if(a.id===b.id){matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;if(matched.size===8)$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;}else{setTimeout(()=>{opened.forEach(x=>{x.btn.classList.remove('open');x.btn.innerHTML='❔<small>Kartani ochish</small>'});opened=[];busy=false},850);}}
+  }));
+ }
+ stage.addEventListener('click',e=>{
+  const retry=e.target.closest('[data-rm-retry]');if(retry)start(retry.dataset.rmRetry);
+  if(e.target.closest('[data-rm-next-pairs]'))start('pairs');
+ });
+ document.querySelectorAll('[data-rm-game]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-rm-game]').forEach(b=>b.blur());start(btn.dataset.rmGame);stage.scrollIntoView({behavior:'smooth',block:'start'});}));
+})();
+</script>
 </body>
 </html>
