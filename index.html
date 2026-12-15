@@ -2548,6 +2548,18 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
  #page-home .rm-learning-dynamics{margin-right:16px!important;padding:15px 13px!important}
 }
 </style>
+<style id="rm-cinema-direct-video-styles">
+#page-cinema .rm-cinema-upload-track{height:9px;background:#dce9f7;border-radius:99px;overflow:hidden;margin:7px 0}
+#page-cinema #rm-cinema-upload-bar{display:block;height:100%;width:0;background:linear-gradient(90deg,#1765d8,#19b9c8);border-radius:99px;transition:width .2s}
+#page-cinema #rm-cinema-upload-label{color:#1765d8;font-weight:800}
+#page-cinema .rm-cinema-info .rm-cinema-watch{display:inline-flex;text-decoration:none;background:#2864f0;color:#fff;border:0;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.rm-cinema-player-modal{position:fixed;inset:0;z-index:99999;background:rgba(3,12,28,.88);display:flex;align-items:center;justify-content:center;padding:18px}
+.rm-cinema-player-modal[hidden]{display:none}
+.rm-cinema-player-shell{width:min(100%,1050px);background:#071a32;border:1px solid #284b70;border-radius:18px;overflow:hidden;box-shadow:0 25px 90px #0008}
+.rm-cinema-player-head{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;color:#fff;font-weight:800}
+.rm-cinema-player-head button{border:0;border-radius:10px;background:#173858;color:#fff;width:38px;height:38px;font-size:18px;cursor:pointer}
+#rm-cinema-player-video{display:block;width:100%;max-height:78vh;background:#000}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -4663,7 +4675,9 @@ window.sendSpeakingMessage = async function() {
         <label>Til darajasi<select id="rm-cinema-level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
       </div>
       <label>Qisqa tavsif<textarea id="rm-cinema-description" rows="2" maxlength="500" placeholder="Film haqida qisqacha..."></textarea></label>
-      <label>Video havolasi<input id="rm-cinema-video" type="url" required placeholder="https://www.youtube.com/watch?v=..."></label>
+      <label>Video faylini yuklash <span style="font-weight:500;color:#71839a">MP4, WebM yoki MOV · 1 GB gacha</span><input id="rm-cinema-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v"></label>
+      <div id="rm-cinema-upload-wrap" hidden><div class="rm-cinema-upload-track"><span id="rm-cinema-upload-bar"></span></div><small id="rm-cinema-upload-label">0%</small></div>
+      <label>Yoki YouTube / tashqi video havolasi <span style="font-weight:500;color:#71839a">Video fayl yuklamasangiz, havola kiriting</span><input id="rm-cinema-video" type="url" placeholder="https://..."></label>
       <label>Poster rasmi havolasi (ixtiyoriy)<input id="rm-cinema-poster" type="url" placeholder="https://...jpg"></label>
       <div class="rm-cinema-form-bottom"><label class="rm-cinema-publish"><input id="rm-cinema-published" type="checkbox" checked> O‘quvchilarga ko‘rsatish</label><div><button type="button" id="rm-cinema-cancel" class="rm-cinema-cancel" hidden>Bekor qilish</button><button type="submit" id="rm-cinema-save" class="rm-cinema-save">＋ Kino qo‘shish</button></div></div>
       <p id="rm-cinema-admin-status" role="status"></p>
@@ -7192,9 +7206,10 @@ body .game h3, body .rowitem b, body .quick b {
 @media(max-width:600px){#page-cinema .rm-cinema-hero{padding:20px;min-height:180px}#page-cinema .rm-cinema-visual{width:75px;height:75px;min-width:75px;font-size:35px;border-radius:20px}#page-cinema .rm-cinema-grid{grid-template-columns:1fr 1fr;gap:10px}#page-cinema .rm-cinema-art{height:115px;padding:10px}#page-cinema .rm-cinema-art span{font-size:31px}#page-cinema .rm-cinema-art b{font-size:12px}#page-cinema .rm-cinema-info{padding:11px}#page-cinema .rm-cinema-info h3{font-size:13px}#page-cinema .rm-cinema-info p{font-size:11px;min-height:55px}#page-cinema .rm-cinema-info a{font-size:10px;padding:9px}#page-cinema .rm-cinema-tags span{font-size:9px}}
 </style>
 
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script>
 (function initRusMasterCinema(){
- const client=window.rmSupabase, ownerId='0b0ebfcf-b336-4394-8591-8e108a5c0550';
+ const client=window.rmSupabase, ownerId='0b0ebfcf-b336-4394-8591-8e108a5c0550', bucket='cinema-videos';
  const $=id=>document.getElementById(id), grid=$('rm-cinema-grid'), form=$('rm-cinema-form'), admin=$('rm-cinema-admin');
  if(!client||!grid||!form)return;
  let level='all',isOwner=false,items=[];
@@ -7202,14 +7217,38 @@ body .game h3, body .rowitem b, body .quick b {
  const safeUrl=v=>{try{const u=new URL(String(v||''));return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
  const msg=(v,bad=false)=>{const e=$('rm-cinema-admin-status');if(e){e.textContent=v;e.style.color=bad?'#b42318':'#176b50'}};
  const typeName=t=>t==='cartoon'?'MULTFILM':t==='series'?'SERIAL':'KINO';
- function reset(){form.reset();$('rm-cinema-id').value='';$('rm-cinema-published').checked=true;$('rm-cinema-save').textContent='＋ Kino qo‘shish';$('rm-cinema-cancel').hidden=true;msg('');}
+ const storagePath=url=>{try{const u=new URL(url);const marker='/storage/v1/object/public/'+bucket+'/';const i=u.pathname.indexOf(marker);return i<0?null:decodeURIComponent(u.pathname.slice(i+marker.length))}catch{return null}};
+ function uploadProgress(p){const wrap=$('rm-cinema-upload-wrap'),bar=$('rm-cinema-upload-bar'),label=$('rm-cinema-upload-label');wrap.hidden=false;bar.style.width=p+'%';label.textContent='Video yuklanmoqda: '+p+'%';}
+ function reset(){form.reset();$('rm-cinema-id').value='';$('rm-cinema-published').checked=true;$('rm-cinema-save').textContent='＋ Kino qo‘shish';$('rm-cinema-cancel').hidden=true;$('rm-cinema-upload-wrap').hidden=true;msg('');}
+ async function uploadVideo(file){
+  if(!window.tus?.Upload)throw new Error('Video yuklash kutubxonasi ochilmadi. Sahifani yangilang.');
+  const {data:{session}}=await client.auth.getSession();
+  if(!session?.access_token)throw new Error('Yuklash uchun akkauntga qayta kiring.');
+  const ext=(file.name.split('.').pop()||'mp4').toLowerCase();
+  const clean=file.name.replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-90);
+  const path='films/'+(crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2))+'-'+clean;
+  const endpoint='https://omplcamozeyjgdwbxcpl.storage.supabase.co/storage/v1/upload/resumable';
+  await new Promise((resolve,reject)=>{
+   const task=new window.tus.Upload(file,{endpoint,retryDelays:[0,3000,5000,10000,20000],chunkSize:6*1024*1024,headers:{authorization:'Bearer '+session.access_token,apikey:'sb_publishable__ErzfFLjWK6ndwQaJUsMTA_Gy35mwXY'},metadata:{bucketName:bucket,objectName:path,contentType:file.type||'video/'+ext,cacheControl:'3600'},onError:reject,onProgress:(sent,total)=>uploadProgress(Math.min(100,Math.round(sent/total*100))),onSuccess:resolve});
+   task.start();
+  });
+  return {path,url:client.storage.from(bucket).getPublicUrl(path).data.publicUrl};
+ }
+ function openPlayer(url,title){
+  const modal=$('rm-cinema-player-modal'),video=$('rm-cinema-player-video');
+  $('rm-cinema-player-title').textContent=title||'RusMaster Cinema';
+  video.src=url;modal.hidden=false;document.body.style.overflow='hidden';
+  video.play().catch(()=>{});
+ }
+ function closePlayer(){const modal=$('rm-cinema-player-modal'),video=$('rm-cinema-player-video');video.pause();video.removeAttribute('src');video.load();modal.hidden=true;document.body.style.overflow='';}
  function render(){
   const q=($('rm-cinema-search')?.value||'').trim().toLocaleLowerCase();
   const shown=items.filter(x=>(level==='all'||x.level===level)&&((x.title+' '+(x.title_ru||'')+' '+x.description).toLocaleLowerCase().includes(q)));
   grid.innerHTML=shown.map(x=>{
-   const poster=safeUrl(x.poster_url),video=safeUrl(x.video_url);
+   const poster=safeUrl(x.poster_url),video=safeUrl(x.video_url),path=storagePath(video),uploaded=!!path;
    const art=poster?'<img src="'+esc(poster)+'" alt="'+esc(x.title)+' poster" loading="lazy">':'<div class="rm-cinema-art-fallback"><span>🎬</span><b>'+esc(x.title_ru||x.title)+'</b><small>'+typeName(x.media_type)+' · '+esc(x.level)+'</small></div>';
-   return '<article class="rm-cinema-card" data-level="'+esc(x.level)+'"><div class="rm-cinema-art-live">'+art+'</div><div class="rm-cinema-info"><span class="rm-cinema-level">'+esc(x.level)+' · '+(x.is_published?'O‘quvchilar uchun':'Yashirilgan')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'Rus tilini kino orqali o‘rganing.')+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(video)+'">▶ Tomosha qilish ↗</a>'+(isOwner?'<div class="rm-cinema-card-actions"><button type="button" data-cinema-edit="'+esc(x.id)+'">✎ Tahrirlash</button><button type="button" data-cinema-delete="'+esc(x.id)+'">🗑 O‘chirish</button></div>':'')+'</div></article>';
+   const watch=uploaded?'<button type="button" class="rm-cinema-watch" data-cinema-play="'+esc(x.id)+'">▶ Tomosha qilish</button>':'<a target="_blank" rel="noopener noreferrer" href="'+esc(video)+'">▶ Tomosha qilish ↗</a>';
+   return '<article class="rm-cinema-card" data-level="'+esc(x.level)+'"><div class="rm-cinema-art-live">'+art+'</div><div class="rm-cinema-info"><span class="rm-cinema-level">'+esc(x.level)+' · '+(x.is_published?'O‘quvchilar uchun':'Yashirilgan')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'Rus tilini kino orqali o‘rganing.')+'</p>'+watch+(isOwner?'<div class="rm-cinema-card-actions"><button type="button" data-cinema-edit="'+esc(x.id)+'">✎ Tahrirlash</button><button type="button" data-cinema-delete="'+esc(x.id)+'">🗑 O‘chirish</button></div>':'')+'</div></article>';
   }).join('');
   $('rm-cinema-empty').hidden=shown.length!==0;
  }
@@ -7217,57 +7256,70 @@ body .game h3, body .rowitem b, body .quick b {
   grid.innerHTML='<p class="rm-cinema-loading">🎞️ Kinolar yuklanmoqda...</p>';
   const {data,error}=await client.from('cinema_movies').select('id,title,title_ru,media_type,level,description,video_url,poster_url,is_published,created_at').order('created_at',{ascending:false});
   if(error){grid.innerHTML='<p class="rm-cinema-loading">Kinolarni yuklab bo‘lmadi: '+esc(error.message)+'</p>';return}
-  items=(data||[]).filter(x=>isOwner||x.is_published);
-  render();
+  items=(data||[]).filter(x=>isOwner||x.is_published);render();
  }
  async function checkOwner(){
   const {data:{user}}=await client.auth.getUser().catch(()=>({data:{user:null}}));
-  isOwner=!!user&&user.id===ownerId;
-  admin.hidden=!isOwner;
-  await load();
+  isOwner=!!user&&user.id===ownerId;admin.hidden=!isOwner;await load();
  }
  function edit(id){
   const x=items.find(i=>i.id===id);if(!x)return;
   $('rm-cinema-id').value=x.id;$('rm-cinema-title').value=x.title;$('rm-cinema-title-ru').value=x.title_ru||'';
   $('rm-cinema-type').value=x.media_type;$('rm-cinema-level').value=x.level;$('rm-cinema-description').value=x.description||'';
-  $('rm-cinema-video').value=x.video_url;$('rm-cinema-poster').value=x.poster_url||'';$('rm-cinema-published').checked=!!x.is_published;
+  $('rm-cinema-video').value=storagePath(x.video_url)?'':x.video_url;$('rm-cinema-poster').value=x.poster_url||'';$('rm-cinema-published').checked=!!x.is_published;
   $('rm-cinema-save').textContent='✓ O‘zgarishlarni saqlash';$('rm-cinema-cancel').hidden=false;
+  msg(storagePath(x.video_url)?'Hozirgi video saqlanadi. Yangi fayl tanlasangiz, almashtiriladi.':'');
   admin.scrollIntoView({behavior:'smooth',block:'start'});
  }
  form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!isOwner){msg('Ruxsat yo‘q.',true);return}
-  const video=safeUrl($('rm-cinema-video').value),poster=$('rm-cinema-poster').value.trim()?safeUrl($('rm-cinema-poster').value):null;
-  if(!video){msg('Video havolasi http yoki https bilan boshlanishi kerak.',true);return}
+  e.preventDefault();if(!isOwner){msg('Ruxsat yo‘q.',true);return}
+  const file=$('rm-cinema-file').files?.[0]||null,external=$('rm-cinema-video').value.trim(),poster=$('rm-cinema-poster').value.trim()?safeUrl($('rm-cinema-poster').value):null;
+  if(external&&!safeUrl(external)){msg('Video havolasi noto‘g‘ri.',true);return}
   if($('rm-cinema-poster').value.trim()&&!poster){msg('Poster havolasi noto‘g‘ri.',true);return}
-  const id=$('rm-cinema-id').value;
-  const payload={title:$('rm-cinema-title').value.trim(),title_ru:$('rm-cinema-title-ru').value.trim()||null,media_type:$('rm-cinema-type').value,level:$('rm-cinema-level').value,description:$('rm-cinema-description').value.trim(),video_url:video,poster_url:poster,is_published:$('rm-cinema-published').checked,updated_at:new Date().toISOString()};
+  if(file&&(!/^video\/(mp4|webm|quicktime|x-m4v)$/.test(file.type)||file.size>1073741824)){msg('Faqat MP4, WebM yoki MOV formatidagi 1 GB gacha fayl yuklang.',true);return}
+  const id=$('rm-cinema-id').value,old=items.find(x=>x.id===id),save=$('rm-cinema-save');
+  if(!file&&!external&&!old){msg('Video faylini yuklang yoki video havolasini kiriting.',true);return}
+  const payload={title:$('rm-cinema-title').value.trim(),title_ru:$('rm-cinema-title-ru').value.trim()||null,media_type:$('rm-cinema-type').value,level:$('rm-cinema-level').value,description:$('rm-cinema-description').value.trim(),video_url:external||old?.video_url||'',poster_url:poster,is_published:$('rm-cinema-published').checked,updated_at:new Date().toISOString()};
   if(!payload.title){msg('Kino nomini kiriting.',true);return}
-  const save=$('rm-cinema-save');save.disabled=true;save.textContent='Saqlanmoqda...';
+  save.disabled=true;save.textContent='Saqlanmoqda...';let uploadedPath=null;
   try{
+   if(file){msg('Video xavfsiz omborga yuklanmoqda...');const up=await uploadVideo(file);payload.video_url=up.url;uploadedPath=up.path;}
    const result=id?await client.from('cinema_movies').update(payload).eq('id',id):await client.from('cinema_movies').insert({...payload,created_by:ownerId});
    if(result.error)throw result.error;
+   const oldPath=old&&storagePath(old.video_url);
+   if(oldPath&&uploadedPath)await client.storage.from(bucket).remove([oldPath]);
    reset();msg(id?'Kino ma’lumotlari yangilandi.':'Yangi kino kutubxonaga qo‘shildi.');await load();
-  }catch(err){msg('Saqlashda xatolik: '+(err.message||'Noma’lum xato'),true)}
+  }catch(err){if(uploadedPath)await client.storage.from(bucket).remove([uploadedPath]).catch(()=>{});msg('Saqlashda xatolik: '+(err.message||'Noma’lum xato'),true)}
   finally{save.disabled=false;save.textContent=$('rm-cinema-id').value?'✓ O‘zgarishlarni saqlash':'＋ Kino qo‘shish'}
  });
  $('rm-cinema-cancel').addEventListener('click',reset);
  $('rm-cinema-search').addEventListener('input',render);
  document.querySelectorAll('[data-cinema-level]').forEach(btn=>btn.addEventListener('click',()=>{level=btn.dataset.cinemaLevel;document.querySelectorAll('[data-cinema-level]').forEach(x=>x.classList.toggle('active',x===btn));render()}));
  grid.addEventListener('click',async e=>{
-  const editBtn=e.target.closest('[data-cinema-edit]'),delBtn=e.target.closest('[data-cinema-delete]');
+  const editBtn=e.target.closest('[data-cinema-edit]'),delBtn=e.target.closest('[data-cinema-delete]'),playBtn=e.target.closest('[data-cinema-play]');
+  if(playBtn){const x=items.find(i=>i.id===playBtn.dataset.cinemaPlay);if(x)openPlayer(x.video_url,x.title);return}
   if(editBtn){edit(editBtn.dataset.cinemaEdit);return}
   if(delBtn&&isOwner){
    const x=items.find(i=>i.id===delBtn.dataset.cinemaDelete);if(!x||!confirm('“'+x.title+'” filmini butunlay o‘chirasizmi?'))return;
    delBtn.disabled=true;const {error}=await client.from('cinema_movies').delete().eq('id',x.id);
    if(error){msg('O‘chirishda xatolik: '+error.message,true);delBtn.disabled=false;return}
+   const path=storagePath(x.video_url);if(path)await client.storage.from(bucket).remove([path]);
    items=items.filter(i=>i.id!==x.id);render();
   }
  });
+ $('rm-cinema-player-close').addEventListener('click',closePlayer);
+ $('rm-cinema-player-modal').addEventListener('click',e=>{if(e.target.id==='rm-cinema-player-modal')closePlayer()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rm-cinema-player-modal').hidden)closePlayer()});
  client.auth.onAuthStateChange(()=>{setTimeout(()=>checkOwner().catch(e=>msg(e.message,true)),0)});
  checkOwner().catch(e=>{grid.innerHTML='<p class="rm-cinema-loading">Kinolar yuklanmadi: '+esc(e.message)+'</p>'});
 })();
 </script>
+<div id="rm-cinema-player-modal" class="rm-cinema-player-modal" hidden>
+ <div class="rm-cinema-player-shell" role="dialog" aria-modal="true" aria-labelledby="rm-cinema-player-title">
+  <div class="rm-cinema-player-head"><strong id="rm-cinema-player-title">RusMaster Cinema</strong><button id="rm-cinema-player-close" type="button" aria-label="Yopish">✕</button></div>
+  <video id="rm-cinema-player-video" controls playsinline preload="metadata"></video>
+ </div>
+</div>>
 <style id="rm-cinema-admin-styles">
 #page-cinema .rm-cinema-admin{margin:18px 0;padding:20px;border:1px solid #b9d8f0;border-radius:20px;background:linear-gradient(145deg,#f1f8ff,#fff);box-shadow:0 12px 30px #173b6410}
 #page-cinema .rm-cinema-admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
