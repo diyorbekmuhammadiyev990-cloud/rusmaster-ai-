@@ -7269,7 +7269,8 @@ body .game h3, body .rowitem b, body .quick b {
   items=(data||[]).filter(x=>isOwner||x.is_published);render();
  }
  window.rmLoadCinema=()=>load().catch(e=>{grid.innerHTML='<p class="rm-cinema-loading">Kinolar yuklanmadi: '+esc(e.message)+'</p>';});
- async function checkOwner(){
+ form.noValidate=true;
+ async function checkOwner(refresh=true){
   const {data:{session}}=await client.auth.getSession();
   const user=session?.user||null;
   let profileRole=null;
@@ -7277,7 +7278,7 @@ body .game h3, body .rowitem b, body .quick b {
   isOwner=!!user&&(user.id===ownerId||profileRole==='admin');
   admin.hidden=!isOwner;
   if(!isOwner){msg(user?'Admin huquqi aniqlanmadi. Akkaunt ruxsatini tekshiring.':'Kino qo‘shish uchun akkauntga kiring.',true);}
-  await load();
+  if(refresh)await load();
   return isOwner;
  }
  function edit(id){
@@ -7291,7 +7292,8 @@ body .game h3, body .rowitem b, body .quick b {
  }
  $('rm-cinema-save').addEventListener('click',async e=>{
   e.preventDefault();
-  try{await checkOwner();if(!isOwner){msg('Kino qo‘shish huquqi aniqlanmadi. Akkauntdan chiqib, qayta kiring.',true);return;}form.requestSubmit();}
+  msg('Kiritilgan ma’lumotlar tekshirilmoqda...');
+  try{await checkOwner(false);if(!isOwner){msg('Kino qo‘shish huquqi aniqlanmadi. Akkauntdan chiqib, qayta kiring.',true);return;}form.requestSubmit();}
   catch(err){msg('Ruxsatni tekshirishda xatolik: '+(err.message||'Noma’lum xato'),true);}
  });
  form.addEventListener('submit',async e=>{
