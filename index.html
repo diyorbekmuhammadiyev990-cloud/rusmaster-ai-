@@ -7270,8 +7270,15 @@ body .game h3, body .rowitem b, body .quick b {
  }
  window.rmLoadCinema=()=>load().catch(e=>{grid.innerHTML='<p class="rm-cinema-loading">Kinolar yuklanmadi: '+esc(e.message)+'</p>';});
  async function checkOwner(){
-  const {data:{user}}=await client.auth.getUser().catch(()=>({data:{user:null}}));
-  isOwner=!!user&&user.id===ownerId;admin.hidden=!isOwner;await load();
+  const {data:{session}}=await client.auth.getSession();
+  const user=session?.user||null;
+  let profileRole=null;
+  if(user){const profile=await client.from('profiles').select('role').eq('id',user.id).maybeSingle();profileRole=profile.data?.role||null;}
+  isOwner=!!user&&(user.id===ownerId||profileRole==='admin');
+  admin.hidden=!isOwner;
+  if(!isOwner){msg(user?'Admin huquqi aniqlanmadi. Akkaunt ruxsatini tekshiring.':'Kino qo‘shish uchun akkauntga kiring.',true);}
+  await load();
+  return isOwner;
  }
  function edit(id){
   const x=items.find(i=>i.id===id);if(!x)return;
@@ -7282,6 +7289,11 @@ body .game h3, body .rowitem b, body .quick b {
   msg(storagePath(x.video_url)?'Hozirgi video saqlanadi. Yangi fayl tanlasangiz, almashtiriladi.':'');
   admin.scrollIntoView({behavior:'smooth',block:'start'});
  }
+ $('rm-cinema-save').addEventListener('click',async e=>{
+  e.preventDefault();
+  try{await checkOwner();if(!isOwner){msg('Kino qo‘shish huquqi aniqlanmadi. Akkauntdan chiqib, qayta kiring.',true);return;}form.requestSubmit();}
+  catch(err){msg('Ruxsatni tekshirishda xatolik: '+(err.message||'Noma’lum xato'),true);}
+ });
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!isOwner){msg('Ruxsat yo‘q.',true);return}
   const file=$('rm-cinema-file').files?.[0]||null,external=$('rm-cinema-video').value.trim(),poster=$('rm-cinema-poster').value.trim()?safeUrl($('rm-cinema-poster').value):null;
