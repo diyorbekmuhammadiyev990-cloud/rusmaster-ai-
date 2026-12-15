@@ -7206,7 +7206,7 @@ body .game h3, body .rowitem b, body .quick b {
 @media(max-width:600px){#page-cinema .rm-cinema-hero{padding:20px;min-height:180px}#page-cinema .rm-cinema-visual{width:75px;height:75px;min-width:75px;font-size:35px;border-radius:20px}#page-cinema .rm-cinema-grid{grid-template-columns:1fr 1fr;gap:10px}#page-cinema .rm-cinema-art{height:115px;padding:10px}#page-cinema .rm-cinema-art span{font-size:31px}#page-cinema .rm-cinema-art b{font-size:12px}#page-cinema .rm-cinema-info{padding:11px}#page-cinema .rm-cinema-info h3{font-size:13px}#page-cinema .rm-cinema-info p{font-size:11px;min-height:55px}#page-cinema .rm-cinema-info a{font-size:10px;padding:9px}#page-cinema .rm-cinema-tags span{font-size:9px}}
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script>
 (function initRusMasterCinema(){
  const client=window.rmSupabase, ownerId='0b0ebfcf-b336-4394-8591-8e108a5c0550', bucket='cinema-videos';
@@ -7230,7 +7230,10 @@ body .game h3, body .rowitem b, body .quick b {
   const endpoint='https://omplcamozeyjgdwbxcpl.storage.supabase.co/storage/v1/upload/resumable';
   await new Promise((resolve,reject)=>{
    const task=new window.tus.Upload(file,{endpoint,retryDelays:[0,3000,5000,10000,20000],chunkSize:6*1024*1024,headers:{authorization:'Bearer '+session.access_token,apikey:'sb_publishable__ErzfFLjWK6ndwQaJUsMTA_Gy35mwXY'},metadata:{bucketName:bucket,objectName:path,contentType:file.type||'video/'+ext,cacheControl:'3600'},onError:reject,onProgress:(sent,total)=>uploadProgress(Math.min(100,Math.round(sent/total*100))),onSuccess:resolve});
-   task.start();
+   task.findPreviousUploads().then(previous=>{
+    if(previous.length)task.resumeFromPreviousUpload(previous[0]);
+    task.start();
+   }).catch(reject);
   });
   return {path,url:client.storage.from(bucket).getPublicUrl(path).data.publicUrl};
  }
