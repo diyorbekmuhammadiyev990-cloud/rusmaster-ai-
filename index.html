@@ -5140,6 +5140,7 @@ function go(p) {
   }
 document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
 document.getElementById('page-' + p)?.classList.add('active');
+if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
 
 document.querySelectorAll('[data-page]').forEach(x => {
@@ -7267,6 +7268,7 @@ body .game h3, body .rowitem b, body .quick b {
   if(error){grid.innerHTML='<p class="rm-cinema-loading">Kinolarni yuklab bo‘lmadi: '+esc(error.message)+'</p>';return}
   items=(data||[]).filter(x=>isOwner||x.is_published);render();
  }
+ window.rmLoadCinema=()=>load().catch(e=>{grid.innerHTML='<p class="rm-cinema-loading">Kinolar yuklanmadi: '+esc(e.message)+'</p>';});
  async function checkOwner(){
   const {data:{user}}=await client.auth.getUser().catch(()=>({data:{user:null}}));
   isOwner=!!user&&user.id===ownerId;admin.hidden=!isOwner;await load();
