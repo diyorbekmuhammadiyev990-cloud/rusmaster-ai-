@@ -4664,6 +4664,10 @@ window.sendSpeakingMessage = async function() {
     <div class="rm-cinema-visual">🎞️<span>▶</span></div>
   </div>
 
+  <div id="rm-cinema-admin-launch" class="rm-cinema-admin-launch">
+    <button type="button" id="rm-cinema-admin-open">＋ Kino qo‘shish</button>
+    <span id="rm-cinema-admin-launch-status" role="status"></span>
+  </div>
   <div id="rm-cinema-admin" class="rm-cinema-admin" hidden>
     <div class="rm-cinema-admin-head"><div><span class="rm-cinema-kicker">ADMIN CONTROL</span><h2>🎬 Kino kutubxonasini boshqarish</h2><p>Yangi kino qo‘shing, mavjudlarini tahrirlang yoki vaqtincha yashiring.</p></div><span class="rm-cinema-owner">🔐 Faqat sizga ko‘rinadi</span></div>
     <form id="rm-cinema-form" class="rm-cinema-form">
@@ -7270,6 +7274,17 @@ body .game h3, body .rowitem b, body .quick b {
  }
  window.rmLoadCinema=()=>load().catch(e=>{grid.innerHTML='<p class="rm-cinema-loading">Kinolar yuklanmadi: '+esc(e.message)+'</p>';});
  form.noValidate=true;
+ $('rm-cinema-admin-open').addEventListener('click',async()=>{
+  const btn=$('rm-cinema-admin-open'),status=$('rm-cinema-admin-launch-status');
+  btn.disabled=true;btn.textContent='Tekshirilmoqda...';
+  try{
+   const allowed=await checkOwner(false);
+   if(!allowed){if(status)status.textContent='Bu amal faqat administrator uchun.';return;}
+   admin.hidden=false;$('rm-cinema-admin-launch').hidden=true;
+   admin.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){if(status)status.textContent='Tekshirishda xatolik: '+(err.message||'Noma’lum');}
+  finally{btn.disabled=false;btn.textContent='＋ Kino qo‘shish';}
+ });
  async function checkOwner(refresh=true){
   const {data:{session}}=await client.auth.getSession();
   const user=session?.user||null;
@@ -7277,7 +7292,9 @@ body .game h3, body .rowitem b, body .quick b {
   if(user){const profile=await client.from('profiles').select('role').eq('id',user.id).maybeSingle();profileRole=profile.data?.role||null;}
   isOwner=!!user&&(user.id===ownerId||profileRole==='admin');
   admin.hidden=!isOwner;
-  if(!isOwner){msg(user?'Admin huquqi aniqlanmadi. Akkaunt ruxsatini tekshiring.':'Kino qo‘shish uchun akkauntga kiring.',true);}
+  const launcher=$('rm-cinema-admin-launch');
+  if(launcher)launcher.hidden=isOwner;
+  if(!isOwner){const note=user?'Admin huquqi aniqlanmadi. Akkaunt ruxsatini tekshiring.':'Kino qo‘shish uchun akkauntga kiring.';msg(note,true);const ls=$('rm-cinema-admin-launch-status');if(ls)ls.textContent=note;}
   if(refresh)await load();
   return isOwner;
  }
@@ -7346,6 +7363,11 @@ body .game h3, body .rowitem b, body .quick b {
  </div>
 </div>>
 <style id="rm-cinema-admin-styles">
+#page-cinema .rm-cinema-admin-launch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+#page-cinema #rm-cinema-admin-open{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(115deg,#075be8,#08a9c6);color:#fff;font:800 14px Manrope,sans-serif;box-shadow:0 8px 22px #0877d944;cursor:pointer}
+#page-cinema #rm-cinema-admin-open:disabled{opacity:.65;cursor:wait}
+#page-cinema #rm-cinema-admin-launch-status{font-size:12px;color:#b42318}
+#page-cinema .rm-cinema-admin-launch[hidden],#page-cinema .rm-cinema-admin[hidden]{display:none!important}
 #page-cinema .rm-cinema-admin{margin:18px 0;padding:20px;border:1px solid #b9d8f0;border-radius:20px;background:linear-gradient(145deg,#f1f8ff,#fff);box-shadow:0 12px 30px #173b6410}
 #page-cinema .rm-cinema-admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 #page-cinema .rm-cinema-admin-head h2{font:800 20px Manrope;color:#173b64;margin:4px 0}
