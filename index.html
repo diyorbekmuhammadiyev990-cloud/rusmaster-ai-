@@ -3020,6 +3020,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
 #page-home .stat-ico,#page-home .qicon,#page-home .rm-path-summary-icon,#page-home .rm-path-book{display:grid!important;place-items:center!important}
 @media(max-width:560px){#page-home .rm-chip-one{right:2%;top:9%}#page-home .rm-chip-two{right:1%;bottom:23%}#page-home .rm-chip-three{right:19%;bottom:4%;font-size:8px}}
 </style>
+<style id="rm-aurora-final-guards">
+#admin-nav[style*="display: none"]{display:none!important}
+#page-home .target svg,#page-home .rm-dynamics-icon svg,.rm-xp-wallet-title svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#page-home .rm-dynamics-icon{font-size:0!important;color:#7FDCFF!important}
+#page-home .rm-dynamics-icon svg{width:19px;height:19px}
+#page-home .rm-xp-wallet-title svg{margin-right:6px;color:#FFD27A}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -3134,7 +3141,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
   <span class="rm-speaking-sticker" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></span>
   <span class="rm-speaking-chip rm-chip-one" aria-hidden="true">Привет!</span>
   <span class="rm-speaking-chip rm-chip-two" aria-hidden="true">Как дела?</span>
-  <span class="rm-speaking-chip rm-chip-three" aria-hidden="true">Talaffuz · 92%</span>
+  <span class="rm-speaking-chip rm-chip-three" aria-hidden="true">Jonli mashq</span>
   <span class="rm-speaking-feature-copy">
     <span class="rm-speaking-feature-kicker"><i></i> AI SPEAKING · LIVE PRACTICE</span>
     <strong>Rus tilida gapirishni boshlang!</strong>
@@ -3155,7 +3162,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
       <p class="hero-sub">Bugun ham rus tilida bir qadam oldinga!</p>
 
       <button class="goal rm-daily-mission-button" id="rm-daily-mission-btn" type="button" aria-label="Kunlik missiyani boshlash: 15 ta yangi so‘z">
-        <span class="target" aria-hidden="true">🎯</span>
+        <span class="target" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
         <span class="rm-daily-mission-copy">
           <small>Kunlik missiya</small>
           <b>15 ta yangi so‘z</b>
@@ -3171,7 +3178,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
     </div>
     <aside class="rm-learning-dynamics" aria-label="O‘rganish dinamikasi">
       <div class="rm-dynamics-top">
-        <span class="rm-dynamics-icon">📈</span>
+        <span class="rm-dynamics-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V5m0 14h18"/><path d="m6 15 4-4 3 2 5-7"/></svg></span>
         <span class="rm-dynamics-label">O‘RGANISH DINAMIKASI</span>
       </div>
       <div class="rm-dynamics-change" id="rm-dynamics-change">Hisoblanmoqda…</div>
@@ -3235,7 +3242,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
 
 <div class="panel" style="margin:0 0 18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-color:#b88625;background:linear-gradient(110deg,#302510,#0a2144 72%)">
   <div>
-    <b style="font-size:16px;color:#ffda67">🪙 XP hamyon</b>
+    <b class="rm-xp-wallet-title" style="font-size:16px;color:#ffda67"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg> XP hamyon</b>
     <p style="margin:5px 0 0;color:#c7d8ee;font-size:12px">Har o‘rganilgan yangi so‘z +1 XP · Har bir darsni birinchi marta muvaffaqiyatli tugatish +30 XP.</p>
   </div>
   <div class="rm-xp-rankline rm-rank-open" id="rm-rank-open" role="button" tabindex="0" aria-label="XP darajalari va talablarini ko‘rish"><span class="rm-xp-rank-icon" id="home-xp-rank-icon">🌱</span><div class="rm-xp-rankcopy"><b id="home-xp-rank">Yangi boshlovchi</b><small id="home-xp-next">100 XP — Izlanuvchi</small><span class="rm-xp-rank-track"><i id="home-xp-rank-bar"></i></span></div></div>
@@ -3248,7 +3255,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
     <div class="rm-path-heading">
       <div>
         <span class="rm-path-kicker"><i></i> SIZNING TA’LIM MARSHRUTINGIZ</span>
-        <h2>🎓 O‘quv yo‘lingiz</h2>
+        <h2>O‘quv yo‘lingiz</h2>
         <p>Rus tilini noldan mukammal darajagacha bosqichma-bosqich egallang.</p>
       </div>
       <button class="rm-path-all" onclick="go('lessons')">Barcha darslar <span>↗</span></button>
@@ -3328,8 +3335,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
 </div>
 
 <div class="footer">
-  <div class="quote">⭐ &nbsp; “Rus tili — yangi imkoniyatlar kaliti!”</div>
-  <div class="signature">RusMaster AI 🚀</div>
+  <div class="quote">“Rus tili — yangi imkoniyatlar kaliti!”</div>
+  <div class="signature">RusMaster AI</div>
 </div>
 
 
