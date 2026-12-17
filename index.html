@@ -8366,9 +8366,9 @@ body :where(input,select,textarea) {
     try{localStorage.setItem(REELS_SOUND_KEY,soundEnabled?'1':'0');}catch(e){}
     feed.querySelectorAll('.rm-reels-card').forEach(card=>{
       const button=card.querySelector('[data-reel-sound]');
-      const state=card.querySelector('[data-reel-audio-state]');
+      const states=card.querySelectorAll('[data-reel-audio-state]');
       if(button){button.classList.toggle('is-audio-on',soundEnabled);button.setAttribute('aria-label',soundEnabled?'Ovozni o‘chirish':'Ovozni yoqish');}
-      if(state)state.textContent=soundEnabled?'AUDIO ON':'AUDIO OFF';
+      states.forEach((state,index)=>{state.textContent=index===0?(soundEnabled?'AUDIO ON':'AUDIO OFF'):(soundEnabled?'Ovoz ON':'Ovoz OFF');});
     });
   };
   const showReelSoundHint=(card,message)=>{
@@ -8675,7 +8675,7 @@ body :where(input,select,textarea) {
 @keyframes rmReelsChipIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 #page-reels .rm-reels-card{isolation:isolate;background:#030a18;box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 0 1px rgba(74,190,255,.13)!important}
 #page-reels .rm-reels-video-wrap:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(27,154,255,.17),transparent 45%),linear-gradient(135deg,rgba(1,10,26,.18),transparent 45%)}
-#page-reels .rm-reels-topbar{position:absolute;z-index:3;top:18px;left:17px;right:17px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;animation:rmReelsChipIn .35s ease both}
+#page-reels .rm-reels-topbar{position:absolute;z-index:3;top:18px;left:110px;right:17px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;animation:rmReelsChipIn .35s ease both}
 #page-reels .rm-reels-brand-chip{display:flex;align-items:center;gap:9px;padding:8px 12px 8px 8px;border:1px solid rgba(148,218,255,.25);border-radius:15px;background:linear-gradient(135deg,rgba(3,23,48,.78),rgba(5,45,81,.55));box-shadow:0 8px 28px #0004;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 #page-reels .rm-reels-brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#38e0f2,#1264e8 72%);color:#fff;font:1000 18px Manrope;box-shadow:0 5px 14px #0878ec66}
 #page-reels .rm-reels-brand-chip b{display:block;color:#fff;font:900 9px Manrope;letter-spacing:1.6px}
