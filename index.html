@@ -2730,6 +2730,7 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
   <button data-page="cinema"><span class="ic">🎬</span>Kinolar</button>
   <button data-page="speaking"><span class="ic">🎙</span>AI Speaking</button>
   <button data-page="stats"><span class="ic">▥</span>Statistika</button>
+  <button data-page="marra"><span class="ic">🌱</span>Marra</button>
   <button data-page="profile"><span class="ic">◉</span>Profil</button>
   <button data-page="settings"><span class="ic">⚙</span>Sozlamalar</button>
 
@@ -2967,6 +2968,76 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
 </section>
 
 
+
+
+<section class="section" id="page-marra">
+  <div class="rm-marra-shell">
+    <header class="rm-marra-heading">
+      <div>
+        <span class="rm-marra-kicker"><i></i> RUSMASTER DAILY CHALLENGE</span>
+        <h1>🌱 Marra</h1>
+        <p>Har kuni ozgina harakat — katta natija. Bugungi marrangizni zabt eting!</p>
+      </div>
+      <div class="rm-marra-date" id="rm-marra-date">BUGUN</div>
+    </header>
+
+    <section class="rm-marra-hero">
+      <div class="rm-marra-hero-copy">
+        <span class="rm-marra-overline">BUGUNGI MAQSAD</span>
+        <h2 id="rm-marra-hero-title">Bilim daraxtingizni o‘stiring</h2>
+        <p id="rm-marra-hero-sub">Rus tiliga vaqt ajrating va o‘z bog‘ingizni yarating.</p>
+        <div class="rm-marra-progress-label"><b id="rm-marra-progress-text">0 / 15 daqiqa</b><span id="rm-marra-progress-percent">0%</span></div>
+        <div class="rm-marra-progress"><i id="rm-marra-progress-bar"></i></div>
+        <div class="rm-marra-timer" id="rm-marra-timer">00:00:00</div>
+        <div class="rm-marra-controls">
+          <button type="button" class="rm-marra-start" id="rm-marra-start">▶ Mashg‘ulotni boshlash</button>
+          <button type="button" class="rm-marra-stop" id="rm-marra-stop" hidden>■ Yakunlash</button>
+        </div>
+        <small class="rm-marra-timer-note" id="rm-marra-timer-note">Vaqt faqat mashg‘ulotni boshlaganingizda hisoblanadi.</small>
+      </div>
+      <div class="rm-marra-garden" id="rm-marra-garden" data-stage="seed">
+        <div class="rm-marra-orbit rm-marra-orbit-a"></div><div class="rm-marra-orbit rm-marra-orbit-b"></div>
+        <div class="rm-marra-sun">☀</div>
+        <div class="rm-marra-plant" id="rm-marra-plant">🌰</div>
+        <div class="rm-marra-ground"></div>
+        <div class="rm-marra-garden-label" id="rm-marra-garden-label">Birinchi urug‘</div>
+        <div class="rm-marra-garden-caption" id="rm-marra-garden-caption">Har bir daqiqa — yangi imkoniyat</div>
+      </div>
+    </section>
+
+    <div class="rm-marra-goal-row">
+      <div><b>🎯 Kunlik marrangiz</b><small>O‘zingizga mos maqsadni belgilang</small></div>
+      <label class="rm-marra-goal-select"><select id="rm-marra-goal"><option value="5">5 daqiqa</option><option value="10">10 daqiqa</option><option value="15" selected>15 daqiqa</option><option value="20">20 daqiqa</option><option value="30">30 daqiqa</option><option value="45">45 daqiqa</option><option value="60">60 daqiqa</option></select></label>
+    </div>
+
+    <div class="rm-marra-stats">
+      <article class="rm-marra-stat"><span>🔥</span><small>Joriy seriya</small><b id="rm-marra-streak">0 kun</b><em>Ketma-ket marralar</em></article>
+      <article class="rm-marra-stat"><span>⏳</span><small>Jami o‘rganish</small><b id="rm-marra-total">0 soat</b><em>Barcha mashg‘ulotlar</em></article>
+      <article class="rm-marra-stat"><span>🏆</span><small>Marraga yetilgan</small><b id="rm-marra-days">0 kun</b><em>Maqsad bajarilgan kunlar</em></article>
+      <article class="rm-marra-stat"><span>⚡</span><small>Eng uzun seriya</small><b id="rm-marra-best">0 kun</b><em>Shaxsiy rekord</em></article>
+    </div>
+
+    <div class="rm-marra-columns">
+      <section class="rm-marra-panel">
+        <div class="rm-marra-panel-head"><div><span class="rm-marra-section-kicker">SIZNING FAOLLIGINGIZ</span><h3>📅 So‘nggi 7 kun</h3></div><span class="rm-marra-panel-chip">HAFTALIK</span></div>
+        <div class="rm-marra-week" id="rm-marra-week"><div class="rm-marra-loading">Faollik yuklanmoqda…</div></div>
+        <div class="rm-marra-week-legend"><span><i class="done"></i> Marra bajarildi</span><span><i class="partial"></i> Mashg‘ulot bo‘ldi</span><span><i class="empty"></i> Dam olish</span></div>
+      </section>
+      <section class="rm-marra-panel">
+        <div class="rm-marra-panel-head"><div><span class="rm-marra-section-kicker">BUGUNGI BELLASHUV</span><h3>🏅 Marra reytingi</h3></div><span class="rm-marra-panel-chip">TOP 10</span></div>
+        <div class="rm-marra-leaderboard" id="rm-marra-leaderboard"><div class="rm-marra-loading">Reyting yuklanmoqda…</div></div>
+        <p class="rm-marra-footnote">Reyting bugun yig‘ilgan mashg‘ulot vaqti bo‘yicha yangilanadi.</p>
+      </section>
+    </div>
+
+    <section class="rm-marra-rewards">
+      <div class="rm-marra-reward-icon">✨</div>
+      <div><b>Har kuni marraga yeting — XP yuting!</b><p>Kunlik maqsadni bajarganingizda hisobingizga avtomatik ravishda <strong>+10 XP</strong> qo‘shiladi. Bu ballar darajangizni oshirishga yordam beradi.</p></div>
+      <div class="rm-marra-reward-badge">+10 XP</div>
+    </section>
+    <p class="rm-marra-status" id="rm-marra-status" role="status">Marra ma’lumotlari tayyorlanmoqda…</p>
+  </div>
+</section>
 
 <section class="section" id="page-lessons">
   <div class="heading">
@@ -5251,6 +5322,7 @@ window.sendSpeakingMessage = async function() {
 <button data-page="games"><span>🎮</span>O‘yinlar</button>
 <button data-page="reels"><span>▶️</span>Reels</button>
 <button data-page="cinema"><span>🎬</span>Kinolar</button>
+<button data-page="marra"><span>🌱</span>Marra</button>
 
 </nav>
 
@@ -5285,6 +5357,7 @@ if (p !== 'home') {
 if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
+if (p === 'marra') window.rmMarraLoad?.();
 
 document.querySelectorAll('[data-page]').forEach(x => {
 x.classList.toggle('active', x.dataset.page === p);
@@ -8975,6 +9048,191 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  }
  trigger.addEventListener('click',open);
  trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+})();
+</script>
+
+
+<style id="rm-marra-design-v1">
+@keyframes rmMarraRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rmMarraFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes rmMarraPulse{0%,100%{box-shadow:0 0 0 0 #53e6bd00}50%{box-shadow:0 0 0 13px #53e6bd0b}}
+@keyframes rmMarraSun{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+@keyframes rmMarraShine{0%{transform:translateX(-140%) rotate(20deg)}100%{transform:translateX(180%) rotate(20deg)}}
+.rm-marra-shell{max-width:1250px;margin:0 auto;padding:26px 28px 55px;color:#eaf4ff;overflow-y:auto;height:100%;background:radial-gradient(ellipse at 75% 0%,#0d3d6b44,transparent 40%)}
+.rm-marra-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;animation:rmMarraRise .45s ease both}
+.rm-marra-kicker,.rm-marra-section-kicker{font:900 10px Manrope,sans-serif;letter-spacing:1.8px;color:#5ce4ee}
+.rm-marra-kicker i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#50e2b0;box-shadow:0 0 12px #50e2b0;margin-right:7px}
+.rm-marra-heading h1{font:900 clamp(27px,4vw,36px) Manrope,sans-serif;color:#fff;margin:7px 0 5px;letter-spacing:-1px}
+.rm-marra-heading p{font-size:13px;color:#9eb9d9;margin:0}
+.rm-marra-date{padding:10px 14px;border:1px solid #26608d;border-radius:13px;background:#0b294b;color:#8eeaff;font:900 10px Manrope;letter-spacing:1px;white-space:nowrap}
+.rm-marra-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:18px;min-height:320px;padding:27px;border:1px solid #2670a5;border-radius:25px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 85% 50%,#145c7c88,transparent 44%),linear-gradient(115deg,#092343,#0a3150 60%,#0b4b5c);box-shadow:0 20px 50px #0003;animation:rmMarraRise .55s .05s ease both}
+.rm-marra-hero:after{content:"";position:absolute;top:-80%;left:-35%;width:20%;height:260%;background:linear-gradient(90deg,transparent,#ffffff0b,transparent);transform:rotate(20deg);animation:rmMarraShine 8s linear infinite;pointer-events:none}
+.rm-marra-hero-copy{position:relative;z-index:1;align-self:center;min-width:0}
+.rm-marra-overline{color:#72e8d3;font:900 10px Manrope;letter-spacing:2px}
+.rm-marra-hero h2{font:900 clamp(22px,3vw,30px) Manrope;color:#fff;margin:9px 0 7px;max-width:540px;letter-spacing:-.7px}
+.rm-marra-hero p{font-size:13px;line-height:1.5;color:#b6d3e8;margin:0 0 20px}
+.rm-marra-progress-label{display:flex;justify-content:space-between;gap:12px;color:#d7ecfa;font:800 12px Manrope;margin-bottom:8px}
+.rm-marra-progress-label span{color:#75ead2}
+.rm-marra-progress{height:11px;background:#ffffff20;border:1px solid #ffffff17;border-radius:20px;overflow:hidden;max-width:540px}
+.rm-marra-progress i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#39d9c2,#a8f18c,#ffd36c);box-shadow:0 0 18px #54e6c577;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.rm-marra-timer{font:900 clamp(31px,5vw,43px) Manrope;color:#fff;letter-spacing:2px;margin:17px 0 12px;font-variant-numeric:tabular-nums;text-shadow:0 0 22px #4de4d955}
+.rm-marra-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rm-marra-controls button{border:0;border-radius:13px;padding:13px 19px;font:900 12px Manrope;cursor:pointer;transition:transform .2s,filter .2s}
+.rm-marra-controls button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.rm-marra-start{background:linear-gradient(100deg,#a8f18c,#49dfbd);color:#062b31;box-shadow:0 9px 24px #4de4bd35}
+.rm-marra-stop{background:linear-gradient(100deg,#ffc96b,#ff9c55);color:#3a1c08}
+.rm-marra-stop[hidden]{display:none}
+.rm-marra-timer-note{display:block;color:#9dbdd3;font-size:10px;margin-top:10px}
+.rm-marra-garden{min-height:265px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;overflow:hidden;border-radius:21px;background:radial-gradient(ellipse at 50% 68%,#38c98d2c,transparent 50%),linear-gradient(180deg,#0b3a5b66,#071d36aa)}
+.rm-marra-orbit{position:absolute;border:1px solid #6fe6d72c;border-radius:50%;aspect-ratio:1;left:50%;top:48%;transform:translate(-50%,-50%)}
+.rm-marra-orbit-a{width:220px}.rm-marra-orbit-b{width:165px;border-style:dashed;animation:rmMarraFloat 13s linear infinite}
+.rm-marra-sun{position:absolute;top:22px;right:25px;color:#ffdf7a;font-size:35px;text-shadow:0 0 24px #ffd76b88;animation:rmMarraSun 3s ease-in-out infinite}
+.rm-marra-plant{position:relative;z-index:2;font-size:clamp(76px,10vw,112px);line-height:1.2;filter:drop-shadow(0 15px 18px #0005);animation:rmMarraFloat 3.8s ease-in-out infinite;transition:font-size .5s}
+.rm-marra-garden[data-stage="sprout"] .rm-marra-plant{font-size:100px}
+.rm-marra-garden[data-stage="plant"] .rm-marra-plant{font-size:112px}
+.rm-marra-garden[data-stage="tree"] .rm-marra-plant{font-size:126px}
+.rm-marra-garden[data-stage="garden"] .rm-marra-plant{font-size:136px;filter:drop-shadow(0 0 22px #70e9a877)}
+.rm-marra-ground{position:absolute;bottom:63px;width:160px;height:17px;border-radius:50%;background:radial-gradient(ellipse,#48c78b88,#2d9b7133 60%,transparent 72%);filter:blur(5px)}
+.rm-marra-garden-label{position:absolute;bottom:35px;color:#a5f4dc;font:900 12px Manrope;letter-spacing:.8px}
+.rm-marra-garden-caption{position:absolute;bottom:15px;color:#9bb8cd;font-size:10px}
+.rm-marra-goal-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:15px 0;padding:16px 19px;border:1px solid #244a72;border-radius:17px;background:linear-gradient(100deg,#0b2341,#0a1d35);animation:rmMarraRise .55s .1s ease both}
+.rm-marra-goal-row b{display:block;color:#fff;font:900 13px Manrope}
+.rm-marra-goal-row small{display:block;color:#8da9c9;font-size:11px;margin-top:4px}
+.rm-marra-goal-select select{appearance:none;border:1px solid #2d719e;border-radius:12px;padding:10px 34px 10px 12px;color:#8ef0e0;background:#0c3150;font:800 12px Manrope;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#80dfdf 50%),linear-gradient(135deg,#80dfdf 50%,transparent 50%);background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+.rm-marra-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+.rm-marra-stat{padding:16px;border:1px solid #1c456d;border-radius:17px;background:linear-gradient(145deg,#0c294b,#071a31);display:flex;flex-direction:column;gap:4px;min-width:0;animation:rmMarraRise .55s .15s ease both}
+.rm-marra-stat>span{font-size:21px;margin-bottom:3px}
+.rm-marra-stat small{color:#8eaaca;font-size:10px}
+.rm-marra-stat b{font:900 clamp(17px,2vw,23px) Manrope;color:#fff;white-space:nowrap}
+.rm-marra-stat em{font-style:normal;color:#5f87ae;font-size:9px}
+.rm-marra-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.rm-marra-panel{padding:19px;border:1px solid #1d456d;border-radius:19px;background:linear-gradient(145deg,#0a2340,#07182d);min-width:0;animation:rmMarraRise .55s .2s ease both}
+.rm-marra-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.rm-marra-panel-head h3{font:900 17px Manrope;color:#fff;margin:5px 0 0}
+.rm-marra-panel-chip{padding:6px 9px;border-radius:8px;background:#12385a;color:#74e5df;font:900 8px Manrope;letter-spacing:1px}
+.rm-marra-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.rm-marra-day{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.rm-marra-day small{color:#91abc9;font-size:9px}
+.rm-marra-day i{width:100%;max-width:48px;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:#112b49;border:1px solid #23486a;font-style:normal;font-size:19px;color:#597895}
+.rm-marra-day.is-done i{background:linear-gradient(145deg,#1c9c78,#11634f);border-color:#4fe0ae;color:#fff;box-shadow:0 0 17px #3ce2ad30}
+.rm-marra-day.is-partial i{background:linear-gradient(145deg,#145d91,#123b68);border-color:#35a6e9;color:#a5e3ff}
+.rm-marra-day b{font:800 9px Manrope;color:#a9c4de}
+.rm-marra-week-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:16px;color:#829fbe;font-size:9px}
+.rm-marra-week-legend span{display:flex;align-items:center;gap:5px}
+.rm-marra-week-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.rm-marra-week-legend i.done{background:#4fe0ae}.rm-marra-week-legend i.partial{background:#35a6e9}.rm-marra-week-legend i.empty{background:#36516d}
+.rm-marra-leaderboard{display:flex;flex-direction:column;gap:7px}
+.rm-marra-leader{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 10px;border:1px solid #1b3d60;border-radius:12px;background:#0a1e36}
+.rm-marra-leader.is-me{border-color:#d2a947;background:linear-gradient(90deg,#49381655,#0b2844)}
+.rm-marra-leader-rank{font:900 12px Manrope;color:#75dfe6;text-align:center}
+.rm-marra-leader-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dcecff;font:800 11px Manrope}
+.rm-marra-leader-time{color:#a9e9d8;font:900 10px Manrope;white-space:nowrap}
+.rm-marra-empty{padding:22px 10px;text-align:center;color:#8ba8c7;font-size:11px;line-height:1.5}
+.rm-marra-footnote{color:#7897b8;font-size:9px;margin:12px 0 0}
+.rm-marra-loading{padding:25px;text-align:center;color:#8ba8c7;font-size:11px}
+.rm-marra-rewards{display:flex;align-items:center;gap:14px;margin-top:15px;padding:17px 19px;border:1px solid #9c792e77;border-radius:17px;background:linear-gradient(100deg,#382d16,#10243b 65%);animation:rmMarraRise .55s .25s ease both}
+.rm-marra-reward-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#f5c65a,#b47a20);font-size:22px;box-shadow:0 0 22px #e8b94a33}
+.rm-marra-rewards b{color:#ffe19a;font:900 13px Manrope}
+.rm-marra-rewards p{margin:5px 0 0;color:#b5c8d9;font-size:10px;line-height:1.5}
+.rm-marra-reward-badge{margin-left:auto;white-space:nowrap;border:1px solid #f3cb64;border-radius:10px;padding:9px 11px;color:#ffe08a;font:900 13px Manrope}
+.rm-marra-status{margin:13px 2px;color:#718eaf;font-size:10px}
+@media(max-width:900px){.rm-marra-hero{grid-template-columns:1fr minmax(220px,.75fr);padding:21px}.rm-marra-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rm-marra-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.rm-marra-shell{padding:17px 13px 45px}.rm-marra-heading{align-items:flex-start}.rm-marra-heading p{max-width:260px;line-height:1.5}.rm-marra-date{font-size:8px;padding:8px}.rm-marra-hero{grid-template-columns:1fr;padding:19px;gap:4px}.rm-marra-garden{min-height:205px}.rm-marra-timer{font-size:34px}.rm-marra-goal-row{padding:13px}.rm-marra-goal-row small{max-width:180px;line-height:1.4}.rm-marra-stats{gap:8px}.rm-marra-stat{padding:12px}.rm-marra-stat b{font-size:18px}.rm-marra-panel{padding:14px}.rm-marra-week{gap:4px}.rm-marra-day i{border-radius:10px;font-size:16px}.rm-marra-week-legend{gap:8px}.rm-marra-rewards{align-items:flex-start;padding:14px;gap:10px}.rm-marra-reward-icon{flex:0 0 37px;width:37px;height:37px}.rm-marra-reward-badge{padding:7px;font-size:11px}}
+@media(max-width:390px){.rm-marra-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rm-marra-week-legend{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.rm-marra-shell *{animation:none!important;transition:none!important}}
+#main-mobile-nav.mobile{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#main-mobile-nav.mobile button{min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:clamp(8px,2vw,10px)!important}
+#main-mobile-nav.mobile button span{font-size:17px!important}
+</style>
+
+
+<script id="rm-marra-controller-v1">
+(function(){
+ const $=id=>document.getElementById(id);
+ const fmtTime=n=>{n=Math.max(0,Math.floor(n||0));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')};
+ const fmtDuration=n=>{n=Math.max(0,Math.floor(n||0));const h=Math.floor(n/3600),m=Math.floor(n%3600/60);return h? h+' soat '+m+' daq':m+' daqiqa'};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let data=null,active=null,ticker=null,loading=false;
+ const status=(msg)=>{if($('rm-marra-status'))$('rm-marra-status').textContent=msg};
+ function setTimer(){if(!active)return;const elapsed=Math.max(0,Math.floor((Date.now()-new Date(active.started_at).getTime())/1000));$('rm-marra-timer').textContent=fmtTime(elapsed);$('rm-marra-start').hidden=true;$('rm-marra-stop').hidden=false;$('rm-marra-timer-note').textContent='Mashg‘ulot davom etmoqda — oynani yopib qaytsangiz ham vaqt saqlanadi.'}
+ function stopTicker(){if(ticker){clearInterval(ticker);ticker=null}}
+ function render(){
+  if(!data)return;
+  const goal=Number(data.daily_goal_minutes||15),today=Number(data.today_seconds||0);
+  const live=active?Math.max(0,Math.floor((Date.now()-new Date(active.started_at).getTime())/1000)):0;
+  const seconds=today+live,percent=Math.min(100,Math.round(seconds/(goal*60)*100)),met=seconds>=goal*60;
+  $('rm-marra-date').textContent=new Date().toLocaleDateString('uz-UZ',{weekday:'long',day:'numeric',month:'long'}).toLocaleUpperCase('uz-UZ');
+  $('rm-marra-goal').value=String(goal);
+  $('rm-marra-progress-text').textContent=Math.floor(seconds/60)+' / '+goal+' daqiqa';
+  $('rm-marra-progress-percent').textContent=percent+'%';
+  $('rm-marra-progress-bar').style.width=percent+'%';
+  $('rm-marra-timer').textContent=active?fmtTime(live):'00:00:00';
+  $('rm-marra-start').hidden=!!active;$('rm-marra-stop').hidden=!active;
+  $('rm-marra-timer-note').textContent=active?'Mashg‘ulot davom etmoqda — oynani yopib qaytsangiz ham vaqt saqlanadi.':'Vaqt faqat mashg‘ulotni boshlaganingizda hisoblanadi.';
+  $('rm-marra-hero-title').textContent=met?'Ajoyib! Bugungi marrani zabt etdingiz!':'Bilim daraxtingizni o‘stiring';
+  $('rm-marra-hero-sub').textContent=met?'Bugun o‘z ustingizdan g‘alaba qozondingiz. Ertaga yana davom eting!':'Har bir daqiqa rus tilidagi mahoratingizni oshiradi.';
+  const garden=$('rm-marra-garden'),plant=$('rm-marra-plant');
+  let stage='seed',emoji='🌰',label='Birinchi urug‘',caption='Har bir daqiqa — yangi imkoniyat';
+  if(percent>=100){stage='garden';emoji='🌳';label='Donishmandlik daraxti';caption='Bugungi marra bajarildi!';}
+  else if(percent>=65){stage='tree';emoji='🌲';label='Mustahkam daraxt';caption='Marraga juda yaqin qoldingiz';}
+  else if(percent>=35){stage='plant';emoji='🪴';label='Yashil nihol';caption='Bilimingiz ildiz otmoqda';}
+  else if(percent>0){stage='sprout';emoji='🌱';label='Yangi nihol';caption='Birinchi qadam tashlandi';}
+  garden.dataset.stage=stage;plant.textContent=emoji;$('rm-marra-garden-label').textContent=label;$('rm-marra-garden-caption').textContent=caption;
+  $('rm-marra-streak').textContent=(data.current_streak||0)+' kun';
+  $('rm-marra-total').textContent=fmtDuration(data.total_seconds||0);
+  $('rm-marra-days').textContent=(data.completed_days||0)+' kun';
+  $('rm-marra-best').textContent=(data.best_streak||0)+' kun';
+  const week=Array.isArray(data.week)?data.week:[];
+  const days=['Ya','Du','Se','Ch','Pa','Ju','Sh'];
+  $('rm-marra-week').innerHTML=week.map(item=>{
+   const dt=new Date(item.date+'T12:00:00'),sec=Number(item.seconds||0),done=!!item.goal_met,partial=sec>0&&!done;
+   const cls=done?'is-done':partial?'is-partial':'';
+   return '<div class="rm-marra-day '+cls+'"><small>'+days[dt.getDay()]+'</small><i>'+(done?'✓':partial?'•':'·')+'</i><b>'+Math.floor(sec/60)+'m</b></div>';
+  }).join('')||'<div class="rm-marra-empty">Hali haftalik faollik yo‘q.</div>';
+  const leaders=Array.isArray(data.leaderboard)?data.leaderboard:[];
+  $('rm-marra-leaderboard').innerHTML=leaders.length?leaders.map(row=>'<div class="rm-marra-leader '+(row.is_me?'is-me':'')+'"><span class="rm-marra-leader-rank">'+(Number(row.position)===1?'🥇':Number(row.position)===2?'🥈':Number(row.position)===3?'🥉':row.position)+'</span><b class="rm-marra-leader-name">'+esc(row.name)+(row.is_me?' · Siz':'')+'</b><span class="rm-marra-leader-time">'+fmtDuration(row.seconds)+'</span></div>').join(''):'<div class="rm-marra-empty">Bugungi reytingda hali ishtirokchi yo‘q.<br>Birinchi bo‘lib marrani boshlang!</div>';
+ }
+ async function load(){
+  if(loading)return;loading=true;
+  try{
+   const client=window.rmSupabase;if(!client)throw new Error('Server bilan aloqa yo‘q.');
+   const {data:auth,error:authErr}=await client.auth.getUser();if(authErr)throw authErr;if(!auth?.user)throw new Error('Marra bo‘limi uchun tizimga kiring.');
+   const {data:result,error}=await client.rpc('rm_marra_dashboard');if(error)throw error;
+   data=result||{};
+   active=data.active_session||null;
+   render();stopTicker();if(active){setTimer();ticker=setInterval(setTimer,1000);}
+   status('Ma’lumotlar saqlandi. Kunlik maqsad bajarilganda +10 XP beriladi.');
+  }catch(e){console.error('Marra yuklash xatosi:',e);status('Ma’lumotni yuklab bo‘lmadi: '+(e.message||e));}
+  finally{loading=false}
+ }
+ async function start(){
+  try{const {data:result,error}=await window.rmSupabase.rpc('rm_marra_start_session');if(error)throw error;active=result;render();setTimer();stopTicker();ticker=setInterval(setTimer,1000);status('Mashg‘ulot boshlandi. Omad!');}
+  catch(e){status('Mashg‘ulotni boshlashda xatolik: '+(e.message||e));}
+ }
+ async function stop(){
+  if(!active)return;
+  $('rm-marra-stop').disabled=true;
+  try{
+   const {data:result,error}=await window.rmSupabase.rpc('rm_marra_stop_session',{p_session_id:active.session_id||active.id});if(error)throw error;
+   stopTicker();active=null;
+   if(result?.xp_awarded)window.rmLoadUserXP?.();
+   if(result?.xp_awarded)status('Ajoyib! Kunlik marrani bajardingiz va +10 XP oldingiz!');
+   else if(result?.seconds_added>0)status('Mashg‘ulot saqlandi: '+fmtDuration(result.seconds_added)+'.');
+   else status('Mashg‘ulot juda qisqa bo‘ldi. Kamida 30 soniya kerak.');
+   await load();
+  }catch(e){status('Mashg‘ulotni yakunlashda xatolik: '+(e.message||e));}
+  finally{$('rm-marra-stop').disabled=false}
+ }
+ async function setGoal(){
+  const minutes=Number($('rm-marra-goal').value);
+  try{const {error}=await window.rmSupabase.rpc('rm_marra_set_goal',{p_minutes:minutes});if(error)throw error;await load();status('Kunlik maqsad '+minutes+' daqiqaga o‘zgartirildi.');}
+  catch(e){status('Maqsadni saqlashda xatolik: '+(e.message||e));}
+ }
+ $('rm-marra-start')?.addEventListener('click',start);
+ $('rm-marra-stop')?.addEventListener('click',stop);
+ $('rm-marra-goal')?.addEventListener('change',setGoal);
+ window.rmMarraLoad=load;
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active)setTimer()});
 })();
 </script>
 
