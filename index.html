@@ -8519,8 +8519,8 @@ body :where(input,select,textarea) {
         restoringReelsProgress=true;
         const targetVideo=target.querySelector('video');
         const restore=()=>{
-          const max=Number.isFinite(targetVideo.duration)&&targetVideo.duration>0?Math.max(0,targetVideo.duration-.25):Number(saved.currentTime)||0;
-          try{targetVideo.currentTime=Math.min(Math.max(0,Number(saved.currentTime)||0),max);}catch(e){}
+          // Foydalanuvchi qaytganida oxirgi ko‘rilgan REEL tanlanadi, lekin video boshidan boshlanadi.
+          try{targetVideo.currentTime=0;}catch(e){}
           feed.scrollTo({top:target.offsetTop-feed.offsetTop,behavior:'auto'});
           restoringReelsProgress=false;
           saveReelsProgress(target,targetVideo);
