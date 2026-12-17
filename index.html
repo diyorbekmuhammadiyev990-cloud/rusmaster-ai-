@@ -8728,5 +8728,23 @@ body :where(input,select,textarea) {
 }
 @media(prefers-reduced-motion:reduce){#page-reels .rm-reels-content-kicker span{animation:none!important}#page-reels .rm-reels-action-rail button{transition:none!important}}
 </style>
+<style id="rm-reels-hide-navigation-v2">
+/* Reels ochilganda pastki menyu va asosiy navigatsiya hech qanday keyingi grid qoidasida qayta ko‘rinmasin. */
+html body.rm-fullscreen-section #main-mobile-nav.mobile,
+html body.rm-fullscreen-section #main-mobile-nav,
+html body.rm-fullscreen-section #main-app>.sidebar,
+html body.rm-fullscreen-section #main-app>.main>.top{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  padding:0!important;
+}
+</style>
 </body>
 </html>
