@@ -2859,6 +2859,7 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
     <b style="font-size:16px;color:#ffda67">🪙 XP hamyon</b>
     <p style="margin:5px 0 0;color:#c7d8ee;font-size:12px">Har o‘rganilgan yangi so‘z +1 XP · Har bir darsni birinchi marta muvaffaqiyatli tugatish +30 XP.</p>
   </div>
+  <div class="rm-xp-rankline"><span class="rm-xp-rank-icon" id="home-xp-rank-icon">🌱</span><div class="rm-xp-rankcopy"><b id="home-xp-rank">Yangi boshlovchi</b><small id="home-xp-next">100 XP — Izlanuvchi</small><span class="rm-xp-rank-track"><i id="home-xp-rank-bar"></i></span></div></div>
   <strong id="home-xp-balance" style="font:800 25px Manrope;color:#ffe17b">0 XP</strong>
 </div>
 
@@ -6175,6 +6176,25 @@ window.rmLoadUserXP = async function () {
     const value = Number(data?.total_xp || 0);
     const el = document.getElementById('home-xp-balance');
     if (el) el.textContent = value.toLocaleString('uz-UZ') + ' XP';
+    const ranks = [
+      {min:0,title:'Yangi boshlovchi',icon:'🌱',next:100},
+      {min:100,title:'Izlanuvchi',icon:'🔮',next:300},
+      {min:300,title:'Bilim izlovchi',icon:'📘',next:700},
+      {min:700,title:'Til sayyohi',icon:'🧭',next:1500},
+      {min:1500,title:'Muloqot ustasi',icon:'🎙️',next:3000},
+      {min:3000,title:'Rus tili bilimdoni',icon:'👑',next:6000},
+      {min:6000,title:'Poliglot afsonasi',icon:'💎',next:null}
+    ];
+    const rank = [...ranks].reverse().find(x => value >= x.min) || ranks[0];
+    const nextRank = ranks.find(x => x.min > value);
+    const titleEl = document.getElementById('home-xp-rank');
+    const nextEl = document.getElementById('home-xp-next');
+    const barEl = document.getElementById('home-xp-rank-bar');
+    const iconEl = document.getElementById('home-xp-rank-icon');
+    if (titleEl) titleEl.textContent = rank.title;
+    if (iconEl) iconEl.textContent = rank.icon;
+    if (nextEl) nextEl.textContent = nextRank ? (nextRank.min-value).toLocaleString('uz-UZ')+' XP — '+nextRank.title : 'Eng yuqori unvon!';
+    if (barEl) barEl.style.width = nextRank ? Math.min(100,((value-rank.min)/(nextRank.min-rank.min))*100)+'%' : '100%';
   } catch (error) {
     console.error('XP hamyonini yuklashda xatolik:', error);
   }
@@ -9040,6 +9060,78 @@ html body #page-lessons .rm-atelier-card{border-color:#e2d3f5!important;box-shad
 html body #page-lessons .rm-atelier-card h3{color:#301451!important}
 html body #page-lessons .rm-atelier-arrow{background:linear-gradient(145deg,#a855f7,#54218a)!important;box-shadow:0 4px 0 #35105e,0 8px 14px #54218a33!important}
 html body #page-lessons .rm-atelier-track span{background:linear-gradient(90deg,#a855f7,#45d8ee,#ffc45a)!important}
+
+/* PURPLE NEBULA — global RusMaster identity */
+:root{--bg:#100b20!important;--panel:#1b1230!important;--line:#3d285b!important;--blue:#a855f7!important;--cyan:#e0aaff!important;--muted:#b8a7ce!important;--white:#fbf6ff!important;--gold:#f5c56b!important}
+html,body{background:#100b20!important;color:#f8efff!important}
+body{background:radial-gradient(ellipse at 8% 0%,#54208055,transparent 34%),radial-gradient(ellipse at 92% 8%,#8739b544,transparent 28%),linear-gradient(145deg,#100b20,#17102b 55%,#100b20)!important;color:#f8efff!important}
+.app{background:transparent!important}
+.sidebar{background:linear-gradient(180deg,#1b1230 0%,#140d24 100%)!important;border-right:1px solid #50346e!important;box-shadow:8px 0 35px #07030d66!important}
+.brand,.brand h1,.brand b{color:#fff!important}
+.nav button,.mobile button{color:#c9b6df!important;border-color:transparent!important}
+.nav button:hover,.nav button.active,.mobile button.active{background:linear-gradient(100deg,#7136a8,#48216f)!important;color:#fff!important;box-shadow:0 7px 20px #a855f733!important}
+.main,.section{color:#f8efff!important}
+.heading h1,.heading h2,.panel h2,.panel-head h2,.section h1,.section h2,.section h3{color:#fff!important}
+.heading p,.panel p,.section p,.muted,.section small{color:#c5b4d8!important}
+.panel,.stat,.quick,.current,.course-hero,.module-card,.lesson-item,.lesson-content,.rm-learning-path,.rm-path-summary{background:linear-gradient(145deg,#241638,#1a112b)!important;color:#f8efff!important;border:1px solid #50356e!important;box-shadow:0 14px 34px #08030f55,inset 0 1px #ffffff0a!important}
+.stat strong,.quick b,.current-info b,.panel b{color:#fff!important}
+.stat small,.quick small,.current-info small{color:#c7b5da!important}
+.stat-ico,.qicon,.book,.circle{background:linear-gradient(145deg,#8b45c4,#54217f)!important;color:#fff!important;box-shadow:0 5px 14px #a855f733!important}
+button,.section button,.section a{transition:transform .2s,box-shadow .2s,background .2s!important}
+.section button:not(:disabled):hover,.quick:hover{filter:none!important;transform:translateY(-2px)}
+input,select,textarea{background:#160e26!important;color:#fff!important;border:1px solid #634482!important}
+input::placeholder,textarea::placeholder{color:#a891bd!important}
+.toast{background:#301849!important;color:#fff!important;border:1px solid #8955b5!important}
+.hero{background:radial-gradient(circle at 85% 25%,#bd76ff55,transparent 32%),linear-gradient(120deg,#28123f,#54217f 60%,#32164f)!important;border:1px solid #a66bd0!important;box-shadow:0 20px 45px #07030f77!important}
+.hero h1,.hero h2,.hero p,.hero small{color:#fff!important}
+.start,.lesson-action,.rm-path-all,.quick button{background:linear-gradient(135deg,#bd72ff,#7136a8)!important;color:#fff!important;border:1px solid #d9aaff!important;box-shadow:0 6px 0 #421d63,0 12px 25px #9c4edc44!important}
+#page-lessons{background:radial-gradient(ellipse at 80% 0%,#8b45c433,transparent 42%),linear-gradient(145deg,#140d24,#1b1230 60%,#120b20)!important}
+html body #page-lessons .course-hero{background:radial-gradient(circle at 82% 35%,#d28aff88,transparent 32%),linear-gradient(112deg,#160b29,#3b155c 55%,#7136a8)!important;border:1px solid #b77be0!important;box-shadow:0 22px 48px #07030f88,inset 0 1px #ffffff33!important}
+html body #page-lessons .course-hero h2,html body #page-lessons .course-hero p{color:#fff!important}
+html body #page-lessons #rm-level-grid .level-btn{background:linear-gradient(145deg,#2c1b40,#1d1230)!important;color:#ead9fb!important;border:1px solid #68458a!important;box-shadow:0 6px 0 #10091b,0 12px 22px #08030f66!important}
+html body #page-lessons #rm-level-grid .level-btn.active{background:linear-gradient(135deg,#c47aff,#6f2ca0)!important;color:#fff!important;border-color:#e1b5ff!important;box-shadow:0 6px 0 #3c155b,0 15px 28px #a855f755!important}
+html body #page-lessons #rm-module-list{position:relative;display:flex!important;flex-direction:column!important;gap:22px!important;padding:18px 0 24px 0!important}
+html body #page-lessons #rm-module-list:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(180deg,#d59aff,#8e43c5,#f5c56b);box-shadow:0 0 18px #b56be866}
+html body #page-lessons .rm-atelier-card{width:calc(50% - 34px)!important;min-height:168px!important;padding:17px 19px!important;border:1px solid #765096!important;border-radius:22px!important;background:linear-gradient(145deg,#2a1a3d,#1a102b)!important;color:#fff!important;box-shadow:0 12px 28px #07030f88,inset 0 1px #ffffff10!important}
+html body #page-lessons .rm-atelier-card:nth-child(even){align-self:flex-end!important}
+html body #page-lessons .rm-atelier-card:nth-child(odd){align-self:flex-start!important}
+html body #page-lessons .rm-atelier-card:after{content:"";position:absolute;top:28px;right:-43px;width:16px;height:16px;border-radius:50%;background:#e2b4ff;border:4px solid #512875;box-shadow:0 0 0 5px #c47aff33,0 0 20px #c47affaa}
+html body #page-lessons .rm-atelier-card:nth-child(even):after{right:auto;left:-43px}
+html body #page-lessons .rm-atelier-card:before{right:-50px;top:28px;width:135px;height:135px;border-color:#8d5ab4;box-shadow:0 0 0 12px #ffffff06,0 0 0 25px #ffffff04}
+html body #page-lessons .rm-atelier-card:nth-child(even):before{right:auto;left:-50px}
+html body #page-lessons .rm-atelier-kicker,html body #page-lessons .rm-atelier-label{color:#d5a7f5!important}
+html body #page-lessons .rm-atelier-card h3{font-size:17px!important;line-height:1.25!important;color:#fff!important;margin:5px 0!important}
+html body #page-lessons .rm-atelier-card p{font-size:11px!important;line-height:1.35!important;color:#cbb8df!important;display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important;margin:4px 0!important;max-width:90%!important}
+html body #page-lessons .rm-atelier-index,html body #page-lessons .rm-atelier-lessons,html body #page-lessons .rm-atelier-complete{color:#e9d7fa!important}
+html body #page-lessons .rm-atelier-orbit{opacity:.6!important;transform:scale(.8)!important}
+html body #page-lessons .rm-atelier-track{background:#ffffff1b!important}
+html body #page-lessons .rm-atelier-track span{background:linear-gradient(90deg,#bd72ff,#7ee7ff,#f5c56b)!important}
+html body #page-lessons .rm-atelier-arrow{background:linear-gradient(145deg,#c47aff,#6f2ca0)!important;box-shadow:0 4px 0 #3c155b!important}
+html body #page-lessons .lesson-item{border-radius:16px!important;padding:13px 16px!important}
+html body #page-lessons .lesson-item b{font-size:14px!important;color:#fff!important}
+html body #page-lessons .lesson-item small{font-size:11px!important;line-height:1.3!important;color:#c7b5da!important}
+html body #page-lessons .lesson-back{background:#2c1b40!important;color:#fff!important;border:1px solid #765096!important}
+html body #page-lessons .lesson-content{background:#201431!important;color:#f8efff!important}
+html body #page-lessons .lesson-content h2,html body #page-lessons .lesson-content h3{color:#fff!important}
+html body #page-lessons .lesson-quiz label{background:#2c1b40!important;color:#fff!important}
+.rm-xp-rankline{display:flex;align-items:center;gap:12px;min-width:230px;flex:1}
+.rm-xp-rank-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#c47aff,#54217f);font-size:24px;box-shadow:0 8px 20px #a855f755}
+.rm-xp-rankcopy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.rm-xp-rankcopy b{color:#fff!important;font-size:14px}
+.rm-xp-rankcopy small{color:#d4bee9!important;font-size:11px}
+.rm-xp-rank-track{height:6px;border-radius:9px;background:#ffffff22;overflow:hidden;margin-top:4px}
+.rm-xp-rank-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d7a3ff,#7ce7ff,#f5c56b);border-radius:9px;transition:width .4s}
+#home-xp-balance{color:#f6d98e!important}
+@media(max-width:760px){
+ html body #page-lessons #rm-module-list{gap:16px!important;padding-left:0!important}
+ html body #page-lessons #rm-module-list:before{left:17px!important}
+ html body #page-lessons .rm-atelier-card{width:calc(100% - 48px)!important;align-self:flex-end!important;min-height:150px!important}
+ html body #page-lessons .rm-atelier-card:nth-child(odd){align-self:flex-end!important}
+ html body #page-lessons .rm-atelier-card:after,html body #page-lessons .rm-atelier-card:nth-child(even):after{left:-39px!important;right:auto!important}
+ html body #page-lessons .rm-atelier-card:before,html body #page-lessons .rm-atelier-card:nth-child(even):before{left:-40px!important;right:auto!important}
+ html body #page-lessons .course-hero{padding:23px 20px!important;min-height:210px!important}
+ .rm-xp-rankline{flex-basis:100%}
+}
 </style>
 
 </body>
