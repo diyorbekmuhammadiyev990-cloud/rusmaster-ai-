@@ -3000,7 +3000,7 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
       <div class="rm-marra-garden" id="rm-marra-garden" data-stage="seed">
         <div class="rm-marra-orbit rm-marra-orbit-a"></div><div class="rm-marra-orbit rm-marra-orbit-b"></div>
         <div class="rm-marra-sun">☀</div>
-        <div class="rm-marra-plant" id="rm-marra-plant">🌰</div>
+        <div class="rm-marra-plant" id="rm-marra-plant">📚</div>
         <div class="rm-marra-ground"></div>
         <div class="rm-marra-garden-label" id="rm-marra-garden-label">Birinchi urug‘</div>
         <div class="rm-marra-garden-caption" id="rm-marra-garden-caption">Har bir daqiqa — yangi imkoniyat</div>
@@ -9279,7 +9279,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
   $('rm-marra-hero-title').textContent=met?'Ajoyib! Bugungi marrani zabt etdingiz!':'Bilim daraxtingizni o‘stiring';
   $('rm-marra-hero-sub').textContent=met?'Bugun o‘z ustingizdan g‘alaba qozondingiz. Ertaga yana davom eting!':'Har bir daqiqa rus tilidagi mahoratingizni oshiradi.';
   const garden=$('rm-marra-garden');
-  const stages=percent>=100?['garden','🌳','Donishmandlik daraxti','Bugungi marra bajarildi!']:percent>=65?['tree','🌲','Mustahkam daraxt','Marraga juda yaqin qoldingiz']:percent>=35?['plant','🪴','Yashil nihol','Bilimingiz ildiz otmoqda']:percent>0?['sprout','🌱','Yangi nihol','Birinchi qadam tashlandi']:['seed','🌰','Birinchi urug‘','Har bir daqiqa — yangi imkoniyat'];
+  const stages=percent>=100?['garden','🌳','Donishmandlik daraxti','Bugungi marra bajarildi!']:percent>=65?['tree','🌲','Mustahkam daraxt','Marraga juda yaqin qoldingiz']:percent>=35?['plant','🪴','Yashil nihol','Bilimingiz ildiz otmoqda']:percent>0?['sprout','🌱','Yangi nihol','Birinchi qadam tashlandi']:['seed','📚','Bilimlar kitobi','Bilim sari ilk qadam'];
   garden.dataset.stage=stages[0];$('rm-marra-plant').textContent=stages[1];$('rm-marra-garden-label').textContent=stages[2];$('rm-marra-garden-caption').textContent=stages[3];
  }
  function stopTicker(){if(ticker){clearInterval(ticker);ticker=null}}
@@ -9299,7 +9299,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
   $('rm-marra-hero-title').textContent=met?'Ajoyib! Bugungi marrani zabt etdingiz!':'Bilim daraxtingizni o‘stiring';
   $('rm-marra-hero-sub').textContent=met?'Bugun o‘z ustingizdan g‘alaba qozondingiz. Ertaga yana davom eting!':'Har bir daqiqa rus tilidagi mahoratingizni oshiradi.';
   const garden=$('rm-marra-garden'),plant=$('rm-marra-plant');
-  let stage='seed',emoji='🌰',label='Birinchi urug‘',caption='Har bir daqiqa — yangi imkoniyat';
+  let stage='seed',emoji='📚',label='Bilimlar kitobi',caption='Bilim sari ilk qadam';
   if(percent>=100){stage='garden';emoji='🌳';label='Donishmandlik daraxti';caption='Bugungi marra bajarildi!';}
   else if(percent>=65){stage='tree';emoji='🌲';label='Mustahkam daraxt';caption='Marraga juda yaqin qoldingiz';}
   else if(percent>=35){stage='plant';emoji='🪴';label='Yashil nihol';caption='Bilimingiz ildiz otmoqda';}
