@@ -2870,7 +2870,7 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
     <b style="font-size:16px;color:#ffda67">🪙 XP hamyon</b>
     <p style="margin:5px 0 0;color:#c7d8ee;font-size:12px">Har o‘rganilgan yangi so‘z +1 XP · Har bir darsni birinchi marta muvaffaqiyatli tugatish +30 XP.</p>
   </div>
-  <div class="rm-xp-rankline"><span class="rm-xp-rank-icon" id="home-xp-rank-icon">🌱</span><div class="rm-xp-rankcopy"><b id="home-xp-rank">Yangi boshlovchi</b><small id="home-xp-next">100 XP — Izlanuvchi</small><span class="rm-xp-rank-track"><i id="home-xp-rank-bar"></i></span></div></div>
+  <div class="rm-xp-rankline rm-rank-open" id="rm-rank-open" role="button" tabindex="0" aria-label="XP darajalari va talablarini ko‘rish"><span class="rm-xp-rank-icon" id="home-xp-rank-icon">🌱</span><div class="rm-xp-rankcopy"><b id="home-xp-rank">Yangi boshlovchi</b><small id="home-xp-next">100 XP — Izlanuvchi</small><span class="rm-xp-rank-track"><i id="home-xp-rank-bar"></i></span></div></div>
   <strong id="home-xp-balance" style="font:800 25px Manrope;color:#ffe17b">0 XP</strong>
 </div>
 
@@ -8900,6 +8900,83 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
 #page-reels .rm-reels-center-toggle:focus-visible{outline:3px solid #20d8f4;outline-offset:4px}
 @media(max-width:760px){#page-reels .rm-reels-center-toggle{width:62px;height:62px;font-size:25px}}
 </style>
+
+
+<style id="rm-xp-rank-showcase">
+@keyframes rmRankBackdrop{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(12px)}}
+@keyframes rmRankPanelIn{0%{opacity:0;transform:translateY(28px) scale(.94)}65%{opacity:1;transform:translateY(-4px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rmRankGlow{0%,100%{filter:drop-shadow(0 0 5px #20d8f455)}50%{filter:drop-shadow(0 0 17px #20d8f4aa)}}
+@keyframes rmRankShimmer{0%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+.rm-rank-open{cursor:pointer;border-radius:16px;padding:7px 10px;margin:-7px -10px;transition:background .2s,transform .2s;position:relative}
+.rm-rank-open:hover{background:#ffffff0d;transform:translateY(-2px)}
+.rm-rank-open:focus-visible{outline:2px solid #20d8f4;outline-offset:4px}
+.rm-rank-open:after{content:"BARCHA DARAJALAR ↗";display:block;position:absolute;right:0;bottom:-15px;color:#71dfff;font:800 8px Manrope;letter-spacing:1px;opacity:.8}
+.rm-rank-modal{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:22px;background:rgba(1,8,22,.82);animation:rmRankBackdrop .3s ease both}
+.rm-rank-modal[hidden]{display:none}
+.rm-rank-dialog{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;position:relative;border:1px solid #247cc5;border-radius:28px;padding:25px;background:radial-gradient(ellipse at 50% -10%,#145da0 0,transparent 48%),linear-gradient(145deg,#0a2345,#041126 72%);box-shadow:0 35px 100px #000b,0 0 55px #087cff26;animation:rmRankPanelIn .55s cubic-bezier(.2,.8,.2,1) both}
+.rm-rank-dialog:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#20d8f4,#ffd15b,#20d8f4,transparent);background-size:200% 100%;animation:rmRankShimmer 3.5s linear infinite}
+.rm-rank-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}
+.rm-rank-kicker{color:#69dfff;font:900 10px Manrope;letter-spacing:2px}
+.rm-rank-head h2{margin:7px 0 4px;font:900 clamp(22px,4vw,30px) Manrope;color:#fff}
+.rm-rank-head p{margin:0;color:#a9c6e8;font-size:13px;line-height:1.5}
+.rm-rank-close{flex:0 0 40px;width:40px;height:40px;border:1px solid #3c76a9;border-radius:13px;background:#0b2b50;color:#fff;font-size:24px}
+.rm-rank-current{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid #d4a83d88;border-radius:19px;background:linear-gradient(110deg,#48351288,#0c2b4e 75%);margin-bottom:18px}
+.rm-rank-current-icon{width:55px;height:55px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#167cff,#0750b5);font-size:30px;box-shadow:0 0 25px #168cff66;animation:rmRankGlow 2.8s ease-in-out infinite}
+.rm-rank-current b{display:block;color:#ffe08a;font:900 16px Manrope}
+.rm-rank-current small{display:block;margin-top:4px;color:#c7d9ed;font-size:12px}
+.rm-rank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.rm-rank-card{min-width:0;position:relative;overflow:hidden;display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;align-items:center;padding:13px;border:1px solid #245384;border-radius:17px;background:linear-gradient(145deg,#0d2c51,#071a34);transition:transform .25s,border-color .25s,box-shadow .25s}
+.rm-rank-card:hover{transform:translateY(-3px);border-color:#28c9ef;box-shadow:0 12px 28px #0005,0 0 18px #20d8f422}
+.rm-rank-card.is-current{border-color:#ffd15b;background:linear-gradient(135deg,#49391488,#0b2b4c);box-shadow:0 0 0 1px #ffd15b22,0 0 25px #ffc93d1c}
+.rm-rank-card.is-earned:after{content:"✓ OLINGAN";position:absolute;right:8px;top:8px;color:#64efb3;font:900 8px Manrope;letter-spacing:.7px}
+.rm-rank-medal{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#135e9b,#09264a);border:1px solid #3278ad;font-size:24px}
+.rm-rank-card.is-current .rm-rank-medal{background:linear-gradient(145deg,#dba72d,#885b0d);border-color:#ffe08a}
+.rm-rank-card b{display:block;color:#f5f9ff;font:900 13px Manrope;padding-right:2px}
+.rm-rank-card small{display:block;color:#9db8d9;font-size:11px;margin-top:5px;line-height:1.4}
+.rm-rank-card .rm-rank-threshold{color:#70dcff;font-weight:800}
+.rm-rank-note{margin:16px 2px 0;color:#91adce;font-size:11px;line-height:1.55}
+@media(max-width:560px){.rm-rank-modal{padding:10px;align-items:end}.rm-rank-dialog{padding:19px 14px 22px;border-radius:24px 24px 15px 15px;max-height:90dvh}.rm-rank-grid{grid-template-columns:1fr}.rm-rank-card{padding:11px}.rm-rank-head p{font-size:12px}.rm-rank-current{padding:12px}}
+@media(prefers-reduced-motion:reduce){.rm-rank-modal,.rm-rank-dialog,.rm-rank-dialog:before,.rm-rank-current-icon{animation:none!important}.rm-rank-card,.rm-rank-open{transition:none!important}}
+</style>
+<script id="rm-xp-rank-showcase-script">
+(function(){
+ const trigger=document.getElementById('rm-rank-open');
+ if(!trigger)return;
+ const ranks=[
+  {min:0,title:'Yangi boshlovchi',icon:'🌱',desc:'XP yo‘lingizni boshlang. Har bir yangi so‘z va dars sizni oldinga olib chiqadi.'},
+  {min:100,title:'Izlanuvchi',icon:'🔎',desc:'Dastlabki bilim poydevorini yaratdingiz. Izlanish va muntazam mashqni davom ettiring.'},
+  {min:300,title:'Bilim izlovchi',icon:'📘',desc:'Lug‘at boyligingiz va bilimlaringiz sezilarli o‘smoqda.'},
+  {min:700,title:'Til sayyohi',icon:'🧭',desc:'Rus tili olamida dadil harakat qilyapsiz. Yangi mavzularni kashf eting.'},
+  {min:1500,title:'Muloqot ustasi',icon:'🎙️',desc:'Muloqot ko‘nikmalaringizni mustahkamlab, erkin gapirish sari intiling.'},
+  {min:3000,title:'Rus tili bilimdoni',icon:'👑',desc:'Yuqori natija! Bilimingizni amaliy suhbat va murakkab darslarda sinang.'},
+  {min:6000,title:'Poliglot afsonasi',icon:'💎',desc:'Eng yuqori XP unvoni. Bu daraja katta mehnat va izchillikni anglatadi.'}
+ ];
+ const modal=document.createElement('div');
+ modal.className='rm-rank-modal';modal.hidden=true;
+ modal.innerHTML='<section class="rm-rank-dialog" role="dialog" aria-modal="true" aria-labelledby="rm-rank-title"><header class="rm-rank-head"><div><span class="rm-rank-kicker">RUSMASTER XP • RANK SYSTEM</span><h2 id="rm-rank-title">Darajalar olamiga xush kelibsiz</h2><p>XP to‘plang, yangi unvonlarni oching va til o‘rganishdagi yutuqlaringizni namoyish eting.</p></div><button class="rm-rank-close" type="button" aria-label="Yopish">×</button></header><div class="rm-rank-current"><span class="rm-rank-current-icon" id="rm-rank-live-icon">🌱</span><div><b id="rm-rank-live-title">Joriy darajangiz</b><small id="rm-rank-live-xp">Jami: 0 XP</small></div></div><div class="rm-rank-grid" id="rm-rank-grid"></div><p class="rm-rank-note">XP olish: har bir yangi o‘rganilgan so‘z uchun +1 XP, darsni birinchi marta muvaffaqiyatli yakunlash uchun +30 XP. Daraja avtomatik yangilanadi.</p></section>';
+ document.body.appendChild(modal);
+ const close=()=>{modal.hidden=true;document.body.style.overflow='';trigger.focus();};
+ modal.querySelector('.rm-rank-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+ function open(){
+  const raw=(document.getElementById('home-xp-balance')?.textContent||'0').replace(/[^0-9]/g,'');
+  const xp=Number(raw)||0;
+  const current=[...ranks].reverse().find(r=>xp>=r.min)||ranks[0];
+  modal.querySelector('#rm-rank-live-icon').textContent=current.icon;
+  modal.querySelector('#rm-rank-live-title').textContent='Sizning darajangiz: '+current.title;
+  modal.querySelector('#rm-rank-live-xp').textContent='Jami to‘plangan ball: '+xp.toLocaleString('uz-UZ')+' XP';
+  modal.querySelector('#rm-rank-grid').innerHTML=ranks.map((r,i)=>{
+   const next=ranks[i+1],earned=xp>=r.min,active=r===current;
+   return '<article class="rm-rank-card '+(active?'is-current ':'')+(earned?'is-earned':'')+'"><span class="rm-rank-medal">'+r.icon+'</span><div><b>'+r.title+'</b><small class="rm-rank-threshold">'+r.min.toLocaleString('uz-UZ')+' XP'+(next?' dan':' va undan yuqori')+'</small><small>'+r.desc+'</small></div></article>';
+  }).join('');
+  modal.hidden=false;document.body.style.overflow='hidden';
+  modal.querySelector('.rm-rank-close').focus();
+ }
+ trigger.addEventListener('click',open);
+ trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+})();
+</script>
 
 </body>
 </html>
