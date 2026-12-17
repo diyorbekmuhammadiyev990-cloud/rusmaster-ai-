@@ -8429,8 +8429,7 @@ body :where(input,select,textarea) {
     feed.innerHTML=visible.map((item,index)=>{
       const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
       return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'" data-reel-index="'+index+'">'+
-        '<div class="rm-reels-video-wrap"><video '+(soundEnabled?'':'muted ')+'loop playsinline webkit-playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div>'+
-        '<div class="rm-reels-topbar"><div class="rm-reels-brand-chip"><span class="rm-reels-brand-mark">R</span><span><b>RUSMASTER</b><small>VIDEO FEED</small></span></div><div class="rm-reels-top-meta"><span class="rm-reels-index">'+String(index+1).padStart(2,'0')+' <i>/ '+String(visible.length).padStart(2,'0')+'</i></span><span class="rm-reels-audio-state" data-reel-audio-state>'+(soundEnabled?'AUDIO ON':'AUDIO OFF')+'</span></div></div>'+
+        '<div class="rm-reels-video-wrap"><video '+(soundEnabled?'':'muted ')+'loop playsinline webkit-playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div><button type="button" class="rm-reels-center-toggle" data-reel-play-toggle aria-label="Videoni to‘xtatish"><span>Ⅱ</span></button>'+
         '<div class="rm-reels-shade"></div>'+
         '<div class="rm-reels-overlay">'+
           '<div class="rm-reels-copy"><div class="rm-reels-content-kicker"><span></span> RUSSIAN IMMERSION · '+String(index+1).padStart(2,'0')+'</div>'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<div class="rm-reels-channel"><span class="rm-reels-channel-logo">🇷🇺</span><b>RusMaster AI</b><span class="rm-reels-short-tag">SHORTS</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+
@@ -8460,10 +8459,21 @@ body :where(input,select,textarea) {
       feed.querySelectorAll('.rm-reels-card').forEach(card=>reelObserver.observe(card));
     }
     feed.querySelectorAll('.rm-reels-card video').forEach(video=>{
-      const fill=video.closest('.rm-reels-card')?.querySelector('[data-reel-progress-fill]');
+      const card=video.closest('.rm-reels-card');
+      const fill=card?.querySelector('[data-reel-progress-fill]');
+      const toggle=card?.querySelector('[data-reel-play-toggle]');
+      const syncPlayButton=()=>{
+        if(!toggle)return;
+        toggle.classList.toggle('is-paused',video.paused);
+        toggle.setAttribute('aria-label',video.paused?'Videoni davom ettirish':'Videoni to‘xtatish');
+        const icon=toggle.querySelector('span');if(icon)icon.textContent=video.paused?'▶':'Ⅱ';
+      };
+      video.addEventListener('play',syncPlayButton);
+      video.addEventListener('pause',syncPlayButton);
       video.addEventListener('timeupdate',()=>{
         if(fill&&Number.isFinite(video.duration)&&video.duration>0)fill.style.width=(video.currentTime/video.duration*100)+'%';
       },{passive:true});
+      syncPlayButton();
     });
     persistReelsSound();
     loadReelEngagement(visible);
@@ -8599,7 +8609,15 @@ body :where(input,select,textarea) {
   feed.addEventListener('click',async event=>{
     const card=event.target.closest('.rm-reels-card'),video=card&&card.querySelector('video');
     const sound=event.target.closest('[data-reel-sound]');
+    const playToggle=event.target.closest('[data-reel-play-toggle]');
     const like=event.target.closest('[data-reel-like]'),comments=event.target.closest('[data-reel-comments]'),share=event.target.closest('[data-reel-share]');
+    if(playToggle&&card&&video){
+      if(video.paused){
+        const play=video.play();
+        if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Videoni boshlash uchun yana bosing'));
+      }else{video.pause();}
+      return;
+    }
     if(sound&&card&&video){
       if(soundEnabled&&!video.paused){
         soundEnabled=false;video.muted=true;persistReelsSound();showReelSoundHint(card,'🔇 Ovoz o‘chirildi');
@@ -8746,5 +8764,26 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
   padding:0!important;
 }
 </style>
+
+<style id="rm-reels-center-play-clean-top-v1">
+/* Minimal video surface: remove every top HUD label and provide a central play/pause control. */
+#page-reels .rm-reels-topbar{display:none!important}
+#page-reels .rm-reels-center-toggle{
+ position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:68px;height:68px;padding:0;
+ border:1px solid rgba(255,255,255,.7);border-radius:50%;
+ color:#fff;background:rgba(4,18,38,.48);
+ box-shadow:0 8px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.24);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ font:900 28px/1 Arial,sans-serif;cursor:pointer;
+ transition:background .18s ease,transform .18s ease,opacity .18s ease;
+}
+#page-reels .rm-reels-center-toggle span{display:block;transform:translateX(1px)}
+#page-reels .rm-reels-center-toggle:not(.is-paused){opacity:.76}
+#page-reels .rm-reels-center-toggle:active{transform:translate(-50%,-50%) scale(.92)}
+#page-reels .rm-reels-center-toggle:focus-visible{outline:3px solid #20d8f4;outline-offset:4px}
+@media(max-width:760px){#page-reels .rm-reels-center-toggle{width:62px;height:62px;font-size:25px}}
+</style>
+
 </body>
 </html>
