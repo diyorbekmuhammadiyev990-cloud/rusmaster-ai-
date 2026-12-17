@@ -8252,6 +8252,24 @@ body :where(input,select,textarea) {
 }
 @media(max-width:380px){#page-reels .rm-reels-feed{height:calc(100dvh - 195px)}#page-reels .rm-reels-overlay{padding-left:11px;padding-right:7px}#page-reels .rm-reels-action-rail{flex-basis:39px}#page-reels .rm-reels-action-rail button{width:39px}}
 @media(prefers-reduced-motion:reduce){#page-reels .rm-reels-card{scroll-behavior:auto}}
+#page-reels .rm-reels-action-rail button[data-reel-like].is-liked span{color:#ff315b;transform:scale(1.16)}
+#page-reels .rm-reels-action-rail button span{transition:transform .18s,color .18s}
+#page-reels .rm-reels-video-wrap{cursor:pointer;touch-action:pan-y}
+#page-reels .rm-reels-sound-hint{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 17px;border:1px solid #ffffff55;border-radius:40px;background:#071a32b8;color:#fff;font-size:13px;font-weight:900;pointer-events:none;opacity:0;transition:opacity .2s}
+#page-reels .rm-reels-sound-hint.show{opacity:1}
+.rm-reel-comments-modal{position:fixed;inset:0;z-index:200000;background:#0009;display:flex;align-items:flex-end;justify-content:center}
+.rm-reel-comments-modal[hidden]{display:none!important}
+.rm-reel-comments-sheet{width:min(100%,560px);max-height:78dvh;display:flex;flex-direction:column;background:#f8fbff;color:#17324f;border-radius:22px 22px 0 0;overflow:hidden}
+.rm-reel-comments-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #dce7f2;font-weight:900}
+.rm-reel-comments-head button{border:0;border-radius:50%;width:34px;height:34px;background:#e7eff8;color:#183957;font-size:20px}
+.rm-reel-comments-list{padding:12px 18px;overflow:auto;flex:1;min-height:100px}
+.rm-reel-comment{padding:11px 0;border-bottom:1px solid #e3ebf3;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.rm-reel-comment b{display:block;color:#1764b3;font-size:11px;margin-bottom:3px}
+.rm-reel-comments-empty{padding:28px 10px;text-align:center;color:#71869b;font-size:13px}
+.rm-reel-comment-form{display:flex;gap:8px;padding:12px;border-top:1px solid #dce7f2;background:#fff}
+.rm-reel-comment-form input{min-width:0;flex:1;border:1px solid #d3dfeb;border-radius:24px;padding:12px 15px;font:inherit;color:#17324f}
+.rm-reel-comment-form button{border:0;border-radius:22px;padding:0 18px;background:#0877df;color:#fff;font-weight:900}
+
 
 /* MOBILE NAV VISIBILITY: auth sahifasida yo‘q, faqat bosh sahifada ko‘rinadi */
 @media(max-width:760px){
@@ -8319,14 +8337,14 @@ body :where(input,select,textarea) {
     feed.innerHTML=visible.map((item,index)=>{
       const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
       return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'" data-reel-index="'+index+'">'+
-        '<div class="rm-reels-video-wrap"><video muted autoplay loop playsinline webkit-playsinline preload="'+(index===0?'auto':'metadata')+'"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video>'+
+        '<div class="rm-reels-video-wrap"><video muted autoplay loop playsinline webkit-playsinline preload="'+(index===0?'auto':'metadata')+'"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div>'+
         ''+
         '<div class="rm-reels-shade"></div>'+
         '<div class="rm-reels-overlay">'+
           '<div class="rm-reels-copy">'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<div class="rm-reels-channel"><span class="rm-reels-channel-logo">🇷🇺</span><b>RusMaster AI</b><span class="rm-reels-short-tag">SHORTS</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+
           (isAdmin?'<div class="rm-reels-card-actions"><button type="button" data-reel-edit="'+esc(item.id)+'">✎ Tahrirlash</button><button type="button" data-reel-delete="'+esc(item.id)+'">🗑 O‘chirish</button></div>':'')+
           '</div>'+
-          '<div class="rm-reels-action-rail"><button type="button" data-reel-toggle aria-label="Ijro etish yoki pauza"><span>Ⅱ</span><small>Ijro</small></button><button type="button" data-reel-mute aria-label="Ovoz yoqish yoki o‘chirish"><span>🔇</span><small>Ovoz</small></button><button type="button" data-reel-share aria-label="Videoni ulashish"><span>↗</span><small>Ulashish</small></button><button type="button" data-reel-fullscreen aria-label="To‘liq ekranda ko‘rish"><span>⛶</span><small>To‘liq</small></button></div>'+
+          '<div class="rm-reels-action-rail"><button type="button" data-reel-like aria-label="Like bosish"><span>♡</span><small data-like-count>0</small></button><button type="button" data-reel-comments aria-label="Izohlar"><span>▢</span><small data-comment-count>Izoh</small></button><button type="button" data-reel-share aria-label="Videoni ulashish"><span>↗</span><small>Ulashish</small></button></div>'+
         '</div></div></article>';
     }).join('');
     if('IntersectionObserver' in window){
@@ -8342,6 +8360,7 @@ body :where(input,select,textarea) {
       },{root:feed,threshold:[0,0.35,0.65,0.9]});
       feed.querySelectorAll('.rm-reels-card').forEach(card=>reelObserver.observe(card));
     }
+    loadReelEngagement(visible);
   }
   async function load(){
     feed.innerHTML='<div class="rm-reels-empty">🎞️ Videolar yuklanmoqda...</div>';
