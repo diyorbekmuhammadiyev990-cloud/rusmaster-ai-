@@ -8059,6 +8059,52 @@ body :where(input,select,textarea) {
 #main-mobile-nav.rm-entry-animate button:nth-child(6){animation-delay:.68s}
 @media(prefers-reduced-motion:reduce){#main-app.rm-entry-animate *,#main-mobile-nav.rm-entry-animate *{animation:none!important;transition:none!important}}
 
+
+/* HOME DETAIL REVEAL — matnlar va interaktiv tugmalar alohida chiqadi */
+@keyframes rmEntryDetail{0%{opacity:0;transform:translateY(13px) scale(.985);filter:blur(2px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+#main-app.rm-entry-animate #page-home.active .hero-copy>*,
+#main-app.rm-entry-animate #page-home.active .rm-learning-dynamics>*,
+#main-app.rm-entry-animate #page-home.active .progress>*,
+#main-app.rm-entry-animate #page-home.active .stat>*,
+#main-app.rm-entry-animate #page-home.active .panel :is(h2,h3,p,b,strong,small,button,a,.rm-path-kicker,.rm-path-total,.rm-path-status,.rm-path-hint,.rm-path-live-dot,.rm-path-level-name,.rm-path-lock,.rm-path-check,.rm-path-book,.rm-path-summary-icon,.rm-path-heading,.rm-path-summary,.current-info,.panel-head,.quote,.signature),
+#main-app.rm-entry-animate #page-home.active .quick-grid>*,
+#main-app.rm-entry-animate #page-home.active .levels>*{
+ animation:rmEntryDetail .48s cubic-bezier(.2,.75,.25,1) both;
+}
+#main-app.rm-entry-animate #page-home.active .hero-copy>*:nth-child(1){animation-delay:.42s}
+#main-app.rm-entry-animate #page-home.active .hero-copy>*:nth-child(2){animation-delay:.51s}
+#main-app.rm-entry-animate #page-home.active .hero-copy>*:nth-child(3){animation-delay:.60s}
+#main-app.rm-entry-animate #page-home.active .hero-copy>*:nth-child(4){animation-delay:.69s}
+#main-app.rm-entry-animate #page-home.active .rm-learning-dynamics>*:nth-child(1){animation-delay:.46s}
+#main-app.rm-entry-animate #page-home.active .rm-learning-dynamics>*:nth-child(2){animation-delay:.55s}
+#main-app.rm-entry-animate #page-home.active .rm-learning-dynamics>*:nth-child(3){animation-delay:.64s}
+#main-app.rm-entry-animate #page-home.active .rm-learning-dynamics>*:nth-child(4){animation-delay:.73s}
+#main-app.rm-entry-animate #page-home.active .progress>*:nth-child(1){animation-delay:.48s}
+#main-app.rm-entry-animate #page-home.active .progress>*:nth-child(2){animation-delay:.58s}
+#main-app.rm-entry-animate #page-home.active .progress>*:nth-child(3){animation-delay:.68s}
+#main-app.rm-entry-animate #page-home.active .stats>.stat:nth-child(1)>*{animation-delay:.48s}
+#main-app.rm-entry-animate #page-home.active .stats>.stat:nth-child(2)>*{animation-delay:.57s}
+#main-app.rm-entry-animate #page-home.active .stats>.stat:nth-child(3)>*{animation-delay:.66s}
+#main-app.rm-entry-animate #page-home.active .stats>.stat:nth-child(4)>*{animation-delay:.75s}
+#main-app.rm-entry-animate #page-home.active .rm-path-heading>*{animation-delay:.62s}
+#main-app.rm-entry-animate #page-home.active .rm-path-summary>*{animation-delay:.70s}
+#main-app.rm-entry-animate #page-home.active .rm-path-levels>.level:nth-child(1){animation-delay:.72s}
+#main-app.rm-entry-animate #page-home.active .rm-path-levels>.level:nth-child(2){animation-delay:.80s}
+#main-app.rm-entry-animate #page-home.active .rm-path-levels>.level:nth-child(3){animation-delay:.88s}
+#main-app.rm-entry-animate #page-home.active .rm-path-levels>.level:nth-child(4){animation-delay:.96s}
+#main-app.rm-entry-animate #page-home.active .rm-path-levels>.level:nth-child(5){animation-delay:1.04s}
+#main-app.rm-entry-animate #page-home.active .rm-path-next>*{animation-delay:1.08s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>*:nth-child(1){animation-delay:.78s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>*:nth-child(2){animation-delay:.88s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>*:nth-child(3){animation-delay:.98s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>*:nth-child(4){animation-delay:1.08s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>button>*{animation:rmEntryDetail .4s ease both}
+#main-app.rm-entry-animate #page-home.active .quick-grid>button:nth-child(1)>*{animation-delay:.88s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>button:nth-child(2)>*{animation-delay:.98s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>button:nth-child(3)>*{animation-delay:1.08s}
+#main-app.rm-entry-animate #page-home.active .quick-grid>button:nth-child(4)>*{animation-delay:1.18s}
+@media(prefers-reduced-motion:reduce){#main-app.rm-entry-animate #page-home.active *{animation:none!important;transition:none!important}}
+
 </style>
 <script>
 (function(){
