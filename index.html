@@ -2730,7 +2730,6 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
   <button data-page="cinema"><span class="ic">🎬</span>Kinolar</button>
   <button data-page="speaking"><span class="ic">🎙</span>AI Speaking</button>
   <button data-page="stats"><span class="ic">▥</span>Statistika</button>
-  <button data-page="marra"><span class="ic">🌱</span>Marra</button>
   <button data-page="profile"><span class="ic">◉</span>Profil</button>
   <button data-page="settings"><span class="ic">⚙</span>Sozlamalar</button>
 
@@ -2965,12 +2964,9 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
   <div class="signature">RusMaster AI 🚀</div>
 </div>
 
-</section>
 
 
-
-
-<section class="section" id="page-marra">
+<div id="page-marra" class="rm-marra-home-widget">
   <div class="rm-marra-shell">
     <header class="rm-marra-heading">
       <div>
@@ -3037,7 +3033,12 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
     </section>
     <p class="rm-marra-status" id="rm-marra-status" role="status">Marra ma’lumotlari tayyorlanmoqda…</p>
   </div>
+</div>
+
 </section>
+
+
+
 
 <section class="section" id="page-lessons">
   <div class="heading">
@@ -5322,7 +5323,6 @@ window.sendSpeakingMessage = async function() {
 <button data-page="games"><span>🎮</span>O‘yinlar</button>
 <button data-page="reels"><span>▶️</span>Reels</button>
 <button data-page="cinema"><span>🎬</span>Kinolar</button>
-<button data-page="marra"><span>🌱</span>Marra</button>
 
 </nav>
 
@@ -5357,7 +5357,7 @@ if (p !== 'home') {
 if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
-if (p === 'marra') window.rmMarraLoad?.();
+if (p === 'home') window.rmMarraLoad?.();
 
 document.querySelectorAll('[data-page]').forEach(x => {
 x.classList.toggle('active', x.dataset.page === p);
@@ -9140,7 +9140,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
 @media(max-width:600px){.rm-marra-shell{padding:17px 13px 45px}.rm-marra-heading{align-items:flex-start}.rm-marra-heading p{max-width:260px;line-height:1.5}.rm-marra-date{font-size:8px;padding:8px}.rm-marra-hero{grid-template-columns:1fr;padding:19px;gap:4px}.rm-marra-garden{min-height:205px}.rm-marra-timer{font-size:34px}.rm-marra-goal-row{padding:13px}.rm-marra-goal-row small{max-width:180px;line-height:1.4}.rm-marra-stats{gap:8px}.rm-marra-stat{padding:12px}.rm-marra-stat b{font-size:18px}.rm-marra-panel{padding:14px}.rm-marra-week{gap:4px}.rm-marra-day i{border-radius:10px;font-size:16px}.rm-marra-week-legend{gap:8px}.rm-marra-rewards{align-items:flex-start;padding:14px;gap:10px}.rm-marra-reward-icon{flex:0 0 37px;width:37px;height:37px}.rm-marra-reward-badge{padding:7px;font-size:11px}}
 @media(max-width:390px){.rm-marra-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rm-marra-week-legend{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.rm-marra-shell *{animation:none!important;transition:none!important}}
-#main-mobile-nav.mobile{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#main-mobile-nav.mobile{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 #main-mobile-nav.mobile button{min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:clamp(8px,2vw,10px)!important}
 #main-mobile-nav.mobile button span{font-size:17px!important}
 
