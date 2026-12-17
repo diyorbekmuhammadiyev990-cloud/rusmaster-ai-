@@ -8014,6 +8014,37 @@ body :where(input,select,textarea) {
   const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const safeHttps=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch(e){return ''}};
   const publicUrl=path=>client.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  async function ensureTus(){
+    if(window.tus&&window.tus.Upload)return;
+    await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js';
+      script.onload=resolve;script.onerror=()=>reject(new Error('Katta video yuklash moduli yuklanmadi.'));
+      document.head.appendChild(script);
+    });
+    if(!window.tus||!window.tus.Upload)throw new Error('Video yuklash moduli ishga tushmadi.');
+  }
+  async function uploadReelFile(file,path){
+    await ensureTus();
+    const sessionResult=await client.auth.getSession();
+    const session=sessionResult.data&&sessionResult.data.session;
+    if(!session||!session.access_token)throw new Error('Yuklash uchun akkauntga qayta kiring.');
+    const endpoint='https://omplcamozeyjgdwbxcpl.storage.supabase.co/storage/v1/upload/resumable';
+    await new Promise((resolve,reject)=>{
+      const task=new window.tus.Upload(file,{
+        endpoint:endpoint,retryDelays:[0,3000,5000,10000,20000],chunkSize:6*1024*1024,
+        headers:{authorization:'Bearer '+session.access_token,apikey:'sb_publishable__ErzfFLjWK6ndwQaJUsMTA_Gy35mwXY'},
+        metadata:{bucketName:bucket,objectName:path,contentType:file.type||'video/mp4',cacheControl:'3600'},
+        onError:reject,
+        onProgress:(sent,total)=>status('Video yuklanmoqda: '+Math.min(100,Math.round(sent/total*100))+'%'),
+        onSuccess:resolve
+      });
+      task.findPreviousUploads().then(previous=>{
+        if(previous.length)task.resumeFromPreviousUpload(previous[0]);
+        task.start();
+      }).catch(reject);
+    });
+  }
   const status=message=>{byId('rm-reels-admin-status').textContent=message||''};
   const reset=()=>{
     form.reset();byId('rm-reels-id').value='';byId('rm-reels-file').value='';
@@ -8085,8 +8116,7 @@ body :where(input,select,textarea) {
         if(!user)throw new Error('Avval akkauntingizga kiring.');
         const unique=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
         newPath='reels/'+user.id+'/'+unique+'.'+ext;
-        const uploaded=await client.storage.from(bucket).upload(newPath,file,{cacheControl:'3600',contentType:file.type||'video/mp4',upsert:false});
-        if(uploaded.error)throw uploaded.error;
+        await uploadReelFile(file,newPath);
         videoPath=newPath;
       }
       const payload={title:title,description:description,video_path:videoPath,poster_url:poster,is_published:byId('rm-reels-published').checked,updated_at:new Date().toISOString()};
