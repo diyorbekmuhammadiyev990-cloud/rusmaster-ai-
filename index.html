@@ -8164,8 +8164,6 @@ body :where(input,select,textarea) {
 #page-reels .rm-reels-action-rail button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:43px;min-height:48px;padding:4px 0;border:0;border-radius:13px;background:rgba(5,17,33,.42);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #page-reels .rm-reels-action-rail button span{font-size:24px;line-height:1.1;font-weight:900;text-shadow:0 2px 7px #000}
 #page-reels .rm-reels-action-rail button small{font-size:9px;font-weight:800;text-shadow:0 1px 5px #000}
-#page-reels .rm-reels-center-play{position:absolute;z-index:3;top:50%;left:50%;width:58px;height:58px;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;background:#06182b77;color:#fff;font-size:25px;opacity:0;pointer-events:none;backdrop-filter:blur(8px)}
-#page-reels .rm-reels-card:has(video:paused) .rm-reels-center-play{opacity:1}
 #page-reels .rm-reels-card-actions{display:flex;gap:7px;margin-top:12px}
 #page-reels .rm-reels-card-actions button{border:1px solid #ffffff66;border-radius:9px;padding:8px 10px;background:#06182bd9;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
 #page-reels .rm-reels-card-actions button:last-child{border-color:#ff687b;background:#702b3c;color:#fff}
@@ -8245,7 +8243,7 @@ body :where(input,select,textarea) {
       const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
       return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'" data-reel-index="'+index+'">'+
         '<div class="rm-reels-video-wrap"><video muted autoplay loop playsinline webkit-playsinline preload="'+(index===0?'auto':'metadata')+'"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video>'+
-        '<button class="rm-reels-center-play" type="button" data-reel-toggle aria-label="Videoni to‘xtatish yoki davom ettirish">Ⅱ</button>'+
+        ''+
         '<div class="rm-reels-shade"></div>'+
         '<div class="rm-reels-overlay">'+
           '<div class="rm-reels-copy">'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<div class="rm-reels-channel"><span class="rm-reels-channel-logo">🇷🇺</span><b>RusMaster AI</b><span class="rm-reels-short-tag">SHORTS</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+
@@ -8339,9 +8337,9 @@ body :where(input,select,textarea) {
   feed.addEventListener('click',async event=>{
     const toggle=event.target.closest('[data-reel-toggle]'),mute=event.target.closest('[data-reel-mute]'),share=event.target.closest('[data-reel-share]'),full=event.target.closest('[data-reel-fullscreen]');
     const card=event.target.closest('.rm-reels-card'),video=card&&card.querySelector('video');
-    if(toggle&&video){if(video.paused){const p=video.play();if(p&&p.catch)p.catch(()=>{});toggle.textContent='Ⅱ';}else{video.pause();toggle.textContent='▶';}return;}
+    if(toggle&&video){if(video.paused){const p=video.play();if(p&&p.catch)p.catch(()=>{});const icon=toggle.querySelector('span');if(icon)icon.textContent='Ⅱ';else toggle.textContent='Ⅱ';}else{video.pause();const icon=toggle.querySelector('span');if(icon)icon.textContent='▶';else toggle.textContent='▶';}return;}
     if(mute&&video){video.muted=!video.muted;mute.querySelector('span').textContent=video.muted?'🔇':'🔊';return;}
-    if(share&&card){const item=reels.find(x=>x.id===card.dataset.reelCard);if(item){const data={title:item.title,text:item.description||'RusMaster AI Reels',url:window.location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);if(window.toast)window.toast('Havola nusxalandi.');}}catch(error){if(error&&error.name!=='AbortError'&&window.toast)window.toast('Ulashib bo‘lmadi.');}}return;}
+    if(share&&card){const item=reels.find(x=>x.id===card.dataset.reelCard);if(item){const data={title:item.title,text:item.description||'RusMaster AI Reels',url:publicUrl(item.video_path)};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);if(window.toast)window.toast('Havola nusxalandi.');}}catch(error){if(error&&error.name!=='AbortError'&&window.toast)window.toast('Ulashib bo‘lmadi.');}}return;}
     if(full&&video){try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();}catch(error){}return;}
     const editButton=event.target.closest('[data-reel-edit]'),deleteButton=event.target.closest('[data-reel-delete]');
     if(editButton){edit(editButton.dataset.reelEdit);return;}
