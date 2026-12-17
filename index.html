@@ -8411,13 +8411,82 @@ body :where(input,select,textarea) {
       status('Saqlashda xatolik: '+(error.message||'Noma’lum xatolik'));
     }finally{save.disabled=false;save.textContent=byId('rm-reels-id').value?'✓ O‘zgarishlarni saqlash':'＋ Saqlash';}
   });
+  let currentReelCommentId=null,reelCommentModal=null;
+  function ensureReelCommentModal(){
+    if(reelCommentModal)return reelCommentModal;
+    reelCommentModal=document.createElement('div');
+    reelCommentModal.className='rm-reel-comments-modal';
+    reelCommentModal.hidden=true;
+    reelCommentModal.innerHTML='<section class="rm-reel-comments-sheet" role="dialog" aria-modal="true"><div class="rm-reel-comments-head"><span>Izohlar</span><button type="button" data-comment-close>×</button></div><div class="rm-reel-comments-list"><div class="rm-reel-comments-empty">Izohlar yuklanmoqda...</div></div><form class="rm-reel-comment-form"><input name="comment" maxlength="1000" placeholder="Izoh yozing..." required><button type="submit">Yuborish</button></form></section>';
+    document.body.appendChild(reelCommentModal);
+    reelCommentModal.addEventListener('click',e=>{if(e.target===reelCommentModal||e.target.closest('[data-comment-close]'))reelCommentModal.hidden=true;});
+    reelCommentModal.querySelector('form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const input=reelCommentModal.querySelector('input[name="comment"]'),body=input.value.trim();
+      if(!body||!currentReelCommentId)return;
+      const sessionResult=await client.auth.getSession(),user=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.user;
+      if(!user){if(window.toast)window.toast('Izoh yozish uchun akkauntga kiring.');return;}
+      const submit=e.submitter;if(submit){submit.disabled=true;submit.textContent='...';}
+      const result=await client.from('reel_comments').insert({reel_id:currentReelCommentId,user_id:user.id,body});
+      if(submit){submit.disabled=false;submit.textContent='Yuborish';}
+      if(result.error){if(window.toast)window.toast('Izoh yuborilmadi: '+result.error.message);return;}
+      input.value='';await showReelComments(currentReelCommentId);
+      const card=feed.querySelector('[data-reel-card="'+currentReelCommentId+'"]');
+      if(card){const c=await client.from('reel_comments').select('id',{count:'exact',head:true}).eq('reel_id',currentReelCommentId);const el=card.querySelector('[data-comment-count]');if(el)el.textContent=String(c.count||0);}
+    });
+    return reelCommentModal;
+  }
+  async function showReelComments(reelId){
+    const modal=ensureReelCommentModal();currentReelCommentId=reelId;modal.hidden=false;
+    const list=modal.querySelector('.rm-reel-comments-list');list.innerHTML='<div class="rm-reel-comments-empty">Izohlar yuklanmoqda...</div>';
+    const result=await client.from('reel_comments').select('id,user_id,body,created_at').eq('reel_id',reelId).order('created_at',{ascending:false}).limit(100);
+    if(result.error){list.innerHTML='<div class="rm-reel-comments-empty">Izohlarni yuklab bo‘lmadi.</div>';return;}
+    if(!result.data||!result.data.length){list.innerHTML='<div class="rm-reel-comments-empty">Hozircha izoh yo‘q. Birinchi bo‘lib izoh qoldiring!</div>';return;}
+    list.innerHTML=result.data.map(c=>'<div class="rm-reel-comment"><b>Foydalanuvchi</b>'+esc(c.body)+'</div>').join('');
+  }
+  async function loadReelEngagement(items){
+    const sessionResult=await client.auth.getSession(),user=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.user;
+    await Promise.all(items.map(async item=>{
+      const card=feed.querySelector('[data-reel-card="'+item.id+'"]');if(!card)return;
+      const [likes,comments,mine]=await Promise.all([
+        client.from('reel_likes').select('user_id',{count:'exact',head:true}).eq('reel_id',item.id),
+        client.from('reel_comments').select('id',{count:'exact',head:true}).eq('reel_id',item.id),
+        user?client.from('reel_likes').select('user_id').eq('reel_id',item.id).eq('user_id',user.id).maybeSingle():Promise.resolve({data:null})
+      ]);
+      const likeButton=card.querySelector('[data-reel-like]'),likeCount=card.querySelector('[data-like-count]'),commentCount=card.querySelector('[data-comment-count]');
+      if(likeCount)likeCount.textContent=String(likes.count||0);
+      if(commentCount)commentCount.textContent=String(comments.count||0);
+      if(likeButton&&mine.data){likeButton.classList.add('is-liked');likeButton.querySelector('span').textContent='♥';}
+    }));
+  }
   feed.addEventListener('click',async event=>{
-    const toggle=event.target.closest('[data-reel-toggle]'),mute=event.target.closest('[data-reel-mute]'),share=event.target.closest('[data-reel-share]'),full=event.target.closest('[data-reel-fullscreen]');
     const card=event.target.closest('.rm-reels-card'),video=card&&card.querySelector('video');
-    if(toggle&&video){if(video.paused){const p=video.play();if(p&&p.catch)p.catch(()=>{});const icon=toggle.querySelector('span');if(icon)icon.textContent='Ⅱ';else toggle.textContent='Ⅱ';}else{video.pause();const icon=toggle.querySelector('span');if(icon)icon.textContent='▶';else toggle.textContent='▶';}return;}
-    if(mute&&video){video.muted=!video.muted;mute.querySelector('span').textContent=video.muted?'🔇':'🔊';return;}
-    if(share&&card){const item=reels.find(x=>x.id===card.dataset.reelCard);if(item){const data={title:item.title,text:item.description||'RusMaster AI Reels',url:publicUrl(item.video_path)};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);if(window.toast)window.toast('Havola nusxalandi.');}}catch(error){if(error&&error.name!=='AbortError'&&window.toast)window.toast('Ulashib bo‘lmadi.');}}return;}
-    if(full&&video){try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();}catch(error){}return;}
+    const like=event.target.closest('[data-reel-like]'),comments=event.target.closest('[data-reel-comments]'),share=event.target.closest('[data-reel-share]');
+    if(like&&card){
+      const sessionResult=await client.auth.getSession(),user=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.user;
+      if(!user){if(window.toast)window.toast('Like bosish uchun akkauntga kiring.');return;}
+      const active=like.classList.contains('is-liked');
+      const result=active?await client.from('reel_likes').delete().eq('reel_id',card.dataset.reelCard).eq('user_id',user.id):await client.from('reel_likes').insert({reel_id:card.dataset.reelCard,user_id:user.id});
+      if(result.error){if(window.toast)window.toast('Like saqlanmadi: '+result.error.message);return;}
+      like.classList.toggle('is-liked',!active);like.querySelector('span').textContent=active?'♡':'♥';
+      const counter=like.querySelector('[data-like-count]');if(counter)counter.textContent=String(Math.max(0,(Number(counter.textContent)||0)+(active?-1:1)));
+      return;
+    }
+    if(comments&&card){await showReelComments(card.dataset.reelCard);return;}
+    if(share&&card){
+      const item=reels.find(x=>x.id===card.dataset.reelCard);
+      if(item){const data={title:item.title,text:item.description||'RusMaster AI Reels',url:publicUrl(item.video_path)};
+        try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);if(window.toast)window.toast('Havola nusxalandi.');}}
+        catch(error){if(error&&error.name!=='AbortError'&&window.toast)window.toast('Ulashib bo‘lmadi.');}}
+      return;
+    }
+    if(card&&video&&!event.target.closest('.rm-reels-copy')&&!event.target.closest('.rm-reels-action-rail')&&!event.target.closest('.rm-reels-card-actions')){
+      video.muted=!video.muted;
+      if(video.paused){const play=video.play();if(play&&play.catch)play.catch(()=>{});}
+      const hint=card.querySelector('.rm-reels-sound-hint');
+      if(hint){hint.textContent=video.muted?'🔇 Ovoz o‘chirildi':'🔊 Ovoz yoqildi';hint.classList.add('show');clearTimeout(hint._hideTimer);hint._hideTimer=setTimeout(()=>hint.classList.remove('show'),1000);}
+      return;
+    }
     const editButton=event.target.closest('[data-reel-edit]'),deleteButton=event.target.closest('[data-reel-delete]');
     if(editButton){edit(editButton.dataset.reelEdit);return;}
     if(!deleteButton||!isAdmin)return;
