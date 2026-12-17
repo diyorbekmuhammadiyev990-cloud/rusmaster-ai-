@@ -6189,6 +6189,22 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       if (visible) mobileNav.style.removeProperty('display');
       else mobileNav.style.setProperty('display', 'none', 'important');
     }
+    if (visible && mainApp) {
+      // Animatsiya faqat ilovaga kirishda ishlaydi, sahifalar almashganda takrorlanmaydi.
+      mainApp.classList.remove('rm-entry-animate');
+      if (mobileNav) mobileNav.classList.remove('rm-entry-animate');
+      void mainApp.offsetWidth;
+      requestAnimationFrame(() => {
+        mainApp.classList.add('rm-entry-animate');
+        if (mobileNav && window.matchMedia('(max-width: 760px)').matches) {
+          mobileNav.classList.add('rm-entry-animate');
+        }
+        window.setTimeout(() => {
+          mainApp.classList.remove('rm-entry-animate');
+          if (mobileNav) mobileNav.classList.remove('rm-entry-animate');
+        }, 1900);
+      });
+    }
     document.body.style.overflow = visible ? '' : 'auto';
   }
   if (!client || !loggedOut || !loggedIn) {
@@ -8001,6 +8017,48 @@ body :where(input,select,textarea) {
  #page-lessons .rm-orbit-core{width:43px;height:43px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#page-lessons *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* RUSMASTER ENTRY MOTION — login'dan keyingi yumshoq sahna animatsiyasi */
+@keyframes rmEntrySidebar{0%{opacity:0;transform:translateX(-30px) scale(.985);filter:blur(5px)}100%{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+@keyframes rmEntryHeader{0%{opacity:0;transform:translateY(-18px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes rmEntryCard{0%{opacity:0;transform:translateY(24px) scale(.975);filter:blur(3px)}70%{opacity:1;transform:translateY(-2px) scale(1)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes rmEntryNavItem{0%{opacity:0;transform:translateX(-12px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes rmEntryMobileNav{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
+#main-app.rm-entry-animate .sidebar{animation:rmEntrySidebar .72s cubic-bezier(.2,.75,.25,1) both}
+#main-app.rm-entry-animate .sidebar .brand{animation:rmEntryHeader .62s .12s ease both}
+#main-app.rm-entry-animate .sidebar .nav button{animation:rmEntryNavItem .42s ease both}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(1){animation-delay:.18s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(2){animation-delay:.23s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(3){animation-delay:.28s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(4){animation-delay:.33s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(5){animation-delay:.38s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(6){animation-delay:.43s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(7){animation-delay:.48s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(8){animation-delay:.53s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(9){animation-delay:.58s}
+#main-app.rm-entry-animate .sidebar .nav button:nth-child(10){animation-delay:.63s}
+#main-app.rm-entry-animate .sidebar .premium{animation:rmEntryCard .55s .45s ease both}
+#main-app.rm-entry-animate .main>.top{animation:rmEntryHeader .58s .12s ease both}
+#main-app.rm-entry-animate #page-home.active>.hero{animation:rmEntryCard .68s .2s cubic-bezier(.2,.75,.25,1) both}
+#main-app.rm-entry-animate #page-home.active>.panel,
+#main-app.rm-entry-animate #page-home.active>.grid,
+#main-app.rm-entry-animate #page-home.active>.stats,
+#main-app.rm-entry-animate #page-home.active>.learning-path,
+#main-app.rm-entry-animate #page-home.active>.rm-learning-path{animation:rmEntryCard .62s .34s cubic-bezier(.2,.75,.25,1) both}
+#main-app.rm-entry-animate #page-home.active>*:nth-child(2){animation-delay:.3s}
+#main-app.rm-entry-animate #page-home.active>*:nth-child(3){animation-delay:.4s}
+#main-app.rm-entry-animate #page-home.active>*:nth-child(4){animation-delay:.5s}
+#main-app.rm-entry-animate #page-home.active>*:nth-child(5){animation-delay:.6s}
+#main-mobile-nav.rm-entry-animate{animation:rmEntryMobileNav .62s .38s cubic-bezier(.2,.75,.25,1) both}
+#main-mobile-nav.rm-entry-animate button{animation:rmEntryCard .45s ease both}
+#main-mobile-nav.rm-entry-animate button:nth-child(1){animation-delay:.43s}
+#main-mobile-nav.rm-entry-animate button:nth-child(2){animation-delay:.48s}
+#main-mobile-nav.rm-entry-animate button:nth-child(3){animation-delay:.53s}
+#main-mobile-nav.rm-entry-animate button:nth-child(4){animation-delay:.58s}
+#main-mobile-nav.rm-entry-animate button:nth-child(5){animation-delay:.63s}
+#main-mobile-nav.rm-entry-animate button:nth-child(6){animation-delay:.68s}
+@media(prefers-reduced-motion:reduce){#main-app.rm-entry-animate *,#main-mobile-nav.rm-entry-animate *{animation:none!important;transition:none!important}}
+
 </style>
 <script>
 (function(){
