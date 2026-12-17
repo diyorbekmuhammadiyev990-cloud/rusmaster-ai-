@@ -9154,7 +9154,24 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let data=null,active=null,ticker=null,loading=false;
  const status=(msg)=>{if($('rm-marra-status'))$('rm-marra-status').textContent=msg};
- function setTimer(){if(!active)return;const elapsed=Math.max(0,Math.floor((Date.now()-new Date(active.started_at).getTime())/1000));$('rm-marra-timer').textContent=fmtTime(elapsed);$('rm-marra-start').hidden=true;$('rm-marra-stop').hidden=false;$('rm-marra-timer-note').textContent='Mashg‘ulot davom etmoqda — oynani yopib qaytsangiz ham vaqt saqlanadi.'}
+ function setTimer(){
+  if(!active)return;
+  const elapsed=Math.max(0,Math.floor((Date.now()-new Date(active.started_at).getTime())/1000));
+  $('rm-marra-timer').textContent=fmtTime(elapsed);
+  $('rm-marra-start').hidden=true;$('rm-marra-stop').hidden=false;
+  $('rm-marra-timer-note').textContent='Mashg‘ulot davom etmoqda — oynani yopib qaytsangiz ham vaqt saqlanadi.';
+  if(!data)return;
+  const goal=Number(data.daily_goal_minutes||15),seconds=Number(data.today_seconds||0)+elapsed;
+  const percent=Math.min(100,Math.round(seconds/(goal*60)*100)),met=seconds>=goal*60;
+  $('rm-marra-progress-text').textContent=Math.floor(seconds/60)+' / '+goal+' daqiqa';
+  $('rm-marra-progress-percent').textContent=percent+'%';
+  $('rm-marra-progress-bar').style.width=percent+'%';
+  $('rm-marra-hero-title').textContent=met?'Ajoyib! Bugungi marrani zabt etdingiz!':'Bilim daraxtingizni o‘stiring';
+  $('rm-marra-hero-sub').textContent=met?'Bugun o‘z ustingizdan g‘alaba qozondingiz. Ertaga yana davom eting!':'Har bir daqiqa rus tilidagi mahoratingizni oshiradi.';
+  const garden=$('rm-marra-garden');
+  const stages=percent>=100?['garden','🌳','Donishmandlik daraxti','Bugungi marra bajarildi!']:percent>=65?['tree','🌲','Mustahkam daraxt','Marraga juda yaqin qoldingiz']:percent>=35?['plant','🪴','Yashil nihol','Bilimingiz ildiz otmoqda']:percent>0?['sprout','🌱','Yangi nihol','Birinchi qadam tashlandi']:['seed','🌰','Birinchi urug‘','Har bir daqiqa — yangi imkoniyat'];
+  garden.dataset.stage=stages[0];$('rm-marra-plant').textContent=stages[1];$('rm-marra-garden-label').textContent=stages[2];$('rm-marra-garden-caption').textContent=stages[3];
+ }
  function stopTicker(){if(ticker){clearInterval(ticker);ticker=null}}
  function render(){
   if(!data)return;
