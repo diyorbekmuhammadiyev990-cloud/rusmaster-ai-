@@ -2646,6 +2646,18 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 
 <section class="section active" id="page-home">
 
+<button type="button" class="rm-home-speaking-feature" onclick="go('speaking')" aria-label="AI Speaking suhbatini boshlash">
+  <span class="rm-speaking-sticker" aria-hidden="true"><span class="rm-speaking-sticker-spark">✦</span><span class="rm-speaking-sticker-face">🤖</span><span class="rm-speaking-sticker-mic">🎙️</span></span>
+  <span class="rm-speaking-feature-copy">
+    <span class="rm-speaking-feature-kicker"><i></i> AI SPEAKING · LIVE PRACTICE</span>
+    <strong>Rus tilida gapirishni boshlang!</strong>
+    <span class="rm-speaking-feature-description">Sun’iy intellekt ustoz bilan jonli suhbat qiling, talaffuzingizni mashq qiling va xatolaringizni tuzating.</span>
+    <span class="rm-speaking-feature-cta">Suhbatni boshlash <b>↗</b></span>
+  </span>
+  <span class="rm-speaking-feature-orbit rm-speaking-orbit-one" aria-hidden="true"></span>
+  <span class="rm-speaking-feature-orbit rm-speaking-orbit-two" aria-hidden="true"></span>
+</button>
+
 <div class="hero-row">
 
   <div class="hero">
@@ -2815,12 +2827,6 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
         <span class="qicon">🎮</span>
         <b>O‘yinlar</b>
         <small>(Bilimingizni sinab ko‘ring)</small>
-      </button>
-
-      <button class="quick" onclick="go('speaking')">
-        <span class="qicon">🎙️</span>
-        <b>AI Speaking</b>
-        <small>(Ruscha suhbat)</small>
       </button>
 
       <button class="quick" onclick="go('stats')">
@@ -8104,6 +8110,38 @@ body :where(input,select,textarea) {
 #main-app.rm-entry-animate #page-home.active .quick-grid>button:nth-child(3)>*{animation-delay:1.08s}
 #main-app.rm-entry-animate #page-home.active .quick-grid>button:nth-child(4)>*{animation-delay:1.18s}
 @media(prefers-reduced-motion:reduce){#main-app.rm-entry-animate #page-home.active *{animation:none!important;transition:none!important}}
+
+
+/* AI SPEAKING FEATURE — bosh sahifaning birinchi, hamma uchun ochiq CTA bloki */
+@keyframes rmSpeakingStickerFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes rmSpeakingStickerPulse{0%,100%{box-shadow:0 0 0 0 rgba(40,220,255,.28)}50%{box-shadow:0 0 0 13px rgba(40,220,255,0)}}
+@keyframes rmSpeakingOrbit{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes rmSpeakingGlow{0%,100%{opacity:.42}50%{opacity:.9}}
+.rm-home-speaking-feature{width:100%;min-height:148px;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:22px;text-align:left;margin:0 0 19px;padding:21px 27px;border-radius:24px;border:1px solid rgba(75,205,255,.72);color:#fff!important;cursor:pointer;background:radial-gradient(ellipse at 88% 50%,rgba(21,190,232,.3),transparent 36%),linear-gradient(112deg,#073c83 0%,#0759b9 48%,#06254e 100%);box-shadow:0 14px 32px rgba(0,25,70,.25),inset 0 1px rgba(255,255,255,.15);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.rm-home-speaking-feature:hover{transform:translateY(-3px);border-color:#8af0ff;box-shadow:0 19px 38px rgba(0,110,210,.3),inset 0 1px rgba(255,255,255,.2)}
+.rm-speaking-sticker{width:94px;height:94px;min-width:94px;position:relative;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,#22d5f4,#0874e9 65%,#0744a6);border:1px solid rgba(255,255,255,.4);box-shadow:0 12px 28px rgba(0,12,48,.3);animation:rmSpeakingStickerFloat 3.2s ease-in-out infinite}
+.rm-speaking-sticker-face{font-size:48px;filter:drop-shadow(0 4px 4px #001a4d66)}
+.rm-speaking-sticker-mic{position:absolute;right:-9px;bottom:-7px;width:37px;height:37px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ffdc65,#ff9b24);border:2px solid #fff;font-size:21px;animation:rmSpeakingStickerPulse 2s ease-out infinite}
+.rm-speaking-sticker-spark{position:absolute;top:-12px;left:-10px;color:#ffe27a;font-size:25px;text-shadow:0 0 12px #fff}
+.rm-speaking-feature-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:7px;max-width:690px}
+.rm-speaking-feature-kicker{display:inline-flex;align-items:center;gap:8px;color:#9af2ff;font-size:10px;font-weight:900;letter-spacing:1.8px}
+.rm-speaking-feature-kicker i{width:8px;height:8px;border-radius:50%;background:#4dffbd;box-shadow:0 0 12px #4dffbd;animation:rmSpeakingGlow 1.5s ease-in-out infinite}
+.rm-speaking-feature-copy>strong{font:800 clamp(20px,2.4vw,28px) Manrope,sans-serif;line-height:1.15;color:#fff!important}
+.rm-speaking-feature-description{max-width:620px;color:#d4eaff;font-size:13px;line-height:1.5}
+.rm-speaking-feature-cta{display:inline-flex;align-items:center;gap:12px;margin-top:3px;padding:9px 16px;border-radius:12px;background:linear-gradient(100deg,#ffcf4b,#ff9d26);color:#172b49;font-size:12px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.rm-speaking-feature-cta b{font-size:17px}
+.rm-speaking-feature-orbit{position:absolute;z-index:-1;border:1px solid rgba(117,226,255,.22);border-radius:50%;pointer-events:none}
+.rm-speaking-orbit-one{width:210px;height:210px;right:35px;top:-34px}
+.rm-speaking-orbit-two{width:150px;height:150px;right:65px;top:-4px;border-style:dashed;animation:rmSpeakingOrbit 22s linear infinite}
+#main-app.rm-entry-animate #page-home.active .rm-home-speaking-feature{animation:rmEntryCard .7s .12s cubic-bezier(.2,.75,.25,1) both}
+#main-app.rm-entry-animate #page-home.active .rm-speaking-sticker{animation:rmSpeakingStickerFloat 3.2s ease-in-out infinite,rmEntryDetail .6s .35s ease both}
+#main-app.rm-entry-animate #page-home.active .rm-speaking-feature-copy>*{animation:rmEntryDetail .48s ease both}
+#main-app.rm-entry-animate #page-home.active .rm-speaking-feature-copy>*:nth-child(1){animation-delay:.3s}
+#main-app.rm-entry-animate #page-home.active .rm-speaking-feature-copy>*:nth-child(2){animation-delay:.4s}
+#main-app.rm-entry-animate #page-home.active .rm-speaking-feature-copy>*:nth-child(3){animation-delay:.5s}
+#main-app.rm-entry-animate #page-home.active .rm-speaking-feature-copy>*:nth-child(4){animation-delay:.6s}
+@media(max-width:760px){.rm-home-speaking-feature{min-height:0;gap:13px;padding:17px 15px;margin-bottom:14px;border-radius:19px}.rm-speaking-sticker{width:67px;height:67px;min-width:67px;border-radius:21px}.rm-speaking-sticker-face{font-size:35px}.rm-speaking-sticker-mic{width:29px;height:29px;right:-6px;bottom:-5px;border-radius:10px;font-size:17px}.rm-speaking-sticker-spark{font-size:19px}.rm-speaking-feature-copy{gap:6px}.rm-speaking-feature-kicker{font-size:8px;letter-spacing:1.1px}.rm-speaking-feature-copy>strong{font-size:clamp(17px,4.8vw,22px)}.rm-speaking-feature-description{font-size:11px;line-height:1.4}.rm-speaking-feature-cta{padding:8px 12px;font-size:11px}.rm-speaking-feature-orbit{right:-75px}}
+@media(prefers-reduced-motion:reduce){.rm-speaking-sticker,.rm-speaking-sticker-mic,.rm-speaking-feature-kicker i,.rm-speaking-orbit-two{animation:none!important}}
 
 </style>
 <script>
