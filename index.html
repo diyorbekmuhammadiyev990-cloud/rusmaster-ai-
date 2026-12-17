@@ -9233,10 +9233,9 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
    const {data:result,error}=await window.rmSupabase.rpc('rm_marra_stop_session',{p_session_id:active.session_id||active.id});if(error)throw error;
    stopTicker();active=null;
    if(result?.xp_awarded)window.rmLoadUserXP?.();
-   if(result?.xp_awarded)status('Ajoyib! Kunlik marrani bajardingiz va +10 XP oldingiz!');
-   else if(result?.seconds_added>0)status('Mashg‘ulot saqlandi: '+fmtDuration(result.seconds_added)+'.');
-   else status('Mashg‘ulot juda qisqa bo‘ldi. Kamida 30 soniya kerak.');
+   const doneMessage=result?.xp_awarded?'Ajoyib! Kunlik marrani bajardingiz va +10 XP oldingiz!':result?.seconds_added>0?'Mashg‘ulot saqlandi: '+fmtDuration(result.seconds_added)+'.':'Mashg‘ulot juda qisqa bo‘ldi. Kamida 30 soniya kerak.';
    await load();
+   status(doneMessage);
   }catch(e){status('Mashg‘ulotni yakunlashda xatolik: '+(e.message||e));}
   finally{$('rm-marra-stop').disabled=false}
  }
