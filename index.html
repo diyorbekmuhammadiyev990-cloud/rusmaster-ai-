@@ -8463,6 +8463,7 @@ body :where(input,select,textarea) {
           const video=entry.target.querySelector('video');
           if(!video)return;
           if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
+            if(entry.target.dataset.rmManualPaused==='true')return;
             if(!restoringReelsProgress)saveReelsProgress(entry.target,video);
             feed.querySelectorAll('.rm-reels-card video').forEach(other=>{
               if(other!==video){other.pause();other.preload='none';}
@@ -8680,10 +8681,16 @@ body :where(input,select,textarea) {
       if(!video.paused)button._hideTimer=setTimeout(()=>button.classList.remove('is-visible'),1100);
     };
     if(playToggle&&card&&video){
+      event.preventDefault();
+      event.stopPropagation();
       if(video.paused){
+        card.dataset.rmManualPaused='false';
         const play=video.play();
         if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Videoni boshlash uchun yana bosing'));
-      }else{video.pause();}
+      }else{
+        card.dataset.rmManualPaused='true';
+        video.pause();
+      }
       flashPlayToggle();
       return;
     }
@@ -8717,18 +8724,18 @@ body :where(input,select,textarea) {
       return;
     }
     if(card&&video&&!event.target.closest('.rm-reels-copy')&&!event.target.closest('.rm-reels-action-rail')&&!event.target.closest('.rm-reels-card-actions')){
-      flashPlayToggle();
-      if(soundEnabled){
+      event.preventDefault();
+      if(video.paused){
+        card.dataset.rmManualPaused='false';
+        if(!soundEnabled){soundEnabled=true;persistReelsSound();showReelSoundHint(card,'🔊 Ovoz doimiy yoqildi');}
         video.muted=false;
         const play=video.play();
-        if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Ovozni davom ettirish uchun yana bosing'));
-        else showReelSoundHint(card,'🔊 Ovoz yoqilgan');
+        if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Videoni boshlash uchun yana bosing'));
       }else{
-        soundEnabled=true;video.muted=false;persistReelsSound();
-        const play=video.play();
-        if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Ovozni davom ettirish uchun yana bosing'));
-        showReelSoundHint(card,'🔊 Ovoz doimiy yoqildi');
+        card.dataset.rmManualPaused='true';
+        video.pause();
       }
+      flashPlayToggle();
       return;
     }
     const editButton=event.target.closest('[data-reel-edit]'),deleteButton=event.target.closest('[data-reel-delete]');
