@@ -2480,6 +2480,57 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 .rm-cinema-player-head button{border:0;border-radius:10px;background:#173858;color:#fff;width:38px;height:38px;font-size:18px;cursor:pointer}
 #rm-cinema-player-video{display:block;width:100%;max-height:78vh;background:#000}
 </style>
+<style id="rm-reels-styles">
+#page-reels{color:#eaf4ff}
+#page-reels .rm-reels-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 28px;margin:2px 0 20px;border:1px solid rgba(54,196,255,.35);border-radius:25px;background:radial-gradient(circle at 82% 25%,rgba(32,216,244,.25),transparent 25%),linear-gradient(115deg,#073d8d,#0755b7 58%,#082c65);box-shadow:0 16px 36px rgba(0,0,0,.22)}
+#page-reels .rm-reels-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#57e9ff}
+#page-reels .rm-reels-heading h1{font:900 clamp(27px,4vw,42px) Manrope;margin:7px 0}
+#page-reels .rm-reels-heading p{margin:0;color:#d2e8ff;font-size:14px}
+#page-reels .rm-reels-heading-art{position:relative;display:grid;place-items:center;width:88px;height:88px;flex:0 0 88px;border-radius:27px;background:linear-gradient(145deg,#20d8f4,#ffc93d);font-size:42px;box-shadow:0 12px 28px #001c4c77;transform:rotate(7deg)}
+#page-reels .rm-reels-heading-art span{position:absolute;right:-8px;top:-13px;color:#fff;font-size:25px}
+#page-reels .rm-reels-admin-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;margin:0 0 16px;border:1px solid rgba(255,201,61,.35);border-radius:17px;background:linear-gradient(105deg,#102d54,#0b2242)}
+#page-reels .rm-reels-admin-bar[hidden],#page-reels .rm-reels-admin-panel[hidden]{display:none!important}
+#page-reels .rm-reels-admin-bar b,#page-reels .rm-reels-admin-bar small{display:block}
+#page-reels .rm-reels-admin-bar b{font-size:14px;color:#fff}
+#page-reels .rm-reels-admin-bar small{font-size:11px;color:#a9c3e8;margin-top:3px}
+#page-reels .rm-reels-admin-bar button,#page-reels .rm-reels-save{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(110deg,#ffb52e,#ff7b24);color:#18243a;font-weight:900;cursor:pointer;box-shadow:0 8px 18px #ff9c2d30}
+#page-reels .rm-reels-admin-panel{padding:19px;margin-bottom:20px;border:1px solid #b7d8f3;border-radius:20px;background:linear-gradient(145deg,#f5faff,#fff);box-shadow:0 14px 32px #001d4018}
+#page-reels .rm-reels-admin-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+#page-reels .rm-reels-admin-title h2{margin:4px 0;color:#18385f;font:850 20px Manrope}
+#page-reels .rm-reels-admin-title>span{font-size:10px;font-weight:900;color:#13734d;background:#e2f7ed;border-radius:30px;padding:8px 10px;white-space:nowrap}
+#page-reels #rm-reels-form{display:grid;gap:11px}
+#page-reels #rm-reels-form>label{display:grid;gap:6px;color:#294563;font-size:12px;font-weight:850}
+#page-reels #rm-reels-form input:not([type=checkbox]),#page-reels #rm-reels-form textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d4e0ed;border-radius:11px;background:#fff;color:#162c46;font:500 13px 'DM Sans',sans-serif}
+#page-reels #rm-reels-form input[type=file]{padding:10px;background:#f4f8fc}
+#page-reels .rm-reels-file-label small{font-weight:600;color:#74869b}
+#page-reels #rm-reels-file-name{font-size:11px;color:#74869b;font-weight:600}
+#page-reels .rm-reels-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#page-reels .rm-reels-form-bottom>div{display:flex;gap:8px}
+#page-reels .rm-reels-publish{display:flex;align-items:center;gap:8px;color:#294563;font-size:12px;font-weight:800}
+#page-reels .rm-reels-publish input{accent-color:#0877dc}
+#page-reels .rm-reels-cancel{border:1px solid #d4e0ed;border-radius:11px;padding:11px 14px;background:#fff;color:#52657d;font-weight:800;cursor:pointer}
+#page-reels #rm-reels-admin-status{margin:0;color:#1764b3;font-size:12px;font-weight:700}
+#page-reels .rm-reels-feed-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}
+#page-reels .rm-reels-feed-head b{display:block;color:#fff;font:850 19px Manrope}
+#page-reels .rm-reels-feed-head span{display:block;margin-top:3px;color:#9eb9dc;font-size:11px}
+#page-reels .rm-reels-feed-head button{width:38px;height:38px;border:1px solid #1c5a96;border-radius:12px;background:#0b2b50;color:#fff;font-size:23px;cursor:pointer}
+#page-reels .rm-reels-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:17px;align-items:start}
+#page-reels .rm-reels-card{overflow:hidden;border:1px solid rgba(71,161,235,.28);border-radius:19px;background:linear-gradient(155deg,#0d2c51,#071a34);box-shadow:0 13px 28px #0003;transition:transform .22s,border-color .22s}
+#page-reels .rm-reels-card:hover{transform:translateY(-4px);border-color:#28c9ed}
+#page-reels .rm-reels-video-wrap{position:relative;aspect-ratio:9/16;background:#020813;overflow:hidden}
+#page-reels .rm-reels-video-wrap video{display:block;width:100%;height:100%;object-fit:contain;background:#020813}
+#page-reels .rm-reels-card-info{padding:13px}
+#page-reels .rm-reels-card-info h3{margin:0 0 6px;color:#fff;font:850 15px Manrope;overflow-wrap:anywhere}
+#page-reels .rm-reels-card-info p{margin:0;color:#b4c9e4;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#page-reels .rm-reels-card-info .rm-reels-hidden-tag{display:inline-block;margin-bottom:7px;padding:5px 8px;border-radius:20px;background:#553b17;color:#ffd783;font-size:9px;font-weight:900}
+#page-reels .rm-reels-card-actions{display:flex;gap:7px;margin-top:11px}
+#page-reels .rm-reels-card-actions button{flex:1;border:1px solid #2c6593;border-radius:9px;padding:8px 6px;background:#10365e;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+#page-reels .rm-reels-card-actions button:last-child{border-color:#82404b;background:#492432;color:#ffdce1}
+#page-reels .rm-reels-empty{padding:30px 15px;text-align:center;color:#9bb7da;border:1px dashed #315b87;border-radius:16px;background:#071a32}
+@media(max-width:760px){#page-reels .rm-reels-heading{padding:18px;border-radius:19px}#page-reels .rm-reels-heading-art{width:66px;height:66px;flex-basis:66px;font-size:32px;border-radius:20px}#page-reels .rm-reels-heading p{font-size:12px}#page-reels .rm-reels-admin-bar{align-items:flex-start;flex-direction:column}#page-reels .rm-reels-admin-bar button{width:100%}#page-reels .rm-reels-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#page-reels .rm-reels-card{border-radius:14px}#page-reels .rm-reels-card-info{padding:9px}#page-reels .rm-reels-card-info h3{font-size:12px}#page-reels .rm-reels-card-info p{font-size:10px}#page-reels .rm-reels-card-actions{flex-direction:column}#page-reels .rm-reels-admin-panel{padding:14px}}
+@media(max-width:370px){#page-reels .rm-reels-feed{grid-template-columns:1fr}}
+@media(max-width:760px){#main-mobile-nav.mobile{grid-template-columns:repeat(6,minmax(0,1fr))!important}#main-mobile-nav.mobile button{font-size:clamp(8px,2.2vw,10px)!important}}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -2554,6 +2605,7 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
   <button data-page="lessons"><span class="ic">🎓</span>Darslar</button>
   <button data-page="vocab"><span class="ic">📖</span>Lug‘at</button>
   <button data-page="games"><span class="ic">🎮</span>O‘yinlar</button>
+  <button data-page="reels"><span class="ic">▶️</span>Reels</button>
   <button data-page="cinema"><span class="ic">🎬</span>Kinolar</button>
   <button data-page="speaking"><span class="ic">🎙</span>AI Speaking</button>
   <button data-page="stats"><span class="ic">▥</span>Statistika</button>
@@ -4625,6 +4677,25 @@ window.sendSpeakingMessage = async function() {
   <div class="rm-cinema-note"><b>💡 Qanday o‘rganish kerak?</b><span>Avval ruscha audioni tinglang. Keyin o‘zbekcha subtitr bilan mazmunini tekshiring. Yangi iboralarni lug‘atga yozib boring. YouTube natijalarida subtitr mavjudligini videoni ochib tekshiring.</span></div>
 </section>
 
+<section class="section" id="page-reels">
+  <div class="rm-reels-heading"><div><span class="rm-reels-kicker">RUSMASTER SHORT VIDEOS</span><h1>▶️ Reels</h1><p>Qisqa videolar orqali rus tilini har kuni mashq qiling.</p></div><div class="rm-reels-heading-art" aria-hidden="true">🎬<span>✦</span></div></div>
+  <div class="rm-reels-admin-bar" id="rm-reels-admin-bar" hidden><div><b>🔐 Reels boshqaruvi</b><small>Video qo‘shish, tahrirlash va o‘chirish faqat administrator uchun.</small></div><button type="button" id="rm-reels-add">＋ Video qo‘shish</button></div>
+  <div class="rm-reels-admin-panel" id="rm-reels-admin-panel" hidden>
+    <div class="rm-reels-admin-title"><div><span class="rm-reels-kicker">ADMIN STUDIO</span><h2 id="rm-reels-form-heading">Yangi Reels qo‘shish</h2></div><span>● Faqat administrator</span></div>
+    <form id="rm-reels-form"><input type="hidden" id="rm-reels-id">
+      <label>Video sarlavhasi<input id="rm-reels-title" maxlength="160" required placeholder="Masalan: Rus tilida 5 ta foydali ibora"></label>
+      <label>Qisqa izoh<textarea id="rm-reels-description" rows="2" maxlength="1000" placeholder="Video haqida qisqacha ma’lumot..."></textarea></label>
+      <label class="rm-reels-file-label">Video fayli <small>MP4, WebM yoki MOV · 1 GB gacha</small><input id="rm-reels-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v"><span id="rm-reels-file-name">Yangi video tanlang yoki tahrirlashda bo‘sh qoldiring.</span></label>
+      <label>Muqova rasmi havolasi (ixtiyoriy)<input id="rm-reels-poster" type="url" placeholder="https://...jpg"></label>
+      <div class="rm-reels-form-bottom"><label class="rm-reels-publish"><input id="rm-reels-published" type="checkbox" checked> O‘quvchilarga ko‘rsatish</label><div><button type="button" id="rm-reels-cancel" class="rm-reels-cancel">Bekor qilish</button><button type="submit" id="rm-reels-save" class="rm-reels-save">＋ Saqlash</button></div></div>
+      <p id="rm-reels-admin-status" role="status"></p>
+    </form>
+  </div>
+  <div class="rm-reels-feed-head"><div><b>Yangi videolar</b><span id="rm-reels-count">Yuklanmoqda...</span></div><button type="button" id="rm-reels-refresh" aria-label="Videolarni yangilash">↻</button></div>
+  <div id="rm-reels-feed" class="rm-reels-feed"><div class="rm-reels-empty">🎞️ Videolar yuklanmoqda...</div></div>
+  <p id="rm-reels-empty" class="rm-reels-empty" hidden>Hozircha Reels videolari yo‘q. Tez orada yangi videolar qo‘shiladi.</p>
+</section>
+
 <section class="section" id="page-profile">
 
   <!-- Profil sahifasida ortiqcha “Shaxsiy kabinet” sarlavhasi olib tashlandi. -->
@@ -5050,6 +5121,7 @@ window.sendSpeakingMessage = async function() {
 <button data-page="lessons"><span>🎓</span>Darslar</button>
 <button data-page="vocab"><span>📖</span>Lug‘at</button>
 <button data-page="games"><span>🎮</span>O‘yinlar</button>
+<button data-page="reels"><span>▶️</span>Reels</button>
 <button data-page="cinema"><span>🎬</span>Kinolar</button>
 
 </nav>
@@ -5065,6 +5137,7 @@ function go(p) {
 document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
 document.getElementById('page-' + p)?.classList.add('active');
 if (p === 'cinema') window.rmLoadCinema?.();
+if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
 
 document.querySelectorAll('[data-page]').forEach(x => {
@@ -7927,5 +8000,131 @@ body :where(input,select,textarea) {
 }
 @media(prefers-reduced-motion:reduce){#page-lessons *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<script>
+(function(){
+  const client=window.rmSupabase;
+  if(!client)return;
+  const bucket='cinema-videos';
+  const byId=id=>document.getElementById(id);
+  const feed=byId('rm-reels-feed'),form=byId('rm-reels-form');
+  if(!feed||!form)return;
+  let reels=[],isAdmin=false;
+  const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const safeHttps=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch(e){return ''}};
+  const publicUrl=path=>client.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  const status=message=>{byId('rm-reels-admin-status').textContent=message||''};
+  const reset=()=>{
+    form.reset();byId('rm-reels-id').value='';byId('rm-reels-file').value='';
+    byId('rm-reels-file-name').textContent='Yangi video tanlang yoki tahrirlashda bo‘sh qoldiring.';
+    byId('rm-reels-form-heading').textContent='Yangi Reels qo‘shish';
+    byId('rm-reels-save').textContent='＋ Saqlash';byId('rm-reels-published').checked=true;
+    byId('rm-reels-admin-panel').hidden=true;status('');
+  };
+  function render(){
+    const visible=reels.filter(item=>isAdmin||item.is_published);
+    byId('rm-reels-count').textContent=visible.length+' ta video';
+    byId('rm-reels-empty').hidden=visible.length!==0;
+    feed.innerHTML=visible.map(item=>{
+      const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
+      return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'"><div class="rm-reels-video-wrap"><video controls playsinline preload="metadata"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video></div><div class="rm-reels-card-info">'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+(isAdmin?'<div class="rm-reels-card-actions"><button type="button" data-reel-edit="'+esc(item.id)+'">✎ Tahrirlash</button><button type="button" data-reel-delete="'+esc(item.id)+'">🗑 O‘chirish</button></div>':'')+'</div></article>';
+    }).join('');
+  }
+  async function load(){
+    feed.innerHTML='<div class="rm-reels-empty">🎞️ Videolar yuklanmoqda...</div>';
+    const result=await client.from('reels').select('id,title,description,video_path,poster_url,is_published,position,created_at').order('position',{ascending:true}).order('created_at',{ascending:false});
+    if(result.error)throw result.error;
+    reels=result.data||[];render();
+  }
+  window.rmLoadReels=()=>load().catch(error=>{
+    feed.innerHTML='<div class="rm-reels-empty">Videolarni yuklab bo‘lmadi: '+esc(error.message||'Noma’lum xatolik')+'</div>';
+    byId('rm-reels-count').textContent='Yuklashda xatolik';
+  });
+  function edit(id){
+    const item=reels.find(x=>x.id===id);if(!item)return;
+    byId('rm-reels-id').value=item.id;byId('rm-reels-title').value=item.title;
+    byId('rm-reels-description').value=item.description||'';byId('rm-reels-poster').value=item.poster_url||'';
+    byId('rm-reels-published').checked=!!item.is_published;byId('rm-reels-file').value='';
+    byId('rm-reels-file-name').textContent='Joriy video saqlanadi. Almashtirish uchun yangi fayl tanlang.';
+    byId('rm-reels-form-heading').textContent='Reels videosini tahrirlash';
+    byId('rm-reels-save').textContent='✓ O‘zgarishlarni saqlash';
+    byId('rm-reels-admin-panel').hidden=false;status('Yangi video tanlamasangiz, hozirgi video saqlanadi.');
+    byId('rm-reels-admin-panel').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  byId('rm-reels-add').addEventListener('click',()=>{
+    reset();byId('rm-reels-admin-panel').hidden=false;
+    byId('rm-reels-admin-panel').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  byId('rm-reels-cancel').addEventListener('click',reset);
+  byId('rm-reels-file').addEventListener('change',()=>{
+    const file=byId('rm-reels-file').files&&byId('rm-reels-file').files[0];
+    byId('rm-reels-file-name').textContent=file?file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB':'Yangi video tanlang.';
+  });
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!isAdmin){status('Bu amal faqat administrator uchun.');return;}
+    const id=byId('rm-reels-id').value,old=reels.find(x=>x.id===id);
+    const file=byId('rm-reels-file').files&&byId('rm-reels-file').files[0];
+    const title=byId('rm-reels-title').value.trim(),description=byId('rm-reels-description').value.trim();
+    const posterInput=byId('rm-reels-poster').value.trim(),poster=posterInput?safeHttps(posterInput):null;
+    if(!title){status('Video sarlavhasini kiriting.');return;}
+    if(posterInput&&!poster){status('Muqova rasmi havolasi HTTPS formatida bo‘lishi kerak.');return;}
+    if(file&&(!/^video\/(mp4|webm|quicktime|x-m4v)$/.test(file.type)||file.size>1073741824)){
+      status('Faqat MP4, WebM yoki MOV formatidagi 1 GB gacha video yuklang.');return;
+    }
+    if(!file&&!old){status('Video faylini tanlang.');return;}
+    const save=byId('rm-reels-save');save.disabled=true;save.textContent='Saqlanmoqda...';
+    let newPath=null;
+    try{
+      let videoPath=old?old.video_path:'';
+      if(file){
+        status('Video ilovaning video omboriga yuklanmoqda...');
+        const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
+        const userResult=await client.auth.getUser(),user=userResult.data&&userResult.data.user;
+        if(!user)throw new Error('Avval akkauntingizga kiring.');
+        const unique=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+        newPath='reels/'+user.id+'/'+unique+'.'+ext;
+        const uploaded=await client.storage.from(bucket).upload(newPath,file,{cacheControl:'3600',contentType:file.type||'video/mp4',upsert:false});
+        if(uploaded.error)throw uploaded.error;
+        videoPath=newPath;
+      }
+      const payload={title:title,description:description,video_path:videoPath,poster_url:poster,is_published:byId('rm-reels-published').checked,updated_at:new Date().toISOString()};
+      const result=id?await client.from('reels').update(payload).eq('id',id):await client.from('reels').insert(payload);
+      if(result.error)throw result.error;
+      if(old&&newPath&&old.video_path)await client.storage.from(bucket).remove([old.video_path]);
+      reset();await load();
+      if(window.toast)window.toast(id?'Reels videosi yangilandi.':'Yangi Reels videosi qo‘shildi.');
+    }catch(error){
+      if(newPath)await client.storage.from(bucket).remove([newPath]);
+      status('Saqlashda xatolik: '+(error.message||'Noma’lum xatolik'));
+    }finally{save.disabled=false;save.textContent=byId('rm-reels-id').value?'✓ O‘zgarishlarni saqlash':'＋ Saqlash';}
+  });
+  feed.addEventListener('click',async event=>{
+    const editButton=event.target.closest('[data-reel-edit]'),deleteButton=event.target.closest('[data-reel-delete]');
+    if(editButton){edit(editButton.dataset.reelEdit);return;}
+    if(!deleteButton||!isAdmin)return;
+    const id=deleteButton.dataset.reelDelete,item=reels.find(x=>x.id===id);if(!item)return;
+    if(!confirm('“'+item.title+'” videosini butunlay o‘chirmoqchimisiz?'))return;
+    deleteButton.disabled=true;deleteButton.textContent='O‘chirilmoqda...';
+    const result=await client.from('reels').delete().eq('id',id);
+    if(result.error){deleteButton.disabled=false;deleteButton.textContent='🗑 O‘chirish';if(window.toast)window.toast('O‘chirishda xatolik: '+result.error.message);return;}
+    const removed=await client.storage.from(bucket).remove([item.video_path]);
+    await load();
+    if(window.toast)window.toast(removed.error?'Video yozuvi o‘chirildi, lekin fayl omborda qolgan.':'Reels videosi o‘chirildi.');
+  });
+  byId('rm-reels-refresh').addEventListener('click',()=>window.rmLoadReels());
+  client.auth.onAuthStateChange((event,session)=>{
+    isAdmin=!!(window.rmIsAdmin&&session&&session.user);
+    byId('rm-reels-admin-bar').hidden=!isAdmin;
+    if(!session){reels=[];render();return;}
+    if(byId('page-reels').classList.contains('active'))window.rmLoadReels();
+  });
+  (async()=>{
+    const result=await client.auth.getSession(),session=result.data&&result.data.session;
+    isAdmin=!!(window.rmIsAdmin&&session&&session.user);byId('rm-reels-admin-bar').hidden=!isAdmin;
+    if(session)window.rmLoadReels();
+    else{byId('rm-reels-count').textContent='Akkauntga kiring';feed.innerHTML='<div class="rm-reels-empty">Reels videolarini ko‘rish uchun akkauntingizga kiring.</div>';}
+  })();
+})();
+</script>
 </body>
 </html>
