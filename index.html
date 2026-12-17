@@ -8822,13 +8822,25 @@ body :where(input,select,textarea) {
       return;
     }
     if(like&&card){
-      const sessionResult=await client.auth.getSession(),user=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.user;
-      if(!user){if(window.toast)window.toast('Like bosish uchun akkauntga kiring.');return;}
-      const active=like.classList.contains('is-liked');
-      const result=active?await client.from('reel_likes').delete().eq('reel_id',card.dataset.reelCard).eq('user_id',user.id):await client.from('reel_likes').insert({reel_id:card.dataset.reelCard,user_id:user.id});
-      if(result.error){if(window.toast)window.toast('Like saqlanmadi: '+result.error.message);return;}
-      like.classList.toggle('is-liked',!active);like.querySelector('span').textContent=active?'♡':'♥';
-      const counter=like.querySelector('[data-like-count]');if(counter)counter.textContent=String(Math.max(0,(Number(counter.textContent)||0)+(active?-1:1)));
+      // Tez-tez bosish yoki bir vaqtdagi so‘rovlar PRIMARY KEY takrorlanishiga olib kelmasin.
+      if(like.dataset.rmBusy==='1')return;
+      like.dataset.rmBusy='1';like.disabled=true;
+      try{
+        const sessionResult=await client.auth.getSession(),user=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.user;
+        if(!user){if(window.toast)window.toast('Like bosish uchun akkauntga kiring.');return;}
+        const active=like.classList.contains('is-liked');
+        const result=active
+          ?await client.from('reel_likes').delete().eq('reel_id',card.dataset.reelCard).eq('user_id',user.id)
+          :await client.from('reel_likes').upsert({reel_id:card.dataset.reelCard,user_id:user.id},{onConflict:'reel_id,user_id',ignoreDuplicates:true});
+        if(result.error){if(window.toast)window.toast('Like saqlanmadi: '+result.error.message);return;}
+        like.classList.toggle('is-liked',!active);like.querySelector('span').textContent=active?'♡':'♥';
+        const counter=like.querySelector('[data-like-count]');if(counter)counter.textContent=String(Math.max(0,(Number(counter.textContent)||0)+(active?-1:1)));
+      }catch(error){
+        console.error('Reels like xatosi:',error);
+        if(window.toast)window.toast('Like saqlanmadi. Qayta urinib ko‘ring.');
+      }finally{
+        like.dataset.rmBusy='0';like.disabled=false;
+      }
       return;
     }
     if(comments&&card){await showReelComments(card.dataset.reelCard);return;}
