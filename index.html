@@ -2529,6 +2529,8 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 #page-reels .rm-reels-empty{padding:30px 15px;text-align:center;color:#9bb7da;border:1px dashed #315b87;border-radius:16px;background:#071a32}
 @media(max-width:760px){#page-reels .rm-reels-heading{padding:18px;border-radius:19px}#page-reels .rm-reels-heading-art{width:66px;height:66px;flex-basis:66px;font-size:32px;border-radius:20px}#page-reels .rm-reels-heading p{font-size:12px}#page-reels .rm-reels-admin-bar{align-items:flex-start;flex-direction:column}#page-reels .rm-reels-admin-bar button{width:100%}#page-reels .rm-reels-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#page-reels .rm-reels-card{border-radius:14px}#page-reels .rm-reels-card-info{padding:9px}#page-reels .rm-reels-card-info h3{font-size:12px}#page-reels .rm-reels-card-info p{font-size:10px}#page-reels .rm-reels-card-actions{flex-direction:column}#page-reels .rm-reels-admin-panel{padding:14px}}
 @media(max-width:370px){#page-reels .rm-reels-feed{grid-template-columns:1fr}}
+#main-mobile-nav.mobile{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.sidebar{overflow-y:auto}
 @media(max-width:760px){#main-mobile-nav.mobile{grid-template-columns:repeat(6,minmax(0,1fr))!important}#main-mobile-nav.mobile button{font-size:clamp(8px,2.2vw,10px)!important}}
 </style>
 </head>
@@ -8035,10 +8037,10 @@ body :where(input,select,textarea) {
     if(result.error)throw result.error;
     reels=result.data||[];render();
   }
-  window.rmLoadReels=()=>load().catch(error=>{
+  window.rmLoadReels=()=>{isAdmin=!!window.rmIsAdmin;byId('rm-reels-admin-bar').hidden=!isAdmin;return load().catch(error=>{
     feed.innerHTML='<div class="rm-reels-empty">Videolarni yuklab bo‘lmadi: '+esc(error.message||'Noma’lum xatolik')+'</div>';
     byId('rm-reels-count').textContent='Yuklashda xatolik';
-  });
+  });};
   function edit(id){
     const item=reels.find(x=>x.id===id);if(!item)return;
     byId('rm-reels-id').value=item.id;byId('rm-reels-title').value=item.title;
