@@ -953,11 +953,18 @@ gap:3px;
 })();
 </script>
 
-<script type="module">
-  import { GoogleGenAI } from
-    "https://esm.sh/@google/genai@2.8.0";
-
-  window.GoogleGenAI = GoogleGenAI;
+<script>
+  // Gemini Live SDK faqat AI Speaking ochilganda yuklanadi.
+  let googleGenAILoadPromise = null;
+  async function ensureGoogleGenAI() {
+    if (window.GoogleGenAI) return window.GoogleGenAI;
+    if (!googleGenAILoadPromise) {
+      googleGenAILoadPromise = import("https://esm.sh/@google/genai@2.8.0")
+        .then(module => (window.GoogleGenAI = module.GoogleGenAI))
+        .catch(error => { googleGenAILoadPromise = null; throw error; });
+    }
+    return googleGenAILoadPromise;
+  }
 
   let liveSession = null;
   let audioContext = null;
@@ -1225,6 +1232,7 @@ gap:3px;
       }
       studentName = String(studentName).trim().split(/\s+/)[0] || "do‘stim";
 
+      const GoogleGenAI = await ensureGoogleGenAI();
       const ai = new GoogleGenAI({
         apiKey: data.token,
         httpOptions: {
@@ -6667,7 +6675,22 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
 
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(function(){
+  let promise = null;
+  window.rmLoadXlsx = function(){
+    if(window.XLSX) return Promise.resolve(window.XLSX);
+    if(!promise) promise = new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+      script.onload=()=>window.XLSX?resolve(window.XLSX):reject(new Error('Excel kutubxonasi ishga tushmadi.'));
+      script.onerror=()=>{promise=null;reject(new Error('Excel kutubxonasini yuklab bo‘lmadi. CSV formatidan foydalaning.'));};
+      document.head.appendChild(script);
+    });
+    return promise;
+  };
+})();
+</script>
 <script>
 /* RUSMASTER AI — ADMIN VOCABULARY BLOCK MANAGER */
 (function initVocabularyBlockManager() {
@@ -6877,7 +6900,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     try{
       let rows;
       if (/\.xlsx?$/i.test(file.name)) {
-        if (!window.XLSX) throw new Error('Excel faylini o‘qish kutubxonasi yuklanmadi. CSV formatidan foydalaning.');
+        await window.rmLoadXlsx();
         const workbook = window.XLSX.read(await file.arrayBuffer(), {type:'array'});
         const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
         const matrix = window.XLSX.utils.sheet_to_json(firstSheet, {header:1, defval:''});
@@ -8387,7 +8410,7 @@ body :where(input,select,textarea) {
     feed.innerHTML=visible.map((item,index)=>{
       const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
       return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'" data-reel-index="'+index+'">'+
-        '<div class="rm-reels-video-wrap"><video muted autoplay loop playsinline webkit-playsinline preload="'+(index===0?'auto':'metadata')+'"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div>'+
+        '<div class="rm-reels-video-wrap"><video muted loop playsinline webkit-playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div>'+
         ''+
         '<div class="rm-reels-shade"></div>'+
         '<div class="rm-reels-overlay">'+
@@ -8403,9 +8426,12 @@ body :where(input,select,textarea) {
           const video=entry.target.querySelector('video');
           if(!video)return;
           if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
-            feed.querySelectorAll('.rm-reels-card video').forEach(other=>{if(other!==video)other.pause();});
+            feed.querySelectorAll('.rm-reels-card video').forEach(other=>{
+              if(other!==video){other.pause();other.preload='none';}
+            });
+            video.preload='auto';
             const play=video.play();if(play&&play.catch)play.catch(()=>{});
-          }else video.pause();
+          }else{video.pause();video.preload='none';}
         });
       },{root:feed,threshold:[0,0.35,0.65,0.9]});
       feed.querySelectorAll('.rm-reels-card').forEach(card=>reelObserver.observe(card));
@@ -8514,19 +8540,31 @@ body :where(input,select,textarea) {
     list.innerHTML=result.data.map(c=>'<div class="rm-reel-comment"><b>Foydalanuvchi</b>'+esc(c.body)+'</div>').join('');
   }
   async function loadReelEngagement(items){
+    if(!items.length)return;
     const sessionResult=await client.auth.getSession(),user=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.user;
-    await Promise.all(items.map(async item=>{
+    const ids=items.map(item=>item.id);
+    // Uchta so‘rovni har bir video uchun takrorlash o‘rniga, butun feed uchun 2 ta so‘rov.
+    const [likesResult,commentsResult]=await Promise.all([
+      client.from('reel_likes').select('reel_id,user_id').in('reel_id',ids),
+      client.from('reel_comments').select('reel_id').in('reel_id',ids)
+    ]);
+    if(likesResult.error||commentsResult.error){
+      console.warn('Reels statistikasi yuklanmadi:',likesResult.error||commentsResult.error);
+      return;
+    }
+    const likeCounts=new Map(),commentCounts=new Map(),myLikes=new Set();
+    (likesResult.data||[]).forEach(row=>{
+      likeCounts.set(row.reel_id,(likeCounts.get(row.reel_id)||0)+1);
+      if(user&&row.user_id===user.id)myLikes.add(row.reel_id);
+    });
+    (commentsResult.data||[]).forEach(row=>commentCounts.set(row.reel_id,(commentCounts.get(row.reel_id)||0)+1));
+    items.forEach(item=>{
       const card=feed.querySelector('[data-reel-card="'+item.id+'"]');if(!card)return;
-      const [likes,comments,mine]=await Promise.all([
-        client.from('reel_likes').select('user_id',{count:'exact',head:true}).eq('reel_id',item.id),
-        client.from('reel_comments').select('id',{count:'exact',head:true}).eq('reel_id',item.id),
-        user?client.from('reel_likes').select('user_id').eq('reel_id',item.id).eq('user_id',user.id).maybeSingle():Promise.resolve({data:null})
-      ]);
       const likeButton=card.querySelector('[data-reel-like]'),likeCount=card.querySelector('[data-like-count]'),commentCount=card.querySelector('[data-comment-count]');
-      if(likeCount)likeCount.textContent=String(likes.count||0);
-      if(commentCount)commentCount.textContent=String(comments.count||0);
-      if(likeButton&&mine.data){likeButton.classList.add('is-liked');likeButton.querySelector('span').textContent='♥';}
-    }));
+      if(likeCount)likeCount.textContent=String(likeCounts.get(item.id)||0);
+      if(commentCount)commentCount.textContent=String(commentCounts.get(item.id)||0);
+      if(likeButton&&myLikes.has(item.id)){likeButton.classList.add('is-liked');likeButton.querySelector('span').textContent='♥';}
+    });
   }
   feed.addEventListener('click',async event=>{
     const card=event.target.closest('.rm-reels-card'),video=card&&card.querySelector('video');
