@@ -2818,83 +2818,13 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
     <span class="rm-hero-glow" aria-hidden="true"></span>
   </div>
 
-  <button type="button" id="rm-marra-launcher" class="rm-marra-launcher" aria-expanded="false" aria-controls="page-marra">
+  <button type="button" id="rm-marra-launcher" class="rm-marra-launcher" aria-expanded="false" aria-label="Marrani ochish">
     <span class="rm-marra-launcher-check" aria-hidden="true"><span>✓</span></span>
     <span class="rm-marra-launcher-copy"><b>Marra</b><small class="rm-marra-launcher-state">Bugungi maqsad va natijalaringiz</small><em>Kunlik maqsad · Taymer · XP</em></span>
     <span class="rm-marra-launcher-arrow" aria-hidden="true">⌄</span>
   </button>
 
 </div>
-
-<div id="page-marra" class="rm-marra-home-widget" hidden>
-  <div class="rm-marra-shell">
-    <header class="rm-marra-heading">
-      <div>
-        <span class="rm-marra-kicker"><i></i> RUSMASTER DAILY CHALLENGE</span>
-        <h1>🌱 Marra</h1>
-        <p>Har kuni ozgina harakat — katta natija. Bugungi marrangizni zabt eting!</p>
-      </div>
-      <div class="rm-marra-date" id="rm-marra-date">BUGUN</div>
-    </header>
-
-    <section class="rm-marra-hero">
-      <div class="rm-marra-hero-copy">
-        <span class="rm-marra-overline">BUGUNGI MAQSAD</span>
-        <h2 id="rm-marra-hero-title">Bilim daraxtingizni o‘stiring</h2>
-        <p id="rm-marra-hero-sub">Rus tiliga vaqt ajrating va o‘z bog‘ingizni yarating.</p>
-        <div class="rm-marra-progress-label"><b id="rm-marra-progress-text">0 / 15 daqiqa</b><span id="rm-marra-progress-percent">0%</span></div>
-        <div class="rm-marra-progress"><i id="rm-marra-progress-bar"></i></div>
-        <div class="rm-marra-timer" id="rm-marra-timer">00:00:00</div>
-        <div class="rm-marra-controls">
-          <button type="button" class="rm-marra-start" id="rm-marra-start">▶ Mashg‘ulotni boshlash</button>
-          <button type="button" class="rm-marra-stop" id="rm-marra-stop" hidden>■ Yakunlash</button>
-        </div>
-        <small class="rm-marra-timer-note" id="rm-marra-timer-note">Vaqt faqat mashg‘ulotni boshlaganingizda hisoblanadi.</small>
-      </div>
-      <div class="rm-marra-garden" id="rm-marra-garden" data-stage="seed">
-        <div class="rm-marra-orbit rm-marra-orbit-a"></div><div class="rm-marra-orbit rm-marra-orbit-b"></div>
-        <div class="rm-marra-sun">☀</div>
-        <div class="rm-marra-plant" id="rm-marra-plant">🌰</div>
-        <div class="rm-marra-ground"></div>
-        <div class="rm-marra-garden-label" id="rm-marra-garden-label">Birinchi urug‘</div>
-        <div class="rm-marra-garden-caption" id="rm-marra-garden-caption">Har bir daqiqa — yangi imkoniyat</div>
-      </div>
-    </section>
-
-    <div class="rm-marra-goal-row">
-      <div><b>🎯 Kunlik marrangiz</b><small>O‘zingizga mos maqsadni belgilang</small></div>
-      <label class="rm-marra-goal-select"><select id="rm-marra-goal"><option value="5">5 daqiqa</option><option value="10">10 daqiqa</option><option value="15" selected>15 daqiqa</option><option value="20">20 daqiqa</option><option value="30">30 daqiqa</option><option value="45">45 daqiqa</option><option value="60">60 daqiqa</option></select></label>
-    </div>
-
-    <div class="rm-marra-stats">
-      <article class="rm-marra-stat"><span>🔥</span><small>Joriy seriya</small><b id="rm-marra-streak">0 kun</b><em>Ketma-ket marralar</em></article>
-      <article class="rm-marra-stat"><span>⏳</span><small>Jami o‘rganish</small><b id="rm-marra-total">0 soat</b><em>Barcha mashg‘ulotlar</em></article>
-      <article class="rm-marra-stat"><span>🏆</span><small>Marraga yetilgan</small><b id="rm-marra-days">0 kun</b><em>Maqsad bajarilgan kunlar</em></article>
-      <article class="rm-marra-stat"><span>⚡</span><small>Eng uzun seriya</small><b id="rm-marra-best">0 kun</b><em>Shaxsiy rekord</em></article>
-    </div>
-
-    <div class="rm-marra-columns">
-      <section class="rm-marra-panel">
-        <div class="rm-marra-panel-head"><div><span class="rm-marra-section-kicker">SIZNING FAOLLIGINGIZ</span><h3>📅 So‘nggi 7 kun</h3></div><span class="rm-marra-panel-chip">HAFTALIK</span></div>
-        <div class="rm-marra-week" id="rm-marra-week"><div class="rm-marra-loading">Faollik yuklanmoqda…</div></div>
-        <div class="rm-marra-week-legend"><span><i class="done"></i> Marra bajarildi</span><span><i class="partial"></i> Mashg‘ulot bo‘ldi</span><span><i class="empty"></i> Dam olish</span></div>
-      </section>
-      <section class="rm-marra-panel">
-        <div class="rm-marra-panel-head"><div><span class="rm-marra-section-kicker">BUGUNGI BELLASHUV</span><h3>🏅 Marra reytingi</h3></div><span class="rm-marra-panel-chip">TOP 10</span></div>
-        <div class="rm-marra-leaderboard" id="rm-marra-leaderboard"><div class="rm-marra-loading">Reyting yuklanmoqda…</div></div>
-        <p class="rm-marra-footnote">Reyting bugun yig‘ilgan mashg‘ulot vaqti bo‘yicha yangilanadi.</p>
-      </section>
-    </div>
-
-    <section class="rm-marra-rewards">
-      <div class="rm-marra-reward-icon">✨</div>
-      <div><b>Har kuni marraga yeting — XP yuting!</b><p>Kunlik maqsadni bajarganingizda hisobingizga avtomatik ravishda <strong>+10 XP</strong> qo‘shiladi. Bu ballar darajangizni oshirishga yordam beradi.</p></div>
-      <div class="rm-marra-reward-badge">+10 XP</div>
-    </section>
-    <p class="rm-marra-status" id="rm-marra-status" role="status">Marra ma’lumotlari tayyorlanmoqda…</p>
-  </div>
-</div>
-
 
 <div id="home-personal-stats">
 <div class="stats">
@@ -3041,6 +2971,75 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
 
 
 
+
+<section id="page-marra" class="section rm-marra-page">
+  <div class="rm-marra-shell">
+    <header class="rm-marra-heading">
+      <div>
+        <span class="rm-marra-kicker"><i></i> RUSMASTER DAILY CHALLENGE</span>
+        <h1>🌱 Marra</h1>
+        <p>Har kuni ozgina harakat — katta natija. Bugungi marrangizni zabt eting!</p>
+      </div>
+      <div class="rm-marra-date" id="rm-marra-date">BUGUN</div>
+    </header>
+
+    <section class="rm-marra-hero">
+      <div class="rm-marra-hero-copy">
+        <span class="rm-marra-overline">BUGUNGI MAQSAD</span>
+        <h2 id="rm-marra-hero-title">Bilim daraxtingizni o‘stiring</h2>
+        <p id="rm-marra-hero-sub">Rus tiliga vaqt ajrating va o‘z bog‘ingizni yarating.</p>
+        <div class="rm-marra-progress-label"><b id="rm-marra-progress-text">0 / 15 daqiqa</b><span id="rm-marra-progress-percent">0%</span></div>
+        <div class="rm-marra-progress"><i id="rm-marra-progress-bar"></i></div>
+        <div class="rm-marra-timer" id="rm-marra-timer">00:00:00</div>
+        <div class="rm-marra-controls">
+          <button type="button" class="rm-marra-start" id="rm-marra-start">▶ Mashg‘ulotni boshlash</button>
+          <button type="button" class="rm-marra-stop" id="rm-marra-stop" hidden>■ Yakunlash</button>
+        </div>
+        <small class="rm-marra-timer-note" id="rm-marra-timer-note">Vaqt faqat mashg‘ulotni boshlaganingizda hisoblanadi.</small>
+      </div>
+      <div class="rm-marra-garden" id="rm-marra-garden" data-stage="seed">
+        <div class="rm-marra-orbit rm-marra-orbit-a"></div><div class="rm-marra-orbit rm-marra-orbit-b"></div>
+        <div class="rm-marra-sun">☀</div>
+        <div class="rm-marra-plant" id="rm-marra-plant">🌰</div>
+        <div class="rm-marra-ground"></div>
+        <div class="rm-marra-garden-label" id="rm-marra-garden-label">Birinchi urug‘</div>
+        <div class="rm-marra-garden-caption" id="rm-marra-garden-caption">Har bir daqiqa — yangi imkoniyat</div>
+      </div>
+    </section>
+
+    <div class="rm-marra-goal-row">
+      <div><b>🎯 Kunlik marrangiz</b><small>O‘zingizga mos maqsadni belgilang</small></div>
+      <label class="rm-marra-goal-select"><select id="rm-marra-goal"><option value="5">5 daqiqa</option><option value="10">10 daqiqa</option><option value="15" selected>15 daqiqa</option><option value="20">20 daqiqa</option><option value="30">30 daqiqa</option><option value="45">45 daqiqa</option><option value="60">60 daqiqa</option></select></label>
+    </div>
+
+    <div class="rm-marra-stats">
+      <article class="rm-marra-stat"><span>🔥</span><small>Joriy seriya</small><b id="rm-marra-streak">0 kun</b><em>Ketma-ket marralar</em></article>
+      <article class="rm-marra-stat"><span>⏳</span><small>Jami o‘rganish</small><b id="rm-marra-total">0 soat</b><em>Barcha mashg‘ulotlar</em></article>
+      <article class="rm-marra-stat"><span>🏆</span><small>Marraga yetilgan</small><b id="rm-marra-days">0 kun</b><em>Maqsad bajarilgan kunlar</em></article>
+      <article class="rm-marra-stat"><span>⚡</span><small>Eng uzun seriya</small><b id="rm-marra-best">0 kun</b><em>Shaxsiy rekord</em></article>
+    </div>
+
+    <div class="rm-marra-columns">
+      <section class="rm-marra-panel">
+        <div class="rm-marra-panel-head"><div><span class="rm-marra-section-kicker">SIZNING FAOLLIGINGIZ</span><h3>📅 So‘nggi 7 kun</h3></div><span class="rm-marra-panel-chip">HAFTALIK</span></div>
+        <div class="rm-marra-week" id="rm-marra-week"><div class="rm-marra-loading">Faollik yuklanmoqda…</div></div>
+        <div class="rm-marra-week-legend"><span><i class="done"></i> Marra bajarildi</span><span><i class="partial"></i> Mashg‘ulot bo‘ldi</span><span><i class="empty"></i> Dam olish</span></div>
+      </section>
+      <section class="rm-marra-panel">
+        <div class="rm-marra-panel-head"><div><span class="rm-marra-section-kicker">BUGUNGI BELLASHUV</span><h3>🏅 Marra reytingi</h3></div><span class="rm-marra-panel-chip">TOP 10</span></div>
+        <div class="rm-marra-leaderboard" id="rm-marra-leaderboard"><div class="rm-marra-loading">Reyting yuklanmoqda…</div></div>
+        <p class="rm-marra-footnote">Reyting bugun yig‘ilgan mashg‘ulot vaqti bo‘yicha yangilanadi.</p>
+      </section>
+    </div>
+
+    <section class="rm-marra-rewards">
+      <div class="rm-marra-reward-icon">✨</div>
+      <div><b>Har kuni marraga yeting — XP yuting!</b><p>Kunlik maqsadni bajarganingizda hisobingizga avtomatik ravishda <strong>+10 XP</strong> qo‘shiladi. Bu ballar darajangizni oshirishga yordam beradi.</p></div>
+      <div class="rm-marra-reward-badge">+10 XP</div>
+    </section>
+    <p class="rm-marra-status" id="rm-marra-status" role="status">Marra ma’lumotlari tayyorlanmoqda…</p>
+  </div>
+</section>
 
 <section class="section" id="page-lessons">
   <div class="heading">
@@ -5366,7 +5365,7 @@ if (p !== 'home') {
 if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
-if (p === 'home') window.rmMarraLoad?.();
+if (p === 'marra') window.rmMarraLoad?.();
 
 document.querySelectorAll('[data-page]').forEach(x => {
 x.classList.toggle('active', x.dataset.page === p);
@@ -9434,26 +9433,19 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
 #page-home .rm-marra-launcher.is-done .rm-marra-launcher-copy em{color:#07934d}
 #page-home .rm-marra-launcher-arrow{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:#e4f1ff;color:#1769bd;font-size:20px;transition:transform .2s}
 #page-home .rm-marra-launcher[aria-expanded="true"] .rm-marra-launcher-arrow{transform:rotate(180deg)}
-#page-marra[hidden]{display:none!important}
-#page-home #page-marra{width:100%;margin:18px 0 22px;grid-column:1/-1}
-#page-home #page-marra .rm-marra-shell{max-width:none}
+#page-marra{width:100%;min-height:calc(100vh - 90px);padding:24px 0 40px}
+#page-marra .rm-marra-shell{max-width:none;margin:0 auto}
 @media(max-width:900px){#page-home .rm-marra-launcher{min-height:150px;flex-direction:row;justify-content:flex-start;text-align:left;padding:18px 22px}#page-home .rm-marra-launcher-check{width:66px;height:66px;flex:0 0 66px}#page-home .rm-marra-launcher-check span{font-size:34px}#page-home .rm-marra-launcher-arrow{margin-left:auto}}
 @media(max-width:760px){#page-home .rm-marra-launcher{min-height:122px;gap:14px;border-radius:19px;padding:15px 17px}#page-home .rm-marra-launcher-check{width:58px;height:58px;flex-basis:58px;border-width:4px}#page-home .rm-marra-launcher-check span{font-size:30px}#page-home .rm-marra-launcher-copy b{font-size:21px}#page-home .rm-marra-launcher-copy small{font-size:11px}#page-home #page-marra{margin:12px 0 18px}}
 </style>
 <script id="rm-marra-home-launcher-controller">
 (function(){
  const button=document.getElementById('rm-marra-launcher');
- const details=document.getElementById('page-marra');
- if(button&&details&&!button.dataset.bound){
+ if(button&&!button.dataset.bound){
   button.dataset.bound='1';
   button.addEventListener('click',()=>{
-   const opening=details.hidden;
-   details.hidden=!opening;
-   button.setAttribute('aria-expanded',String(opening));
-   if(opening){
-    window.rmMarraLoad?.();
-    setTimeout(()=>details.scrollIntoView({behavior:'smooth',block:'start'}),40);
-   }
+   button.setAttribute('aria-expanded','false');
+   go('marra');
   });
  }
  window.rmSetMarraStudyDay=function(done){
