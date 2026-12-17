@@ -8672,11 +8672,19 @@ body :where(input,select,textarea) {
     const sound=event.target.closest('[data-reel-sound]');
     const playToggle=event.target.closest('[data-reel-play-toggle]');
     const like=event.target.closest('[data-reel-like]'),comments=event.target.closest('[data-reel-comments]'),share=event.target.closest('[data-reel-share]');
+    const flashPlayToggle=()=>{
+      const button=card&&card.querySelector('[data-reel-play-toggle]');
+      if(!button)return;
+      button.classList.add('is-visible');
+      clearTimeout(button._hideTimer);
+      if(!video.paused)button._hideTimer=setTimeout(()=>button.classList.remove('is-visible'),1100);
+    };
     if(playToggle&&card&&video){
       if(video.paused){
         const play=video.play();
         if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Videoni boshlash uchun yana bosing'));
       }else{video.pause();}
+      flashPlayToggle();
       return;
     }
     if(sound&&card&&video){
@@ -8709,6 +8717,7 @@ body :where(input,select,textarea) {
       return;
     }
     if(card&&video&&!event.target.closest('.rm-reels-copy')&&!event.target.closest('.rm-reels-action-rail')&&!event.target.closest('.rm-reels-card-actions')){
+      flashPlayToggle();
       if(soundEnabled){
         video.muted=false;
         const play=video.play();
@@ -8837,10 +8846,14 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  box-shadow:0 8px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.24);
  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
  font:900 28px/1 Arial,sans-serif;cursor:pointer;
- transition:background .18s ease,transform .18s ease,opacity .18s ease;
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .22s ease,visibility .22s ease,background .18s ease,transform .18s ease;
+}
+#page-reels .rm-reels-center-toggle.is-visible,
+#page-reels .rm-reels-center-toggle.is-paused{
+ opacity:1;visibility:visible;pointer-events:auto;
 }
 #page-reels .rm-reels-center-toggle span{display:block;transform:translateX(1px)}
-#page-reels .rm-reels-center-toggle:not(.is-paused){opacity:.76}
 #page-reels .rm-reels-center-toggle:active{transform:translate(-50%,-50%) scale(.92)}
 #page-reels .rm-reels-center-toggle:focus-visible{outline:3px solid #20d8f4;outline-offset:4px}
 @media(max-width:760px){#page-reels .rm-reels-center-toggle{width:62px;height:62px;font-size:25px}}
