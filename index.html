@@ -5144,6 +5144,8 @@ function go(p) {
   }
 document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
 document.getElementById('page-' + p)?.classList.add('active');
+// Telefonda pastki menyu faqat bosh sahifada ko‘rinadi.
+document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
 if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
@@ -6179,6 +6181,10 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   const mainApp = document.getElementById('main-app');
   const mobileNav = document.getElementById('main-mobile-nav');
   function showMainApplication(visible) {
+    // Ilova menyulari faqat autentifikatsiyadan keyin faollashadi.
+    document.body.classList.toggle('rm-app-ready', !!visible);
+    const currentPage = document.querySelector('#main-app .section.active');
+    document.body.classList.toggle('rm-home-nav-visible', !!visible && (!currentPage || currentPage.id === 'page-home'));
     // Mobil brauzerlarda CSS display qoidalari auth oynasini qayta ko‘rsatib yubormasligi uchun
     // ko‘rinish holatini inline !important bilan boshqaramiz.
     if (authScreen) {
@@ -8181,6 +8187,12 @@ body :where(input,select,textarea) {
 }
 @media(max-width:380px){#page-reels .rm-reels-feed{height:calc(100dvh - 195px)}#page-reels .rm-reels-overlay{padding-left:11px;padding-right:7px}#page-reels .rm-reels-action-rail{flex-basis:39px}#page-reels .rm-reels-action-rail button{width:39px}}
 @media(prefers-reduced-motion:reduce){#page-reels .rm-reels-card{scroll-behavior:auto}}
+
+/* MOBILE NAV VISIBILITY: auth sahifasida yo‘q, faqat bosh sahifada ko‘rinadi */
+@media(max-width:760px){
+  #main-mobile-nav.mobile{display:none!important}
+  body.rm-app-ready.rm-home-nav-visible #main-mobile-nav.mobile{display:grid!important}
+}
 </style>
 <script>
 (function(){
