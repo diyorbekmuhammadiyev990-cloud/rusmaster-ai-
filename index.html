@@ -9460,5 +9460,205 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
 })();
 </script>
 
+
+<style id="rm-marra-premium-redesign">
+/* MARra premium visual refresh — bright sapphire, ice and electric cyan */
+@keyframes rmMarraAurora{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(18px,-12px,0) scale(1.06)}}
+@keyframes rmMarraSparkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes rmMarraCardIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+#page-marra.rm-marra-page{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 8% 5%,#d7edff 0,transparent 29%),
+ radial-gradient(ellipse at 92% 18%,#d5f7ff 0,transparent 26%),
+ linear-gradient(180deg,#f5faff 0%,#eaf4ff 48%,#f7fbff 100%)!important;
+ padding:24px clamp(12px,2.5vw,34px) 54px!important;
+}
+#page-marra.rm-marra-page:before,#page-marra.rm-marra-page:after{
+ content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px);
+}
+#page-marra.rm-marra-page:before{width:360px;height:360px;right:-180px;top:240px;background:radial-gradient(circle,#58c8ff22,transparent 68%);animation:rmMarraAurora 11s ease-in-out infinite}
+#page-marra.rm-marra-page:after{width:300px;height:300px;left:-170px;bottom:120px;background:radial-gradient(circle,#3479f51a,transparent 70%);animation:rmMarraAurora 13s ease-in-out infinite reverse}
+#page-marra .rm-marra-shell{
+ position:relative;max-width:1380px!important;height:auto!important;overflow:visible!important;
+ padding:8px 0 30px!important;margin:0 auto!important;color:#123d70!important;
+ background:transparent!important;
+}
+#page-marra .rm-marra-heading{
+ position:relative;display:flex;align-items:center;justify-content:space-between;
+ margin:0 0 22px!important;padding:7px 2px 17px;border-bottom:1px solid #c9def3;
+}
+#page-marra .rm-marra-kicker{
+ display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+ background:#e3f2ff;border:1px solid #c4e0fb;color:#0871c9!important;
+ font-size:9px;letter-spacing:2px;box-shadow:0 4px 14px #2d84ce0d;
+}
+#page-marra .rm-marra-kicker i{background:#16b978!important;box-shadow:0 0 0 4px #16b97820,0 0 13px #16b97888!important}
+#page-marra .rm-marra-heading h1{
+ display:flex;align-items:center;gap:10px;margin:10px 0 4px!important;
+ color:#103b70!important;font-size:clamp(30px,4vw,43px)!important;letter-spacing:-1.8px;
+ text-shadow:0 3px 0 #fff;
+}
+#page-marra .rm-marra-heading h1:after{
+ content:"DAILY QUEST";font:900 9px Manrope,sans-serif;letter-spacing:1.7px;
+ color:#0876cb;background:#fff;border:1px solid #cde5fb;border-radius:8px;padding:7px 9px;
+ box-shadow:0 5px 15px #1b5b9710;
+}
+#page-marra .rm-marra-heading p{color:#6282a5!important;font-size:13px!important}
+#page-marra .rm-marra-date{
+ display:flex;align-items:center;gap:8px;padding:12px 16px!important;border-radius:14px!important;
+ background:linear-gradient(135deg,#fff,#eaf5ff)!important;border:1px solid #b9d9f7!important;
+ color:#1266b4!important;box-shadow:0 8px 22px #2d72ad12!important;
+}
+#page-marra .rm-marra-date:before{content:"◷";font-size:16px;color:#1598d5}
+#page-marra .rm-marra-hero{
+ grid-template-columns:minmax(0,1.12fr) minmax(310px,.88fr)!important;gap:clamp(18px,3vw,36px)!important;
+ min-height:360px!important;padding:clamp(22px,3.4vw,42px)!important;
+ border:1px solid #8fc8f7!important;border-radius:30px!important;
+ background:
+ radial-gradient(circle at 92% 8%,#ffffff75 0 2px,transparent 3px),
+ radial-gradient(circle at 8% 90%,#ffffff70 0 3px,transparent 4px),
+ radial-gradient(ellipse at 82% 48%,#9ee8ff 0,transparent 34%),
+ linear-gradient(118deg,#e9f5ff 0%,#d7ecff 48%,#b8e2ff 100%)!important;
+ box-shadow:0 24px 55px #155b9d20,inset 0 1px 0 #ffffff!important;
+ animation:rmMarraCardIn .55s ease both;
+}
+#page-marra .rm-marra-hero:before{
+ content:"";position:absolute;inset:12px;border:1px solid #ffffff9c;border-radius:22px;pointer-events:none;
+}
+#page-marra .rm-marra-hero:after{opacity:.65;background:linear-gradient(90deg,transparent,#ffffffa8,transparent)}
+#page-marra .rm-marra-overline{
+ display:inline-flex;padding:7px 11px;border-radius:8px;background:#ffffffb8;
+ color:#0876c9!important;border:1px solid #b8daf8;font-size:9px;letter-spacing:2px;
+}
+#page-marra .rm-marra-hero h2{color:#103e73!important;font-size:clamp(25px,3.3vw,38px)!important;line-height:1.12;letter-spacing:-1.3px!important;text-shadow:0 2px 0 #fff8}
+#page-marra .rm-marra-hero p{color:#52789e!important;font-size:13px!important;max-width:480px}
+#page-marra .rm-marra-progress-label{color:#245783!important;font-size:12px!important}
+#page-marra .rm-marra-progress-label span{color:#087dce!important}
+#page-marra .rm-marra-progress{height:13px!important;max-width:560px;background:#a9cde9!important;border:2px solid #ffffffb8!important;box-shadow:inset 0 2px 4px #235c8a20}
+#page-marra .rm-marra-progress i{background:linear-gradient(90deg,#0878e5,#18c5e9,#46d9b4)!important;box-shadow:0 0 18px #0d9eea88!important}
+#page-marra .rm-marra-timer{
+ display:inline-flex;align-items:center;justify-content:center;margin:18px 0 13px!important;
+ padding:8px 17px;border-radius:14px;background:linear-gradient(135deg,#ffffffd9,#dceeff);
+ border:1px solid #a9d0f5;color:#104b87!important;font-size:clamp(34px,5vw,48px)!important;
+ letter-spacing:3px!important;text-shadow:0 3px 0 #fff;box-shadow:0 8px 22px #1d65a51a,inset 0 1px 0 #fff;
+}
+#page-marra .rm-marra-controls button{border-radius:13px!important;padding:14px 20px!important;font-size:11px!important;letter-spacing:.2px;box-shadow:0 9px 20px #145b9822}
+#page-marra .rm-marra-start{background:linear-gradient(110deg,#0878e8,#10b5dd)!important;color:#fff!important;box-shadow:0 10px 24px #087bd64d!important}
+#page-marra .rm-marra-stop{background:linear-gradient(110deg,#ffcf68,#ff9b52)!important;color:#63320c!important}
+#page-marra .rm-marra-timer-note{color:#5c82a5!important;font-size:10px}
+#page-marra .rm-marra-garden{
+ min-height:300px!important;border-radius:24px!important;border:1px solid #8fcdf4!important;
+ background:
+ radial-gradient(circle at 50% 24%,#ffffffd9 0 3px,transparent 4px),
+ radial-gradient(ellipse at 50% 76%,#65d8b45c,transparent 42%),
+ linear-gradient(155deg,#f7fcff 0%,#cceaff 55%,#a6d9ff 100%)!important;
+ box-shadow:inset 0 1px 0 #fff,0 12px 30px #2b76b51a!important;
+}
+#page-marra .rm-marra-orbit{border-color:#1386d52c!important;box-shadow:0 0 24px #46b8f51a}
+#page-marra .rm-marra-orbit-a{width:250px!important}
+#page-marra .rm-marra-orbit-b{width:190px!important;border-color:#168cce55!important}
+#page-marra .rm-marra-sun{top:20px!important;right:24px!important;color:#ffb928!important;text-shadow:0 0 25px #ffbd4d99!important;font-size:40px!important}
+#page-marra .rm-marra-plant{filter:drop-shadow(0 16px 12px #185b8533)!important}
+#page-marra .rm-marra-ground{background:radial-gradient(ellipse,#3abf8b88,#2d9b7133 60%,transparent 72%)!important}
+#page-marra .rm-marra-garden-label{color:#1262a5!important;font-size:13px!important}
+#page-marra .rm-marra-garden-caption{color:#5982a5!important}
+#page-marra .rm-marra-goal-row{
+ margin:18px 0!important;padding:18px 22px!important;border:1px solid #c0dcf6!important;border-radius:19px!important;
+ background:linear-gradient(105deg,#fff,#eaf5ff)!important;box-shadow:0 10px 26px #1d65a510!important;
+}
+#page-marra .rm-marra-goal-row b{display:flex;align-items:center;gap:8px;color:#164b7d!important;font-size:14px!important}
+#page-marra .rm-marra-goal-row small{color:#6b8baa!important}
+#page-marra .rm-marra-goal-select select{
+ min-width:132px;padding:12px 36px 12px 14px!important;border-radius:12px!important;
+ background-color:#e6f3ff!important;border:1px solid #a9d0f5!important;color:#075eae!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 12px #1c70b20d;
+}
+#page-marra .rm-marra-stats{gap:14px!important;margin:18px 0!important}
+#page-marra .rm-marra-stat{
+ position:relative;overflow:hidden;gap:5px!important;padding:19px 18px 17px!important;
+ border:1px solid #c3def6!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#fff 0%,#edf7ff 100%)!important;
+ box-shadow:0 10px 26px #1b619c12,inset 0 1px 0 #fff!important;
+ transition:transform .22s ease,box-shadow .22s ease;
+}
+#page-marra .rm-marra-stat:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#0879e5,#26c6e8,#7bd9cb)}
+#page-marra .rm-marra-stat:after{content:"";position:absolute;width:90px;height:90px;right:-38px;top:-40px;border-radius:50%;background:#d9efff88}
+#page-marra .rm-marra-stat:hover{transform:translateY(-4px);box-shadow:0 17px 32px #1b619c20!important}
+#page-marra .rm-marra-stat>span{position:relative;z-index:1;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e7f4ff,#d5eaff);border:1px solid #c4e1fa;font-size:22px!important}
+#page-marra .rm-marra-stat small{color:#6687a7!important;font-size:10px!important}
+#page-marra .rm-marra-stat b{color:#124c83!important;font-size:clamp(19px,2vw,26px)!important}
+#page-marra .rm-marra-stat em{color:#83a0bb!important;font-size:9px!important}
+#page-marra .rm-marra-columns{gap:16px!important;margin-top:18px!important}
+#page-marra .rm-marra-panel{
+ padding:22px!important;border:1px solid #c4def6!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#fff 0%,#f0f8ff 100%)!important;
+ box-shadow:0 12px 30px #1d65a512,inset 0 1px 0 #fff!important;
+}
+#page-marra .rm-marra-panel-head{margin-bottom:20px!important}
+#page-marra .rm-marra-section-kicker{color:#1684cf!important;font-size:9px!important;letter-spacing:1.6px}
+#page-marra .rm-marra-panel-head h3{color:#164b7d!important;font-size:18px!important}
+#page-marra .rm-marra-panel-chip{background:#e3f2ff!important;border:1px solid #c6e2fb;color:#0873c7!important;border-radius:999px!important;padding:7px 11px!important}
+#page-marra .rm-marra-week{gap:9px!important}
+#page-marra .rm-marra-day{gap:9px!important}
+#page-marra .rm-marra-day small{color:#7795b2!important;font-weight:800}
+#page-marra .rm-marra-day i{max-width:52px!important;border-radius:16px!important;background:linear-gradient(145deg,#f0f7ff,#dfedfb)!important;border:1px solid #c7def3!important;color:#7394b3!important;box-shadow:inset 0 1px 0 #fff}
+#page-marra .rm-marra-day.is-done i{background:linear-gradient(145deg,#12a878,#07815f)!important;border:1px solid #51dcb0!important;box-shadow:0 7px 17px #13a87933!important}
+#page-marra .rm-marra-day.is-partial i{background:linear-gradient(145deg,#168de4,#0863b9)!important;border:1px solid #83c8ff!important;color:#fff!important;box-shadow:0 7px 17px #168de433!important}
+#page-marra .rm-marra-day b{color:#557a9d!important}
+#page-marra .rm-marra-week-legend{color:#7896b2!important}
+#page-marra .rm-marra-leader{padding:11px 12px!important;border:1px solid #d5e7f7!important;border-radius:14px!important;background:linear-gradient(100deg,#f7fbff,#eaf4ff)!important;transition:transform .18s,border-color .18s}
+#page-marra .rm-marra-leader:hover{transform:translateX(3px);border-color:#8fc5f2!important}
+#page-marra .rm-marra-leader.is-me{background:linear-gradient(100deg,#fff5d8,#e9f5ff)!important;border:1px solid #e9c96e!important}
+#page-marra .rm-marra-leader-rank{color:#0878cb!important}
+#page-marra .rm-marra-leader-name{color:#214d75!important}
+#page-marra .rm-marra-leader-time{color:#0878b8!important}
+#page-marra .rm-marra-empty,#page-marra .rm-marra-loading{color:#6687a7!important}
+#page-marra .rm-marra-rewards{
+ position:relative;overflow:hidden;gap:17px!important;margin-top:18px!important;padding:21px 23px!important;
+ border:1px solid #e6c46e!important;border-radius:21px!important;
+ background:radial-gradient(ellipse at 100% 0%,#ffe9a966,transparent 45%),linear-gradient(105deg,#fff9e8,#fff 55%,#edf7ff)!important;
+ box-shadow:0 12px 28px #bd8b2517!important;
+}
+#page-marra .rm-marra-rewards:after{content:"✦  ✧  ✦";position:absolute;right:110px;top:9px;color:#e5b94d66;font-size:18px;letter-spacing:14px;animation:rmMarraSparkle 3s ease-in-out infinite;pointer-events:none}
+#page-marra .rm-marra-reward-icon{width:52px!important;height:52px!important;border-radius:17px!important;background:linear-gradient(145deg,#ffe18a,#f2ae36)!important;color:#744600;box-shadow:0 8px 20px #d99c2c3d!important}
+#page-marra .rm-marra-rewards b{color:#84550b!important;font-size:14px!important}
+#page-marra .rm-marra-rewards p{color:#8a754c!important;font-size:11px!important}
+#page-marra .rm-marra-reward-badge{padding:10px 15px!important;border:1px solid #e7bd54!important;border-radius:12px!important;background:linear-gradient(145deg,#fff1bd,#ffe39a)!important;color:#855300!important;font:900 17px Manrope!important;box-shadow:0 6px 16px #d9a43822}
+#page-marra .rm-marra-status{margin-top:12px!important;color:#6c8cab!important;font-size:10px!important}
+@media(max-width:900px){
+ #page-marra .rm-marra-hero{grid-template-columns:1fr!important}
+ #page-marra .rm-marra-garden{min-height:245px!important}
+ #page-marra .rm-marra-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-marra .rm-marra-columns{grid-template-columns:1fr!important}
+}
+@media(max-width:600px){
+ #page-marra.rm-marra-page{padding:14px 12px 34px!important}
+ #page-marra .rm-marra-shell{padding:4px 0 20px!important}
+ #page-marra .rm-marra-heading{align-items:flex-start;margin-bottom:15px!important}
+ #page-marra .rm-marra-heading h1{font-size:29px!important}
+ #page-marra .rm-marra-heading h1:after{font-size:7px;padding:6px}
+ #page-marra .rm-marra-heading p{max-width:235px;font-size:11px!important}
+ #page-marra .rm-marra-date{padding:9px 10px!important;font-size:9px}
+ #page-marra .rm-marra-hero{padding:20px 16px!important;border-radius:22px!important;min-height:0!important}
+ #page-marra .rm-marra-hero h2{font-size:25px!important}
+ #page-marra .rm-marra-timer{font-size:34px!important}
+ #page-marra .rm-marra-garden{min-height:220px!important}
+ #page-marra .rm-marra-stats{gap:9px!important}
+ #page-marra .rm-marra-stat{padding:14px 12px!important;border-radius:16px!important}
+ #page-marra .rm-marra-stat b{font-size:19px!important}
+ #page-marra .rm-marra-panel{padding:16px 13px!important;border-radius:18px!important}
+ #page-marra .rm-marra-day{gap:6px!important}
+ #page-marra .rm-marra-day i{border-radius:12px!important;font-size:16px!important}
+ #page-marra .rm-marra-week-legend{gap:8px!important;font-size:8px!important}
+ #page-marra .rm-marra-rewards{padding:16px 13px!important;gap:10px!important;flex-wrap:wrap}
+ #page-marra .rm-marra-reward-icon{width:42px!important;height:42px!important}
+ #page-marra .rm-marra-reward-badge{margin-left:auto;font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-marra *,#page-marra *:before,#page-marra *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+
 </body>
 </html>
