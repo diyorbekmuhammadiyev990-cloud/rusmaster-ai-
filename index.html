@@ -3224,6 +3224,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7FDC
 #page-marra .rm-marra-status{color:#A9B4D6!important}
 
 </style>
+<style id="rm-performance-optimization-v1">
+/* Performance: preserve the look while reducing expensive paint work. */
+html{scroll-behavior:auto}body{background-attachment:scroll!important}
+#main-app .sidebar,#main-app .mobile,.panel,.hero,.rm-learning-dynamics,.rm-marra-launcher{-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+@media(max-width:760px){body:before,body:after,.main:before{filter:blur(70px)!important;opacity:.55!important}#main-app .sidebar,#main-app .mobile,.panel,.hero,.rm-learning-dynamics,.rm-marra-launcher{-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}.logo{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -5932,6 +5939,10 @@ if (p !== 'home') {
 } else if (homeReturn) {
   homeReturn.remove();
 }
+if (p === 'vocab' && !window.rmVocabCategoriesLoaded) {
+  window.rmVocabCategoriesLoaded = true;
+  window.rmLoadVocabularyCategories?.();
+}
 if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
@@ -6820,8 +6831,8 @@ document.getElementById('words')?.addEventListener('click', event => {
   }
 });
 
-// Sahifa ishga tushganda kategoriyalarni yuklash
-rmLoadVocabularyCategories();
+// Lug‘at kategoriyalari faqat foydalanuvchi Lug‘at sahifasini ochganda yuklanadi.
+window.rmVocabCategoriesLoaded = false;
 
 console.log("RUSMASTER AUTH SCRIPT ISHLADI");
 
@@ -8200,8 +8211,8 @@ body .game h3, body .rowitem b, body .quick b {
  $('rm-cinema-player-close').addEventListener('click',closePlayer);
  $('rm-cinema-player-modal').addEventListener('click',e=>{if(e.target.id==='rm-cinema-player-modal')closePlayer()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rm-cinema-player-modal').hidden)closePlayer()});
- client.auth.onAuthStateChange(()=>{setTimeout(()=>checkOwner().catch(e=>msg(e.message,true)),0)});
- checkOwner().catch(e=>{grid.innerHTML='<p class="rm-cinema-loading">Kinolar yuklanmadi: '+esc(e.message)+'</p>'});
+ client.auth.onAuthStateChange(()=>{setTimeout(()=>checkOwner(!!byId('page-cinema')?.classList.contains('active')).catch(e=>msg(e.message,true)),0)});
+ checkOwner(false).catch(e=>console.warn('Cinema ruxsati tekshirilmadi:',e.message));
 })();
 </script>
 <div id="rm-cinema-player-modal" class="rm-cinema-player-modal" hidden>
@@ -9455,12 +9466,9 @@ body :where(input,select,textarea) {
     if(!session){reels=[];render();return;}
     if(byId('page-reels').classList.contains('active'))window.rmLoadReels();
   });
-  (async()=>{
-    const result=await client.auth.getSession(),session=result.data&&result.data.session;
-    isAdmin=!!(window.rmIsAdmin&&session&&session.user);byId('rm-reels-admin-bar').hidden=!isAdmin;
-    if(session)window.rmLoadReels();
-    else{byId('rm-reels-count').textContent='Akkauntga kiring';feed.innerHTML='<div class="rm-reels-empty">Reels videolarini ko‘rish uchun akkauntingizga kiring.</div>';}
-  })();
+  // Reels ro‘yxati faqat foydalanuvchi sahifani ochganda yuklanadi.
+  byId('rm-reels-admin-bar').hidden=true;
+  byId('rm-reels-count').textContent='Reels bo‘limini oching';
 })();
 </script>
 <style id="rm-reels-premium-experience-v2">
