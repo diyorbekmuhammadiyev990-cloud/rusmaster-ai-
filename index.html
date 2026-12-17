@@ -8359,6 +8359,25 @@ body :where(input,select,textarea) {
   const feed=byId('rm-reels-feed'),form=byId('rm-reels-form');
   if(!feed||!form)return;
   let reels=[],isAdmin=false;
+  const REELS_SOUND_KEY='rmReelsSoundEnabledV1';
+  let soundEnabled=false;
+  try{soundEnabled=localStorage.getItem(REELS_SOUND_KEY)==='1';}catch(e){}
+  const persistReelsSound=()=>{
+    try{localStorage.setItem(REELS_SOUND_KEY,soundEnabled?'1':'0');}catch(e){}
+    feed.querySelectorAll('.rm-reels-card').forEach(card=>{
+      const button=card.querySelector('[data-reel-sound]');
+      const state=card.querySelector('[data-reel-audio-state]');
+      if(button){button.classList.toggle('is-audio-on',soundEnabled);button.setAttribute('aria-label',soundEnabled?'Ovozni o‘chirish':'Ovozni yoqish');}
+      if(state)state.textContent=soundEnabled?'AUDIO ON':'AUDIO OFF';
+    });
+  };
+  const showReelSoundHint=(card,message)=>{
+    const hint=card&&card.querySelector('.rm-reels-sound-hint');
+    if(!hint)return;
+    hint.textContent=message;hint.classList.add('show');
+    clearTimeout(hint._hideTimer);
+    hint._hideTimer=setTimeout(()=>hint.classList.remove('show'),1500);
+  };
   const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const safeHttps=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch(e){return ''}};
   const publicUrl=path=>client.storage.from(bucket).getPublicUrl(path).data.publicUrl;
@@ -8410,15 +8429,15 @@ body :where(input,select,textarea) {
     feed.innerHTML=visible.map((item,index)=>{
       const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
       return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'" data-reel-index="'+index+'">'+
-        '<div class="rm-reels-video-wrap"><video muted loop playsinline webkit-playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div>'+
-        ''+
+        '<div class="rm-reels-video-wrap"><video '+(soundEnabled?'':'muted ')+'loop playsinline webkit-playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div>'+
+        '<div class="rm-reels-topbar"><div class="rm-reels-brand-chip"><span class="rm-reels-brand-mark">R</span><span><b>RUSMASTER</b><small>VIDEO FEED</small></span></div><div class="rm-reels-top-meta"><span class="rm-reels-index">'+String(index+1).padStart(2,'0')+' <i>/ '+String(visible.length).padStart(2,'0')+'</i></span><span class="rm-reels-audio-state" data-reel-audio-state>'+(soundEnabled?'AUDIO ON':'AUDIO OFF')+'</span></div></div>'+
         '<div class="rm-reels-shade"></div>'+
         '<div class="rm-reels-overlay">'+
-          '<div class="rm-reels-copy">'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<div class="rm-reels-channel"><span class="rm-reels-channel-logo">🇷🇺</span><b>RusMaster AI</b><span class="rm-reels-short-tag">SHORTS</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+
+          '<div class="rm-reels-copy"><div class="rm-reels-content-kicker"><span></span> RUSSIAN IMMERSION · '+String(index+1).padStart(2,'0')+'</div>'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<div class="rm-reels-channel"><span class="rm-reels-channel-logo">🇷🇺</span><b>RusMaster AI</b><span class="rm-reels-short-tag">SHORTS</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+
           (isAdmin?'<div class="rm-reels-card-actions"><button type="button" data-reel-edit="'+esc(item.id)+'">✎ Tahrirlash</button><button type="button" data-reel-delete="'+esc(item.id)+'">🗑 O‘chirish</button></div>':'')+
           '</div>'+
-          '<div class="rm-reels-action-rail"><button type="button" data-reel-like aria-label="Like bosish"><span>♡</span><small data-like-count>0</small></button><button type="button" data-reel-comments aria-label="Izohlar"><span>▢</span><small data-comment-count>Izoh</small></button><button type="button" data-reel-share aria-label="Videoni ulashish"><span>↗</span><small>Ulashish</small></button></div>'+
-        '</div></div></article>';
+          '<div class="rm-reels-action-rail"><button type="button" data-reel-sound class="'+(soundEnabled?'is-audio-on':'')+'" aria-label="'+(soundEnabled?'Ovozni o‘chirish':'Ovozni yoqish')+'"><span>♫</span><small data-reel-audio-state>'+(soundEnabled?'Ovoz ON':'Ovoz OFF')+'</small></button><button type="button" data-reel-like aria-label="Like bosish"><span>♡</span><small data-like-count>0</small></button><button type="button" data-reel-comments aria-label="Izohlar"><span>▢</span><small data-comment-count>Izoh</small></button><button type="button" data-reel-share aria-label="Videoni ulashish"><span>↗</span><small>Ulashish</small></button></div>'+
+        '</div><div class="rm-reels-progress"><span data-reel-progress-fill></span></div></div></article>';
     }).join('');
     if('IntersectionObserver' in window){
       reelObserver=new IntersectionObserver(entries=>{
@@ -8430,12 +8449,23 @@ body :where(input,select,textarea) {
               if(other!==video){other.pause();other.preload='none';}
             });
             video.preload='auto';
-            const play=video.play();if(play&&play.catch)play.catch(()=>{});
+            video.muted=!soundEnabled;
+            const play=video.play();
+            if(play&&play.catch)play.catch(()=>{
+              if(soundEnabled)showReelSoundHint(entry.target,'Ovozni davom ettirish uchun bosing');
+            });
           }else{video.pause();video.preload='none';}
         });
       },{root:feed,threshold:[0,0.35,0.65,0.9]});
       feed.querySelectorAll('.rm-reels-card').forEach(card=>reelObserver.observe(card));
     }
+    feed.querySelectorAll('.rm-reels-card video').forEach(video=>{
+      const fill=video.closest('.rm-reels-card')?.querySelector('[data-reel-progress-fill]');
+      video.addEventListener('timeupdate',()=>{
+        if(fill&&Number.isFinite(video.duration)&&video.duration>0)fill.style.width=(video.currentTime/video.duration*100)+'%';
+      },{passive:true});
+    });
+    persistReelsSound();
     loadReelEngagement(visible);
   }
   async function load(){
@@ -8568,7 +8598,19 @@ body :where(input,select,textarea) {
   }
   feed.addEventListener('click',async event=>{
     const card=event.target.closest('.rm-reels-card'),video=card&&card.querySelector('video');
+    const sound=event.target.closest('[data-reel-sound]');
     const like=event.target.closest('[data-reel-like]'),comments=event.target.closest('[data-reel-comments]'),share=event.target.closest('[data-reel-share]');
+    if(sound&&card&&video){
+      if(soundEnabled&&!video.paused){
+        soundEnabled=false;video.muted=true;persistReelsSound();showReelSoundHint(card,'🔇 Ovoz o‘chirildi');
+      }else{
+        soundEnabled=true;video.muted=false;persistReelsSound();
+        const play=video.play();
+        if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Ovozni davom ettirish uchun yana bosing'));
+        showReelSoundHint(card,'🔊 Ovoz doimiy yoqildi');
+      }
+      return;
+    }
     if(like&&card){
       const sessionResult=await client.auth.getSession(),user=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.user;
       if(!user){if(window.toast)window.toast('Like bosish uchun akkauntga kiring.');return;}
@@ -8588,10 +8630,17 @@ body :where(input,select,textarea) {
       return;
     }
     if(card&&video&&!event.target.closest('.rm-reels-copy')&&!event.target.closest('.rm-reels-action-rail')&&!event.target.closest('.rm-reels-card-actions')){
-      video.muted=!video.muted;
-      if(video.paused){const play=video.play();if(play&&play.catch)play.catch(()=>{});}
-      const hint=card.querySelector('.rm-reels-sound-hint');
-      if(hint){hint.textContent=video.muted?'🔇 Ovoz o‘chirildi':'🔊 Ovoz yoqildi';hint.classList.add('show');clearTimeout(hint._hideTimer);hint._hideTimer=setTimeout(()=>hint.classList.remove('show'),1000);}
+      if(soundEnabled){
+        video.muted=false;
+        const play=video.play();
+        if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Ovozni davom ettirish uchun yana bosing'));
+        else showReelSoundHint(card,'🔊 Ovoz yoqilgan');
+      }else{
+        soundEnabled=true;video.muted=false;persistReelsSound();
+        const play=video.play();
+        if(play&&play.catch)play.catch(()=>showReelSoundHint(card,'Ovozni davom ettirish uchun yana bosing'));
+        showReelSoundHint(card,'🔊 Ovoz doimiy yoqildi');
+      }
       return;
     }
     const editButton=event.target.closest('[data-reel-edit]'),deleteButton=event.target.closest('[data-reel-delete]');
@@ -8621,5 +8670,63 @@ body :where(input,select,textarea) {
   })();
 })();
 </script>
+<style id="rm-reels-premium-experience-v2">
+@keyframes rmReelsAura{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.8;transform:scale(1.04)}}
+@keyframes rmReelsChipIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+#page-reels .rm-reels-card{isolation:isolate;background:#030a18;box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 0 1px rgba(74,190,255,.13)!important}
+#page-reels .rm-reels-video-wrap:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(27,154,255,.17),transparent 45%),linear-gradient(135deg,rgba(1,10,26,.18),transparent 45%)}
+#page-reels .rm-reels-topbar{position:absolute;z-index:3;top:18px;left:17px;right:17px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;animation:rmReelsChipIn .35s ease both}
+#page-reels .rm-reels-brand-chip{display:flex;align-items:center;gap:9px;padding:8px 12px 8px 8px;border:1px solid rgba(148,218,255,.25);border-radius:15px;background:linear-gradient(135deg,rgba(3,23,48,.78),rgba(5,45,81,.55));box-shadow:0 8px 28px #0004;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#page-reels .rm-reels-brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#38e0f2,#1264e8 72%);color:#fff;font:1000 18px Manrope;box-shadow:0 5px 14px #0878ec66}
+#page-reels .rm-reels-brand-chip b{display:block;color:#fff;font:900 9px Manrope;letter-spacing:1.6px}
+#page-reels .rm-reels-brand-chip small{display:block;margin-top:3px;color:#a7d5f6;font:800 7px Manrope;letter-spacing:2px}
+#page-reels .rm-reels-top-meta{display:flex;align-items:center;gap:8px}
+#page-reels .rm-reels-index,#page-reels .rm-reels-audio-state{padding:8px 11px;border:1px solid rgba(177,224,255,.22);border-radius:12px;background:rgba(3,20,42,.62);color:#fff;font:900 10px Manrope;letter-spacing:1px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#page-reels .rm-reels-index i{color:#9bb8d5;font-style:normal}
+#page-reels .rm-reels-audio-state{color:#ffd875}
+#page-reels .rm-reels-overlay{z-index:2;padding:24px 17px 35px 19px!important;background:linear-gradient(180deg,rgba(1,9,22,.22),transparent 22%,transparent 52%,rgba(1,8,20,.28) 72%,rgba(1,8,20,.78) 100%)}
+#page-reels .rm-reels-copy{max-width:calc(100% - 62px)!important;padding:14px 15px 13px;border:1px solid rgba(168,218,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(4,24,48,.58),rgba(2,12,29,.25));box-shadow:0 14px 38px rgba(0,0,0,.22);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+#page-reels .rm-reels-content-kicker{display:flex;align-items:center;gap:7px;margin-bottom:9px;color:#8cecff;font:900 8px Manrope;letter-spacing:1.4px}
+#page-reels .rm-reels-content-kicker span{width:6px;height:6px;border-radius:50%;background:#ffc94b;box-shadow:0 0 12px #ffc94b;animation:rmReelsAura 1.8s ease-in-out infinite}
+#page-reels .rm-reels-channel{margin-bottom:8px!important}
+#page-reels .rm-reels-copy h3{font-size:clamp(17px,2vw,22px)!important;line-height:1.2!important;letter-spacing:-.45px;text-shadow:0 3px 16px #000b}
+#page-reels .rm-reels-copy p{color:#e0efff!important;font-size:12px!important;line-height:1.55!important}
+#page-reels .rm-reels-action-rail{gap:12px!important;flex-basis:48px!important}
+#page-reels .rm-reels-action-rail button{width:48px!important;min-height:53px!important;gap:4px!important;border:1px solid rgba(190,228,255,.25)!important;border-radius:17px!important;background:linear-gradient(145deg,rgba(5,34,65,.78),rgba(3,15,35,.58))!important;box-shadow:0 8px 25px #0004,inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;transition:transform .2s,border-color .2s,background .2s}
+#page-reels .rm-reels-action-rail button:active{transform:scale(.9)}
+#page-reels .rm-reels-action-rail button span{font-size:25px!important}
+#page-reels .rm-reels-action-rail button small{font-size:8px!important;letter-spacing:.1px}
+#page-reels .rm-reels-action-rail button[data-reel-sound].is-audio-on{border-color:#42e2f1!important;background:linear-gradient(145deg,rgba(0,153,202,.82),rgba(5,55,120,.82))!important;box-shadow:0 0 22px rgba(27,205,240,.26),inset 0 1px rgba(255,255,255,.18)}
+#page-reels .rm-reels-action-rail button[data-reel-like].is-liked{border-color:#ff6687!important;background:linear-gradient(145deg,rgba(180,25,70,.8),rgba(80,12,39,.8))!important}
+#page-reels .rm-reels-progress{position:absolute;z-index:4;left:18px;right:18px;bottom:10px;height:3px;border-radius:8px;background:rgba(255,255,255,.22);overflow:hidden;pointer-events:none}
+#page-reels .rm-reels-progress span{display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#20d7f3,#ffcf57);box-shadow:0 0 12px #20d7f3;transition:width .12s linear}
+#page-reels .rm-reels-sound-hint{z-index:6!important;padding:14px 20px!important;border:1px solid rgba(144,228,255,.35)!important;border-radius:16px!important;background:linear-gradient(135deg,rgba(4,45,83,.94),rgba(3,18,43,.94))!important;color:#fff!important;font:900 11px Manrope!important;letter-spacing:.3px;box-shadow:0 15px 42px #0008;backdrop-filter:blur(16px)}
+@media(max-width:760px){
+ #page-reels .rm-reels-topbar{top:54px;left:12px;right:12px}
+ #page-reels .rm-reels-brand-chip{padding:6px 9px 6px 6px;border-radius:13px}
+ #page-reels .rm-reels-brand-mark{width:27px;height:27px;font-size:15px}
+ #page-reels .rm-reels-brand-chip b{font-size:8px}
+ #page-reels .rm-reels-brand-chip small{font-size:6px}
+ #page-reels .rm-reels-index,#page-reels .rm-reels-audio-state{padding:7px 8px;font-size:8px}
+ #page-reels .rm-reels-overlay{padding:20px 10px 29px 10px!important}
+ #page-reels .rm-reels-copy{max-width:calc(100% - 55px)!important;padding:11px 10px 10px;border-radius:15px}
+ #page-reels .rm-reels-content-kicker{font-size:7px;letter-spacing:1px}
+ #page-reels .rm-reels-copy h3{font-size:16px!important}
+ #page-reels .rm-reels-copy p{font-size:10px!important;-webkit-line-clamp:3}
+ #page-reels .rm-reels-action-rail{flex-basis:43px!important;gap:9px!important}
+ #page-reels .rm-reels-action-rail button{width:43px!important;min-height:48px!important;border-radius:15px!important}
+ #page-reels .rm-reels-action-rail button span{font-size:22px!important}
+ #page-reels .rm-reels-progress{left:12px;right:12px;bottom:6px}
+}
+@media(max-width:380px){
+ #page-reels .rm-reels-topbar{left:8px;right:8px}
+ #page-reels .rm-reels-top-meta{gap:5px}
+ #page-reels .rm-reels-brand-chip{gap:6px}
+ #page-reels .rm-reels-index,#page-reels .rm-reels-audio-state{padding:6px}
+ #page-reels .rm-reels-action-rail{flex-basis:39px!important}
+ #page-reels .rm-reels-action-rail button{width:39px!important;min-height:44px!important}
+}
+@media(prefers-reduced-motion:reduce){#page-reels .rm-reels-content-kicker span{animation:none!important}#page-reels .rm-reels-action-rail button{transition:none!important}}
+</style>
 </body>
 </html>
