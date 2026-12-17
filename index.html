@@ -931,6 +931,17 @@ gap:3px;
   #page-home .hero-sub { font-size:14px !important; }
 }
 
+
+/* XP rank progression — original blue/cyan RusMaster theme */
+.rm-xp-rankline{display:flex;align-items:center;gap:11px;min-width:220px;flex:1}
+.rm-xp-rank-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(145deg,#167cff,#0750b5);font-size:23px;box-shadow:0 8px 20px #075cf244;border:1px solid #66c9ff}
+.rm-xp-rankcopy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.rm-xp-rankcopy b{color:#fff!important;font-size:14px}
+.rm-xp-rankcopy small{color:#c7dcf5!important;font-size:11px}
+.rm-xp-rank-track{display:block;height:7px;border-radius:9px;background:#ffffff2b;overflow:hidden;margin-top:5px;max-width:240px}
+.rm-xp-rank-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#20d8f4,#ffc93d);border-radius:9px;transition:width .45s ease;box-shadow:0 0 12px #20d8f477}
+@media(max-width:760px){.rm-xp-rankline{flex-basis:100%;order:2}.rm-xp-rank-track{max-width:none}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -2859,6 +2870,7 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!import
     <b style="font-size:16px;color:#ffda67">🪙 XP hamyon</b>
     <p style="margin:5px 0 0;color:#c7d8ee;font-size:12px">Har o‘rganilgan yangi so‘z +1 XP · Har bir darsni birinchi marta muvaffaqiyatli tugatish +30 XP.</p>
   </div>
+  <div class="rm-xp-rankline"><span class="rm-xp-rank-icon" id="home-xp-rank-icon">🌱</span><div class="rm-xp-rankcopy"><b id="home-xp-rank">Yangi boshlovchi</b><small id="home-xp-next">100 XP — Izlanuvchi</small><span class="rm-xp-rank-track"><i id="home-xp-rank-bar"></i></span></div></div>
   <strong id="home-xp-balance" style="font:800 25px Manrope;color:#ffe17b">0 XP</strong>
 </div>
 
@@ -6175,6 +6187,29 @@ window.rmLoadUserXP = async function () {
     const value = Number(data?.total_xp || 0);
     const el = document.getElementById('home-xp-balance');
     if (el) el.textContent = value.toLocaleString('uz-UZ') + ' XP';
+    const ranks = [
+      {min:0,title:'Yangi boshlovchi',icon:'🌱'},
+      {min:100,title:'Izlanuvchi',icon:'🔎'},
+      {min:300,title:'Bilim izlovchi',icon:'📘'},
+      {min:700,title:'Til sayyohi',icon:'🧭'},
+      {min:1500,title:'Muloqot ustasi',icon:'🎙️'},
+      {min:3000,title:'Rus tili bilimdoni',icon:'👑'},
+      {min:6000,title:'Poliglot afsonasi',icon:'💎'}
+    ];
+    const rank = [...ranks].reverse().find(item => value >= item.min) || ranks[0];
+    const nextRank = ranks.find(item => item.min > value);
+    const titleEl = document.getElementById('home-xp-rank');
+    const nextEl = document.getElementById('home-xp-next');
+    const barEl = document.getElementById('home-xp-rank-bar');
+    const iconEl = document.getElementById('home-xp-rank-icon');
+    if (titleEl) titleEl.textContent = rank.title;
+    if (iconEl) iconEl.textContent = rank.icon;
+    if (nextEl) nextEl.textContent = nextRank
+      ? (nextRank.min - value).toLocaleString('uz-UZ') + ' XP — ' + nextRank.title
+      : 'Eng yuqori unvon!';
+    if (barEl) barEl.style.width = nextRank
+      ? Math.min(100, ((value-rank.min)/(nextRank.min-rank.min))*100) + '%'
+      : '100%';
   } catch (error) {
     console.error('XP hamyonini yuklashda xatolik:', error);
   }
