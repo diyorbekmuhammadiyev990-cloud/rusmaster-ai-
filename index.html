@@ -8143,6 +8143,46 @@ body :where(input,select,textarea) {
 @media(max-width:760px){.rm-home-speaking-feature{min-height:0;gap:13px;padding:17px 15px;margin-bottom:14px;border-radius:19px}.rm-speaking-sticker{width:67px;height:67px;min-width:67px;border-radius:21px}.rm-speaking-sticker-face{font-size:35px}.rm-speaking-sticker-mic{width:29px;height:29px;right:-6px;bottom:-5px;border-radius:10px;font-size:17px}.rm-speaking-sticker-spark{font-size:19px}.rm-speaking-feature-copy{gap:6px}.rm-speaking-feature-kicker{font-size:8px;letter-spacing:1.1px}.rm-speaking-feature-copy>strong{font-size:clamp(17px,4.8vw,22px)}.rm-speaking-feature-description{font-size:11px;line-height:1.4}.rm-speaking-feature-cta{padding:8px 12px;font-size:11px}.rm-speaking-feature-orbit{right:-75px}}
 @media(prefers-reduced-motion:reduce){.rm-speaking-sticker,.rm-speaking-sticker-mic,.rm-speaking-feature-kicker i,.rm-speaking-orbit-two{animation:none!important}}
 
+
+/* REELS SHORTS EXPERIENCE — immersive vertical snap feed */
+#page-reels .rm-reels-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+#page-reels .rm-reels-feed-head{max-width:540px;margin:12px auto 10px}
+#page-reels .rm-reels-feed{height:min(76vh,790px);min-height:520px;width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#2875b9 #071a32;padding:2px 8px 18px}
+#page-reels .rm-reels-card{position:relative;flex:0 0 100%;width:min(100%,444px);height:100%;min-height:0;max-height:790px;aspect-ratio:9/16;overflow:hidden;border:1px solid rgba(111,190,255,.32);border-radius:25px;background:#020812;box-shadow:0 18px 44px rgba(0,0,0,.28);scroll-snap-align:start;scroll-snap-stop:always;transition:none!important}
+#page-reels .rm-reels-card:hover{transform:none;border-color:rgba(111,190,255,.55)}
+#page-reels .rm-reels-video-wrap{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;background:#020812;overflow:hidden}
+#page-reels .rm-reels-video-wrap video{display:block;width:100%;height:100%;object-fit:cover;background:#020812}
+#page-reels .rm-reels-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 24%,transparent 48%,rgba(0,0,0,.78) 100%)}
+#page-reels .rm-reels-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:18px 12px 20px 17px;color:#fff;pointer-events:none}
+#page-reels .rm-reels-copy{min-width:0;max-width:calc(100% - 56px);pointer-events:auto;text-shadow:0 1px 8px #0009}
+#page-reels .rm-reels-channel{display:flex;align-items:center;gap:7px;margin-bottom:10px;font-size:12px}
+#page-reels .rm-reels-channel-logo{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#1689ff,#08c4d8);font-size:16px;box-shadow:0 3px 12px #0006}
+#page-reels .rm-reels-short-tag{padding:4px 7px;border-radius:6px;background:#ff315b;color:#fff;font-size:9px;font-weight:950;letter-spacing:.7px}
+#page-reels .rm-reels-copy h3{margin:0 0 7px;color:#fff;font:900 17px/1.3 Manrope,sans-serif;overflow-wrap:anywhere}
+#page-reels .rm-reels-copy p{margin:0;color:#f2f6fc;font-size:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+#page-reels .rm-reels-action-rail{display:flex;flex-direction:column;align-items:center;gap:15px;pointer-events:auto;flex:0 0 43px}
+#page-reels .rm-reels-action-rail button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:43px;min-height:48px;padding:4px 0;border:0;border-radius:13px;background:rgba(5,17,33,.42);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#page-reels .rm-reels-action-rail button span{font-size:24px;line-height:1.1;font-weight:900;text-shadow:0 2px 7px #000}
+#page-reels .rm-reels-action-rail button small{font-size:9px;font-weight:800;text-shadow:0 1px 5px #000}
+#page-reels .rm-reels-center-play{position:absolute;z-index:3;top:50%;left:50%;width:58px;height:58px;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;background:#06182b77;color:#fff;font-size:25px;opacity:0;pointer-events:none;backdrop-filter:blur(8px)}
+#page-reels .rm-reels-card:has(video:paused) .rm-reels-center-play{opacity:1}
+#page-reels .rm-reels-card-actions{display:flex;gap:7px;margin-top:12px}
+#page-reels .rm-reels-card-actions button{border:1px solid #ffffff66;border-radius:9px;padding:8px 10px;background:#06182bd9;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
+#page-reels .rm-reels-card-actions button:last-child{border-color:#ff687b;background:#702b3c;color:#fff}
+#page-reels .rm-reels-hidden-tag{display:inline-block;margin-bottom:8px;padding:5px 8px;border-radius:20px;background:#674515;color:#ffe1a2;font-size:9px;font-weight:900}
+@media(max-width:760px){
+ #page-reels .rm-reels-heading{margin-bottom:8px;padding:13px 15px}
+ #page-reels .rm-reels-heading-art{width:50px;height:50px;flex-basis:50px;font-size:25px}
+ #page-reels .rm-reels-feed-head{margin:7px auto 7px}
+ #page-reels .rm-reels-feed{height:calc(100dvh - 205px);min-height:390px;max-height:850px;padding:0 0 10px;gap:12px;scroll-padding-top:0}
+ #page-reels .rm-reels-card{width:min(100%,430px);height:100%;min-height:390px;border-radius:18px;flex-basis:100%}
+ #page-reels .rm-reels-overlay{padding:15px 9px 17px 14px}
+ #page-reels .rm-reels-copy h3{font-size:15px}
+ #page-reels .rm-reels-copy p{font-size:11px;-webkit-line-clamp:3}
+ #page-reels .rm-reels-action-rail{gap:12px}
+}
+@media(max-width:380px){#page-reels .rm-reels-feed{height:calc(100dvh - 195px)}#page-reels .rm-reels-overlay{padding-left:11px;padding-right:7px}#page-reels .rm-reels-action-rail{flex-basis:39px}#page-reels .rm-reels-action-rail button{width:39px}}
+@media(prefers-reduced-motion:reduce){#page-reels .rm-reels-card{scroll-behavior:auto}}
 </style>
 <script>
 (function(){
@@ -8195,14 +8235,38 @@ body :where(input,select,textarea) {
     byId('rm-reels-save').textContent='＋ Saqlash';byId('rm-reels-published').checked=true;
     byId('rm-reels-admin-panel').hidden=true;status('');
   };
+  let reelObserver=null;
   function render(){
     const visible=reels.filter(item=>isAdmin||item.is_published);
-    byId('rm-reels-count').textContent=visible.length+' ta video';
+    byId('rm-reels-count').textContent=visible.length+' ta video · yuqoriga/pastga suring';
     byId('rm-reels-empty').hidden=visible.length!==0;
-    feed.innerHTML=visible.map(item=>{
+    if(reelObserver){reelObserver.disconnect();reelObserver=null;}
+    feed.innerHTML=visible.map((item,index)=>{
       const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
-      return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'"><div class="rm-reels-video-wrap"><video controls playsinline preload="metadata"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video></div><div class="rm-reels-card-info">'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+(isAdmin?'<div class="rm-reels-card-actions"><button type="button" data-reel-edit="'+esc(item.id)+'">✎ Tahrirlash</button><button type="button" data-reel-delete="'+esc(item.id)+'">🗑 O‘chirish</button></div>':'')+'</div></article>';
+      return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'" data-reel-index="'+index+'">'+
+        '<div class="rm-reels-video-wrap"><video muted autoplay loop playsinline webkit-playsinline preload="'+(index===0?'auto':'metadata')+'"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video>'+
+        '<button class="rm-reels-center-play" type="button" data-reel-toggle aria-label="Videoni to‘xtatish yoki davom ettirish">Ⅱ</button>'+
+        '<div class="rm-reels-shade"></div>'+
+        '<div class="rm-reels-overlay">'+
+          '<div class="rm-reels-copy">'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<div class="rm-reels-channel"><span class="rm-reels-channel-logo">🇷🇺</span><b>RusMaster AI</b><span class="rm-reels-short-tag">SHORTS</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+
+          (isAdmin?'<div class="rm-reels-card-actions"><button type="button" data-reel-edit="'+esc(item.id)+'">✎ Tahrirlash</button><button type="button" data-reel-delete="'+esc(item.id)+'">🗑 O‘chirish</button></div>':'')+
+          '</div>'+
+          '<div class="rm-reels-action-rail"><button type="button" data-reel-toggle aria-label="Ijro etish yoki pauza"><span>Ⅱ</span><small>Ijro</small></button><button type="button" data-reel-mute aria-label="Ovoz yoqish yoki o‘chirish"><span>🔇</span><small>Ovoz</small></button><button type="button" data-reel-share aria-label="Videoni ulashish"><span>↗</span><small>Ulashish</small></button><button type="button" data-reel-fullscreen aria-label="To‘liq ekranda ko‘rish"><span>⛶</span><small>To‘liq</small></button></div>'+
+        '</div></div></article>';
     }).join('');
+    if('IntersectionObserver' in window){
+      reelObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          const video=entry.target.querySelector('video');
+          if(!video)return;
+          if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
+            feed.querySelectorAll('.rm-reels-card video').forEach(other=>{if(other!==video)other.pause();});
+            const play=video.play();if(play&&play.catch)play.catch(()=>{});
+          }else video.pause();
+        });
+      },{root:feed,threshold:[0,0.35,0.65,0.9]});
+      feed.querySelectorAll('.rm-reels-card').forEach(card=>reelObserver.observe(card));
+    }
   }
   async function load(){
     feed.innerHTML='<div class="rm-reels-empty">🎞️ Videolar yuklanmoqda...</div>';
@@ -8273,6 +8337,12 @@ body :where(input,select,textarea) {
     }finally{save.disabled=false;save.textContent=byId('rm-reels-id').value?'✓ O‘zgarishlarni saqlash':'＋ Saqlash';}
   });
   feed.addEventListener('click',async event=>{
+    const toggle=event.target.closest('[data-reel-toggle]'),mute=event.target.closest('[data-reel-mute]'),share=event.target.closest('[data-reel-share]'),full=event.target.closest('[data-reel-fullscreen]');
+    const card=event.target.closest('.rm-reels-card'),video=card&&card.querySelector('video');
+    if(toggle&&video){if(video.paused){const p=video.play();if(p&&p.catch)p.catch(()=>{});toggle.textContent='Ⅱ';}else{video.pause();toggle.textContent='▶';}return;}
+    if(mute&&video){video.muted=!video.muted;mute.querySelector('span').textContent=video.muted?'🔇':'🔊';return;}
+    if(share&&card){const item=reels.find(x=>x.id===card.dataset.reelCard);if(item){const data={title:item.title,text:item.description||'RusMaster AI Reels',url:window.location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);if(window.toast)window.toast('Havola nusxalandi.');}}catch(error){if(error&&error.name!=='AbortError'&&window.toast)window.toast('Ulashib bo‘lmadi.');}}return;}
+    if(full&&video){try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();}catch(error){}return;}
     const editButton=event.target.closest('[data-reel-edit]'),deleteButton=event.target.closest('[data-reel-delete]');
     if(editButton){edit(editButton.dataset.reelEdit);return;}
     if(!deleteButton||!isAdmin)return;
