@@ -2533,6 +2533,32 @@ body{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!importan
 .sidebar{overflow-y:auto}
 @media(max-width:760px){#main-mobile-nav.mobile{grid-template-columns:repeat(6,minmax(0,1fr))!important}#main-mobile-nav.mobile button{font-size:clamp(8px,2.2vw,10px)!important}}
 </style>
+
+<style id="rm-fullscreen-sections-v1">
+/* Ichki bo‘limlar: butun viewport, asosiy navigatsiyasiz */
+body.rm-fullscreen-section #main-app>.sidebar,
+body.rm-fullscreen-section #main-app>.main>.top,
+body.rm-fullscreen-section #main-mobile-nav{display:none!important}
+body.rm-fullscreen-section #main-app{display:block!important;width:100vw!important;min-height:100dvh!important;height:100dvh!important;overflow:hidden!important}
+body.rm-fullscreen-section #main-app>.main{display:block!important;width:100vw!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important}
+body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:28px clamp(18px,3vw,48px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;border-radius:0!important;box-sizing:border-box!important;background:linear-gradient(145deg,#f5f9ff,#edf5ff 55%,#fff)!important}
+#rm-fullscreen-home-return{position:fixed!important;z-index:10020!important;top:14px!important;left:16px!important;display:flex!important;align-items:center!important;gap:7px!important;min-height:42px!important;padding:0 15px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:14px!important;background:linear-gradient(120deg,#0755c9,#087ee8)!important;color:#fff!important;font:800 12px Manrope,sans-serif!important;box-shadow:0 8px 24px #063b8c40!important;cursor:pointer!important}
+#page-reels{background:radial-gradient(ellipse at 50% 0%,#0c3972,#020b1b 70%)!important;padding:0!important;overflow:hidden!important}
+#page-reels .rm-reels-heading,#page-reels .rm-reels-feed-head{display:none!important}
+#page-reels .rm-reels-admin-bar{position:relative;z-index:2;margin:10px auto 8px;max-width:540px}
+#page-reels .rm-reels-admin-panel{position:relative;z-index:3;max-height:42dvh;overflow:auto;margin:0 auto 8px;max-width:700px}
+#page-reels .rm-reels-feed{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;width:100%!important;padding:0 0 0!important;gap:0!important;scroll-padding-top:0!important}
+#page-reels .rm-reels-card{width:min(100vw,500px)!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;flex-basis:100dvh!important;border:0!important;border-radius:0!important}
+#page-reels .rm-reels-admin-bar:not([hidden])~.rm-reels-feed{height:calc(100dvh - 62px)!important;min-height:calc(100dvh - 62px)!important}
+#page-reels .rm-reels-admin-bar:not([hidden])~.rm-reels-feed .rm-reels-card{height:calc(100dvh - 62px)!important;min-height:calc(100dvh - 62px)!important;flex-basis:calc(100dvh - 62px)!important}
+@media(max-width:760px){
+ body.rm-fullscreen-section #main-app>.main>.section.active{padding:0!important}
+ #rm-fullscreen-home-return{top:9px!important;left:9px!important;min-height:36px!important;padding:0 11px!important;font-size:11px!important}
+ #page-reels .rm-reels-admin-bar{margin:4px 54px 4px 4px;padding:8px 10px!important}
+ #page-reels .rm-reels-admin-bar:not([hidden])~.rm-reels-feed{height:calc(100dvh - 48px)!important;min-height:calc(100dvh - 48px)!important}
+ #page-reels .rm-reels-admin-bar:not([hidden])~.rm-reels-feed .rm-reels-card{height:calc(100dvh - 48px)!important;min-height:calc(100dvh - 48px)!important;flex-basis:calc(100dvh - 48px)!important}
+}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -5144,8 +5170,23 @@ function go(p) {
   }
 document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
 document.getElementById('page-' + p)?.classList.add('active');
-// Telefonda pastki menyu faqat bosh sahifada ko‘rinadi.
+// Har bir ichki bo‘lim mustaqil to‘liq ekran rejimida ochiladi.
+document.body.classList.toggle('rm-fullscreen-section', p !== 'home');
 document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
+let homeReturn = document.getElementById('rm-fullscreen-home-return');
+if (p !== 'home') {
+  if (!homeReturn) {
+    homeReturn = document.createElement('button');
+    homeReturn.id = 'rm-fullscreen-home-return';
+    homeReturn.type = 'button';
+    homeReturn.textContent = '← Bosh sahifa';
+    homeReturn.setAttribute('aria-label', 'Bosh sahifaga qaytish');
+    homeReturn.addEventListener('click', () => go('home'));
+    document.getElementById('main-app')?.appendChild(homeReturn);
+  }
+} else if (homeReturn) {
+  homeReturn.remove();
+}
 if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
