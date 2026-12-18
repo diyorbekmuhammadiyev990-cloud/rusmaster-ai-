@@ -10751,6 +10751,53 @@ html:has(#main-app),body:has(#main-app){background:#eef5fc!important;color:#173b
  #page-home .rm-path-next .start{width:100%!important}
 }
 
+
+/* VOCABULARY TEXT CONTRAST FIX — ensure every word is readable on light cards */
+#main-app #page-vocab .rowitem,
+#main-app #page-vocab #vocab-words-view #words .rowitem{
+ color:#173b60!important;
+}
+#main-app #page-vocab .rowitem b,
+#main-app #page-vocab .rowitem strong,
+#main-app #page-vocab .rowitem .word,
+#main-app #page-vocab .rowitem .word-title,
+#main-app #page-vocab .rowitem .vocab-word-russian,
+#main-app #page-vocab #vocab-words-view #words .rowitem div,
+#main-app #page-vocab #vocab-words-view #words .rowitem div span{
+ color:#173b60!important;
+}
+#main-app #page-vocab .rowitem small,
+#main-app #page-vocab .rowitem .vocab-word-translation,
+#main-app #page-vocab .rowitem .vocab-example-uz,
+#main-app #page-vocab .rowitem .muted{
+ color:#58738f!important;
+}
+#main-app #page-vocab .vocab-word-russian,
+#main-app #page-vocab #vocab-words-view .vocab-word-russian{
+ color:#123b65!important;font-weight:800!important;
+}
+#main-app #page-vocab .vocab-word-translation,
+#main-app #page-vocab #vocab-words-view .vocab-word-translation{
+ color:#526f8b!important;
+}
+#main-app #page-vocab .vocab-word-example{
+ background:#f0f7fe!important;border-left-color:#2686d8!important;
+}
+#main-app #page-vocab .vocab-example-ru{color:#244967!important}
+#main-app #page-vocab .vocab-example-uz{color:#607b94!important}
+#main-app #page-vocab .vocab-example-pronounce{
+ background:#e8f4ff!important;color:#1769c2!important;border-color:#b9d8f2!important;
+}
+#main-app #page-vocab .rowitem button.word-learn-toggle{
+ color:#fff!important;background:linear-gradient(135deg,#155db0,#398fe0)!important;
+}
+#main-app #page-admin-vocabulary .rowitem,
+#main-app #page-admin-vocabulary .rowitem b,
+#main-app #page-admin-vocabulary .rowitem strong,
+#main-app #page-admin-vocabulary .rowitem span{
+ color:#173b60!important;
+}
+
 </style>
 </body>
 </html>
