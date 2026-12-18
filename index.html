@@ -8064,6 +8064,30 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   const failed=tasks.some(t=>t.status==='rejected'||(t.status==='fulfilled'&&t.value.error));
   set('rm-profile-status',failed?'Ayrim statistika ma’lumotlarini yuklashda xatolik yuz berdi. Qayta kirib ko‘ring.':'Ma’lumotlar yangilandi. Statistika shaxsiy akkauntingizdan olinadi.');
  };
+
+ // Ensure the dashboard loads after the auth client and this function are both ready.
+ async function rmRefreshProfileDashboard(){
+  const client=window.rmSupabase;
+  if(!client||!window.rmRenderProfileDashboard)return;
+  try{
+   const {data,error}=await client.auth.getUser();
+   if(error)throw error;
+   if(data?.user)await window.rmRenderProfileDashboard(data.user,data.user);
+  }catch(error){
+   console.error('Profil statistikasini boshlash xatosi:',error);
+   set('rm-profile-status','Statistika yuklanmadi: '+(error?.message||'Akkauntni tekshirishda xatolik'));
+  }
+ }
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',rmRefreshProfileDashboard,{once:true});
+ }else{
+  rmRefreshProfileDashboard();
+ }
+ if(window.rmSupabase){
+  window.rmSupabase.auth.onAuthStateChange((_event,session)=>{
+   if(session?.user)setTimeout(()=>window.rmRenderProfileDashboard?.(session.user,session.user),0);
+  });
+ }
 })();
 </script>
 
@@ -11594,6 +11618,40 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 #page-profile .rm-profile-chart-legend b{color:#034b9b!important;font-size:15px!important;font-weight:1000!important}
 #page-profile .rm-profile-chart-empty{color:#163f70!important;font-weight:900!important}
 @media(max-width:760px){#page-profile .rm-profile-analytics{grid-template-columns:1fr!important}#page-profile .rm-profile-xp-chart{height:175px!important;gap:6px!important}}
+</style>
+
+
+<style id="rm-profile-dashboard-auth-refresh">
+/* Last-loaded profile palette: strong, explicit text and chart contrast */
+#page-profile #rm-profile-dashboard{display:grid!important;gap:18px!important;color:#082b55!important}
+#page-profile .rm-profile-welcome{background:linear-gradient(115deg,#06336f,#075fc3 65%,#0787dc)!important;border:2px solid #064b9b!important}
+#page-profile .rm-profile-welcome h2,#page-profile .rm-profile-welcome p{color:#fff!important;opacity:1!important}
+#page-profile .rm-profile-kicker{color:#d8f5ff!important}
+#page-profile .rm-profile-metrics article,#page-profile .rm-profile-panel,#page-profile .rm-profile-chart-card{
+ background:#fff!important;background-image:none!important;border:2px solid #83afe5!important;
+ box-shadow:0 8px 22px rgba(5,55,120,.15)!important;opacity:1!important
+}
+#page-profile .rm-profile-metrics article{background:#eaf3ff!important}
+#page-profile .rm-profile-metrics article strong{color:#052b5b!important;font-size:32px!important;font-weight:950!important;opacity:1!important}
+#page-profile .rm-profile-metrics article small{color:#073f80!important;font-size:14px!important;font-weight:900!important;opacity:1!important}
+#page-profile .rm-profile-chart-title h3,#page-profile .rm-profile-panel h3{color:#062b59!important;font-weight:950!important;opacity:1!important}
+#page-profile .rm-profile-chart-title p,#page-profile .rm-profile-panel p,#page-profile .rm-profile-info span,#page-profile .rm-profile-progress-foot span{color:#244c78!important;font-weight:750!important;opacity:1!important}
+#page-profile .rm-profile-ring-track{stroke:#c4d7ed!important;stroke-width:11!important}
+#page-profile .rm-profile-ring-value{stroke:#0766cf!important;stroke-width:11!important}
+#page-profile .rm-profile-ring-center strong{color:#052b5b!important;font-size:35px!important;font-weight:1000!important}
+#page-profile .rm-profile-ring-center span{color:#244c78!important;font-weight:900!important}
+#page-profile .rm-profile-xp-chart{display:flex!important;align-items:stretch!important;gap:9px!important;height:190px!important;background:#f0f6ff!important;border:1px solid #aac8ec!important;padding:12px 8px 0!important}
+#page-profile .rm-profile-xp-chart .rm-profile-xp-column{display:flex!important;flex:1!important;min-width:0!important;height:100%!important;background:transparent!important;border:0!important;padding:0!important}
+#page-profile .rm-profile-xp-column>b{color:#052b5b!important;font-weight:1000!important}
+#page-profile .rm-profile-xp-bar-track{height:112px!important;background:#d4e5fa!important;border:1px solid #8db6e6!important;border-radius:8px!important;overflow:hidden!important}
+#page-profile .rm-profile-xp-bar-track i{display:block!important;width:100%!important;background:linear-gradient(180deg,#1abce8,#0874d9 55%,#064ca9)!important}
+#page-profile .rm-profile-xp-column small{color:#163f70!important;font-size:12px!important;font-weight:950!important}
+#page-profile .rm-profile-chart-legend,#page-profile .rm-profile-chart-foot{color:#244c78!important;font-weight:850!important}
+#page-profile .rm-profile-chart-legend b,#page-profile .rm-profile-chart-foot b{color:#034b9b!important;font-weight:1000!important}
+#page-profile .rm-profile-progress{background:#d5e6fb!important;border:1px solid #8bb5e9!important}
+#page-profile .rm-profile-progress span{background:linear-gradient(90deg,#064baf,#078fe8)!important}
+#page-profile .rm-profile-status{color:#073f80!important;font-weight:850!important}
+@media(max-width:760px){#page-profile .rm-profile-analytics{grid-template-columns:1fr!important}#page-profile .rm-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 
 </body>
