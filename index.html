@@ -11095,12 +11095,10 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
  box-shadow:0 0 0 3px rgba(35,120,220,.13)!important;
 }
 /* One consistent primary-button treatment; keep video transport and tiny icon controls intact. */
-#main-app .section:not(#page-home) button:not(.rm-cinema-player-head button)
- :not(.rm-cinema-play):not(.rm-reels-like):not(.rm-reels-save):not(.word-audio-btn){
+#main-app .section:not(#page-home) button:not(.rm-cinema-player-head button):not(.rm-cinema-play):not(.rm-reels-like):not(.rm-reels-save):not(.word-audio-btn){
  border-radius:12px!important;font-weight:800!important;
 }
-#main-app .section:not(#page-home) button:not(.rm-cinema-player-head button)
- :not(.rm-cinema-play):not(.rm-reels-like):not(.rm-reels-save):not(.word-audio-btn){
+#main-app .section:not(#page-home) button:not(.rm-cinema-player-head button):not(.rm-cinema-play):not(.rm-reels-like):not(.rm-reels-save):not(.word-audio-btn){
  background:linear-gradient(135deg,#1769d2,#328be8)!important;
  color:#fff!important;border:1px solid #1769d2!important;
  box-shadow:0 5px 14px rgba(23,105,210,.14)!important;
@@ -11109,9 +11107,10 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
  filter:brightness(1.04);transform:translateY(-1px);
 }
 /* Learning and vocabulary */
-#page-lessons .course-hero,#page-lessons .course-hero :is(h1,h2,h3,p,small){
+#page-lessons .course-hero{
  background:linear-gradient(120deg,#1255b3,#2189e1)!important;color:#fff!important;
 }
+#page-lessons .course-hero :is(h1,h2,h3,p,small){color:#fff!important;background:transparent!important;}
 #page-lessons .level-grid .level-btn{background:#edf5ff!important;color:#245b93!important;border:1px solid #d5e5f7!important}
 #page-lessons .level-grid .level-btn.active{background:#1769d2!important;color:#fff!important}
 #page-lessons .course-progress{background:#e2edf9!important}
