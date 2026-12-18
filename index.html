@@ -10558,6 +10558,61 @@ html,body{background:var(--rm-bg)!important;color:var(--rm-ink)!important}
 #auth-screen a{color:#1769c2!important}
 #auth-screen .logo,#auth-screen [class*=logo]{background:linear-gradient(135deg,#1769c2,#f27632)!important;color:#fff!important}
 @media(max-width:560px){#auth-screen>div{padding:22px!important;border-radius:20px!important}}
+
+/* INTERNAL BLUE + WHITE PALETTE */
+:root{
+ --bg:#eef5fc!important;--violet:#1769c2!important;--cyan:#3b91e8!important;
+ --gold:#1769c2!important;--pink:#5b9de0!important;
+ --glass:#ffffff!important;--rm-text:#173b60!important;
+ --rm-muted:#58738f!important;--rm-dim:#7189a2!important;
+ --rm-border:#d7e5f2!important;
+ --rm-gradient:linear-gradient(135deg,#155db0,#3992e8)!important;
+}
+html:has(#main-app),body:has(#main-app){background:#eef5fc!important;color:#173b60!important}
+#main-app,.app,#main-app .main,#main-app .content,#main-app .page-content{
+ background:#eef5fc!important;color:#173b60!important;
+}
+#main-app .sidebar,#main-app nav,#main-app .bottom-nav,#main-app .mobile-nav{
+ background:#fff!important;color:#173b60!important;border-color:#d9e6f2!important;
+ box-shadow:0 8px 28px rgba(26,75,120,.07)!important;
+}
+#main-app .section,#main-app [class*="panel"],#main-app [class*="card"],
+#main-app .stat,#main-app .rowitem,#main-app .game,#main-app .module-card,
+#main-app .lesson-item,#main-app .course-card,#main-app .word-card,
+#main-app .vocab-card,#main-app .profile-card,#main-app .settings-card{
+ background:#fff!important;color:#244967!important;
+ border-color:#d9e6f2!important;box-shadow:0 8px 26px rgba(27,76,121,.06)!important;
+}
+#main-app h1,#main-app h2,#main-app h3,#main-app h4,
+#main-app strong,#main-app b,#main-app label,#main-app .title{
+ color:#173b60!important;
+}
+#main-app p,#main-app small,#main-app .muted,#main-app .description{
+ color:#58738f!important;
+}
+#main-app button,#main-app .btn,#main-app [role="button"],
+#main-app .primary-btn,#main-app .active,.sidebar .active{
+ background:linear-gradient(135deg,#155db0,#398fe0)!important;
+ color:#fff!important;border-color:#2878c8!important;
+}
+#main-app input,#main-app textarea,#main-app select{
+ background:#f7fbff!important;color:#173b60!important;
+ border:1px solid #cfdfed!important;
+}
+#main-app input::placeholder,#main-app textarea::placeholder{color:#8ba2b8!important}
+#main-app a{color:#1769c2!important}
+#main-app .progress,#main-app [class*="progress"]{
+ background:#e2edf7!important;
+}
+#main-app .progress>*,#main-app [class*="progress"]>*,#main-app .xp-fill{
+ background:linear-gradient(90deg,#1769c2,#55a2ec)!important;
+}
+#main-app .badge,#main-app .tag,#main-app .level-badge{
+ background:#e8f2fc!important;color:#1769c2!important;border-color:#cfe1f2!important;
+}
+#main-app svg{color:inherit}
+#main-app .live-world{background:radial-gradient(circle at 50% 35%,#e5f2ff,#fff 70%)!important}
+
 </style>
 </body>
 </html>
