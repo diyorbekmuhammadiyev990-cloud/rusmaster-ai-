@@ -11184,6 +11184,136 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
  #page-speaking .live-world{min-height:520px!important;border-radius:20px!important}
 }
 
+
+
+/* PROFILE PAGE — dedicated premium white/blue redesign */
+#page-profile{
+ --profile-blue:#1769d2;--profile-deep:#103f79;--profile-ink:#12385f;
+ --profile-muted:#617995;--profile-line:#dce8f6;
+}
+#page-profile #auth-logged-in{display:block}
+#page-profile #auth-logged-in[hidden]{display:none!important}
+#page-profile #auth-logged-in>.rowitem{
+ display:flex!important;align-items:center;min-height:82px;
+ padding:17px 20px!important;margin:0!important;
+ background:linear-gradient(145deg,#fff,#f8fbff)!important;
+ border:1px solid var(--profile-line)!important;border-radius:17px!important;
+ box-shadow:0 7px 20px rgba(24,76,135,.055)!important;
+}
+#page-profile #auth-logged-in>.rowitem b{
+ display:block;color:var(--profile-ink)!important;font-size:13px!important;
+ font-weight:850!important;letter-spacing:.1px;
+}
+#page-profile #auth-logged-in>.rowitem small{
+ display:block;margin-top:6px;color:var(--profile-muted)!important;
+ font-size:13px!important;font-weight:700!important;
+}
+#page-profile #auth-logged-in{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+#page-profile #rm-profile-dashboard{grid-column:1/-1;margin-top:5px;gap:16px}
+#page-profile .rm-profile-welcome{
+ position:relative;overflow:hidden;min-height:154px;padding:27px 30px!important;
+ border:0!important;border-radius:23px!important;
+ background:linear-gradient(115deg,#104b9b 0%,#176fd4 58%,#49a1f2 100%)!important;
+ box-shadow:0 15px 34px rgba(23,105,210,.19)!important;
+}
+#page-profile .rm-profile-welcome:after{
+ content:"";position:absolute;width:220px;height:220px;right:8%;top:-115px;
+ border:1px solid rgba(255,255,255,.2);border-radius:50%;
+ box-shadow:0 0 0 25px rgba(255,255,255,.045),0 0 0 52px rgba(255,255,255,.035);
+ pointer-events:none;
+}
+#page-profile .rm-profile-kicker{color:#d5eaff!important;letter-spacing:2px!important}
+#page-profile .rm-profile-welcome h2{color:#fff!important;font-size:26px!important;font-weight:900!important}
+#page-profile .rm-profile-welcome p{color:#e1efff!important;font-size:13px!important}
+#page-profile .rm-profile-level{
+ position:relative;z-index:1;min-width:76px!important;height:76px!important;
+ border-radius:23px!important;background:#fff!important;color:#1769d2!important;
+ border:4px solid rgba(255,255,255,.35)!important;
+ box-shadow:0 8px 22px rgba(4,34,76,.2)!important;font-size:24px!important;
+}
+#page-profile .rm-profile-metrics{gap:12px!important}
+#page-profile .rm-profile-metrics article{
+ position:relative;min-height:130px;padding:19px 20px!important;
+ border:1px solid var(--profile-line)!important;border-radius:18px!important;
+ background:linear-gradient(150deg,#fff,#f7faff)!important;
+ box-shadow:0 8px 22px rgba(24,76,135,.06)!important;
+}
+#page-profile .rm-profile-metrics article span{
+ display:grid;place-items:center;width:39px;height:39px;
+ border-radius:13px;background:#eaf3ff;font-size:19px!important;
+}
+#page-profile .rm-profile-metrics strong{
+ color:var(--profile-ink)!important;font-size:27px!important;
+ font-weight:950!important;line-height:1.2;
+}
+#page-profile .rm-profile-metrics small{
+ color:var(--profile-muted)!important;font-size:12px!important;font-weight:750!important;
+}
+#page-profile .rm-profile-panel{
+ padding:21px 22px!important;border:1px solid var(--profile-line)!important;
+ border-radius:19px!important;background:#fff!important;
+ box-shadow:0 8px 23px rgba(24,76,135,.055)!important;
+}
+#page-profile .rm-profile-panel h3{
+ color:var(--profile-ink)!important;font-size:16px!important;font-weight:900!important;
+}
+#page-profile .rm-profile-panel p{color:var(--profile-muted)!important}
+#page-profile .rm-profile-panel-head>b{
+ display:inline-flex;align-items:center;justify-content:center;min-width:58px;
+ padding:8px 12px;border-radius:12px;background:#eaf3ff;
+ color:#1769d2!important;font-size:18px!important;font-weight:950!important;
+}
+#page-profile .rm-profile-progress{height:13px!important;background:#e9f1fb!important}
+#page-profile .rm-profile-progress span{
+ background:linear-gradient(90deg,#1769d2,#50a5f4)!important;
+ box-shadow:0 0 12px rgba(23,105,210,.2);
+}
+#page-profile .rm-profile-progress-foot{color:var(--profile-muted)!important;font-weight:700}
+#page-profile .rm-profile-info{
+ padding:13px 0!important;border-color:#edf2f8!important;font-size:13px!important;
+}
+#page-profile .rm-profile-info span{color:var(--profile-muted)!important;font-weight:650}
+#page-profile .rm-profile-info b{color:var(--profile-ink)!important;font-weight:850}
+#page-profile .rm-profile-feed-item{
+ padding:13px 14px!important;border:1px solid #e6eef8;
+ border-radius:13px!important;background:#f6f9fe!important;
+ color:#315777!important;font-weight:700;
+}
+#page-profile .rm-profile-feed-item small{color:#7188a2!important}
+#page-profile .rm-profile-feed-item b{color:#1769d2!important}
+#page-profile .rm-profile-status{
+ padding:10px 13px;border-radius:12px;background:#f1f7ff;
+ color:#617995!important;
+}
+#page-profile #google-logout-btn{
+ grid-column:1/-1;justify-self:stretch;min-height:48px;margin-top:2px;
+ border:1px solid #d7e5f5!important;border-radius:14px!important;
+ background:#fff!important;color:#c03945!important;font-weight:850!important;
+ box-shadow:0 5px 16px rgba(24,76,135,.045)!important;
+}
+#page-profile #google-logout-btn:hover{
+ background:#fff5f5!important;border-color:#f0c7cb!important;
+}
+@media(max-width:760px){
+ #page-profile #auth-logged-in{grid-template-columns:1fr 1fr;gap:10px}
+ #page-profile #auth-logged-in>.rowitem{min-height:76px;padding:14px!important}
+ #page-profile .rm-profile-welcome{padding:22px!important;min-height:140px}
+ #page-profile .rm-profile-welcome h2{font-size:22px!important}
+ #page-profile .rm-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:480px){
+ #page-profile #auth-logged-in{grid-template-columns:1fr}
+ #page-profile #auth-logged-in>.rowitem{min-height:68px}
+ #page-profile #rm-profile-dashboard{grid-column:1}
+ #page-profile .rm-profile-welcome{gap:10px;padding:19px!important}
+ #page-profile .rm-profile-level{min-width:58px!important;height:58px!important;border-radius:18px!important}
+ #page-profile .rm-profile-metrics article{min-height:116px;padding:15px!important}
+ #page-profile .rm-profile-metrics strong{font-size:23px!important}
+ #page-profile .rm-profile-panel{padding:17px!important}
+}
+
 </style>
 </body>
 </html>
