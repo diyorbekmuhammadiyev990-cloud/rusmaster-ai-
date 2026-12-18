@@ -11483,5 +11483,80 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 }
 
 </style>
+
+<style id="rm-profile-maximum-contrast">
+/* FINAL OVERRIDE: readable, high-contrast blue/white profile */
+#page-profile #auth-logged-in:not([hidden]){
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;color:#071f43!important;
+}
+#page-profile #auth-logged-in>.rowitem{
+  background:#e2efff!important;border:2px solid #78a9e8!important;
+  border-radius:16px!important;box-shadow:0 5px 16px rgba(7,54,112,.16)!important;
+  min-height:88px!important;padding:18px!important;
+}
+#page-profile #auth-logged-in>.rowitem b{
+  color:#062b59!important;font-size:15px!important;font-weight:950!important;
+}
+#page-profile #auth-logged-in>.rowitem small{
+  color:#073f83!important;font-size:14px!important;font-weight:900!important;
+}
+#page-profile #auth-logged-in>#rm-profile-dashboard{
+  display:grid!important;grid-column:1/-1!important;gap:18px!important;width:100%!important;
+}
+#page-profile .rm-profile-welcome{
+  background:linear-gradient(115deg,#062b62 0%,#0759b8 58%,#087fe0 100%)!important;
+  border:2px solid #064b9a!important;box-shadow:0 12px 28px rgba(0,49,112,.25)!important;
+}
+#page-profile .rm-profile-welcome h2{color:#fff!important;font-weight:950!important}
+#page-profile .rm-profile-welcome p{color:#fff!important;font-weight:750!important}
+#page-profile .rm-profile-kicker{color:#d8f5ff!important;font-weight:950!important}
+#page-profile .rm-profile-level{background:#fff!important;color:#034b9b!important;font-weight:950!important}
+#page-profile .rm-profile-metrics{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;
+}
+#page-profile .rm-profile-metrics article{
+  background:#e8f2ff!important;border:2px solid #79a9e7!important;
+  box-shadow:0 6px 18px rgba(0,54,117,.14)!important;border-radius:17px!important;
+  min-height:132px!important;
+}
+#page-profile .rm-profile-metrics article strong{
+  color:#052b5b!important;font-size:31px!important;font-weight:1000!important;
+}
+#page-profile .rm-profile-metrics article small{
+  color:#073f80!important;font-size:13px!important;font-weight:950!important;
+}
+#page-profile .rm-profile-panel,
+#page-profile .rm-profile-chart-card{
+  background:#fff!important;border:2px solid #8bb5e9!important;
+  box-shadow:0 7px 20px rgba(0,48,110,.13)!important;border-radius:18px!important;
+}
+#page-profile .rm-profile-panel h3,
+#page-profile .rm-profile-chart-title h3{color:#062b59!important;font-weight:950!important}
+#page-profile .rm-profile-panel p,
+#page-profile .rm-profile-chart-title p,
+#page-profile .rm-profile-info span,
+#page-profile .rm-profile-progress-foot span{color:#244c78!important;font-weight:750!important}
+#page-profile .rm-profile-info b,
+#page-profile .rm-profile-feed-item{color:#062f66!important;font-weight:950!important}
+#page-profile .rm-profile-eyebrow{color:#075bb8!important;font-weight:1000!important}
+#page-profile .rm-profile-chart-foot b,
+#page-profile .rm-profile-chart-legend b,
+#page-profile .rm-profile-ring-center strong{color:#034b9b!important;font-weight:1000!important}
+#page-profile .rm-profile-xp-chart>div{background:#dceaff!important;border:1px solid #8bb5e9!important}
+#page-profile .rm-profile-xp-chart i{background:linear-gradient(180deg,#087fe0,#064baf)!important}
+#page-profile .rm-profile-progress{background:#d5e6fb!important;border:1px solid #8bb5e9!important}
+#page-profile .rm-profile-progress span{background:linear-gradient(90deg,#064baf,#078fe8)!important}
+#page-profile #google-logout-btn{font-weight:950!important}
+@media(max-width:760px){
+ #page-profile #auth-logged-in:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-profile .rm-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-profile .rm-profile-analytics{grid-template-columns:1fr!important}
+}
+@media(max-width:480px){
+ #page-profile #auth-logged-in:not([hidden]){grid-template-columns:1fr!important}
+}
+</style>
+
 </body>
 </html>
