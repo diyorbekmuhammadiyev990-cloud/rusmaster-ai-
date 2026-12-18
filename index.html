@@ -5659,6 +5659,24 @@ window.sendSpeakingMessage = async function() {
         <article><span>📖</span><strong id="rm-profile-words">—</strong><small>O‘rganilgan so‘zlar</small></article>
         <article><span>🏅</span><strong id="rm-profile-achievements">—</strong><small>Yutuqlar</small></article>
       </div>
+      <div class="rm-profile-analytics">
+        <div class="rm-profile-chart-card rm-profile-course-card">
+          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">TA’LIM TAHLILI</span><h3>Kurs bo‘yicha natija</h3><p>150 ta darslik kursdagi o‘rningiz</p></div><span class="rm-profile-chart-icon">🎯</span></div>
+          <div class="rm-profile-ring-wrap">
+            <svg class="rm-profile-ring" viewBox="0 0 120 120" role="img" aria-label="Kursni yakunlash foizi">
+              <circle class="rm-profile-ring-track" cx="60" cy="60" r="46"></circle>
+              <circle id="rm-profile-ring-value" class="rm-profile-ring-value" cx="60" cy="60" r="46"></circle>
+            </svg>
+            <div class="rm-profile-ring-center"><strong id="rm-profile-ring-percent">0%</strong><span>yakunlandi</span></div>
+          </div>
+          <div class="rm-profile-chart-foot"><b id="rm-profile-ring-count">0 / 150</b><span>yakunlangan darslar</span></div>
+        </div>
+        <div class="rm-profile-chart-card rm-profile-activity-card">
+          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">OXIRGI FAOLLIK</span><h3>XP faolligi</h3><p>So‘nggi 6 ta XP amaliyoti</p></div><span class="rm-profile-chart-icon">⚡</span></div>
+          <div id="rm-profile-xp-chart" class="rm-profile-xp-chart"><div class="rm-profile-chart-empty">XP ma’lumotlari yuklanmoqda</div></div>
+          <div class="rm-profile-chart-legend"><span><i></i> Olingan XP</span><b id="rm-profile-chart-total">0 XP</b></div>
+        </div>
+      </div>
       <div class="rm-profile-panel">
         <div class="rm-profile-panel-head"><div><h3>📈 O‘quv rivojlanishi</h3><p>RusMaster AI’dagi shaxsiy progress</p></div><b id="rm-profile-progress-label">0%</b></div>
         <div class="rm-profile-progress"><span id="rm-profile-progress-bar"></span></div>
@@ -8012,7 +8030,22 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   set('rm-profile-level-badge',current);set('rm-profile-progress-label',percent+'%');
   set('rm-profile-progress-detail',done.length+' ta dars yakunlangan');
   set('rm-profile-avg-score','O‘rtacha natija: '+(scores.length?avg+'%':'—'));
+  set('rm-profile-ring-percent',percent+'%');
+  set('rm-profile-ring-count',done.length+' / '+totalCourse);
+  if(el('rm-profile-ring-value'))el('rm-profile-ring-value').style.strokeDashoffset=String(289.03-(289.03*percent/100));
   if(el('rm-profile-progress-bar'))el('rm-profile-progress-bar').style.width=percent+'%';
+  const chart=el('rm-profile-xp-chart');
+  if(chart){
+   const points=history.slice(0,6).reverse();
+   const maxXp=Math.max(1,...points.map(x=>Number(x.xp_amount||0)));
+   chart.innerHTML=points.length?points.map((x,i)=>{
+    const amount=Math.max(0,Number(x.xp_amount||0));
+    const height=Math.max(8,Math.round(amount/maxXp*100));
+    const label=x.created_at?new Date(x.created_at).toLocaleDateString('uz-UZ',{day:'numeric',month:'short'}):'—';
+    return '<div class="rm-profile-xp-column"><b>'+amount+'</b><div class="rm-profile-xp-bar-track"><i style="height:'+height+'%"></i></div><small>'+safe(label)+'</small></div>';
+   }).join(''):'<div class="rm-profile-chart-empty">XP faolligi hozircha mavjud emas</div>';
+   set('rm-profile-chart-total',history.reduce((sum,x)=>sum+Number(x.xp_amount||0),0).toLocaleString('uz-UZ')+' XP');
+  }
   if(el('rm-profile-achievement-list'))el('rm-profile-achievement-list').innerHTML=achievements.length?achievements.slice(0,5).map(a=>'<div class="rm-profile-feed-item"><span>🏅 '+safe(a.achievement_key.replace(/[_-]/g,' '))+'</span><small>'+date(a.unlocked_at)+'</small></div>').join(''):'<small style="color:#718198">Hozircha yutuqlar ochilmagan. O‘qishni davom ettiring!</small>';
   const labels={vocabulary_word:'Yangi so‘z o‘rganildi',course_lesson:'Dars yakunlandi',lesson:'Dars yakunlandi'};
   if(el('rm-profile-xp-history'))el('rm-profile-xp-history').innerHTML=history.length?history.map(x=>'<div class="rm-profile-feed-item"><span>✨ '+safe(labels[x.event_type]||String(x.event_type||'Faollik').replace(/[_-]/g,' '))+' <small>'+date(x.created_at)+'</small></span><b>+'+Number(x.xp_amount||0)+' XP</b></div>').join(''):'<small style="color:#718198">XP tarixi hozircha bo‘sh.</small>';
@@ -11314,6 +11347,72 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
  #page-profile .rm-profile-panel{padding:17px!important}
 }
 
+
+/* HIGH-CONTRAST PROFILE + REAL DATA INFOGRAPHICS */
+#page-profile.active #auth-logged-in:not([hidden]){background:transparent!important}
+#page-profile.active #auth-logged-in>.rowitem{
+ background:#eaf3ff!important;border:2px solid #b6d1f3!important;
+ box-shadow:0 8px 22px rgba(10,62,125,.13)!important;
+}
+#page-profile.active #auth-logged-in>.rowitem b{color:#082f5c!important;font-size:14px!important}
+#page-profile.active #auth-logged-in>.rowitem small{color:#174f89!important;font-size:14px!important;font-weight:850!important}
+#page-profile.active .rm-profile-dashboard{gap:18px!important}
+#page-profile.active .rm-profile-metrics article{
+ background:linear-gradient(160deg,#fff 0%,#eaf3ff 100%)!important;
+ border:2px solid #b9d3f2!important;box-shadow:0 10px 24px rgba(13,67,130,.12)!important;
+}
+#page-profile.active .rm-profile-metrics article span{font-size:28px!important}
+#page-profile.active .rm-profile-metrics strong{color:#062f61!important;font-size:32px!important;font-weight:950!important}
+#page-profile.active .rm-profile-metrics small{color:#174a7e!important;font-size:13px!important;font-weight:900!important}
+#page-profile.active .rm-profile-panel{
+ border:2px solid #c3d8f1!important;box-shadow:0 10px 26px rgba(12,62,119,.10)!important;
+}
+#page-profile.active .rm-profile-panel h3{color:#082f5d!important;font-size:18px!important;font-weight:950!important}
+#page-profile.active .rm-profile-panel p{color:#345b83!important;font-weight:650!important}
+#page-profile.active .rm-profile-info span{color:#365d85!important;font-weight:750!important}
+#page-profile.active .rm-profile-info b{color:#082f5d!important;font-weight:950!important}
+#page-profile.active .rm-profile-progress-foot{color:#294f78!important;font-weight:800!important}
+#page-profile.active .rm-profile-feed-item{color:#123e6b!important;font-weight:800!important}
+#page-profile.active .rm-profile-feed-item small{color:#42658b!important;font-weight:700!important}
+#page-profile.active .rm-profile-status{color:#174a7d!important;font-weight:800!important}
+#page-profile.active .rm-profile-analytics{display:grid!important;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr)!important;gap:16px!important}
+#page-profile.active .rm-profile-chart-card{
+ min-width:0;padding:22px!important;border:2px solid #b8d2f1!important;border-radius:22px!important;
+ background:linear-gradient(155deg,#fff 0%,#edf5ff 100%)!important;
+ box-shadow:0 10px 26px rgba(12,62,119,.11)!important;color:#082f5d!important;
+}
+#page-profile.active .rm-profile-chart-title{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important}
+#page-profile.active .rm-profile-eyebrow{display:block!important;color:#0870d5!important;font-size:10px!important;font-weight:950!important;letter-spacing:1.8px!important}
+#page-profile.active .rm-profile-chart-title h3{margin:5px 0!important;color:#082f5d!important;font-size:19px!important;font-weight:950!important}
+#page-profile.active .rm-profile-chart-title p{margin:0!important;color:#42658a!important;font-size:12px!important;font-weight:700!important}
+#page-profile.active .rm-profile-chart-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:14px;background:#d7eaff;font-size:21px}
+#page-profile.active .rm-profile-ring-wrap{position:relative;display:grid;place-items:center;width:172px;height:172px;margin:10px auto 2px}
+#page-profile.active .rm-profile-ring{width:172px;height:172px;transform:rotate(-90deg);overflow:visible}
+#page-profile.active .rm-profile-ring circle{fill:none;stroke-width:10}
+#page-profile.active .rm-profile-ring-track{stroke:#cbdcf0}
+#page-profile.active .rm-profile-ring-value{stroke:#0877e8;stroke-linecap:round;stroke-dasharray:289.03;stroke-dashoffset:289.03;transition:stroke-dashoffset .8s ease}
+#page-profile.active .rm-profile-ring-center{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px}
+#page-profile.active .rm-profile-ring-center strong{color:#07366b;font-size:34px;font-weight:950}
+#page-profile.active .rm-profile-ring-center span{color:#41658a;font-size:11px;font-weight:850}
+#page-profile.active .rm-profile-chart-foot{display:flex;justify-content:center;gap:7px;align-items:center;color:#345b83;font-size:12px}
+#page-profile.active .rm-profile-chart-foot b{color:#075db7;font-size:14px;font-weight:950}
+#page-profile.active .rm-profile-xp-chart{display:flex;align-items:stretch;gap:12px;height:178px;margin-top:15px;padding:12px 8px 0;border-bottom:2px solid #c3d8ef}
+#page-profile.active .rm-profile-xp-column{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+#page-profile.active .rm-profile-xp-column>b{color:#123f70;font-size:11px;font-weight:950}
+#page-profile.active .rm-profile-xp-bar-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:112px;border-radius:9px 9px 3px 3px;background:#dceafa;overflow:hidden}
+#page-profile.active .rm-profile-xp-bar-track i{display:block;width:70%;min-height:5px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#19b9e7,#0868d4);box-shadow:0 3px 10px #0875d955}
+#page-profile.active .rm-profile-xp-column small{color:#345b83!important;font-size:10px!important;font-weight:850!important;white-space:nowrap}
+#page-profile.active .rm-profile-chart-legend{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#31577e;font-size:11px;font-weight:850}
+#page-profile.active .rm-profile-chart-legend span{display:flex;align-items:center;gap:7px}
+#page-profile.active .rm-profile-chart-legend i{width:9px;height:9px;border-radius:3px;background:#0877e8}
+#page-profile.active .rm-profile-chart-legend b{color:#075db7;font-size:13px;font-weight:950}
+#page-profile.active .rm-profile-chart-empty{display:grid;place-items:center;width:100%;color:#355c83;font-size:12px;font-weight:800;text-align:center}
+@media(max-width:760px){
+ #page-profile.active .rm-profile-analytics{grid-template-columns:1fr!important}
+ #page-profile.active .rm-profile-ring-wrap{width:150px;height:150px}
+ #page-profile.active .rm-profile-ring{width:150px;height:150px}
+ #page-profile.active .rm-profile-xp-chart{height:160px}
+}
 
 /* FINAL PROFILE OVERRIDE — force the redesigned layout on the actual profile DOM */
 #page-profile.active #auth-logged-in:not([hidden]){
