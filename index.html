@@ -11716,60 +11716,61 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 
 
 <style id="rm-vocabulary-paired-layout">
-/* RusMaster vocabulary: Russian on the left, Uzbek translation opposite */
-#page-vocabulary #words{display:grid;gap:10px}
-#page-vocabulary #words .vocab-paired-row{
-  display:grid!important;
-  grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 42px auto!important;
-  align-items:center!important;
-  gap:13px!important;
-  min-height:76px!important;
-  padding:15px 17px!important;
-  border:1px solid #d7e5f5!important;
-  border-radius:16px!important;
-  background:linear-gradient(110deg,#fff 0%,#f8fbff 100%)!important;
-  box-shadow:0 5px 16px rgba(16,54,99,.07)!important;
+/* Correct live section selector: the vocabulary section is #page-vocab */
+#page-vocab #vocab-words-view #words{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+#page-vocab #vocab-words-view #words .vocab-paired-row{
+ display:grid!important;
+ grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 40px auto!important;
+ align-items:center!important;gap:12px!important;
+ width:100%!important;min-height:76px!important;padding:14px 16px!important;
+ margin:0!important;flex-wrap:nowrap!important;
+ border:1px solid #c9dcf3!important;border-radius:16px!important;
+ background:linear-gradient(110deg,#fff 0%,#f5f9ff 100%)!important;
+ box-shadow:0 5px 16px rgba(16,54,99,.09)!important;
+ color:#142b45!important;
 }
-#page-vocabulary .vocab-paired-row .vocab-flag{
-  display:flex!important;align-items:center;justify-content:center;
-  width:30px;height:30px;margin:0!important;font-size:20px!important;
+#page-vocab #vocab-words-view #words .vocab-paired-row .vocab-flag{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:30px!important;height:30px!important;margin:0!important;font-size:19px!important;
 }
-#page-vocabulary .vocab-paired-row .vocab-word-russian{
-  display:block!important;min-width:0;color:#073d82!important;
-  font-size:17px!important;font-weight:850!important;line-height:1.35!important;
-  overflow-wrap:anywhere;
+#page-vocab #vocab-words-view #words .vocab-word-russian{
+ display:block!important;min-width:0!important;margin:0!important;padding:0!important;
+ color:#073d82!important;font-size:17px!important;font-weight:900!important;line-height:1.35!important;
+ overflow-wrap:anywhere!important;
 }
-#page-vocabulary .vocab-paired-row .vocab-word-translation{
-  display:block!important;min-width:0;margin:0!important;padding-left:13px;
-  border-left:2px solid #d9e8f8;color:#263e59!important;
-  font-size:15px!important;font-weight:700!important;line-height:1.45!important;
-  overflow-wrap:anywhere;
+#page-vocab #vocab-words-view #words .vocab-word-translation{
+ display:block!important;min-width:0!important;margin:0!important;padding:0 0 0 13px!important;
+ border-left:2px solid #c9dcf3!important;color:#233d5a!important;
+ font-size:15px!important;font-weight:750!important;line-height:1.45!important;
+ overflow-wrap:anywhere!important;
 }
-#page-vocabulary .vocab-paired-row .vocab-pronounce{
-  display:grid!important;place-items:center;width:38px!important;height:38px!important;
-  min-width:38px!important;padding:0!important;border-radius:11px!important;
-  background:#eaf4ff!important;border:1px solid #c9def7!important;
-  color:#075cc8!important;font-size:17px!important;
+#page-vocab #vocab-words-view #words .vocab-pronounce{
+ display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+ min-width:38px!important;padding:0!important;border-radius:11px!important;
+ background:#e8f2ff!important;border:1px solid #c2d9f5!important;
+ color:#075cc8!important;font-size:17px!important;
 }
-#page-vocabulary .vocab-paired-row .word-learn-toggle{
-  min-height:37px!important;padding:8px 12px!important;border-radius:10px!important;
-  background:#075fe0!important;color:#fff!important;border:0!important;
-  font-size:12px!important;font-weight:800!important;white-space:nowrap;
+#page-vocab #vocab-words-view #words .word-learn-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:36px!important;padding:8px 11px!important;border-radius:10px!important;
+ background:#075fe0!important;color:#fff!important;border:0!important;
+ font-size:12px!important;font-weight:850!important;white-space:nowrap!important;
 }
-#page-vocabulary .vocab-paired-row .word-learn-toggle.is-learned{
-  background:#e6f8ef!important;color:#087647!important;border:1px solid #9bdfbd!important;
+#page-vocab #vocab-words-view #words .word-learn-toggle.is-learned{
+ background:#e6f8ef!important;color:#087647!important;border:1px solid #9bdfbd!important;
 }
-#page-vocabulary #words .vocab-paired-row>*{align-self:center}
 @media(max-width:600px){
- #page-vocabulary #words .vocab-paired-row{
-  grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 34px!important;
-  gap:9px!important;padding:12px 10px!important;min-height:68px!important;
+ #page-vocab #vocab-words-view #words .vocab-paired-row{
+  grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 32px!important;
+  gap:8px!important;padding:11px 9px!important;min-height:68px!important;
  }
- #page-vocabulary .vocab-paired-row .vocab-flag{width:24px;font-size:17px!important}
- #page-vocabulary .vocab-paired-row .vocab-word-russian{font-size:14px!important}
- #page-vocabulary .vocab-paired-row .vocab-word-translation{font-size:13px!important;padding-left:8px}
- #page-vocabulary .vocab-paired-row .vocab-pronounce{width:32px!important;height:32px!important;min-width:32px!important}
- #page-vocabulary .vocab-paired-row .word-learn-toggle{grid-column:2/5;justify-self:end;min-height:30px!important;padding:6px 10px!important}
+ #page-vocab #vocab-words-view #words .vocab-flag{width:22px!important;font-size:16px!important}
+ #page-vocab #vocab-words-view #words .vocab-word-russian{font-size:14px!important}
+ #page-vocab #vocab-words-view #words .vocab-word-translation{font-size:13px!important;padding-left:8px!important}
+ #page-vocab #vocab-words-view #words .vocab-pronounce{width:30px!important;height:30px!important;min-width:30px!important}
+ #page-vocab #vocab-words-view #words .word-learn-toggle{
+  grid-column:2/5!important;justify-self:end!important;min-height:29px!important;padding:5px 9px!important;
+ }
 }
 </style>
 </body>
