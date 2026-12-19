@@ -12847,5 +12847,74 @@ html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels)
 }
 </style>
 
+
+<style id="rm-dashboard-full-width-layout-v2">
+/* Dashboard: sidebar'dan keyingi barcha mavjud kenglikdan foydalanish */
+html body #main-app.app{
+ width:100%!important;
+ max-width:none!important;
+ grid-template-columns:248px minmax(0,1fr)!important;
+}
+html body #main-app.app>.main{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:0 22px 40px!important;
+ box-sizing:border-box!important;
+}
+html body #main-app.app>.main>#page-home{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+}
+html body #main-app.app>.main>#page-home>*{
+ min-width:0!important;
+ max-width:none!important;
+}
+html body #main-app.app>.main>#page-home .hero-row,
+html body #main-app.app>.main>#page-home .stats,
+html body #main-app.app>.main>#page-home .lower,
+html body #main-app.app>.main>#page-home .quick-grid,
+html body #main-app.app>.main>#page-home .rm-home-grid,
+html body #main-app.app>.main>#page-home .rm-home-speaking-feature,
+html body #main-app.app>.main>#page-home .hero{
+ width:100%!important;
+ max-width:none!important;
+ box-sizing:border-box!important;
+}
+html body #main-app.app>.main>#page-home .hero-row{
+ grid-template-columns:minmax(0,1fr) minmax(250px, .34fr)!important;
+}
+html body #main-app.app>.main>#page-home .lower{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+html body #main-app.app>.main>#page-home .quick-grid{
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important;
+}
+@media(max-width:1120px){
+ html body #main-app.app{grid-template-columns:215px minmax(0,1fr)!important}
+ html body #main-app.app>.main{padding:0 16px 36px!important}
+ html body #main-app.app>.main>#page-home .hero-row{grid-template-columns:minmax(0,1fr)!important}
+ html body #main-app.app>.main>#page-home .lower{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:760px){
+ html body #main-app.app{display:block!important;width:100%!important}
+ html body #main-app.app>.main{width:100%!important;max-width:none!important;margin:0!important;padding:0 12px 88px!important}
+ html body #main-app.app>.main>#page-home{width:100%!important}
+ html body #main-app.app>.main>#page-home .hero-row,
+ html body #main-app.app>.main>#page-home .lower{grid-template-columns:minmax(0,1fr)!important}
+ html body #main-app.app>.main>#page-home .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body #main-app.app>.main>#page-home .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+ html body #main-app.app>.main{padding-left:10px!important;padding-right:10px!important}
+}
+</style>
+
 </body>
 </html>
