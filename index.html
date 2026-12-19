@@ -6884,7 +6884,7 @@ async function rmLoadVocabularyWords(reset = false) {
   const queryText = search.value.trim();
 
   if (rmVocabularyOffset === 0) {
-    wordsBox.textContent = 'So‘zlar yuklanmoqda...';
+    wordsBox.innerHTML = '<div class="rm-vocab-skeleton"></div><div class="rm-vocab-skeleton"></div><div class="rm-vocab-skeleton"></div>';
   }
 
   loadMore.disabled = true;
