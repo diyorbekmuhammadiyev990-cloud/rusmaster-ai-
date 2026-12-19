@@ -384,3 +384,49 @@ html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels)
   .rm-app .nav .rm-nav-item,.rm-app .section .panel,.rm-app .section .game{transition:transform .18s ease,box-shadow .18s ease}
   .rm-app .section .panel:hover,.rm-app .section .game:hover{box-shadow:0 12px 30px rgba(4,35,93,.14)!important}
 }
+
+
+/* v8 dark-theme parity: preserve the demo's theme switch in every section. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #main-app.rm-app,
+html[data-theme="dark"] #main-app.rm-app>.rm-main{background:#061329!important;color:#EAF2FF!important}
+html[data-theme="dark"] #main-app.rm-app>.rm-side{background:#0A1B3A!important;color:#EAF2FF!important}
+html[data-theme="dark"] .rm-app .section h1,
+html[data-theme="dark"] .rm-app .section h2,
+html[data-theme="dark"] .rm-app .section h3,
+html[data-theme="dark"] .rm-app .section h4{color:#EAF2FF!important}
+html[data-theme="dark"] .rm-app .section p,
+html[data-theme="dark"] .rm-app .section small{color:#A9BEE0!important}
+html[data-theme="dark"] .rm-app .section .panel,
+html[data-theme="dark"] .rm-app .section .game,
+html[data-theme="dark"] .rm-app .section .stat,
+html[data-theme="dark"] .rm-app .section .rowitem,
+html[data-theme="dark"] .rm-app .section .current,
+html[data-theme="dark"] .rm-app .section .progress,
+html[data-theme="dark"] .rm-app .section .quick,
+html[data-theme="dark"] .rm-app .section .lesson-card,
+html[data-theme="dark"] .rm-app .section .module-card,
+html[data-theme="dark"] .rm-app .section .word-card,
+html[data-theme="dark"] .rm-app .section .profile-card,
+html[data-theme="dark"] .rm-app .section .settings-card{
+  background:#0E2347!important;color:#EAF2FF!important;border-color:#244A8A!important
+}
+html[data-theme="dark"] .rm-app .section .panel h2,
+html[data-theme="dark"] .rm-app .section .panel h3,
+html[data-theme="dark"] .rm-app .section .game h3,
+html[data-theme="dark"] .rm-app .section .rowitem b,
+html[data-theme="dark"] .rm-app .section .rowitem strong{color:#EAF2FF!important}
+html[data-theme="dark"] .rm-app .section input:not([type=checkbox]):not([type=radio]),
+html[data-theme="dark"] .rm-app .section select,
+html[data-theme="dark"] .rm-app .section textarea,
+html[data-theme="dark"] .rm-app .section .search{
+  background:#0A1B3A!important;color:#EAF2FF!important;border-color:#244A8A!important
+}
+html[data-theme="dark"] .rm-app .section .level-btn{background:#0E2347!important;color:#EAF2FF!important;border-color:#244A8A!important}
+html[data-theme="dark"] .rm-app .section .level-btn.active{background:#F4AD19!important;color:#2B1A00!important;border-color:#F4AD19!important}
+@media(max-width:900px){
+ html[data-theme="dark"] #main-mobile-nav.rm-tabbar{background:#0E2347!important;border-color:#244A8A!important}
+ html[data-theme="dark"] #main-mobile-nav.rm-tabbar button{color:#A9BEE0!important}
+ html[data-theme="dark"] #main-mobile-nav.rm-tabbar button.active{color:#F4AD19!important}
+ html[data-theme="dark"] #main-mobile-nav.rm-tabbar button.active span{background:#13305F!important}
+}
