@@ -12533,5 +12533,39 @@ body.rm-night #rm-fullscreen-home-return{background:#f5a623!important;color:#263
 }
 </style>
 
+
+<style id="rm-vocab-mobile-fullscreen-word-list">
+@media(max-width:760px){
+ /* Scroll qilganda qidiruv, ortga qaytish va barcha yuqori boshqaruvlar yashirinadi. */
+ .vw-page.vw-scrolled .vw-sticky{display:none!important}
+ .vw-page.vw-scrolled .vw-inner{
+  padding: max(6px,env(safe-area-inset-top)) 9px max(12px,env(safe-area-inset-bottom))!important;
+  max-width:none!important;
+ }
+ .vw-page.vw-scrolled #words{padding:0!important;margin:0!important}
+ .vw-page.vw-scrolled #words .vw-card{
+  grid-template-areas:"ru ru ru" "uz uz uz" "snd . learn"!important;
+  row-gap:0!important;
+  padding:9px 12px 8px!important;
+  border-radius:14px!important;
+  margin:0 0 7px!important;
+ }
+ .vw-page.vw-scrolled #words .vw-ru{
+  font-size:21px!important;line-height:1.12!important;
+  padding-right:38px!important;padding-bottom:5px!important;margin-bottom:5px!important;
+ }
+ .vw-page.vw-scrolled #words .vw-uz{
+  font-size:17px!important;line-height:1.15!important;margin:0 0 6px!important;
+ }
+ .vw-page.vw-scrolled #words .vocab-pronounce{
+  width:30px!important;height:30px!important;min-height:30px!important;font-size:16px!important;
+ }
+ .vw-page.vw-scrolled #words .word-learn-toggle{
+  height:29px!important;min-height:29px!important;padding:0 10px!important;font-size:12px!important;
+ }
+ .vw-page.vw-scrolled #vocab-load-more{margin:7px 0 0!important}
+}
+</style>
+
 </body>
 </html>
