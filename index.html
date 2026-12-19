@@ -3522,6 +3522,95 @@ body{background:radial-gradient(ellipse at 80% 0%,#c9e5ff 0,transparent 34%),lin
 }
 </style>
 
+<style id="rm-home-fullscreen-visibility-v1">
+/* Asosiy ish maydonini ekran kengligiga yoyish. */
+#main-app.app {
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:248px minmax(0,1fr)!important;
+}
+#main-app .main {
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 clamp(18px,2.4vw,48px) 48px!important;
+  box-sizing:border-box!important;
+}
+#main-app #page-home {
+  width:100%!important;
+  max-width:none!important;
+}
+#main-app #page-home .hero-row {
+  width:100%!important;
+  grid-template-columns:minmax(0,1fr) minmax(270px,310px)!important;
+}
+#main-app #page-home .stats,
+#main-app #page-home .lower {
+  width:100%!important;
+}
+@media(max-width:900px) {
+  #main-app.app {grid-template-columns:210px minmax(0,1fr)!important}
+  #main-app .main {padding:0 18px 40px!important}
+  #main-app #page-home .hero-row {grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:760px) {
+  #main-app.app {display:block!important}
+  #main-app .main {width:100%!important;max-width:none!important;padding:0 14px 90px!important}
+  #main-app #page-home .hero-row {grid-template-columns:minmax(0,1fr)!important}
+}
+@media(min-width:1601px) {
+  #main-app .main {padding-left:clamp(48px,3vw,80px)!important;padding-right:clamp(48px,3vw,80px)!important}
+}
+
+/* Asosiy sahifadagi to‘q fonli bloklar matnini aniq kontrastda ko‘rsatish. */
+#main-app #page-home .hero,
+#main-app #page-home .hero :is(h1,h2,h3,p,span,b,strong,small,em),
+#main-app #page-home .current,
+#main-app #page-home .current :is(h1,h2,h3,p,span,b,strong,small,em),
+#main-app #page-home .stat,
+#main-app #page-home .stat :is(h1,h2,h3,p,span,b,strong,small,em),
+#main-app #page-home .quick,
+#main-app #page-home .quick :is(h1,h2,h3,p,span,b,strong,small,em) {
+  color:#ffffff!important;
+  opacity:1!important;
+}
+#main-app #page-home .hero .eyebrow,
+#main-app #page-home .hero .hero-sub,
+#main-app #page-home .stat small,
+#main-app #page-home .quick small,
+#main-app #page-home .current small {
+  color:#e5f1ff!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+#main-app #page-home .quick b,
+#main-app #page-home .stat strong,
+#main-app #page-home .current b {
+  color:#ffffff!important;
+  font-weight:900!important;
+}
+#main-app #page-home .quick .qicon,
+#main-app #page-home .stat .stat-ico {
+  color:#ffffff!important;
+  opacity:1!important;
+}
+#main-app #page-home .progress,
+#main-app #page-home .progress :is(h1,h2,h3,p,span,b,strong,small) {
+  color:#14243b!important;
+  opacity:1!important;
+}
+#main-app #page-home .progress small {color:#526782!important}
+#main-app #page-home .panel,
+#main-app #page-home .panel :is(h1,h2,h3,p,span,b,strong,small,label) {
+  color:#14243b!important;
+  opacity:1!important;
+}
+#main-app #page-home .panel .quick,
+#main-app #page-home .panel .quick :is(span,b,small) {
+  color:#ffffff!important;
+}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
