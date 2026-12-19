@@ -12604,5 +12604,20 @@ body.rm-night #rm-fullscreen-home-return{background:#f5a623!important;color:#263
 }
 </style>
 
+
+<style id="rm-auth-bottom-nav-guard">
+/* Ro‘yxatdan o‘tish/kirish oynasi ochiq bo‘lsa, mobil pastki menyu mutlaqo ko‘rinmaydi. */
+@media(max-width:760px){
+  body:has(#auth-screen:not([style*="display: none"])) #main-mobile-nav,
+  body:has(#auth-screen:not([style*="display:none"])) #main-mobile-nav{
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+}
+</style>
+<!-- RM_AUTH_BOTTOM_NAV_GUARD -->
+
 </body>
 </html>
