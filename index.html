@@ -3451,6 +3451,49 @@ body{background:radial-gradient(ellipse at 80% 0%,#c9e5ff 0,transparent 34%),lin
 @media(max-width:900px){.app{grid-template-columns:1fr!important}.main{padding:14px 13px 90px!important}#page-home .hero-row{grid-template-columns:1fr!important}}
 @media(max-width:600px){.section .panel{padding:14px!important}.section .heading{font-size:24px!important}#page-home .quick-grid,#page-lessons .level-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-profile .rm-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+
+<style id="rm-readable-dark-bold-text-v1">
+/* Oq kartalar ichidagi matn: qora, ravshan va qalin. */
+#main-app .section.active :is(
+  .panel,.stat,.game,.current,.rm-profile-card,.rm-profile-stat,.rm-stat-card,
+  [class*="card"],[class*="panel"],[class*="stat"],[class*="tile"],[class*="item"]
+):not(.rm-profile-welcome):not(.rm-profile-welcome *) {
+  color:#111827!important;
+}
+#main-app .section.active :is(
+  .panel,.stat,.game,.current,.rm-profile-card,.rm-profile-stat,.rm-stat-card,
+  [class*="card"],[class*="panel"],[class*="stat"],[class*="tile"],[class*="item"]
+):not(.rm-profile-welcome):not(.rm-profile-welcome *)
+:is(h1,h2,h3,h4,p,span,strong,b,small,label,em,li,a,div):not(button):not(button *)
+:not([class*="badge"]):not([class*="chip"]):not([class*="tag"]):not([class*="icon"]):not([class*="level"]) {
+  color:#111827!important;
+  font-weight:800!important;
+  opacity:1!important;
+}
+/* Desktop ko‘k yon menyu: oq va qalin yozuv. */
+#main-app .sidebar .nav button,
+#main-app .sidebar .nav button span {
+  color:#fff!important;
+  font-weight:900!important;
+  opacity:1!important;
+}
+#main-app .sidebar .nav button.active,
+#main-app .sidebar .nav button.active span {
+  color:#1257e0!important;
+}
+/* Oq mobil pastki menyu: qora, qalin yozuv; faol bo‘lim ko‘k. */
+#main-app .mobile button,
+#main-app .mobile button span {
+  color:#111827!important;
+  font-weight:900!important;
+  opacity:1!important;
+}
+#main-app .mobile button.active,
+#main-app .mobile button.active span {
+  color:#1257e0!important;
+}
+</style>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
