@@ -4515,6 +4515,7 @@ function rmToggleVocabularyFlashcards() {
   rmVocabularyFlashcardMode = !rmVocabularyFlashcardMode;
   controls.querySelector('[data-vocab-mode]').classList.toggle('is-active', rmVocabularyFlashcardMode);
   box.classList.toggle('is-flashcard-mode', rmVocabularyFlashcardMode);
+  document.getElementById('vocab-words-view')?.classList.toggle('is-flashcard-mode', rmVocabularyFlashcardMode);
   if (rmVocabularyFlashcardMode) {
     rmVocabularyFlashcardIndex = 0;
     rmRenderVocabularyFlashcard();
