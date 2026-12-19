@@ -3498,119 +3498,9 @@ body{background:radial-gradient(ellipse at 80% 0%,#c9e5ff 0,transparent 34%),lin
   color:#1257e0!important;
 }
 </style>
-<style id="rm-home-menu-text-contrast-v1">
-/* Asosiy sahifadagi tezkor menyu kartalari to‘q rangli fon ustida oq va ravshan. */
-#page-home .quick,
-#page-home .quick b,
-#page-home .quick strong,
-#page-home .quick span,
-#page-home .quick .qicon {
-  color:#ffffff!important;
-  font-weight:900!important;
-  opacity:1!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.28);
-}
-#page-home .quick small,
-#page-home .quick p {
-  color:#eaf3ff!important;
-  font-weight:700!important;
-  opacity:1!important;
-}
-#page-home .quick:focus-visible {
-  outline:3px solid #22d3ee!important;
-  outline-offset:3px!important;
-}
-</style>
 
-<style id="rm-home-fullscreen-visibility-v1">
-/* Asosiy ish maydonini ekran kengligiga yoyish. */
-#main-app.app {
-  width:100%!important;
-  max-width:none!important;
-  grid-template-columns:248px minmax(0,1fr)!important;
-}
-#main-app .main {
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:0 clamp(18px,2.4vw,48px) 48px!important;
-  box-sizing:border-box!important;
-}
-#main-app #page-home {
-  width:100%!important;
-  max-width:none!important;
-}
-#main-app #page-home .hero-row {
-  width:100%!important;
-  grid-template-columns:minmax(0,1fr) minmax(270px,310px)!important;
-}
-#main-app #page-home .stats,
-#main-app #page-home .lower {
-  width:100%!important;
-}
-@media(max-width:900px) {
-  #main-app.app {grid-template-columns:210px minmax(0,1fr)!important}
-  #main-app .main {padding:0 18px 40px!important}
-  #main-app #page-home .hero-row {grid-template-columns:minmax(0,1fr)!important}
-}
-@media(max-width:760px) {
-  #main-app.app {display:block!important}
-  #main-app .main {width:100%!important;max-width:none!important;padding:0 14px 90px!important}
-  #main-app #page-home .hero-row {grid-template-columns:minmax(0,1fr)!important}
-}
-@media(min-width:1601px) {
-  #main-app .main {padding-left:clamp(48px,3vw,80px)!important;padding-right:clamp(48px,3vw,80px)!important}
-}
 
-/* Asosiy sahifadagi to‘q fonli bloklar matnini aniq kontrastda ko‘rsatish. */
-#main-app #page-home .hero,
-#main-app #page-home .hero :is(h1,h2,h3,p,span,b,strong,small,em),
-#main-app #page-home .current,
-#main-app #page-home .current :is(h1,h2,h3,p,span,b,strong,small,em),
-#main-app #page-home .stat,
-#main-app #page-home .stat :is(h1,h2,h3,p,span,b,strong,small,em),
-#main-app #page-home .quick,
-#main-app #page-home .quick :is(h1,h2,h3,p,span,b,strong,small,em) {
-  color:#ffffff!important;
-  opacity:1!important;
-}
-#main-app #page-home .hero .eyebrow,
-#main-app #page-home .hero .hero-sub,
-#main-app #page-home .stat small,
-#main-app #page-home .quick small,
-#main-app #page-home .current small {
-  color:#e5f1ff!important;
-  font-weight:700!important;
-  opacity:1!important;
-}
-#main-app #page-home .quick b,
-#main-app #page-home .stat strong,
-#main-app #page-home .current b {
-  color:#ffffff!important;
-  font-weight:900!important;
-}
-#main-app #page-home .quick .qicon,
-#main-app #page-home .stat .stat-ico {
-  color:#ffffff!important;
-  opacity:1!important;
-}
-#main-app #page-home .progress,
-#main-app #page-home .progress :is(h1,h2,h3,p,span,b,strong,small) {
-  color:#14243b!important;
-  opacity:1!important;
-}
-#main-app #page-home .progress small {color:#526782!important}
-#main-app #page-home .panel,
-#main-app #page-home .panel :is(h1,h2,h3,p,span,b,strong,small,label) {
-  color:#14243b!important;
-  opacity:1!important;
-}
-#main-app #page-home .panel .quick,
-#main-app #page-home .panel .quick :is(span,b,small) {
-  color:#ffffff!important;
-}
-</style>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -12804,5 +12694,92 @@ body.rm-night #rm-fullscreen-home-return{background:#f5a623!important;color:#263
 </style>
 <!-- RM_AUTH_BOTTOM_NAV_GUARD -->
 
+<style id="rm-home-final-layout-contrast-v2">
+/* Final homepage layout: full available viewport width, without the old 1180px cap. */
+html,body{width:100%!important;max-width:none!important;margin:0!important}
+html body #main-app.app{
+ width:100%!important;max-width:none!important;margin:0!important;
+ min-height:100vh!important;box-sizing:border-box!important;
+ grid-template-columns:248px minmax(0,1fr)!important;
+}
+html body #main-app.app>main.main{
+ width:auto!important;min-width:0!important;max-width:none!important;
+ margin:0!important;box-sizing:border-box!important;
+ padding:0 clamp(16px,2vw,36px) 48px!important;
+}
+html body #main-app.app>main.main>#page-home{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-width:0!important;box-sizing:border-box!important;
+}
+html body #main-app #page-home>.hero-row{
+ width:100%!important;max-width:none!important;
+ grid-template-columns:minmax(0,1fr) 285px!important;
+}
+html body #main-app #page-home>.stats,
+html body #main-app #page-home #home-personal-stats,
+html body #main-app #page-home .lower,
+html body #main-app #page-home>.footer{width:100%!important;max-width:none!important}
+@media(max-width:900px){
+ html body #main-app.app{grid-template-columns:210px minmax(0,1fr)!important}
+ html body #main-app.app>main.main{padding:0 16px 40px!important}
+ html body #main-app #page-home>.hero-row{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:760px){
+ html body #main-app.app{display:block!important;width:100%!important}
+ html body #main-app.app>main.main{width:100%!important;padding:0 13px 92px!important}
+ html body #main-app #page-home>.hero-row{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* Current homepage design uses light cards: their text must be dark, not white. */
+html body #main-app #page-home .rm-home-speaking-feature,
+html body #main-app #page-home .rm-home-speaking-feature :is(strong,span){
+ color:#173b60!important;opacity:1!important
+}
+html body #main-app #page-home .rm-speaking-feature-kicker{color:#1674c7!important}
+html body #main-app #page-home .rm-speaking-feature-description{color:#587895!important}
+html body #main-app #page-home .rm-speaking-feature-cta{color:#fff!important}
+html body #main-app #page-home .hero,
+html body #main-app #page-home .hero :is(h1,h2,h3,p,span,b,strong,small,em){
+ color:#fff!important;opacity:1!important
+}
+html body #main-app #page-home .rm-learning-dynamics,
+html body #main-app #page-home .rm-learning-dynamics :is(h1,h2,h3,p,span,b,strong,small,em){
+ color:#173b60!important;opacity:1!important
+}
+html body #main-app #page-home .rm-marra-launcher,
+html body #main-app #page-home .rm-marra-launcher :is(b,strong,p,small,em,span){
+ color:#173b60!important;opacity:1!important
+}
+html body #main-app #page-home .stats .stat,
+html body #main-app #page-home .stats .stat :is(strong,b,span,small,p){
+ color:#173b60!important;opacity:1!important
+}
+html body #main-app #page-home .stat-ico{color:#1975c9!important}
+html body #main-app #page-home #home-personal-stats>.panel,
+html body #main-app #page-home #home-personal-stats>.panel :is(b,strong,p,small,span){
+ color:#23496e!important;opacity:1!important
+}
+html body #main-app #page-home .rm-learning-path,
+html body #main-app #page-home .rm-learning-path :is(h2,h3,p,b,strong,small,span){
+ color:#173b60!important;opacity:1!important
+}
+html body #main-app #page-home .rm-path-summary,
+html body #main-app #page-home .rm-path-summary :is(b,strong,small,span){
+ color:#1a4c78!important;opacity:1!important
+}
+html body #main-app #page-home .rm-path-next,
+html body #main-app #page-home .rm-path-next :is(small,b,strong,span){
+ color:#173b60!important;opacity:1!important
+}
+html body #main-app #page-home .quick,
+html body #main-app #page-home .quick :is(b,strong,small,span){
+ color:#173b60!important;opacity:1!important
+}
+html body #main-app #page-home .quick .qicon{color:#176fc5!important}
+html body #main-app #page-home .rm-path-next .start,
+html body #main-app #page-home .rm-path-all{color:#fff!important}
+html body #main-app #page-home .rm-xp-wallet-title{color:#a97716!important}
+html body #main-app #page-home #home-xp-balance{color:#b17b18!important}
+</style>
 </body>
 </html>
