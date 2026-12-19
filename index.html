@@ -6680,17 +6680,36 @@ function rmCreateVocabularyWord(word, displayNumber = 1) {
   row.className = 'rowitem vocab-paired-row';
   row.dataset.wordId = word.word_id;
   row.dataset.word = `${word.word_ru} ${word.word_uz}`.toLowerCase();
+  // Apply the vocabulary appearance directly to each rendered item so older
+  // global .rowitem rules cannot restore the previous white card.
+  row.style.setProperty('background', 'transparent', 'important');
+  row.style.setProperty('background-color', 'transparent', 'important');
+  row.style.setProperty('border', '1px solid rgba(255,255,255,.32)', 'important');
+  row.style.setProperty('box-shadow', 'none', 'important');
+  row.style.setProperty('border-radius', '14px', 'important');
+  row.style.setProperty('color', '#ffffff', 'important');
 
   const top = document.createElement('div');
   top.className = 'vocab-card-top vocab-card-inline';
+  top.style.setProperty('display', 'flex', 'important');
+  top.style.setProperty('align-items', 'center', 'important');
+  top.style.setProperty('flex-wrap', 'nowrap', 'important');
+  top.style.setProperty('gap', '8px', 'important');
+  top.style.setProperty('width', '100%', 'important');
 
   const russian = document.createElement('b');
   russian.className = 'vocab-word-russian';
   russian.textContent = word.word_ru || '—';
+  russian.style.setProperty('color', '#ffffff', 'important');
+  russian.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+  russian.style.setProperty('font-weight', '800', 'important');
 
   const translation = document.createElement('span');
   translation.className = 'vocab-word-translation';
   translation.textContent = word.word_uz || 'Tarjima kiritilmagan';
+  translation.style.setProperty('color', '#ffad42', 'important');
+  translation.style.setProperty('-webkit-text-fill-color', '#ffad42', 'important');
+  translation.style.setProperty('font-weight', '700', 'important');
 
   const audio = document.createElement('button');
   audio.type = 'button';
@@ -6712,6 +6731,7 @@ function rmCreateVocabularyWord(word, displayNumber = 1) {
   const separator = document.createElement('span');
   separator.className = 'vocab-inline-separator';
   separator.textContent = '—';
+  separator.style.setProperty('color', 'rgba(255,255,255,.8)', 'important');
 
   top.append(russian, separator, translation, audio, number, learned);
   row.append(top);
