@@ -12259,6 +12259,64 @@ body.rm-night #page-settings .rm-choice{background:#0a1d38!important;border-colo
 body.rm-night #page-settings .rm-choice b{color:#fff!important}
 body.rm-night #page-settings .rm-choice[aria-pressed="true"]{background:#123c78!important;border-color:#3689f5!important}
 body.rm-night #page-settings .rm-settings-note{color:#b9cbe5!important}
+
+/* NIGHT MODE FIX: kuchliroq va barcha asosiy bo‘limlarga tatbiq etiladi */
+html:has(body.rm-night){color-scheme:dark}
+body.rm-night{background:#061329!important;color:#edf4ff!important}
+body.rm-night .app,body.rm-night .main,body.rm-night main,
+body.rm-night .section.active,body.rm-night #page-home,
+body.rm-night #page-lessons,body.rm-night #page-speaking,
+body.rm-night #page-vocab,body.rm-night #page-games,
+body.rm-night #page-reels,body.rm-night #page-cinema,
+body.rm-night #page-stats,body.rm-night #page-profile,
+body.rm-night #page-settings,body.rm-night #page-admin{
+ background:#061329!important;color:#edf4ff!important
+}
+body.rm-night .section.active .panel,
+body.rm-night .section.active .stat,
+body.rm-night .section.active .game,
+body.rm-night .section.active .rowitem,
+body.rm-night .section.active .card,
+body.rm-night .section.active .current,
+body.rm-night .section.active [class*="card"],
+body.rm-night .section.active [class*="panel"],
+body.rm-night .section.active [class*="stat"],
+body.rm-night .section.active [class*="item"]{
+ background-color:#102544!important;border-color:#294b77!important;color:#edf4ff!important
+}
+body.rm-night .section.active h1,body.rm-night .section.active h2,
+body.rm-night .section.active h3,body.rm-night .section.active h4,
+body.rm-night .section.active b,body.rm-night .section.active strong,
+body.rm-night .section.active .title,body.rm-night .section.active .heading{
+ color:#f3f7ff!important
+}
+body.rm-night .section.active p,body.rm-night .section.active label,
+body.rm-night .section.active small,body.rm-night .section.active span,
+body.rm-night .section.active .muted{
+ color:#c2d2e9
+}
+body.rm-night .section.active button:not(.rm-choice),
+body.rm-night .section.active .btn,body.rm-night .section.active a{
+ border-color:#34577f
+}
+body.rm-night .section.active input,
+body.rm-night .section.active select,
+body.rm-night .section.active textarea{
+ background:#071a32!important;color:#f3f7ff!important;
+ border-color:#34577f!important
+}
+body.rm-night .section.active input::placeholder,
+body.rm-night .section.active textarea::placeholder{color:#91a9c9!important}
+body.rm-night .top,body.rm-night .top *{color:#edf4ff}
+body.rm-night .sidebar .nav button{color:#c6d6ee!important}
+body.rm-night .sidebar .nav button.active{color:#fff!important}
+body.rm-night .mobile button{color:#c6d6ee!important}
+body.rm-night .mobile button.active{color:#65a8ff!important}
+body.rm-night #auth-screen{background:#061329!important;color:#edf4ff!important}
+body.rm-night #auth-screen .panel{background:#102544!important;color:#edf4ff!important;border-color:#294b77!important}
+body.rm-night #auth-screen h1,body.rm-night #auth-screen h2,
+body.rm-night #auth-screen label{color:#edf4ff!important}
+
 @media(max-width:760px){#page-settings .rm-language-grid{grid-template-columns:1fr}#page-settings .rm-theme-grid{grid-template-columns:1fr}#page-settings .rm-settings-panel{padding:17px!important}}
 </style><script id="rm-settings-language-theme-script">
 (()=>{
