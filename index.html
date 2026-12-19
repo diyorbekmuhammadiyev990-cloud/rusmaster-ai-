@@ -6250,10 +6250,19 @@ function rmRenderVocabularyProgress() {
   });
 
   const countElement = document.getElementById('home-words-count');
+  if (countElement) countElement.textContent = rmLearnedWordIds.size;
 
-  if (countElement) {
-    countElement.textContent = rmLearnedWordIds.size;
-  }
+  const total = Number(rmActiveVocabularyCategory?.word_count || 0);
+  const learned = Math.min(total, rmLearnedWordIds.size);
+  const percent = total ? Math.round(learned / total * 100) : 0;
+  const copy = document.getElementById('rm-vocab-progress-copy');
+  const percentEl = document.getElementById('rm-vocab-progress-percent');
+  const fill = document.getElementById('rm-vocab-progress-fill');
+  if (copy) copy.textContent = learned.toLocaleString('uz-UZ') + '/' + total.toLocaleString('uz-UZ') + ' so‘z o‘rganildi';
+  if (percentEl) percentEl.textContent = percent + '%';
+  if (fill) fill.style.width = percent + '%';
+  rmApplyVocabularyFilter?.();
+  if (rmVocabularyFlashcardMode) rmRenderVocabularyFlashcard();
 }
 
 function rmRenderLearningDynamics(records) {
@@ -6652,6 +6661,9 @@ async function rmOpenVocabularyCategory(categoryId) {
   if (!category) return;
 
   rmActiveVocabularyCategory = category;
+  rmVocabularyActiveFilter = 'all';
+  rmVocabularyFlashcardMode = false;
+  rmEnsureVocabularyDetailUI(category);
 
   document.getElementById('vocab-category-view').hidden = true;
   document.getElementById('vocab-words-view').hidden = false;
@@ -6676,40 +6688,28 @@ async function rmOpenVocabularyCategory(categoryId) {
 
 // So‘z kartasini yaratish
 function rmCreateVocabularyWord(word, displayNumber = 1) {
-  const row = document.createElement('div');
+  const row = document.createElement('article');
   row.className = 'rowitem vocab-paired-row';
   row.dataset.wordId = word.word_id;
-  row.dataset.word = `${word.word_ru} ${word.word_uz}`.toLowerCase();
-  // Apply the vocabulary appearance directly to each rendered item so older
-  // global .rowitem rules cannot restore the previous white card.
-  row.style.setProperty('background', 'transparent', 'important');
-  row.style.setProperty('background-color', 'transparent', 'important');
-  row.style.setProperty('border', '1px solid rgba(255,255,255,.32)', 'important');
-  row.style.setProperty('box-shadow', 'none', 'important');
-  row.style.setProperty('border-radius', '14px', 'important');
-  row.style.setProperty('color', '#ffffff', 'important');
+  row.dataset.word = `${word.word_ru || ''} ${word.word_uz || ''}`.toLowerCase();
 
-  const top = document.createElement('div');
-  top.className = 'vocab-card-top vocab-card-inline';
-  top.style.setProperty('display', 'flex', 'important');
-  top.style.setProperty('align-items', 'center', 'important');
-  top.style.setProperty('flex-wrap', 'nowrap', 'important');
-  top.style.setProperty('gap', '8px', 'important');
-  top.style.setProperty('width', '100%', 'important');
+  const number = document.createElement('span');
+  number.className = 'vocab-word-number';
+  number.textContent = displayNumber;
 
   const russian = document.createElement('b');
   russian.className = 'vocab-word-russian';
   russian.textContent = word.word_ru || '—';
-  russian.style.setProperty('color', '#ffffff', 'important');
-  russian.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
-  russian.style.setProperty('font-weight', '800', 'important');
+
+  const divider = document.createElement('div');
+  divider.className = 'vocab-card-divider';
 
   const translation = document.createElement('span');
   translation.className = 'vocab-word-translation';
   translation.textContent = word.word_uz || 'Tarjima kiritilmagan';
-  translation.style.setProperty('color', '#ffad42', 'important');
-  translation.style.setProperty('-webkit-text-fill-color', '#ffad42', 'important');
-  translation.style.setProperty('font-weight', '700', 'important');
+
+  const footer = document.createElement('div');
+  footer.className = 'vocab-card-footer';
 
   const audio = document.createElement('button');
   audio.type = 'button';
@@ -6719,25 +6719,149 @@ function rmCreateVocabularyWord(word, displayNumber = 1) {
   audio.setAttribute('aria-label', 'Ruscha talaffuzni tinglash');
   audio.textContent = '🔊';
 
-  const number = document.createElement('span');
-  number.className = 'vocab-word-number';
-  number.textContent = displayNumber;
-
   const learned = document.createElement('button');
   learned.type = 'button';
   learned.className = 'word-learn-toggle';
   learned.textContent = 'O‘rgandim';
 
-  const separator = document.createElement('span');
-  separator.className = 'vocab-inline-separator';
-  separator.textContent = '—';
-  separator.style.setProperty('color', 'rgba(255,255,255,.8)', 'important');
-
-  top.append(russian, separator, translation, audio, number, learned);
-  row.append(top);
+  footer.append(audio, learned);
+  row.append(number, russian, divider, translation, footer);
   return row;
 }
 
+function rmEnsureVocabularyDetailUI(category) {
+  const view = document.getElementById('vocab-words-view');
+  const oldHeading = view?.querySelector('.vocab-active-heading');
+  const back = document.getElementById('vocab-back');
+  const search = document.getElementById('search');
+  if (!view || !back || !search) return;
+
+  back.textContent = '←';
+  back.setAttribute('aria-label', 'Lug‘atlar bo‘limiga qaytish');
+  back.title = 'Orqaga';
+  if (oldHeading) oldHeading.hidden = true;
+
+  let header = document.getElementById('rm-vocab-detail-header');
+  if (!header) {
+    header = document.createElement('div');
+    header.id = 'rm-vocab-detail-header';
+    header.className = 'rm-vocab-detail-header';
+    const names = document.createElement('div');
+    names.className = 'rm-vocab-detail-names';
+    const ru = document.createElement('h2');
+    ru.id = 'rm-vocab-detail-ru';
+    const uz = document.createElement('p');
+    uz.id = 'rm-vocab-detail-uz';
+    names.append(ru, uz);
+    const level = document.createElement('span');
+    level.id = 'rm-vocab-detail-level';
+    level.className = 'rm-vocab-detail-level';
+    header.append(back, names, level);
+    view.insertBefore(header, oldHeading || search);
+  }
+  document.getElementById('rm-vocab-detail-ru').textContent = category.title || 'Lug‘at';
+  document.getElementById('rm-vocab-detail-uz').textContent = category.description || '';
+  document.getElementById('rm-vocab-detail-level').textContent =
+    category.level || category.level_code || (String(category.category_type || '').toLowerCase() === 'level' ? category.title : 'A1');
+
+  let progress = document.getElementById('rm-vocab-detail-progress');
+  if (!progress) {
+    progress = document.createElement('div');
+    progress.id = 'rm-vocab-detail-progress';
+    progress.className = 'rm-vocab-detail-progress';
+    progress.innerHTML = '<div class="rm-vocab-progress-label"><span id="rm-vocab-progress-copy">0/0 so‘z o‘rganildi</span><b id="rm-vocab-progress-percent">0%</b></div><div class="rm-vocab-progress-track"><i id="rm-vocab-progress-fill"></i></div>';
+    view.insertBefore(progress, search);
+  }
+
+  let controls = document.getElementById('rm-vocab-detail-controls');
+  if (!controls) {
+    controls = document.createElement('div');
+    controls.id = 'rm-vocab-detail-controls';
+    controls.className = 'rm-vocab-detail-controls';
+    controls.innerHTML = '<button type="button" data-vocab-filter="all" class="is-active">Hammasi</button><button type="button" data-vocab-filter="unlearned">O‘rganilmagan</button><button type="button" data-vocab-mode="flashcard">▣ Flashcard</button>';
+    view.insertBefore(controls, search);
+    controls.addEventListener('click', event => {
+      const filter = event.target.closest('[data-vocab-filter]');
+      const flash = event.target.closest('[data-vocab-mode="flashcard"]');
+      if (filter) {
+        controls.querySelectorAll('[data-vocab-filter]').forEach(x => x.classList.toggle('is-active', x === filter));
+        rmVocabularyActiveFilter = filter.dataset.vocabFilter;
+        rmApplyVocabularyFilter();
+      }
+      if (flash) rmToggleVocabularyFlashcards();
+    });
+  }
+}
+
+let rmVocabularyActiveFilter = 'all';
+let rmVocabularyFlashcardIndex = 0;
+let rmVocabularyFlashcardMode = false;
+
+function rmApplyVocabularyFilter() {
+  document.querySelectorAll('#words .vocab-paired-row').forEach(row => {
+    const learned = rmLearnedWordIds.has(row.dataset.wordId);
+    row.hidden = rmVocabularyActiveFilter === 'unlearned' && learned;
+  });
+}
+
+function rmToggleVocabularyFlashcards() {
+  const box = document.getElementById('words');
+  const controls = document.getElementById('rm-vocab-detail-controls');
+  if (!box || !controls) return;
+  rmVocabularyFlashcardMode = !rmVocabularyFlashcardMode;
+  controls.querySelector('[data-vocab-mode]').classList.toggle('is-active', rmVocabularyFlashcardMode);
+  box.classList.toggle('is-flashcard-mode', rmVocabularyFlashcardMode);
+  if (rmVocabularyFlashcardMode) {
+    rmVocabularyFlashcardIndex = 0;
+    rmRenderVocabularyFlashcard();
+  } else {
+    box.querySelector('.rm-vocab-flashcard-stage')?.remove();
+    box.querySelectorAll('.vocab-paired-row').forEach(row => row.hidden = false);
+    rmApplyVocabularyFilter();
+  }
+}
+
+function rmRenderVocabularyFlashcard() {
+  const box = document.getElementById('words');
+  if (!box) return;
+  const rows = Array.from(box.querySelectorAll('.vocab-paired-row'));
+  const available = rows.filter(row => rmVocabularyActiveFilter !== 'unlearned' || !rmLearnedWordIds.has(row.dataset.wordId));
+  let stage = box.querySelector('.rm-vocab-flashcard-stage');
+  if (!stage) {
+    stage = document.createElement('div');
+    stage.className = 'rm-vocab-flashcard-stage';
+    box.append(stage);
+  }
+  rows.forEach(row => row.hidden = true);
+  if (!available.length) {
+    stage.textContent = 'Barakalla! Hammasi o‘rganildi';
+    return;
+  }
+  const row = available[rmVocabularyFlashcardIndex % available.length];
+  const ru = row.querySelector('.vocab-word-russian')?.textContent || '';
+  const uz = row.querySelector('.vocab-word-translation')?.textContent || '';
+  stage.innerHTML = '';
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'rm-vocab-flashcard';
+  const front = document.createElement('strong');
+  front.textContent = ru;
+  const back = document.createElement('span');
+  back.textContent = uz;
+  back.hidden = true;
+  card.append(front, back);
+  card.addEventListener('click', () => { back.hidden = !back.hidden; });
+  const nav = document.createElement('div');
+  nav.className = 'rm-vocab-flashcard-nav';
+  const prev = document.createElement('button');
+  prev.type = 'button'; prev.textContent = '← Oldingi';
+  const next = document.createElement('button');
+  next.type = 'button'; next.textContent = 'Keyingi →';
+  prev.addEventListener('click', () => { rmVocabularyFlashcardIndex = (rmVocabularyFlashcardIndex - 1 + available.length) % available.length; rmRenderVocabularyFlashcard(); });
+  next.addEventListener('click', () => { rmVocabularyFlashcardIndex = (rmVocabularyFlashcardIndex + 1) % available.length; rmRenderVocabularyFlashcard(); });
+  nav.append(prev, next);
+  stage.append(card, nav);
+}
 // Kategoriyadagi so‘zlarni yuklash: 50 tadan
 async function rmLoadVocabularyWords(reset = false) {
   const category = rmActiveVocabularyCategory;
@@ -11930,5 +12054,50 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 }
 </style>
 
+
+<style id="rm-vocabulary-detail-redesign">
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap');
+#page-vocab #vocab-words-view{background:#0B63E0!important;color:#fff!important;max-width:560px!important;width:100%!important;margin:0 auto!important;padding:16px 14px 24px!important;box-sizing:border-box!important;font-family:'Nunito',system-ui,sans-serif!important;overflow-x:hidden!important;min-height:calc(100vh - 20px)!important}
+#page-vocab #vocab-words-view *{box-sizing:border-box!important;font-family:'Nunito',system-ui,sans-serif!important}
+#page-vocab #vocab-words-view .vocab-back{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:20px!important;display:grid!important;place-items:center!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-header{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 18px!important;width:100%!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-names{flex:1!important;min-width:0!important}
+#page-vocab #vocab-words-view #rm-vocab-detail-ru{margin:0!important;color:#fff!important;font-size:20px!important;font-weight:800!important;line-height:1.2!important}
+#page-vocab #vocab-words-view #rm-vocab-detail-uz{margin:3px 0 0!important;color:#FAC775!important;font-size:14px!important;font-weight:700!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-level{padding:3px 12px!important;border-radius:999px!important;background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:12px!important;font-weight:800!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-progress{margin:0 0 14px!important}
+#page-vocab #vocab-words-view .rm-vocab-progress-label{display:flex!important;justify-content:space-between!important;gap:12px!important;color:#fff!important;font-size:13px!important;font-weight:700!important;margin-bottom:7px!important}
+#page-vocab #vocab-words-view .rm-vocab-progress-label b{color:#fff!important}
+#page-vocab #vocab-words-view .rm-vocab-progress-track{height:8px!important;border-radius:999px!important;background:rgba(255,255,255,.25)!important;overflow:hidden!important}
+#page-vocab #vocab-words-view .rm-vocab-progress-track i{display:block!important;width:0;height:100%;border-radius:999px!important;background:#EF9F27!important;transition:width .3s ease!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-controls{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important;margin:0 0 14px!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-controls button{height:38px!important;min-width:0!important;padding:0 7px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:14px!important;font-weight:800!important;white-space:nowrap!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-controls button.is-active[data-vocab-filter]{background:#fff!important;color:#0B63E0!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-controls [data-vocab-mode]{background:#EF9F27!important;color:#412402!important}
+#page-vocab #vocab-words-view .rm-vocab-detail-controls [data-vocab-mode].is-active{outline:2px solid #fff!important}
+#page-vocab #vocab-words-view #search{width:100%!important;margin:0 0 12px!important;background:#fff!important;color:#1B1F2A!important;border:0!important;border-radius:12px!important}
+#page-vocab #vocab-words-view #search::placeholder{color:#65748b!important}
+#page-vocab #vocab-words-view #words{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important;min-width:0!important}
+#page-vocab #vocab-words-view #words .vocab-paired-row{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:16px 22px 14px!important;border:0!important;border-radius:26px!important;background:#fff!important;box-shadow:0 5px 16px rgba(0,35,100,.12)!important;color:#1B1F2A!important}
+#page-vocab #vocab-words-view #words .vocab-paired-row[hidden]{display:none!important}
+#page-vocab #vocab-words-view #words .vocab-word-number{position:absolute!important;top:14px!important;right:18px!important;min-width:36px!important;padding:3px 10px!important;text-align:center!important;border-radius:999px!important;background:#EF9F27!important;color:#412402!important;font-size:14px!important;font-weight:800!important}
+#page-vocab #vocab-words-view #words .vocab-word-russian{display:block!important;margin:0 54px 0 0!important;color:#1B1F2A!important;-webkit-text-fill-color:#1B1F2A!important;font-size:30px!important;font-weight:800!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+#page-vocab #vocab-words-view #words .vocab-card-divider{height:1px!important;width:100%!important;background:#E3E6EC!important;margin:8px 0!important;flex:none!important}
+#page-vocab #vocab-words-view #words .vocab-word-translation{display:block!important;margin:0 0 12px!important;color:#EF9F27!important;-webkit-text-fill-color:#EF9F27!important;font-size:24px!important;font-weight:800!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+#page-vocab #vocab-words-view #words .vocab-card-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important}
+#page-vocab #vocab-words-view #words .vocab-pronounce{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#E6F1FB!important;color:#0B63E0!important;font-size:20px!important}
+#page-vocab #vocab-words-view #words .word-learn-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;height:38px!important;padding:0 16px!important;border:1px solid #0B63E0!important;border-radius:999px!important;background:#fff!important;color:#0B63E0!important;font-size:14px!important;font-weight:800!important;white-space:nowrap!important;box-shadow:none!important}
+#page-vocab #vocab-words-view #words .word-learn-toggle:not(.is-learned):before{content:'○';font-size:17px!important;line-height:1!important}
+#page-vocab #vocab-words-view #words .word-learn-toggle.is-learned{background:#16A34A!important;border:1px solid #16A34A!important;color:#fff!important;box-shadow:none!important}
+#page-vocab #vocab-words-view #words .word-learn-toggle.is-learned:before{content:'✓';font-size:15px!important}
+#page-vocab #vocab-words-view #words .rm-vocab-flashcard-stage{display:grid!important;gap:14px!important}
+#page-vocab #vocab-words-view #words .rm-vocab-flashcard{min-height:230px!important;width:100%!important;border:0!important;border-radius:26px!important;background:#fff!important;color:#1B1F2A!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:20px!important;padding:24px!important}
+#page-vocab #vocab-words-view #words .rm-vocab-flashcard strong{font-size:30px!important;font-weight:800!important}
+#page-vocab #vocab-words-view #words .rm-vocab-flashcard span{font-size:24px!important;font-weight:800!important;color:#EF9F27!important}
+#page-vocab #vocab-words-view #words .rm-vocab-flashcard-nav{display:flex!important;justify-content:space-between!important;gap:10px!important}
+#page-vocab #vocab-words-view #words .rm-vocab-flashcard-nav button{border:0!important;border-radius:999px!important;padding:10px 16px!important;background:#EF9F27!important;color:#412402!important;font-weight:800!important}
+#page-vocab #vocab-words-view #vocab-load-more{margin-top:14px!important;background:#fff!important;color:#0B63E0!important;border:0!important;border-radius:12px!important;font-weight:800!important}
+@media(max-width:600px){#page-vocab #vocab-words-view{padding:16px 14px 24px!important}#page-vocab #vocab-words-view #rm-vocab-detail-ru{font-size:18px!important}#page-vocab #vocab-words-view #words .vocab-paired-row{padding:14px 18px!important;border-radius:22px!important}#page-vocab #vocab-words-view #words .vocab-word-russian{font-size:24px!important}#page-vocab #vocab-words-view #words .vocab-word-translation{font-size:20px!important}#page-vocab #vocab-words-view #words .vocab-word-number{font-size:13px!important}#page-vocab #vocab-words-view .rm-vocab-detail-controls button{font-size:12px!important}}
+</style>
 </body>
 </html>
