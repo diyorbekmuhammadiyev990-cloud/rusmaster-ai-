@@ -1658,3 +1658,38 @@ body.vw-lock #vocab-words-view #words .rm-vocab-empty-state[hidden]{display:none
   body.vw-lock #vocab-words-view .rm-vocab-flashcard-nav{gap:8px!important}
   body.vw-lock #vocab-words-view .rm-vocab-flashcard-nav button{font-size:12px!important}
 }
+
+
+/* FLASHCARDS — SLIGHTLY MORE COMPACT SIZE */
+body.vw-lock #vocab-words-view .rm-vocab-flashcard-stage{
+  width:min(100%,640px)!important;
+  gap:14px!important;
+  margin:14px auto 22px!important;
+  padding:clamp(13px,2.4vw,22px)!important;
+}
+body.vw-lock #vocab-words-view .rm-vocab-flashcard{
+  min-height:clamp(200px,30vh,275px)!important;
+  padding:24px!important;
+  gap:14px!important;
+  border-radius:20px!important;
+}
+body.vw-lock #vocab-words-view .rm-vocab-flashcard:before{top:15px!important;font-size:10px!important}
+body.vw-lock #vocab-words-view .rm-vocab-flashcard strong{
+  margin-top:13px!important;font-size:clamp(27px,4.3vw,42px)!important;
+}
+body.vw-lock #vocab-words-view .rm-vocab-flashcard span{
+  padding:9px 15px!important;font-size:clamp(16px,2.6vw,21px)!important;
+}
+body.vw-lock #vocab-words-view .rm-vocab-flashcard-nav button{
+  min-height:43px!important;padding:9px 14px!important;
+}
+@media(max-width:760px){
+  body.vw-lock #vocab-words-view .rm-vocab-flashcard-stage{
+    width:min(100%,520px)!important;margin:10px auto 18px!important;padding:10px!important;gap:12px!important;
+  }
+  body.vw-lock #vocab-words-view .rm-vocab-flashcard{
+    min-height:205px!important;padding:19px 13px!important;gap:12px!important;
+  }
+  body.vw-lock #vocab-words-view .rm-vocab-flashcard strong{font-size:clamp(25px,7vw,34px)!important}
+  body.vw-lock #vocab-words-view .rm-vocab-flashcard span{font-size:17px!important;padding:8px 12px!important}
+}
