@@ -1255,3 +1255,10 @@ html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active #l
   color:#102B55!important;
   text-shadow:none!important;
 }
+
+
+/* LESSONS — DARK NAVY PAGE SUBTITLE */
+#page-lessons>.heading p{
+  color:#102B55!important;
+  text-shadow:none!important;
+}
