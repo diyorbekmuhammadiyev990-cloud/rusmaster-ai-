@@ -1871,3 +1871,81 @@ body.vw-lock #vocab-words-view .rm-vocab-flashcard:active{transform:none!importa
     padding:38px 15px 20px!important;font-size:clamp(25px,7vw,34px)!important;
   }
 }
+
+
+/* FLASHCARD FLIP — ROBUST OVERRIDE (independent of body lock class) */
+#vocab-words-view .rm-vocab-flashcard{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:260px!important;
+  min-height:260px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:22px!important;
+  overflow:visible!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  perspective:1400px!important;
+  -webkit-perspective:1400px!important;
+  transform:none!important;
+  cursor:pointer!important;
+  isolation:isolate!important;
+}
+#vocab-words-view .rm-vocab-flashcard-inner{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  transform:rotateY(0deg);
+  transform-style:preserve-3d!important;
+  -webkit-transform-style:preserve-3d!important;
+  transition:transform .65s ease-in-out!important;
+}
+#vocab-words-view .rm-vocab-flashcard.is-flipped .rm-vocab-flashcard-inner{
+  transform:rotateY(180deg)!important;
+  -webkit-transform:rotateY(180deg)!important;
+}
+#vocab-words-view .rm-vocab-flashcard-face{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:42px 22px 24px!important;
+  border:2px solid #fff!important;
+  border-radius:22px!important;
+  overflow-wrap:anywhere!important;
+  text-align:center!important;
+  font-size:clamp(28px,4.5vw,42px)!important;
+  line-height:1.2!important;
+  font-weight:950!important;
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+  box-shadow:0 7px 0 #d4e3f7,0 17px 30px #003b9b35!important;
+}
+#vocab-words-view .rm-vocab-flashcard-front{
+  color:#102b55!important;
+  background:linear-gradient(145deg,#fff 0%,#edf5ff 100%)!important;
+  transform:rotateY(0deg)!important;
+}
+#vocab-words-view .rm-vocab-flashcard-back{
+  color:#fff!important;
+  background:linear-gradient(145deg,#1268df 0%,#073b91 100%)!important;
+  border-color:#ffd27b!important;
+  transform:rotateY(180deg)!important;
+}
+#vocab-words-view .rm-vocab-flashcard:focus-visible{
+  outline:3px solid #f5a623!important;
+  outline-offset:6px!important;
+}
+@media(max-width:600px){
+  #vocab-words-view .rm-vocab-flashcard{height:220px!important;min-height:220px!important}
+  #vocab-words-view .rm-vocab-flashcard-face{padding:38px 15px 20px!important;font-size:clamp(25px,7vw,34px)!important}
+}
