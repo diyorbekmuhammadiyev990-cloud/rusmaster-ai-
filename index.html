@@ -11716,61 +11716,34 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 
 
 <style id="rm-vocabulary-paired-layout">
-/* Correct live section selector: the vocabulary section is #page-vocab */
-#page-vocab #vocab-words-view #words{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+/* High-contrast paired vocabulary rows with a clear divider */
+#page-vocab #vocab-words-view #words{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
 #page-vocab #vocab-words-view #words .vocab-paired-row{
- display:grid!important;
- grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 40px auto!important;
- align-items:center!important;gap:12px!important;
- width:100%!important;min-height:76px!important;padding:14px 16px!important;
- margin:0!important;flex-wrap:nowrap!important;
- border:1px solid #c9dcf3!important;border-radius:16px!important;
- background:linear-gradient(110deg,#fff 0%,#f5f9ff 100%)!important;
- box-shadow:0 5px 16px rgba(16,54,99,.09)!important;
- color:#142b45!important;
+ display:grid!important;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 40px auto!important;
+ align-items:center!important;gap:12px!important;width:100%!important;min-height:76px!important;
+ padding:14px 16px!important;margin:0!important;flex-wrap:nowrap!important;
+ border:1.5px solid #9bb9dc!important;border-radius:14px!important;
+ background:#fff!important;box-shadow:0 3px 10px rgba(10,48,90,.10)!important;color:#102b49!important
 }
-#page-vocab #vocab-words-view #words .vocab-paired-row .vocab-flag{
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:30px!important;height:30px!important;margin:0!important;font-size:19px!important;
-}
+#page-vocab #vocab-words-view #words .vocab-paired-row .vocab-flag{display:flex!important;align-items:center!important;justify-content:center!important;width:30px!important;height:30px!important;margin:0!important;font-size:19px!important}
 #page-vocab #vocab-words-view #words .vocab-word-russian{
  display:block!important;min-width:0!important;margin:0!important;padding:0!important;
- color:#073d82!important;font-size:17px!important;font-weight:900!important;line-height:1.35!important;
- overflow-wrap:anywhere!important;
+ color:#003b82!important;font-size:18px!important;font-weight:950!important;line-height:1.35!important;overflow-wrap:anywhere!important
 }
 #page-vocab #vocab-words-view #words .vocab-word-translation{
- display:block!important;min-width:0!important;margin:0!important;padding:0 0 0 13px!important;
- border-left:2px solid #c9dcf3!important;color:#233d5a!important;
- font-size:15px!important;font-weight:750!important;line-height:1.45!important;
- overflow-wrap:anywhere!important;
+ display:block!important;min-width:0!important;margin:0!important;padding:0 0 0 14px!important;
+ border-left:3px solid #1769c2!important;color:#102d4d!important;
+ font-size:16px!important;font-weight:850!important;line-height:1.45!important;overflow-wrap:anywhere!important
 }
-#page-vocab #vocab-words-view #words .vocab-pronounce{
- display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
- min-width:38px!important;padding:0!important;border-radius:11px!important;
- background:#e8f2ff!important;border:1px solid #c2d9f5!important;
- color:#075cc8!important;font-size:17px!important;
-}
-#page-vocab #vocab-words-view #words .word-learn-toggle{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-height:36px!important;padding:8px 11px!important;border-radius:10px!important;
- background:#075fe0!important;color:#fff!important;border:0!important;
- font-size:12px!important;font-weight:850!important;white-space:nowrap!important;
-}
-#page-vocab #vocab-words-view #words .word-learn-toggle.is-learned{
- background:#e6f8ef!important;color:#087647!important;border:1px solid #9bdfbd!important;
-}
+#page-vocab #vocab-words-view #words .vocab-pronounce{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;border-radius:10px!important;background:#e4efff!important;border:1px solid #8fb6e5!important;color:#004eaa!important;font-size:17px!important}
+#page-vocab #vocab-words-view #words .word-learn-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;padding:8px 11px!important;border-radius:10px!important;background:#075fe0!important;color:#fff!important;border:0!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important}
+#page-vocab #vocab-words-view #words .word-learn-toggle.is-learned{background:#d8f5e6!important;color:#075c38!important;border:1px solid #69c995!important}
 @media(max-width:600px){
- #page-vocab #vocab-words-view #words .vocab-paired-row{
-  grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 32px!important;
-  gap:8px!important;padding:11px 9px!important;min-height:68px!important;
- }
- #page-vocab #vocab-words-view #words .vocab-flag{width:22px!important;font-size:16px!important}
- #page-vocab #vocab-words-view #words .vocab-word-russian{font-size:14px!important}
- #page-vocab #vocab-words-view #words .vocab-word-translation{font-size:13px!important;padding-left:8px!important}
- #page-vocab #vocab-words-view #words .vocab-pronounce{width:30px!important;height:30px!important;min-width:30px!important}
- #page-vocab #vocab-words-view #words .word-learn-toggle{
-  grid-column:2/5!important;justify-self:end!important;min-height:29px!important;padding:5px 9px!important;
- }
+ #page-vocab #vocab-words-view #words .vocab-paired-row{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 34px!important;gap:8px!important;padding:12px 10px!important;min-height:68px!important}
+ #page-vocab #vocab-words-view #words .vocab-word-russian{font-size:16px!important}
+ #page-vocab #vocab-words-view #words .vocab-word-translation{font-size:14px!important;padding-left:10px!important;border-left-width:3px!important}
+ #page-vocab #vocab-words-view #words .vocab-pronounce{width:32px!important;height:32px!important;min-width:32px!important}
+ #page-vocab #vocab-words-view #words .word-learn-toggle{grid-column:2/5!important;justify-self:end!important;min-height:30px!important;padding:6px 10px!important}
 }
 </style>
 </body>
