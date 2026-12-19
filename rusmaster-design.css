@@ -1240,3 +1240,11 @@ html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active #l
 #page-lessons .lesson-content p{color:#52698e!important}
 #page-lessons .lesson-content .lesson-quiz{border:1px solid #f3c46e!important;background:#fff8e9!important}
 #page-lessons button:focus-visible{outline:3px solid #ffcf66!important;outline-offset:3px!important}
+
+
+/* LESSONS — DARK NAVY SECTION HEADINGS */
+#page-lessons>h2,
+#page-lessons #rm-module-view>h2{
+  color:#102B55!important;
+  text-shadow:none!important;
+}
