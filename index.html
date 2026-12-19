@@ -7229,5 +7229,84 @@ body.vw-lock{overflow:hidden!important;overscroll-behavior:none!important}
 body.vw-lock>*:not(#vocab-words-view){display:none!important}
 
 </style>
+
+/* RUSMASTER: foydalanuvchi bergan ko'k-oq-to'q sariq dizayn tizimi */
+<style id="rm-user-blue-orange-design-v1">
+:root{
+ --blue:#1257e0;--dark-blue:#0a3fb0;--orange:#f5a623;
+ --text:#0b2a6b;--gray:#4a5b82;
+ --rm-bg:#1257e0;--rm-card:#fff;--rm-line:#c9d7f5;
+}
+html,body{min-height:100%;background:var(--blue)!important;color:#fff;font-family:system-ui,Arial,sans-serif}
+body{margin:0;overflow-x:hidden}
+#main-app{background:var(--blue)!important;color:#fff}
+#main-app>.main{background:var(--blue)!important;color:#fff}
+#main-app .sidebar{
+ background:var(--dark-blue)!important;color:#fff!important;
+ border-color:rgba(255,255,255,.16)!important;
+}
+#main-app .sidebar :is(a,button,.brand-copy,.rm-side-label,.version){color:#fff}
+#main-app .sidebar :is(a.active,.active a){
+ background:#fff!important;color:var(--blue)!important;border-radius:12px
+}
+#main-app .top{background:transparent!important;color:#fff!important}
+#main-app .section{color:#fff}
+#main-app .section :is(h1,h2,h3,h4,.heading,.title){color:#fff}
+#main-app .panel,#main-app .hero,#main-app .stat,#main-app .quick,
+#main-app .game,#main-app .rm-profile-panel,#main-app .rm-profile-chart-card,
+#main-app .rm-settings-panel,#main-app .vocab-section,
+#main-app .rm-marra-panel,#main-app .rm-game-card{
+ background:#fff!important;color:var(--text)!important;
+ border:1px solid var(--rm-line)!important;border-radius:18px!important;
+ box-shadow:0 5px 18px rgba(5,35,95,.10)!important;
+}
+#main-app .panel :is(h1,h2,h3,h4,p,span,strong,b,label,small,li,div),
+#main-app .hero :is(h1,h2,h3,h4,p,span,strong,b,label,small),
+#main-app .stat :is(h1,h2,h3,h4,p,span,strong,b,label,small),
+#main-app .quick :is(p,span,strong,b,small),
+#main-app .rm-profile-panel :is(h1,h2,h3,h4,p,span,strong,b,label,small),
+#main-app .rm-profile-chart-card :is(h1,h2,h3,h4,p,span,strong,b,label,small),
+#main-app .rm-settings-panel :is(h1,h2,h3,h4,p,span,strong,b,label,small),
+#main-app .vocab-section :is(h1,h2,h3,h4,p,span,strong,b,label,small),
+#main-app .rm-marra-panel :is(h1,h2,h3,h4,p,span,strong,b,label,small),
+#main-app .rm-game-card :is(h1,h2,h3,h4,p,span,strong,b,label,small){color:var(--text)!important}
+#main-app .panel .muted,#main-app .stat .muted,
+#main-app .rm-profile-panel .muted{color:var(--gray)!important}
+#main-app :is(button,.btn,.lesson-action,.level-btn,.rm-game-action,.live-control-btn){
+ border-radius:12px!important;font-weight:700!important;cursor:pointer
+}
+#main-app :is(.btn,.lesson-action,.level-btn,.rm-game-action){
+ background:var(--orange)!important;color:var(--text)!important;border:0!important
+}
+#main-app :is(input,select,textarea){
+ color:var(--text)!important;background:#fff!important;
+ border:1.5px solid var(--rm-line)!important;border-radius:10px!important
+}
+#main-app input::placeholder,#main-app textarea::placeholder{color:#7185a5!important}
+#main-app .progress{background:#dbe6ff!important;border-radius:8px}
+#main-app .progress>div{background:var(--orange)!important}
+#main-mobile-nav.mobile{
+ background:#fff!important;border-top:1px solid var(--rm-line)!important;
+ box-shadow:0 -5px 18px rgba(5,35,95,.12)!important
+}
+#main-mobile-nav.mobile :is(button,a){color:var(--gray)!important}
+#main-mobile-nav.mobile :is(.active,[aria-current="page"]){color:var(--blue)!important}
+#toast{background:var(--text)!important;color:#fff!important}
+#auth-screen,#login{background:var(--blue)!important}
+#auth-screen .panel,#auth-screen .card,#login .card{
+ background:#fff!important;color:var(--text)!important;border-radius:18px!important
+}
+#auth-screen :is(h1,h2,h3,p,label),#login :is(h1,h2,h3,p,label){color:var(--text)!important}
+#page-reels{background:#071b3b!important}
+@media(min-width:768px){
+ #main-app{background:var(--blue)!important}
+ #main-app>.main{min-width:0}
+}
+@media(max-width:767px){
+ #main-app>.main{min-width:0}
+ #main-app .section{padding-bottom:90px}
+}
+</style>
+
 </body>
 </html>
