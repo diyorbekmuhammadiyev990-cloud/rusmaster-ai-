@@ -1693,3 +1693,22 @@ body.vw-lock #vocab-words-view .rm-vocab-flashcard-nav button{
   body.vw-lock #vocab-words-view .rm-vocab-flashcard strong{font-size:clamp(25px,7vw,34px)!important}
   body.vw-lock #vocab-words-view .rm-vocab-flashcard span{font-size:17px!important;padding:8px 12px!important}
 }
+
+
+/* VOCAB FILTER BUTTONS — REMOVE SECONDARY LANGUAGE CAPTIONS */
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="all"]::before,
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="all"]::after,
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="unlearned"]::before,
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="unlearned"]::after{
+  content:none!important;display:none!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="all"] span,
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="all"] small,
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="unlearned"] span,
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="unlearned"] small{
+  display:none!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="all"],
+body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="unlearned"]{
+  flex-direction:row!important;min-height:42px!important;line-height:1.2!important;
+}
