@@ -6495,9 +6495,11 @@ document.getElementById('words')?.addEventListener('click', async event => {
   // Ekranni darhol yangilash
   if (willLearn) {
     rmLearnedWordIds.add(wordId);
+    rmVocabularyCategoryLearnedCount++;
     rmPlayPowderBurst(button);
   } else {
     rmLearnedWordIds.delete(wordId);
+    rmVocabularyCategoryLearnedCount = Math.max(0, rmVocabularyCategoryLearnedCount - 1);
   }
 
   rmRenderVocabularyProgress();
@@ -6533,8 +6535,10 @@ document.getElementById('words')?.addEventListener('click', async event => {
   } catch (error) {
     if (wasLearned) {
       rmLearnedWordIds.add(wordId);
+      rmVocabularyCategoryLearnedCount++;
     } else {
       rmLearnedWordIds.delete(wordId);
+      rmVocabularyCategoryLearnedCount = Math.max(0, rmVocabularyCategoryLearnedCount - 1);
     }
 
     rmRenderVocabularyProgress();
