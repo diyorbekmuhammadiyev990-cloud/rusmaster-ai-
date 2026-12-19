@@ -5299,6 +5299,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     if (error) { showMessage('Sessiyani tekshirishda xatolik: ' + error.message); return; }
     renderProfile(data.session?.user || null);
   });
+  window.rmAuthInitialized = true;
 })();
 
 /* RUSMASTER AI — ADMIN VOCABULARY ENRICHMENT */
@@ -7270,5 +7271,93 @@ body.vw-lock>*:not(#vocab-words-view){display:none!important}
 </style>
 
 <link rel="stylesheet" href="./rusmaster-design.css?v=7">
+
+<!-- AUTH FALLBACK: asosiy skriptda xatolik bo‘lsa ham kirish tugmalari ishlaydi -->
+<script>
+(function () {
+  if (window.rmAuthInitialized) return;
+  const $ = id => document.getElementById(id);
+  const client = window.rmSupabase;
+  const screen = $('auth-screen'), app = $('main-app');
+  const message = $('auth-message');
+  const say = value => { if (message) message.textContent = value || ''; };
+  function mode(login) {
+    if ($('auth-signup-form')) $('auth-signup-form').style.display = login ? 'none' : 'grid';
+    if ($('auth-login-form')) $('auth-login-form').style.display = login ? 'grid' : 'none';
+    if ($('auth-show-signup')) $('auth-show-signup').style.background = login ? '#102b50' : '#087cf0';
+    if ($('auth-show-login')) $('auth-show-login').style.background = login ? '#087cf0' : '#102b50';
+    say('');
+  }
+  function enter(user) {
+    if ($('auth-logged-out')) $('auth-logged-out').hidden = true;
+    if ($('auth-logged-in')) $('auth-logged-in').hidden = false;
+    if (screen) { screen.hidden = true; screen.style.setProperty('display','none','important'); }
+    if (app) { app.hidden = false; app.style.removeProperty('display'); }
+    const meta = user?.user_metadata || {};
+    const name = meta.full_name || meta.name || meta.display_name || 'Hurmatli foydalanuvchi';
+    ['home-user-name','top-user-name','profile-name'].forEach(id => { if ($(id)) $(id).textContent = name; });
+    if ($('profile-email')) $('profile-email').textContent = user?.email || '';
+    if ($('top-user-avatar')) $('top-user-avatar').textContent = Array.from(name)[0] || 'R';
+    window.rmAuthenticated = true;
+    document.body.classList.add('rm-app-ready','rm-home-nav-visible');
+    say('Xush kelibsiz, ' + name + '!');
+  }
+  document.addEventListener('click', event => {
+    const id = event.target?.closest?.('button')?.id;
+    if (id === 'auth-show-login' || id === 'auth-show-signup') {
+      event.preventDefault(); event.stopImmediatePropagation();
+      mode(id === 'auth-show-login');
+    }
+    if (id === 'google-login-btn') {
+      event.preventDefault(); event.stopImmediatePropagation();
+      if (!client) return say('Ulanish xatosi: Supabase yuklanmagan. Sahifani yangilang.');
+      client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})
+        .then(({error}) => { if(error) say('Google orqali kirishda xatolik: '+error.message); })
+        .catch(error => say(error.message || String(error)));
+    }
+  }, true);
+  document.addEventListener('submit', async event => {
+    const form = event.target;
+    if (!['auth-login-form','auth-signup-form'].includes(form?.id)) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    const login = form.id === 'auth-login-form';
+    const button = $(login ? 'auth-login-submit' : 'auth-signup-submit');
+    if (!client) return say('Supabase ulanmagan. Internetni tekshirib sahifani yangilang.');
+    if (button) { button.disabled = true; button.textContent = login ? 'Kirilmoqda...' : 'Hisob yaratilmoqda...'; }
+    try {
+      const email = $(login ? 'auth-login-email' : 'auth-signup-email').value.trim().toLowerCase();
+      const password = $(login ? 'auth-login-password' : 'auth-signup-password').value;
+      let result;
+      if (login) {
+        result = await client.auth.signInWithPassword({email,password});
+      } else {
+        const name = $('auth-signup-name').value.trim().replace(/\s+/g,' ');
+        const digits = $('auth-signup-phone').value.replace(/\D/g,'');
+        const phone = '+' + (digits.startsWith('00') ? digits.slice(2) : digits.length === 9 ? '998'+digits : digits);
+        if (name.length < 2) throw new Error('Ism va familiyani kiriting.');
+        if (digits.length < 9 || digits.length > 15) throw new Error('Telefon raqamni to‘g‘ri kiriting.');
+        if (password.length < 8) throw new Error('Parol kamida 8 ta belgidan iborat bo‘lsin.');
+        if (password !== $('auth-signup-confirm').value) throw new Error('Parollar mos emas.');
+        result = await client.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0],data:{full_name:name,phone}}});
+      }
+      if (result.error) throw result.error;
+      if (result.data?.session?.user) enter(result.data.session.user);
+      else if (login && result.data?.user) enter(result.data.user);
+      else { say('Hisob yaratildi. Emailingizni tasdiqlang, keyin “Kirish” bo‘limidan kiring.'); mode(true); if ($('auth-login-email')) $('auth-login-email').value = email; }
+    } catch (error) {
+      console.error('RusMaster auth fallback:',error);
+      say((login ? 'Kirishda xatolik: ' : 'Ro‘yxatdan o‘tishda xatolik: ') + (error.message || String(error)));
+    } finally {
+      if (button) { button.disabled = false; button.textContent = login ? 'Akkauntga kirish →' : 'Hisob yaratish →'; }
+    }
+  }, true);
+  if (client) client.auth.getSession().then(({data}) => {
+    if (data?.session?.user) enter(data.session.user);
+    else { window.rmAuthenticated = false; if (screen) screen.style.display = 'flex'; }
+  }).catch(error => say('Sessiyani tekshirishda xatolik: '+error.message));
+  console.warn('RusMaster: auth fallback ishga tushdi.');
+})();
+</script>
+
 </body>
 </html>
