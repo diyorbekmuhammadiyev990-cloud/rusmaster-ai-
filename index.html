@@ -4307,7 +4307,8 @@ async function rmOpenVocabularyCategory(categoryId) {
 // So‘z kartasini yaratish
 function rmCreateVocabularyWord(word, displayNumber = 1) {
   const cleanDisplayText = value => rmFixApos(value)
-    .replace(/\\n/g, ' ')
+    .replace(/
+/g, ' ')
     .replace(/[\r\n]+/g, ' ')
     .trim();
   let ruText = cleanDisplayText(word.word_ru);
