@@ -915,3 +915,28 @@ html[data-theme="dark"] #page-home .rm-path-next .current-info b{color:#eaf2ff!i
 @media(prefers-reduced-motion:reduce){
  #page-lessons .rm-atelier-card,#page-lessons .level-btn,#page-lessons .lesson-item{transition:none!important}
 }
+
+
+/* Lessons page: reliable full-page scrolling on touch and desktop. */
+html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active{
+ position:fixed!important;
+ inset:0!important;
+ width:100vw!important;
+ height:100dvh!important;
+ min-height:100dvh!important;
+ max-height:none!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;
+ overscroll-behavior-y:contain!important;
+ touch-action:pan-y!important;
+}
+html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active #rm-module-list,
+html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active #rm-lesson-list,
+html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active #rm-content-view{
+ overflow:visible!important;
+}
+html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active{
+ padding-bottom:max(100px,calc(88px + env(safe-area-inset-bottom)))!important;
+ scrollbar-width:thin;
+}
