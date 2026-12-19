@@ -194,3 +194,193 @@ html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.acti
 html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels) h1,
 html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels) h2,
 html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels) h3{color:var(--rm-ink)!important}
+
+
+/* =========================================================
+   RUSMASTER AI — DEMO DESIGN INTEGRATION v8
+   The supplied demo's blue canvas / navy sidebar / white cards /
+   orange accents are applied consistently without changing app logic.
+   ========================================================= */
+:root{
+  --rm-bg:#0B63E0;
+  --rm-side:#083F94;
+  --rm-card:#FFFFFF;
+  --rm-ink:#17243B;
+  --rm-muted:#52698E;
+  --rm-primary:#0B63E0;
+  --rm-soft:#EAF3FF;
+  --rm-line:#E1E9F5;
+  --rm-accent:#F3A32B;
+  --rm-accent-ink:#402500;
+  --rm-accent-text:#D77A00;
+  --rm-radius:22px;
+}
+html,body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
+body{background:#0B63E0!important;color:#fff!important;font-family:'Nunito',system-ui,sans-serif!important}
+#main-app.rm-app{
+  display:flex!important;align-items:stretch;width:100%;min-height:100vh;min-height:100dvh;
+  background:#0B63E0!important;color:#fff!important;overflow-x:clip
+}
+#main-app.rm-app>.rm-side{
+  display:flex!important;position:sticky;top:0;align-self:flex-start;
+  width:248px;min-width:248px;height:100vh;height:100dvh;flex:0 0 248px;
+  background:#083F94!important;color:#fff!important;border:0!important;
+  box-shadow:8px 0 28px rgba(4,35,93,.12);z-index:20
+}
+#main-app.rm-app>.rm-main{
+  flex:1 1 auto;min-width:0;width:calc(100% - 248px);max-width:none;
+  min-height:100vh;min-height:100dvh;padding:22px 26px 36px;
+  background:#0B63E0!important;color:#fff!important;display:flex;flex-direction:column;gap:18px
+}
+.rm-app .nav{display:flex;flex-direction:column;gap:5px}
+.rm-app .nav .rm-nav-item{
+  min-height:44px;height:auto;padding:10px 13px;border-radius:13px;
+  color:#fff!important;background:transparent!important;border:0!important;
+  font:800 14px/1.2 'Nunito',sans-serif!important;transition:background .18s ease,color .18s ease
+}
+.rm-app .nav .rm-nav-item:hover{background:rgba(255,255,255,.13)!important}
+.rm-app .nav .rm-nav-item.active,.rm-app .nav .rm-nav-item.is-active{
+  background:#fff!important;color:#0B63E0!important
+}
+.rm-app .nav .rm-nav-item svg{stroke:currentColor!important}
+.rm-app .brand-copy strong{color:#fff!important}
+.rm-app .brand-copy small,.rm-app .rm-side-label{color:#DCEAFF!important}
+.rm-app .rm-premium{background:rgba(3,30,90,.34)!important;border:1px solid rgba(255,255,255,.14)!important}
+.rm-app .rm-premium b,.rm-app .rm-premium p{color:#fff!important}
+.rm-app .rm-premium button{background:#F3A32B!important;color:#402500!important}
+.rm-app .top.rm-top{width:100%;min-height:58px;margin:0 0 2px;padding:0 0 12px;border-bottom:1px solid rgba(255,255,255,.2)}
+.rm-app .date{color:#fff!important}
+.rm-app .date small{color:#E5F0FF!important}
+.rm-app .right{gap:9px}
+.rm-app .rm-top-search,.rm-app .rm-top-xp,.rm-app .rm-top-streak,.rm-app .bell{
+  min-height:42px;background:rgba(3,37,103,.28)!important;border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:14px;color:#fff!important
+}
+.rm-app .user.rm-home-profile-shortcut{color:#fff!important}
+.rm-app .avatar{background:#F3A32B!important;color:#402500!important}
+.rm-app .section{
+  display:none;width:100%;min-width:0;margin:0;padding:0;
+  color:#17243B;background:transparent!important
+}
+.rm-app .section.active{display:block!important}
+.rm-app .section h1,.rm-app .section h2,.rm-app .section h3,.rm-app .section h4{
+  color:#17243B;font-family:'Nunito',sans-serif;font-weight:900
+}
+.rm-app .section p,.rm-app .section small{color:#52698E}
+.rm-app .section .heading{margin:0 0 18px}
+.rm-app .section .heading h1{margin:0 0 5px;color:#fff!important;font-size:28px;font-weight:900}
+.rm-app .section .heading p{margin:0;color:#E5F0FF!important;font-weight:700}
+.rm-app .section .panel,.rm-app .section .game,.rm-app .section .stat,
+.rm-app .section .rowitem,.rm-app .section .current,.rm-app .section .progress,
+.rm-app .section .quick,.rm-app .section .lesson-card,.rm-app .section .module-card,
+.rm-app .section .word-card,.rm-app .section .profile-card,.rm-app .section .settings-card{
+  background:#fff!important;color:#17243B!important;border:1px solid rgba(8,63,148,.08)!important;
+  border-radius:20px!important;box-shadow:0 8px 24px rgba(4,35,93,.10)!important
+}
+.rm-app .section .panel{padding:18px!important}
+.rm-app .section .panel h2,.rm-app .section .panel h3,
+.rm-app .section .game h3,.rm-app .section .rowitem b,.rm-app .section .rowitem strong{
+  color:#17243B!important;font-weight:900
+}
+.rm-app .section .panel p,.rm-app .section .game p,.rm-app .section .rowitem small,
+.rm-app .section .stat small,.rm-app .section .quick small{color:#52698E!important}
+.rm-app .section input:not([type=checkbox]):not([type=radio]),
+.rm-app .section select,.rm-app .section textarea,.rm-app .section .search{
+  min-height:44px;background:#fff!important;color:#17243B!important;
+  border:1px solid #D9E4F2!important;border-radius:13px!important;box-shadow:none!important
+}
+.rm-app .section input::placeholder,.rm-app .section textarea::placeholder{color:#7185A4!important}
+.rm-app .section button:not(.rm-nav-item):not(.rm-tab):not(.rm-learn){
+  font-family:'Nunito',sans-serif;font-weight:800
+}
+.rm-app .section button:not(.rm-nav-item):not(.rm-tab):not(.rm-learn):not(.rm-icon-btn){
+  border-radius:13px
+}
+.rm-app .section .rowitem button,.rm-app .section .game button,
+.rm-app .section .start,.rm-app .section .link,.rm-app .section .primary,
+.rm-app .section .lesson-back{
+  background:#F3A32B!important;color:#402500!important;border:0!important;font-weight:900!important
+}
+.rm-app .section .level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rm-app .section .level-btn{
+  min-height:48px;border:1px solid rgba(255,255,255,.4)!important;border-radius:14px!important;
+  background:#fff!important;color:#0B63E0!important;font:900 16px 'Nunito',sans-serif!important
+}
+.rm-app .section .level-btn.active{background:#F3A32B!important;color:#402500!important;border-color:#F3A32B!important}
+.rm-app .section .course-hero{
+  position:relative;overflow:hidden;border:0!important;border-radius:24px!important;
+  background:linear-gradient(135deg,#083F94,#0B63E0 65%,#2785F0)!important;
+  color:#fff!important;box-shadow:0 12px 30px rgba(4,35,93,.18)!important
+}
+.rm-app .section .course-hero h2,.rm-app .section .course-hero p,
+.rm-app .section .course-hero b{color:#fff!important}
+.rm-app .section .course-progress{background:rgba(255,255,255,.25)!important}
+.rm-app .section .course-progress span{background:#F3A32B!important}
+.rm-app .section .lesson-content{background:#fff!important;color:#17243B!important;border-radius:20px;padding:20px}
+.rm-app .section .lesson-content h1,.rm-app .section .lesson-content h2,
+.rm-app .section .lesson-content h3{color:#17243B!important}
+.rm-app .section .lesson-content p{color:#52698E!important}
+.rm-app .section .toast{background:#083F94!important;color:#fff!important}
+.rm-app .section .vocab-word-russian,.rm-app .section .vocab-word-ru{color:#17243B!important}
+.rm-app .section .vocab-word-translation,.rm-app .section .vocab-word-uz{color:#D77A00!important}
+.rm-app .section .vocab-example-ru{color:#17243B!important}
+.rm-app .section .vocab-example-uz{color:#52698E!important}
+
+/* Keep the supplied desktop shell/sidebar visible on every regular section.
+   The old fixed full-screen section overlay conflicted with the demo layout. */
+html body.rm-fullscreen-section #main-app,
+html body.rm-fullscreen-section #main-app>.main{background:#0B63E0!important}
+html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels){
+  position:relative!important;inset:auto!important;z-index:auto!important;
+  width:100%!important;height:auto!important;min-height:calc(100vh - 110px)!important;
+  max-height:none!important;margin:0!important;padding:0!important;
+  overflow:visible!important;background:transparent!important;background-image:none!important;
+  isolation:auto!important
+}
+html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels)::before{display:none!important}
+#rm-fullscreen-home-return{position:fixed;left:14px;top:14px;z-index:10020;border:0;border-radius:12px;
+  padding:10px 15px;background:#F3A32B;color:#402500;font:900 14px 'Nunito',sans-serif}
+@media(min-width:901px){
+  #main-app.rm-app>.rm-side{display:flex!important}
+  #main-app.rm-app>.rm-main{display:flex!important}
+  #main-mobile-nav.rm-tabbar{display:none!important}
+}
+@media(max-width:900px){
+  #main-app.rm-app{display:block!important;min-height:100dvh}
+  #main-app.rm-app>.rm-side{display:none!important}
+  #main-app.rm-app>.rm-main{display:flex!important;width:100%;padding:14px 14px 104px;min-height:100dvh}
+  .rm-app .top.rm-top{align-items:flex-start}
+  .rm-app .section .heading h1{font-size:24px}
+  #main-mobile-nav.rm-tabbar{
+    position:fixed!important;left:10px!important;right:10px!important;bottom:max(8px,env(safe-area-inset-bottom))!important;
+    z-index:9990!important;display:none;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:0!important;padding:6px 4px!important;min-height:64px!important;
+    background:#fff!important;border:1px solid #DDE7F5!important;border-radius:20px!important;
+    box-shadow:0 10px 28px rgba(4,35,93,.2)!important
+  }
+  body.rm-app-ready #main-mobile-nav.rm-tabbar{display:grid!important}
+  body:has(#page-reels.active) #main-mobile-nav.rm-tabbar{display:none!important}
+  #main-mobile-nav.rm-tabbar button{display:flex!important;align-items:center;justify-content:center;flex-direction:column;
+    min-width:0!important;min-height:50px!important;padding:3px 0!important;background:transparent!important;
+    border:0!important;color:#52698E!important;font:800 10px 'Nunito',sans-serif!important}
+  #main-mobile-nav.rm-tabbar button.active{color:#0B63E0!important}
+  #main-mobile-nav.rm-tabbar button span{display:flex;align-items:center;justify-content:center;
+    min-width:42px;min-height:28px;border-radius:11px;padding:3px 12px}
+  #main-mobile-nav.rm-tabbar button.active span{background:#EAF3FF!important}
+  #main-mobile-nav.rm-tabbar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+}
+@media(max-width:599px){
+  #main-app.rm-app>.rm-main{padding:10px 10px 98px}
+  .rm-app .top.rm-top{gap:8px;padding-bottom:10px}
+  .rm-app .date{font-size:19px}
+  .rm-app .right{gap:5px}
+  .rm-app .rm-top-xp,.rm-app .rm-top-streak{padding:0 8px!important}
+  .rm-app .section .panel{padding:14px!important}
+  .rm-app .section .level-grid{gap:6px}
+  .rm-app .section .level-btn{min-height:42px;font-size:14px!important}
+  .rm-app .section .rowitem{gap:8px;padding:12px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .rm-app .nav .rm-nav-item,.rm-app .section .panel,.rm-app .section .game{transition:transform .18s ease,box-shadow .18s ease}
+  .rm-app .section .panel:hover,.rm-app .section .game:hover{box-shadow:0 12px 30px rgba(4,35,93,.14)!important}
+}
