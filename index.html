@@ -4379,8 +4379,8 @@ function rmEnsureVocabularyDetailUI(category) {
     header.append(back, names, level);
     stickyHeader.appendChild(header);
   }
-  document.getElementById('rm-vocab-detail-ru').textContent = category.title || 'Lug‘at';
-  document.getElementById('rm-vocab-detail-uz').textContent = category.description || '';
+  document.getElementById('rm-vocab-detail-ru').textContent = rmFixApos(category.title || 'Lug‘at');
+  document.getElementById('rm-vocab-detail-uz').textContent = rmFixApos(category.description || '');
   document.getElementById('rm-vocab-detail-level').textContent =
     category.level || category.level_code || (String(category.category_type || '').toLowerCase() === 'level' ? category.title : 'A1');
 
