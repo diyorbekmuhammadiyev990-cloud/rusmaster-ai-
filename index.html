@@ -6162,7 +6162,7 @@ document.querySelectorAll('.section').forEach(x => x.classList.remove('active'))
 document.getElementById('page-' + p)?.classList.add('active');
 // Har bir ichki bo‘lim mustaqil to‘liq ekran rejimida ochiladi.
 document.body.classList.toggle('rm-fullscreen-section', p !== 'home');
-document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
+document.body.classList.toggle('rm-home-nav-visible', !!window.rmAuthenticated && p !== 'profile');
 document.getElementById('rm-fullscreen-home-return')?.remove();
 document.body.classList.toggle('rm-profile-page', p === 'profile');
 document.body.classList.toggle('rm-marra-page', p === 'marra');
@@ -12151,6 +12151,30 @@ body.rm-fullscreen-section #main-app>.main>.section.active{position:relative!imp
  #main-app .user.rm-home-profile-shortcut #top-user-name{max-width:65px!important}
  #main-mobile-nav.mobile button{font-size:8px!important}
 }
+</style>
+
+<style id="rm-unified-auth-screen-design">
+#auth-screen{background:#1257e0!important;color:#0b2a6b!important;padding:32px 16px!important}
+#auth-screen>div{width:min(100%,520px)!important}
+#auth-screen>div>div:first-child{margin-bottom:20px!important}
+#auth-screen>div>div:first-child>div:first-child{background:#f5a623!important;color:#0b2a6b!important;box-shadow:0 8px 24px #092f7730!important;border-radius:16px!important;font-size:30px!important;font-weight:800!important}
+#auth-screen>div>div:first-child>div:nth-child(2){color:#fff!important;font-size:10px!important;letter-spacing:2px!important}
+#auth-screen>div>div:first-child h1{color:#fff!important;font-weight:800!important}
+#auth-screen>div>div:first-child h1 span{color:#f5a623!important}
+#auth-screen>div>div:first-child p{color:#e5edff!important}
+#auth-screen #auth-logged-out{background:#fff!important;color:#0b2a6b!important;border:0!important;border-radius:20px!important;padding:22px!important;box-shadow:0 16px 45px #082d7838!important}
+#auth-screen #auth-logged-out h2{color:#0b2a6b!important;font-weight:800!important}
+#auth-screen #auth-logged-out p{color:#4a5b82!important}
+#auth-screen #auth-logged-out label{color:#0b2a6b!important;font-weight:700!important}
+#auth-screen #auth-logged-out input{background:#fff!important;color:#0b2a6b!important;border:1px solid #dbe5f8!important;border-radius:11px!important;min-height:46px!important;padding:12px!important}
+#auth-screen #auth-logged-out input::placeholder{color:#8998b3!important}
+#auth-screen #auth-show-signup,#auth-screen #auth-show-login{background:#eef3ff!important;color:#1257e0!important;border:1px solid #e0e9fb!important;border-radius:10px!important;font-weight:800!important}
+#auth-screen #auth-show-signup[style*="087cf0"],#auth-screen #auth-show-login[style*="087cf0"]{background:#1257e0!important;color:#fff!important}
+#auth-screen #auth-signup-submit,#auth-screen #auth-login-submit{background:#f5a623!important;color:#0b2a6b!important;border:0!important;border-radius:11px!important;font-weight:800!important;min-height:48px!important}
+#auth-screen #google-login-btn{background:#fff!important;color:#1257e0!important;border:1px solid #dbe5f8!important;border-radius:11px!important}
+#auth-screen #auth-message{color:#b42318!important}
+@media(max-width:760px){#auth-screen{min-height:100dvh!important;padding:22px 13px!important}#auth-screen #auth-logged-out{padding:17px!important}}
+@media(max-width:760px){body:not(.rm-home-nav-visible) #main-mobile-nav.mobile{display:none!important}}
 </style>
 </body>
 </html>
