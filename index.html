@@ -6729,10 +6729,22 @@ async function rmOpenVocabularyCategory(categoryId) {
   detailView.hidden = false;
   if (!detailView.dataset.rmCompactScrollBound) {
     detailView.dataset.rmCompactScrollBound = '1';
-    detailView.addEventListener('scroll', () => {
-      if (!window.matchMedia('(max-width: 760px)').matches) return;
-      detailView.classList.toggle('vw-scrolled', detailView.scrollTop > 55);
-    }, { passive: true });
+    const syncVocabScrollState = () => {
+      if (!window.matchMedia('(max-width: 760px)').matches) {
+        detailView.classList.remove('vw-scrolled');
+        return;
+      }
+      const inner = detailView.querySelector('.vw-inner');
+      const scrolled = detailView.scrollTop > 35 ||
+        (inner && inner.scrollTop > 35) ||
+        window.scrollY > 35;
+      detailView.classList.toggle('vw-scrolled', !!scrolled);
+    };
+    detailView.addEventListener('scroll', syncVocabScrollState, { passive: true });
+    detailView.addEventListener('touchmove', syncVocabScrollState, { passive: true });
+    document.addEventListener('scroll', syncVocabScrollState, true);
+    window.addEventListener('scroll', syncVocabScrollState, { passive: true });
+    detailView._rmSyncVocabScrollState = syncVocabScrollState;
   }
   detailView.classList.remove('vw-scrolled');
   window.rmVocabOverlayOpen = true;
