@@ -174,7 +174,7 @@ body{font-family:var(--rm-font);background:var(--rm-bg);color:var(--rm-ink)}
 }
 
 /* v7 final integration fixes */
-#main-app.rm-app:not([hidden]){display:flex!important}
+#main-app.rm-app:not([hidden]):not([style*="display:none"]){display:flex!important}
 #main-app.rm-app[hidden]{display:none!important}
 .rm-app .rm-side-label{margin:5px 8px 7px;color:var(--rm-sub);font:800 10px var(--rm-font);letter-spacing:.12em}
 .rm-app .rm-nav-item.active{background:#fff;color:var(--rm-primary)}
@@ -186,6 +186,11 @@ body{font-family:var(--rm-font);background:var(--rm-bg);color:var(--rm-ink)}
 #auth-screen input{background:var(--rm-soft)!important;color:var(--rm-ink)!important;border:1px solid var(--rm-line)!important;border-radius:13px!important}
 #auth-screen button{font-family:var(--rm-font)!important;border-radius:14px!important}
 @media(max-width:900px){
- #main-app.rm-app:not([hidden]){display:block!important}
+ #main-app.rm-app:not([hidden]):not([style*="display:none"]){display:block!important}
  body.rm-fullscreen-section #main-app.rm-app:not([hidden]){display:block!important}
 }
+
+html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels){background:var(--rm-bg)!important;background-image:none!important;color:var(--rm-ink)!important}
+html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels) h1,
+html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels) h2,
+html[data-theme="dark"] body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels) h3{color:var(--rm-ink)!important}
