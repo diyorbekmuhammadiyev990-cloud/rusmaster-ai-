@@ -8309,6 +8309,21 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
  let words=[],mode='',score=0,question=0,timer=null,seconds=30,matched=new Set(),opened=[],busy=false;
  const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function awardGameXP(gameType,finalScore){
+  if(Number(finalScore)<20||Number(finalScore)>500)return;
+  const client=window.rmSupabase;if(!client)return;
+  try{
+   const {data,error}=await client.rpc('rm_award_game_xp',{p_game_type:gameType,p_score:Number(finalScore)});
+   if(error)throw error;
+   const feedback=$('rm-game-feedback');
+   if(Number(data?.xp_awarded)>0){
+    if(feedback)feedback.textContent+=' · +'+Number(data.xp_awarded)+' XP hamyoningizga qo‘shildi.';
+    window.rmLoadUserXP?.();
+   }else if(data?.already_awarded&&feedback){
+    feedback.textContent+=' · Bugun bu o‘yin uchun XP avval olingan.';
+   }
+  }catch(error){console.warn('O‘yin XP mukofotini saqlashda xatolik:',error);}
+ }
  async function loadWords(){
   const client=window.rmSupabase;
   if(!client)throw new Error('Lug‘at bazasiga ulanish topilmadi.');
@@ -8339,7 +8354,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    if(btn.disabled||matched.has(btn.dataset.pair))return;
    if(!selected){selected=btn;btn.classList.add('selected');return;}
    if(selected===btn){btn.classList.remove('selected');selected=null;return;}
-   if(selected.dataset.pair===btn.dataset.pair){selected.classList.remove('selected');selected.classList.add('correct');btn.classList.add('correct');selected.disabled=btn.disabled=true;matched.add(btn.dataset.pair);score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Ajoyib! '+matched.size+'/5 juftlik topildi.';if(matched.size===5)$('rm-game-feedback').textContent='🏆 Barcha juftliklar topildi! Ball: '+score;}
+   if(selected.dataset.pair===btn.dataset.pair){selected.classList.remove('selected');selected.classList.add('correct');btn.classList.add('correct');selected.disabled=btn.disabled=true;matched.add(btn.dataset.pair);score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Ajoyib! '+matched.size+'/5 juftlik topildi.';if(matched.size===5){$('rm-game-feedback').textContent='🏆 Barcha juftliklar topildi! Ball: '+score;awardGameXP('pairs',score);}}
    else{const a=selected;selected=null;a.classList.remove('selected');a.classList.add('wrong');btn.classList.add('wrong');setTimeout(()=>{a.classList.remove('wrong');btn.classList.remove('wrong')},500);}
    selected=null;
   }));
@@ -8352,7 +8367,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    stage.innerHTML=header('⚡ Tezkor test','To‘g‘ri tarjimani tanlang.')+'<div class="rm-game-top"><b style="color:#b33">Vaqt: <span id="rm-speed-time">'+seconds+'</span>s</b><span style="color:#718198">Savol '+(idx+1)+'</span></div><h2 style="color:#173858;font-size:28px;margin:20px 0">'+esc(w.word_ru)+'</h2><div class="rm-game-board">'+opts.map((x,i)=>'<button class="rm-game-choice" data-answer="'+(x.word_id===w.word_id)+'">'+esc(x.word_uz)+'</button>').join('')+'</div><div class="rm-game-feedback" id="rm-game-feedback">Javobni tanlang.</div>';
    stage.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;busy=true;const ok=b.dataset.answer==='true';if(ok){score+=10;b.classList.add('correct')}else{b.classList.add('wrong');stage.querySelector('[data-answer="true"]')?.classList.add('correct')}$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent=ok?'To‘g‘ri! +10 ball':'Noto‘g‘ri. To‘g‘ri javob yashil rangda.';setTimeout(()=>{idx++;busy=false;draw()},650)}));
   }
-  function finish(){clearInterval(timer);timer=null;stage.innerHTML='<div class="rm-game-empty"><span>🏁</span><b>Vaqt tugadi!</b><small>Natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="speed">Qayta o‘ynash</button></div>';}
+  function finish(){clearInterval(timer);timer=null;stage.innerHTML='<div class="rm-game-empty"><span>🏁</span><b>Vaqt tugadi!</b><small>Natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="speed">Qayta o‘ynash</button></div>';awardGameXP('speed',score);}
   draw();timer=setInterval(()=>{seconds--;const el=$('rm-speed-time');if(el)el.textContent=seconds;if(seconds<=0)finish()},1000);
  }
  function renderMemory(){
@@ -8363,7 +8378,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    if(busy||btn.classList.contains('open')||matched.has(btn.dataset.memory))return;
    const card=cards.find(c=>c.id===btn.dataset.memory&&c.side===btn.dataset.side);
    btn.classList.add('open');btn.innerHTML=esc(card.label);opened.push({btn,id:card.id});
-   if(opened.length===2){busy=true;const [a,b]=opened;if(a.id===b.id){matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;if(matched.size===8)$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;}else{setTimeout(()=>{opened.forEach(x=>{x.btn.classList.remove('open');x.btn.innerHTML='❔<small>Kartani ochish</small>'});opened=[];busy=false},850);}}
+   if(opened.length===2){busy=true;const [a,b]=opened;if(a.id===b.id){matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;if(matched.size===8){$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;awardGameXP('memory',score);}}else{setTimeout(()=>{opened.forEach(x=>{x.btn.classList.remove('open');x.btn.innerHTML='❔<small>Kartani ochish</small>'});opened=[];busy=false},850);}}
   }));
  }
  stage.addEventListener('click',e=>{
@@ -8438,7 +8453,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    set('rm-profile-chart-total',weekTotal.toLocaleString('uz-UZ')+' XP');
   }
   if(el('rm-profile-achievement-list'))el('rm-profile-achievement-list').innerHTML=achievements.length?achievements.slice(0,5).map(a=>'<div class="rm-profile-feed-item"><span>🏅 '+safe(a.achievement_key.replace(/[_-]/g,' '))+'</span><small>'+date(a.unlocked_at)+'</small></div>').join(''):'<small style="color:#718198">Hozircha yutuqlar ochilmagan. O‘qishni davom ettiring!</small>';
-  const labels={vocabulary_word:'Yangi so‘z o‘rganildi',course_lesson:'Dars yakunlandi',lesson:'Dars yakunlandi'};
+  const labels={vocabulary_word:'Yangi so‘z o‘rganildi',course_lesson:'Dars yakunlandi',lesson:'Dars yakunlandi',game_completed:'O‘yin yakunlandi'};
   if(el('rm-profile-xp-history'))el('rm-profile-xp-history').innerHTML=history.length?history.map(x=>'<div class="rm-profile-feed-item"><span>✨ '+safe(labels[x.event_type]||String(x.event_type||'Faollik').replace(/[_-]/g,' '))+' <small>'+date(x.created_at)+'</small></span><b>+'+Number(x.xp_amount||0)+' XP</b></div>').join(''):'<small style="color:#718198">XP tarixi hozircha bo‘sh.</small>';
   const failed=tasks.some(t=>t.status==='rejected'||(t.status==='fulfilled'&&t.value.error));
   set('rm-profile-status',failed?'Ayrim statistika ma’lumotlarini yuklashda xatolik yuz berdi. Qayta kirib ko‘ring.':'Ma’lumotlar yangilandi. Statistika shaxsiy akkauntingizdan olinadi.');
