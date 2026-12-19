@@ -4242,12 +4242,6 @@ async function rmOpenVocabularyCategory(categoryId) {
     let lastWordsTop = null;
     let lastScrollTop = 0;
     const syncVocabScrollState = () => {
-      if (!window.matchMedia('(max-width: 760px)').matches) {
-        detailView.classList.remove('vw-scrolled');
-        lastWordsTop = null;
-        lastScrollTop = 0;
-        return;
-      }
       const words = document.getElementById('words');
       const wordsTop = words ? words.getBoundingClientRect().top : Infinity;
       const scrollTop = Math.max(
