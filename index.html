@@ -4506,9 +4506,10 @@ function showLessons(moduleIndex) {
     const lessonIndex = allLessons.findIndex(x => x.id === id);
     const previousLesson = allLessons[lessonIndex - 1];
 
+  const previousScore = Number(localStorage.getItem('rm-lesson-score-' + (previousLesson?.id || '')) || 0);
   const unlocked = isLevelUnlocked(currentLevel) &&
   (lessonIndex === 0 ||
-  (previousLesson && completed.includes(previousLesson.id)));
+  (previousLesson && completed.includes(previousLesson.id) && previousScore >= 85));
     const isCompleted = completed.includes(id);
 
     const btn = document.createElement('button');
@@ -4653,7 +4654,8 @@ function showContent(id, title) {
 
     $('rm-submit-test').disabled = true;
 
-    if (correct >= 17) {
+    if (percent >= 85) {
+      localStorage.setItem('rm-lesson-score-' + id, String(percent));
       try {
         const client = window.rmSupabase;
         const { data: authData, error: authError } = await client.auth.getUser();
@@ -6170,10 +6172,10 @@ window.sendSpeakingMessage = async function() {
 <nav class="mobile" id="main-mobile-nav" aria-label="Mobil navigatsiya" style="display:none">
 <button class="active" data-page="home"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span>Bosh</button>
 <button data-page="lessons"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Darslar</button>
-<button data-page="speaking"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>Speaking</button>
+<button data-page="speaking"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>AI Speaking</button>
 <button data-page="vocab"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Lug‘at</button>
 <button data-page="reels"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4zM3 8h18M8 3l3 5m4-5 3 5"/></svg></span>Reels</button>
-<button data-page="profile"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profil</button>
+
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -7654,7 +7656,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     if (byId('profile-avatar')) byId('profile-avatar').textContent =
       Array.from(name)[0]?.toUpperCase() || 'R';
     const phoneLabel = byId('profile-phone');
-    if (phoneLabel) phoneLabel.textContent = profile?.phone || 'Telefon raqam kiritilmagan';
+    if (phoneLabel) { const phone = String(profile?.phone || ''); phoneLabel.textContent = phone ? phone.replace(/(\+?998\s*\d{2})\s*(\d{3})\s*(\d{2})\s*(\d{2})/, '$1 *** ** $4') : 'Telefon raqam kiritilmagan'; }
     const securityLabel = byId('profile-security');
     if (securityLabel) securityLabel.textContent = 'Email va parol bilan himoyalangan hisob';
 
