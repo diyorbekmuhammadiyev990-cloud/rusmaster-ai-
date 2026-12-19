@@ -1262,3 +1262,270 @@ html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active #l
   color:#102B55!important;
   text-shadow:none!important;
 }
+
+
+/* RUSMASTER VOCABULARY — BLUE / WHITE / AMBER EDITION */
+#page-vocab{
+  color:#102b55!important;
+  background:
+    radial-gradient(ellipse at 92% 2%,#70c9ff55 0,transparent 30%),
+    linear-gradient(160deg,#0b63e0 0%,#0755c5 54%,#0647a8 100%)!important;
+  min-height:calc(100vh - 24px);
+  padding:clamp(14px,2.2vw,28px)!important;
+  border-radius:24px;
+}
+#page-vocab>.heading{
+  position:relative;
+  overflow:hidden;
+  margin:0 0 22px!important;
+  padding:clamp(20px,3vw,34px)!important;
+  border:1px solid #ffffff75!important;
+  border-radius:24px!important;
+  background:linear-gradient(120deg,#ffffff 0%,#f3f8ff 72%,#dcecff 100%)!important;
+  box-shadow:0 14px 32px #003b9b35,inset 0 1px #fff!important;
+}
+#page-vocab>.heading:after{
+  content:"АБВ";
+  position:absolute;right:24px;bottom:-25px;
+  color:#0b63e0;opacity:.07;font-size:clamp(76px,11vw,140px);
+  font-weight:1000;letter-spacing:-10px;pointer-events:none;
+}
+#page-vocab>.heading h1{
+  color:#102b55!important;font-size:clamp(27px,3vw,39px)!important;
+  line-height:1.12!important;letter-spacing:-1.2px!important;
+}
+#page-vocab>.heading p{color:#52698e!important;font-size:15px!important;margin-top:9px!important}
+#page-vocab .vocab-global-search{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  padding:8px 16px!important;margin:0 0 26px!important;
+  border:1px solid #ffffff9c!important;border-radius:17px!important;
+  background:#fff!important;box-shadow:0 8px 22px #003b9b2b!important;
+}
+#page-vocab .vocab-global-search>span{font-size:20px!important}
+#page-vocab #vocab-category-search,
+#page-vocab #search{
+  min-width:0!important;width:100%!important;min-height:48px!important;
+  border:0!important;outline:0!important;background:transparent!important;
+  color:#102b55!important;font-size:16px!important;font-weight:650!important;
+  box-shadow:none!important;
+}
+#page-vocab #vocab-category-search::placeholder,
+#page-vocab #search::placeholder{color:#8295b2!important;opacity:1!important}
+#page-vocab .vocab-section{margin:0 0 28px!important}
+#page-vocab .vocab-section-heading{
+  display:flex!important;align-items:center!important;gap:13px!important;
+  margin:0 0 14px!important;padding:0 2px 0 14px!important;
+  border-left:5px solid #ffbd4a!important;
+}
+#page-vocab .vocab-section-heading h2{
+  color:#fff!important;font-size:clamp(19px,2vw,24px)!important;
+  font-weight:900!important;letter-spacing:-.45px!important;margin:0 0 4px!important;
+  text-shadow:0 2px 7px #003b9b55!important;
+}
+#page-vocab .vocab-section-heading p{color:#e4f1ff!important;font-size:13px!important;margin:0!important}
+#page-vocab .vocab-card-grid{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))!important;
+  gap:16px!important;
+}
+#page-vocab .vocab-category-card{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  min-width:0!important;overflow:hidden!important;padding:0!important;
+  border:1px solid #ffffff!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#edf5ff)!important;
+  color:#102b55!important;text-align:left!important;
+  box-shadow:0 5px 0 #08449f,0 12px 24px #003b9b38!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+#page-vocab .vocab-category-card:hover{
+  transform:translateY(-4px)!important;
+  box-shadow:0 7px 0 #08449f,0 18px 30px #003b9b55!important;
+}
+#page-vocab .vocab-card-image{
+  position:relative!important;height:148px!important;overflow:hidden!important;
+  background:linear-gradient(135deg,#0b63e0,#20b9ff,#073b91)!important;
+}
+#page-vocab .vocab-card-image:after{
+  content:"";position:absolute;inset:35% 0 0;
+  background:linear-gradient(180deg,transparent,#082b63a8)!important;
+  pointer-events:none;
+}
+#page-vocab .vocab-card-image img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;transition:transform .35s ease!important;
+}
+#page-vocab .vocab-category-card:hover .vocab-card-image img{transform:scale(1.045)!important}
+#page-vocab .vocab-card-content{
+  display:flex!important;flex:1!important;flex-direction:column!important;
+  gap:8px!important;padding:16px 17px 17px!important;
+}
+#page-vocab .vocab-card-title{
+  color:#102b55!important;font-size:18px!important;font-weight:900!important;
+  line-height:1.25!important;
+}
+#page-vocab .vocab-card-description{
+  color:#5a6f91!important;font-size:13px!important;line-height:1.5!important;
+}
+#page-vocab .vocab-category-card .vw-actions{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin-top:auto!important;padding-top:9px!important;
+  color:#0758c9!important;font-size:13px!important;font-weight:900!important;
+}
+#page-vocab .vocab-category-card .vw-actions:after{
+  content:"↗";display:grid;place-items:center;width:29px;height:29px;
+  border-radius:10px;background:#f5a623!important;color:#432900!important;font-size:17px;
+}
+#page-vocab #vocab-message{
+  color:#fff!important;text-align:center!important;font-weight:750!important;
+  padding:14px!important;
+}
+#page-vocab #vocab-words-view[hidden]{display:none!important}
+
+/* Vocabulary word-learning overlay */
+body.vw-lock{overflow:hidden!important}
+body.vw-lock #vocab-words-view.vw-page{
+  position:fixed!important;inset:0!important;z-index:10020!important;
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(155deg,#0b63e0 0%,#0754bd 58%,#063f91 100%)!important;
+  color:#102b55!important;
+}
+body.vw-lock #vocab-words-view .vw-inner{
+  width:min(100%,1120px)!important;min-height:100%!important;
+  margin:0 auto!important;padding:clamp(14px,3vw,30px)!important;
+}
+body.vw-lock #vocab-words-view .vw-sticky{
+  position:sticky!important;top:0!important;z-index:5!important;
+  padding:12px 0 14px!important;margin:0 0 14px!important;
+  background:linear-gradient(180deg,#0b63e0 82%,#0b63e000)!important;
+}
+body.vw-lock #vocab-words-view .vw-home-button{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  min-height:40px!important;margin:0 0 12px!important;padding:8px 13px!important;
+  border:1px solid #ffffff70!important;border-radius:12px!important;
+  background:#ffffff20!important;color:#fff!important;font-weight:800!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-detail-header{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  padding:18px!important;border:1px solid #ffffff!important;border-radius:20px!important;
+  background:linear-gradient(130deg,#fff,#eaf3ff)!important;
+  box-shadow:0 10px 25px #003b9b38!important;
+}
+body.vw-lock #vocab-words-view #vocab-back{
+  flex:0 0 42px!important;width:42px!important;height:42px!important;
+  border:0!important;border-radius:13px!important;
+  background:#f5a623!important;color:#432900!important;font-size:22px!important;
+  font-weight:900!important;
+}
+body.vw-lock #vocab-words-view .rm-vocab-detail-names{min-width:0!important;flex:1!important}
+body.vw-lock #vocab-words-view #rm-vocab-detail-ru{
+  color:#102b55!important;font-size:clamp(20px,3vw,28px)!important;
+  line-height:1.2!important;font-weight:950!important;margin:0!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-detail-uz{
+  color:#5a6f91!important;font-size:13px!important;margin:5px 0 0!important;
+}
+body.vw-lock #vocab-words-view .rm-vocab-detail-level{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:44px!important;padding:8px 11px!important;border-radius:12px!important;
+  background:#eaf3ff!important;color:#0758c9!important;font-weight:950!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-detail-progress{
+  border:1px solid #ffffff9c!important;border-radius:16px!important;
+  background:#ffffff!important;color:#102b55!important;
+  box-shadow:0 7px 18px #003b9b24!important;
+}
+body.vw-lock #vocab-words-view #search{
+  display:block!important;min-height:52px!important;margin:0 0 16px!important;
+  padding:13px 17px!important;border:1px solid #ffffff!important;border-radius:15px!important;
+  background:#fff!important;color:#102b55!important;font-size:16px!important;
+  box-shadow:0 7px 18px #003b9b28!important;
+}
+body.vw-lock #vocab-words-view #words{display:grid!important;gap:12px!important}
+body.vw-lock #vocab-words-view .vw-card{
+  display:grid!important;grid-template-columns:42px minmax(0,1fr) 1px minmax(0,1fr) auto!important;
+  align-items:center!important;gap:13px!important;min-width:0!important;
+  padding:15px 17px!important;border:1px solid #ffffff!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff,#f0f6ff)!important;color:#102b55!important;
+  box-shadow:0 4px 0 #08449f,0 9px 18px #003b9b2b!important;
+}
+body.vw-lock #vocab-words-view .vw-badge{
+  display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+  border-radius:12px!important;background:linear-gradient(145deg,#ffd77d,#f5a623)!important;
+  color:#432900!important;font-weight:950!important;
+}
+body.vw-lock #vocab-words-view .vw-ru{
+  color:#102b55!important;font-size:clamp(18px,2vw,22px)!important;
+  font-weight:950!important;line-height:1.3!important;
+}
+body.vw-lock #vocab-words-view .vw-divider{height:30px!important;background:#d5e2f4!important}
+body.vw-lock #vocab-words-view .vw-uz{
+  color:#52698e!important;font-size:15px!important;font-weight:700!important;
+}
+body.vw-lock #vocab-words-view .vw-card-actions{
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+body.vw-lock #vocab-words-view .vocab-pronounce{
+  display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+  padding:0!important;border:1px solid #b9d5ff!important;border-radius:13px!important;
+  background:#eaf3ff!important;color:#0758c9!important;font-size:19px!important;
+}
+body.vw-lock #vocab-words-view .word-learn-toggle{
+  min-height:42px!important;padding:9px 13px!important;border:1px solid #e69b24!important;
+  border-radius:12px!important;background:linear-gradient(145deg,#ffd77d,#f5a623)!important;
+  color:#432900!important;font-weight:900!important;white-space:nowrap!important;
+}
+body.vw-lock #vocab-words-view .word-learn-toggle.is-learned{
+  border-color:#36bd82!important;background:linear-gradient(145deg,#16a66a,#087b45)!important;
+  color:#fff!important;box-shadow:0 4px 12px #087b4544!important;
+}
+body.vw-lock #vocab-words-view #vocab-load-more{
+  display:block!important;width:100%!important;min-height:48px!important;margin:18px 0 30px!important;
+  border:1px solid #fff!important;border-radius:14px!important;
+  background:#fff!important;color:#0758c9!important;font-weight:900!important;
+}
+#page-vocab button:focus-visible,
+body.vw-lock #vocab-words-view button:focus-visible,
+#page-vocab input:focus-visible,
+body.vw-lock #vocab-words-view input:focus-visible{
+  outline:3px solid #ffd36b!important;outline-offset:3px!important;
+}
+@media(max-width:760px){
+  #page-vocab{padding:12px!important;border-radius:17px!important}
+  #page-vocab>.heading{padding:19px 17px!important;border-radius:19px!important}
+  #page-vocab>.heading h1{font-size:26px!important}
+  #page-vocab .vocab-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  #page-vocab .vocab-card-image{height:112px!important}
+  #page-vocab .vocab-card-content{padding:12px!important;gap:6px!important}
+  #page-vocab .vocab-card-title{font-size:15px!important}
+  #page-vocab .vocab-card-description{font-size:12px!important}
+  #page-vocab .vocab-category-card .vw-actions{font-size:11px!important}
+  body.vw-lock #vocab-words-view .vw-inner{padding:10px 12px 24px!important}
+  body.vw-lock #vocab-words-view .vw-sticky{padding-top:calc(env(safe-area-inset-top) + 7px)!important}
+  body.vw-lock #vocab-words-view #rm-vocab-detail-header{gap:9px!important;padding:12px!important}
+  body.vw-lock #vocab-words-view #rm-vocab-detail-ru{font-size:19px!important}
+  body.vw-lock #vocab-words-view #rm-vocab-detail-uz{font-size:12px!important}
+  body.vw-lock #vocab-words-view .rm-vocab-detail-level{min-width:37px!important;padding:7px!important}
+  body.vw-lock #vocab-words-view .vw-card{
+    grid-template-columns:34px minmax(0,1fr) auto!important;
+    gap:8px 10px!important;padding:12px!important;
+  }
+  body.vw-lock #vocab-words-view .vw-badge{width:31px!important;height:31px!important}
+  body.vw-lock #vocab-words-view .vw-ru{font-size:19px!important}
+  body.vw-lock #vocab-words-view .vw-divider{display:none!important}
+  body.vw-lock #vocab-words-view .vw-uz{
+    grid-column:2!important;grid-row:2!important;font-size:14px!important;
+  }
+  body.vw-lock #vocab-words-view .vw-card-actions{
+    grid-column:3!important;grid-row:1 / span 2!important;flex-direction:column!important;
+  }
+  body.vw-lock #vocab-words-view .vocab-pronounce{width:38px!important;height:38px!important}
+  body.vw-lock #vocab-words-view .word-learn-toggle{min-height:36px!important;padding:7px 9px!important;font-size:11px!important}
+}
+@media(max-width:380px){
+  #page-vocab .vocab-card-grid{grid-template-columns:1fr!important}
+  #page-vocab .vocab-card-image{height:135px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-vocab .vocab-category-card,#page-vocab .vocab-card-image img{transition:none!important}
+}
