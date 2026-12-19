@@ -6222,7 +6222,7 @@ document.getElementById('search').addEventListener('input', e => {
 let q = e.target.value.toLowerCase();
 
 document.querySelectorAll('#words .rowitem, #words .vw-card').forEach(x => {
-x.style.display = x.dataset.word.includes(q) ? 'flex' : 'none';
+x.hidden = !x.dataset.word.includes(q);
 });
 });
 
@@ -6266,7 +6266,7 @@ function rmRenderVocabularyProgress() {
     button.classList.toggle('is-learned', learned);
 
     button.textContent = learned
-      ? 'O‘rganildi'
+      ? '✓ O‘rganildi'
       : 'O‘rgandim';
 
     button.setAttribute('aria-pressed', String(learned));
@@ -6477,7 +6477,7 @@ document.getElementById('words')?.addEventListener('click', async event => {
   const button = event.target.closest('.word-learn-toggle');
   if (!button) return;
 
-  const row = button.closest('.rowitem');
+  const row = button.closest('.rowitem, .vw-card');
   const wordId = row?.dataset.wordId;
 
   if (!wordId || rmVocabularySavingIds.has(wordId)) return;
@@ -6729,47 +6729,38 @@ async function rmOpenVocabularyCategory(categoryId) {
 
 // So‘z kartasini yaratish
 function rmCreateVocabularyWord(word, displayNumber = 1) {
+  const normalizeApostrophes = value => String(value || '').replace(/[‘ʻ’\u0060]/g, "'");
+  const hasCyr = s => /[\u0400-\u04FF]/.test(String(s || ''));
+  let ruText = normalizeApostrophes(word.word_ru);
+  let uzText = normalizeApostrophes(word.word_uz);
+  if (!hasCyr(ruText) && hasCyr(uzText)) [ruText, uzText] = [uzText, ruText];
   const row = document.createElement('article');
   row.className = 'vw-card';
   row.dataset.wordId = word.word_id;
-  row.dataset.word = `${word.word_ru || ''} ${word.word_uz || ''}`.toLowerCase();
-
+  row.dataset.word = (ruText + ' ' + uzText).toLowerCase();
   const number = document.createElement('span');
   number.className = 'vw-badge';
   number.textContent = displayNumber;
-
   const russian = document.createElement('b');
   russian.className = 'vw-ru';
-  russian.textContent = word.word_ru || '—';
-
-  const divider = document.createElement('div');
-  divider.className = 'vw-line';
-
+  russian.textContent = ruText || '—';
   const translation = document.createElement('span');
   translation.className = 'vw-uz';
-  translation.textContent = word.word_uz || 'Tarjima kiritilmagan';
-
-  const footer = document.createElement('div');
-  footer.className = 'vw-actions';
-
+  translation.textContent = uzText || 'Tarjima kiritilmagan';
   const audio = document.createElement('button');
   audio.type = 'button';
   audio.className = 'vocab-pronounce';
-  audio.dataset.sayWord = word.word_ru || '';
+  audio.dataset.sayWord = ruText || '';
   audio.title = 'Ruscha talaffuzni tinglash';
   audio.setAttribute('aria-label', 'Ruscha talaffuzni tinglash');
   audio.textContent = '🔊';
-
   const learned = document.createElement('button');
   learned.type = 'button';
   learned.className = 'word-learn-toggle';
   learned.textContent = 'O‘rgandim';
-
-  footer.append(audio, learned);
-  row.append(number, russian, divider, translation, footer);
+  row.append(number, russian, translation, audio, learned);
   return row;
 }
-
 function rmEnsureVocabularyDetailUI(category) {
   const view = document.getElementById('vocab-words-view');
   const oldHeading = view?.querySelector('.vocab-active-heading');
@@ -7031,7 +7022,8 @@ async function rmLoadVocabularyWords(reset = false) {
       const fragment = document.createDocumentFragment();
 
       data.forEach((word, index) => {
-        fragment.appendChild(rmCreateVocabularyWord(word, rmVocabularyOffset + index + 1));
+        const originalNumber = Number(word.sort_order);
+        fragment.appendChild(rmCreateVocabularyWord(word, Number.isFinite(originalNumber) && originalNumber > 0 ? originalNumber : rmVocabularyOffset + index + 1));
       });
 
       wordsBox.appendChild(fragment);
@@ -11984,10 +11976,11 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap');
 body.vw-lock{overflow:hidden!important;overscroll-behavior:none!important}
 body.vw-lock>*:not(#vocab-words-view){display:none!important}
+html:has(body.vw-lock),body.vw-lock{background:#0B63E0!important;min-height:100%!important}
 .vw-page{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:9999!important;background:#0B63E0!important;color:#fff!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;margin:0!important;padding:0!important;max-width:none!important;min-height:0!important;box-sizing:border-box!important;font-family:'Nunito',system-ui,sans-serif!important}
 .vw-page[hidden]{display:none!important}
 .vw-page *{box-sizing:border-box!important;font-family:'Nunito',system-ui,sans-serif!important}
-.vw-inner{max-width:640px!important;width:100%!important;margin:0 auto!important;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))!important}
+.vw-inner{max-width:900px!important;width:100%!important;margin:0 auto!important;padding:max(16px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))!important}
 .vw-sticky{position:sticky!important;top:0!important;z-index:2!important;background:#0B63E0!important;padding-bottom:8px!important}
 .vw-page .vocab-back{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:20px!important}
 .vw-page .rm-vocab-detail-header{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 14px!important;width:100%!important}
@@ -12008,18 +12001,16 @@ body.vw-lock>*:not(#vocab-words-view){display:none!important}
 .vw-page #search{display:block!important;width:100%!important;height:44px!important;margin:0 0 12px!important;padding:0 16px!important;background:#fff!important;color:#1B1F2A!important;border:0!important;border-radius:14px!important;font-size:14px!important}
 .vw-page #search::placeholder{color:#7B8494!important;opacity:1!important}
 .vw-page #words{display:block!important;width:100%!important;min-width:0!important}
-.vw-page #words .vw-card{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;background:#fff!important;background-image:none!important;border-radius:26px!important;padding:16px 22px 14px!important;position:relative!important;overflow:hidden!important;margin-bottom:12px!important;border:0!important;box-shadow:0 5px 16px rgba(0,35,100,.12)!important;color:#1B1F2A!important;flex:none!important;transform:none!important}
+.vw-page #words .vw-card{display:grid!important;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 40px auto!important;align-items:center!important;column-gap:16px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;background:#fff!important;background-image:none!important;border-radius:22px!important;padding:14px 20px!important;position:relative!important;overflow:hidden!important;margin-bottom:10px!important;border:0!important;box-shadow:0 5px 16px rgba(0,35,100,.12)!important;color:#1B1F2A!important;flex:none!important;transform:none!important}
 .vw-page #words .vw-card[hidden]{display:none!important}
-.vw-page #words .vw-ru{display:block!important;font-size:30px!important;font-weight:800!important;color:#1B1F2A!important;-webkit-text-fill-color:#1B1F2A!important;writing-mode:horizontal-tb!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;width:auto!important;min-width:0!important;max-width:100%!important;letter-spacing:normal!important;line-height:1.25!important;margin:0 54px 0 0!important;float:none!important}
-.vw-page #words .vw-line{display:block!important;height:0!important;border:0!important;border-top:1px solid #E3E6EC!important;margin:8px 0!important;position:static!important;width:100%!important;max-width:100%!important;inset:auto!important;transform:none!important;float:none!important}
-.vw-page #words .vw-uz{display:block!important;font-size:24px!important;font-weight:800!important;color:#EF9F27!important;-webkit-text-fill-color:#EF9F27!important;writing-mode:horizontal-tb!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;width:auto!important;min-width:0!important;max-width:100%!important;letter-spacing:normal!important;line-height:1.25!important;margin:0 0 12px!important;float:none!important}
-.vw-page #words .vw-badge{position:absolute!important;top:14px!important;right:18px!important;min-width:36px!important;padding:3px 10px!important;text-align:center!important;border-radius:999px!important;background:#EF9F27!important;color:#412402!important;font-size:14px!important;font-weight:800!important}
-.vw-page #words .vw-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important}
+.vw-page #words .vw-ru{display:block!important;min-width:0!important;max-width:100%!important;font-size:24px!important;font-weight:900!important;color:#1B1F2A!important;-webkit-text-fill-color:#1B1F2A!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-height:1.2!important;margin:0!important;padding-right:16px!important;border-right:1px solid #E3E6EC!important}
+.vw-page #words .vw-uz{display:block!important;min-width:0!important;max-width:100%!important;font-size:22px!important;font-weight:900!important;color:#EF9F27!important;-webkit-text-fill-color:#EF9F27!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-height:1.2!important;margin:0!important}
+.vw-page #words .vw-badge{position:static!important;display:grid!important;place-items:center!important;width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;text-align:center!important;border-radius:50%!important;background:#EF9F27!important;color:#412402!important;font-size:14px!important;font-weight:900!important}
 .vw-page #words .vocab-pronounce{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#E6F1FB!important;color:#0B63E0!important;font-size:20px!important}
-.vw-page #words .word-learn-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;height:38px!important;padding:0 16px!important;border:1px solid #0B63E0!important;border-radius:999px!important;background:#fff!important;color:#0B63E0!important;font-size:14px!important;font-weight:800!important;white-space:nowrap!important;box-shadow:none!important}
-.vw-page #words .word-learn-toggle:not(.is-learned):before{content:'○';font-size:17px!important;line-height:1!important}
-.vw-page #words .word-learn-toggle.is-learned{background:#16A34A!important;border:1px solid #16A34A!important;color:#fff!important;box-shadow:none!important}
-.vw-page #words .word-learn-toggle.is-learned:before{content:'✓';font-size:15px!important}
+.vw-page #words .word-learn-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;height:38px!important;padding:0 14px!important;border:1px solid #0B63E0!important;border-radius:999px!important;background:#fff!important;color:#0B63E0!important;-webkit-text-fill-color:#0B63E0!important;font-size:14px!important;font-weight:900!important;white-space:nowrap!important;box-shadow:none!important}
+.vw-page #words .word-learn-toggle:not(.is-learned):before{content:'○';font-size:17px!important;line-height:1!important;color:#0B63E0!important}
+.vw-page #words .word-learn-toggle.is-learned{background:#16A34A!important;border:1px solid #16A34A!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important}
+.vw-page #words .word-learn-toggle.is-learned:before{content:none!important}
 .vw-page #words .rm-vocab-skeleton{height:142px!important;border-radius:26px!important;background:linear-gradient(90deg,#dbe3ed 25%,#f1f4f8 38%,#dbe3ed 62%)!important;background-size:400% 100%!important;animation:rmVwSkeleton 1.25s ease infinite!important}
 @keyframes rmVwSkeleton{0%{background-position:100% 50%}100%{background-position:0 50%}}
 .vw-page #words .rm-vocab-empty-state{margin:24px 0!important;text-align:center!important;color:#fff!important;font-size:17px!important;font-weight:800!important}
@@ -12030,6 +12021,17 @@ body.vw-lock>*:not(#vocab-words-view){display:none!important}
 .vw-page #words .rm-vocab-flashcard-nav{display:flex!important;justify-content:space-between!important;gap:10px!important}
 .vw-page #words .rm-vocab-flashcard-nav button{border:0!important;border-radius:999px!important;padding:10px 16px!important;background:#EF9F27!important;color:#412402!important;font-weight:800!important}
 .vw-page #vocab-load-more{display:block!important;width:100%!important;margin-top:4px!important;background:#fff!important;color:#0B63E0!important;border:0!important;border-radius:12px!important;font-weight:800!important}
-@media(max-width:639px){.vw-inner{width:100%!important;padding:16px 14px max(24px,env(safe-area-inset-bottom))!important}.vw-page #rm-vocab-detail-ru{font-size:18px!important}.vw-page #words .vw-card{padding:14px 18px!important;border-radius:22px!important}.vw-page #words .vw-ru{font-size:24px!important}.vw-page #words .vw-uz{font-size:20px!important}.vw-page #words .vw-badge{font-size:13px!important}.vw-page .rm-vocab-detail-controls button{font-size:12px!important}}
+@media(max-width:599px){
+.vw-inner{width:100%!important;padding:12px 12px max(24px,env(safe-area-inset-bottom))!important}
+.vw-page #rm-vocab-detail-ru{font-size:18px!important}
+.vw-page #words .vw-card{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 32px 30px!important;column-gap:7px!important;padding:10px 9px!important;border-radius:18px!important;min-height:58px!important}
+.vw-page #words .vw-badge{width:28px!important;height:28px!important;min-width:28px!important;font-size:11px!important}
+.vw-page #words .vw-ru{font-size:18px!important;padding-right:6px!important}
+.vw-page #words .vw-uz{font-size:16px!important}
+.vw-page #words .vocab-pronounce{width:32px!important;height:32px!important;flex-basis:32px!important;font-size:16px!important}
+.vw-page #words .word-learn-toggle{width:30px!important;height:30px!important;padding:0!important;font-size:0!important;gap:0!important}
+.vw-page #words .word-learn-toggle:before{content:'✓'!important;font-size:16px!important}
+.vw-page .rm-vocab-detail-controls button{font-size:12px!important}
+}
 </style></body>
 </html>
