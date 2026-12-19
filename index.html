@@ -6677,63 +6677,36 @@ async function rmOpenVocabularyCategory(categoryId) {
 // So‘z kartasini yaratish
 function rmCreateVocabularyWord(word) {
   const row = document.createElement('div');
-  row.className = 'rowitem';
+  row.className = 'rowitem vocab-paired-row';
   row.dataset.wordId = word.word_id;
   row.dataset.word = `${word.word_ru} ${word.word_uz}`.toLowerCase();
 
   const symbol = document.createElement('span');
-  symbol.className = 'symbol';
+  symbol.className = 'symbol vocab-flag';
   symbol.textContent = '🇷🇺';
-
-  const info = document.createElement('div');
-  info.className = 'vocab-word-info';
 
   const russian = document.createElement('b');
   russian.className = 'vocab-word-russian';
-  russian.textContent = word.word_ru;
+  russian.textContent = word.word_ru || '—';
 
-  const translation = document.createElement('small');
+  const translation = document.createElement('span');
   translation.className = 'vocab-word-translation';
-  translation.textContent =
-    word.word_uz + (word.level ? ' · ' + word.level : '');
-
-  const example = document.createElement('div');
-  example.className = 'vocab-word-example';
-
-  const exampleRu = document.createElement('div');
-  exampleRu.className = 'vocab-example-ru';
-  exampleRu.textContent =
-    word.example_ru || 'Misol gap hali kiritilmagan.';
-
-  const exampleUz = document.createElement('div');
-  exampleUz.className = 'vocab-example-uz';
-  exampleUz.textContent = word.example_uz || '';
-
-  example.append(exampleRu, exampleUz);
-  info.append(russian, translation, example);
+  translation.textContent = word.word_uz || 'Tarjima kiritilmagan';
 
   const audio = document.createElement('button');
   audio.type = 'button';
   audio.className = 'vocab-pronounce';
-  audio.dataset.sayWord = word.word_ru;
-  audio.title = 'So‘z talaffuzini tinglash';
+  audio.dataset.sayWord = word.word_ru || '';
+  audio.title = 'Ruscha talaffuzni tinglash';
+  audio.setAttribute('aria-label', 'Ruscha talaffuzni tinglash');
   audio.textContent = '🔊';
-
-  const exampleAudio = document.createElement('button');
-  exampleAudio.type = 'button';
-  exampleAudio.className = 'vocab-example-pronounce';
-  exampleAudio.dataset.sayExample = word.example_ru || '';
-  exampleAudio.title = 'Misol gapni tinglash';
-  exampleAudio.textContent = '🎧';
-  exampleAudio.disabled = !word.example_ru;
 
   const learned = document.createElement('button');
   learned.type = 'button';
   learned.className = 'word-learn-toggle';
   learned.textContent = 'O‘rgandim';
 
-  row.append(symbol, info, audio, exampleAudio, learned);
-
+  row.append(symbol, russian, translation, audio, learned);
   return row;
 }
 
@@ -11741,5 +11714,63 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 
 
 
+
+<style id="rm-vocabulary-paired-layout">
+/* RusMaster vocabulary: Russian on the left, Uzbek translation opposite */
+#page-vocabulary #words{display:grid;gap:10px}
+#page-vocabulary #words .vocab-paired-row{
+  display:grid!important;
+  grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 42px auto!important;
+  align-items:center!important;
+  gap:13px!important;
+  min-height:76px!important;
+  padding:15px 17px!important;
+  border:1px solid #d7e5f5!important;
+  border-radius:16px!important;
+  background:linear-gradient(110deg,#fff 0%,#f8fbff 100%)!important;
+  box-shadow:0 5px 16px rgba(16,54,99,.07)!important;
+}
+#page-vocabulary .vocab-paired-row .vocab-flag{
+  display:flex!important;align-items:center;justify-content:center;
+  width:30px;height:30px;margin:0!important;font-size:20px!important;
+}
+#page-vocabulary .vocab-paired-row .vocab-word-russian{
+  display:block!important;min-width:0;color:#073d82!important;
+  font-size:17px!important;font-weight:850!important;line-height:1.35!important;
+  overflow-wrap:anywhere;
+}
+#page-vocabulary .vocab-paired-row .vocab-word-translation{
+  display:block!important;min-width:0;margin:0!important;padding-left:13px;
+  border-left:2px solid #d9e8f8;color:#263e59!important;
+  font-size:15px!important;font-weight:700!important;line-height:1.45!important;
+  overflow-wrap:anywhere;
+}
+#page-vocabulary .vocab-paired-row .vocab-pronounce{
+  display:grid!important;place-items:center;width:38px!important;height:38px!important;
+  min-width:38px!important;padding:0!important;border-radius:11px!important;
+  background:#eaf4ff!important;border:1px solid #c9def7!important;
+  color:#075cc8!important;font-size:17px!important;
+}
+#page-vocabulary .vocab-paired-row .word-learn-toggle{
+  min-height:37px!important;padding:8px 12px!important;border-radius:10px!important;
+  background:#075fe0!important;color:#fff!important;border:0!important;
+  font-size:12px!important;font-weight:800!important;white-space:nowrap;
+}
+#page-vocabulary .vocab-paired-row .word-learn-toggle.is-learned{
+  background:#e6f8ef!important;color:#087647!important;border:1px solid #9bdfbd!important;
+}
+#page-vocabulary #words .vocab-paired-row>*{align-self:center}
+@media(max-width:600px){
+ #page-vocabulary #words .vocab-paired-row{
+  grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 34px!important;
+  gap:9px!important;padding:12px 10px!important;min-height:68px!important;
+ }
+ #page-vocabulary .vocab-paired-row .vocab-flag{width:24px;font-size:17px!important}
+ #page-vocabulary .vocab-paired-row .vocab-word-russian{font-size:14px!important}
+ #page-vocabulary .vocab-paired-row .vocab-word-translation{font-size:13px!important;padding-left:8px}
+ #page-vocabulary .vocab-paired-row .vocab-pronounce{width:32px!important;height:32px!important;min-width:32px!important}
+ #page-vocabulary .vocab-paired-row .word-learn-toggle{grid-column:2/5;justify-self:end;min-height:30px!important;padding:6px 10px!important}
+}
+</style>
 </body>
 </html>
