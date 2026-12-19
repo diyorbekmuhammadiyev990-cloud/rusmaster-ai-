@@ -6727,6 +6727,14 @@ async function rmOpenVocabularyCategory(categoryId) {
   document.body.appendChild(detailView);
   document.body.classList.add('vw-lock');
   detailView.hidden = false;
+  if (!detailView.dataset.rmCompactScrollBound) {
+    detailView.dataset.rmCompactScrollBound = '1';
+    detailView.addEventListener('scroll', () => {
+      if (!window.matchMedia('(max-width: 760px)').matches) return;
+      detailView.classList.toggle('vw-scrolled', detailView.scrollTop > 55);
+    }, { passive: true });
+  }
+  detailView.classList.remove('vw-scrolled');
   window.rmVocabOverlayOpen = true;
   if (!window.rmVocabHistoryEntry) {
     window.history.pushState({ rmVocabOverlay: true }, '', '#vocab-word-list');
@@ -12472,5 +12480,33 @@ body.rm-night #rm-fullscreen-home-return{background:#f5a623!important;color:#263
  update();
 })();
 </script>
+
+<style id="rm-vocab-mobile-compact-on-scroll">
+@media(max-width:760px){
+ .vw-page.vw-scrolled .vw-sticky{
+  padding-top:max(5px,env(safe-area-inset-top))!important;
+  padding-bottom:5px!important;
+ }
+ .vw-page.vw-scrolled .rm-vocab-detail-names,
+ .vw-page.vw-scrolled .rm-vocab-detail-level,
+ .vw-page.vw-scrolled #rm-vocab-detail-progress,
+ .vw-page.vw-scrolled #rm-vocab-detail-controls{
+  display:none!important;
+ }
+ .vw-page.vw-scrolled .rm-vocab-detail-header{
+  margin:0 0 6px!important;min-height:32px!important;
+ }
+ .vw-page.vw-scrolled .vocab-back{
+  width:32px!important;height:32px!important;min-width:32px!important;
+  flex-basis:32px!important;font-size:18px!important;
+ }
+ .vw-page.vw-scrolled #search{
+  height:38px!important;margin:0 0 7px!important;
+ }
+ .vw-page.vw-scrolled .vw-inner{
+  padding-top:max(5px,env(safe-area-inset-top))!important;
+ }
+}
+</style>
 </body>
 </html>
