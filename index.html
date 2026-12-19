@@ -6868,6 +6868,7 @@ function rmCloseVocabularyOverlay(useHistory = true) {
   }
   window.rmVocabOverlayPlaceholder = null;
   window.rmVocabOverlayOpen = false;
+  window.rmVocabHistoryEntry = false;
   document.body.classList.remove('vw-lock');
   const categoryView = document.getElementById('vocab-category-view');
   if (categoryView) categoryView.hidden = false;
