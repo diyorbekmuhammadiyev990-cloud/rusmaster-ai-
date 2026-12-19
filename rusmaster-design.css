@@ -940,3 +940,34 @@ html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active{
  padding-bottom:max(100px,calc(88px + env(safe-area-inset-bottom)))!important;
  scrollbar-width:thin;
 }
+
+
+/* v14: make the Lessons viewport itself the only vertical scroll container. */
+@media (max-width: 1100px){
+ html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active{
+  position:fixed!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  display:block!important;
+  overflow-x:hidden!important;overflow-y:scroll!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y!important;
+  padding:14px 12px calc(120px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main{
+  overflow:visible!important;height:auto!important;min-height:0!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active *{
+  touch-action:pan-y;
+ }
+}
+@media (min-width: 1101px){
+ html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  height:auto!important;max-height:none!important;overflow-x:hidden!important;overflow-y:scroll!important;
+  -webkit-overflow-scrolling:touch!important;padding-bottom:60px!important;
+ }
+}
