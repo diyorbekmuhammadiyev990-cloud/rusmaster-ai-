@@ -12781,5 +12781,37 @@ html body #main-app #page-home .rm-path-all{color:#fff!important}
 html body #main-app #page-home .rm-xp-wallet-title{color:#a97716!important}
 html body #main-app #page-home #home-xp-balance{color:#b17b18!important}
 </style>
+
+<style id="rm-app-global-dark-text-v1">
+/* Ilova bo'ylab oq rangda qolib ketgan matnlarni to'q rangga o'tkazish. */
+html body #main-app :is(h1,h2,h3,h4,h5,p,span,strong,b,small,label,a,li,dt,dd,th,td,em),
+html body #main-app button,
+html body #main-app [role="button"],
+html body #main-app input,
+html body #main-app select,
+html body #main-app textarea,
+html body #auth-screen :is(h1,h2,h3,h4,p,span,strong,b,small,label,a),
+html body #auth-screen :is(button,input,select,textarea),
+html body #main-mobile-nav :is(button,span),
+html body .sidebar .nav button :is(span,b,strong){
+ color:#102f55!important;
+ opacity:1!important;
+ -webkit-text-fill-color:#102f55!important;
+}
+/* Belgilar va SVG rasmlari ranglari o'zgarmaydi. */
+html body #main-app svg,
+html body #main-app svg *,
+html body #auth-screen svg,
+html body #main-mobile-nav svg,
+html body .sidebar .nav svg{ -webkit-text-fill-color:initial!important; }
+/* Placeholder matnlari ham o'qilishi uchun. */
+html body #main-app input::placeholder,
+html body #main-app textarea::placeholder,
+html body #auth-screen input::placeholder,
+html body #auth-screen textarea::placeholder{
+ color:#526b86!important;-webkit-text-fill-color:#526b86!important;opacity:1!important;
+}
+</style>
+
 </body>
 </html>
