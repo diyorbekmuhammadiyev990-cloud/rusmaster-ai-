@@ -8747,7 +8747,7 @@ body .game h3, body .rowitem b, body .quick b {
   const user=session?.user||null;
   let profileRole=null;
   if(user){const profile=await client.from('profiles').select('role').eq('id',user.id).maybeSingle();profileRole=profile.data?.role||null;}
-  isOwner=!!user&&(user.id===ownerId||profileRole==='admin');
+  isOwner=!!user&&user.id===ownerId&&profileRole==='admin';
   admin.hidden=!isOwner;
   const launcher=$('rm-cinema-admin-launch');
   if(launcher)launcher.hidden=isOwner;
