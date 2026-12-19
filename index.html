@@ -11856,5 +11856,42 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 }
 </style>
 
+
+<style id="rm-vocabulary-force-single-line">
+/* Strong final override: keep the Russian word and Uzbek meaning on one line */
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-card-top.vocab-card-inline{
+ display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+ align-items:center!important; justify-content:flex-start!important;
+ gap:7px!important; width:100%!important; min-width:0!important;
+}
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-card-top.vocab-card-inline .vocab-word-russian{
+ display:inline-block!important; flex:0 1 auto!important; width:auto!important;
+ white-space:nowrap!important; overflow-wrap:normal!important; word-break:normal!important;
+ font-size:16px!important; line-height:1.2!important;
+}
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-card-top.vocab-card-inline .vocab-inline-separator{
+ display:inline-block!important; flex:0 0 auto!important;
+}
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-card-top.vocab-card-inline .vocab-word-translation{
+ display:inline-block!important; flex:1 1 auto!important; width:auto!important; min-width:0!important;
+ white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+ overflow-wrap:normal!important; word-break:normal!important;
+ font-size:14px!important; line-height:1.2!important;
+}
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row{
+ display:flex!important; flex-direction:row!important; align-items:center!important;
+}
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-pronounce,
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-word-number,
+#page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .word-learn-toggle{
+ flex:0 0 auto!important;
+}
+@media(max-width:600px){
+ #page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-card-top.vocab-card-inline{gap:5px!important}
+ #page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-card-top.vocab-card-inline .vocab-word-russian{font-size:13px!important}
+ #page-vocab #vocab-words-view #words .rowitem.vocab-paired-row .vocab-card-top.vocab-card-inline .vocab-word-translation{font-size:12px!important}
+}
+</style>
+
 </body>
 </html>
