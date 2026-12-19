@@ -6232,6 +6232,27 @@ year:'numeric'
 });
 
 const rmLearnedWordIds = new Set();
+let rmVocabularyCategoryLearnedCount = 0;
+let rmVocabularyProgressRequest = 0;
+
+async function rmUpdateCategoryLearnedCount() {
+  const category = rmActiveVocabularyCategory;
+  const client = window.rmSupabase;
+  if (!category || !client) return;
+  const request = ++rmVocabularyProgressRequest;
+  try {
+    const { data, error } = await client.from('vocabulary_category_items')
+      .select('word_id')
+      .eq('category_id', category.category_id);
+    if (error) throw error;
+    if (request !== rmVocabularyProgressRequest) return;
+    rmVocabularyCategoryLearnedCount = (data || []).reduce((sum, item) =>
+      sum + (rmLearnedWordIds.has(item.word_id) ? 1 : 0), 0);
+    rmRenderVocabularyProgress();
+  } catch (error) {
+    console.error('Bo‘lim progressini hisoblashda xatolik:', error);
+  }
+}
 
 function rmRenderVocabularyProgress() {
   document.querySelectorAll('#words .rowitem').forEach(row => {
@@ -6243,7 +6264,7 @@ function rmRenderVocabularyProgress() {
     button.classList.toggle('is-learned', learned);
 
     button.textContent = learned
-      ? '✓ O‘rganildi 🎉'
+      ? 'O‘rganildi'
       : 'O‘rgandim';
 
     button.setAttribute('aria-pressed', String(learned));
@@ -6253,7 +6274,7 @@ function rmRenderVocabularyProgress() {
   if (countElement) countElement.textContent = rmLearnedWordIds.size;
 
   const total = Number(rmActiveVocabularyCategory?.word_count || 0);
-  const learned = Math.min(total, rmLearnedWordIds.size);
+  const learned = Math.min(total, rmVocabularyCategoryLearnedCount);
   const percent = total ? Math.round(learned / total * 100) : 0;
   const copy = document.getElementById('rm-vocab-progress-copy');
   const percentEl = document.getElementById('rm-vocab-progress-percent');
@@ -6347,6 +6368,7 @@ async function rmLoadVocabularyProgress() {
 
     rmRenderVocabularyProgress();
     rmRenderLearningDynamics(data || []);
+    rmUpdateCategoryLearnedCount();
 
   } catch (error) {
     console.error('Lug‘at progressini olishda xatolik:', error);
@@ -6663,7 +6685,9 @@ async function rmOpenVocabularyCategory(categoryId) {
   rmActiveVocabularyCategory = category;
   rmVocabularyActiveFilter = 'all';
   rmVocabularyFlashcardMode = false;
+  rmVocabularyCategoryLearnedCount = 0;
   rmEnsureVocabularyDetailUI(category);
+  rmUpdateCategoryLearnedCount();
 
   document.getElementById('vocab-category-view').hidden = true;
   document.getElementById('vocab-words-view').hidden = false;
