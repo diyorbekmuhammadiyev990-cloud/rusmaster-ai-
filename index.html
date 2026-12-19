@@ -11793,5 +11793,30 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
  #page-vocab #vocab-words-view #words .word-learn-toggle{min-height:30px!important;padding:6px 9px!important}
 }
 </style>
+
+<style id="rm-vocabulary-final-text-visibility">
+/* Final override: force Russian and Uzbek vocabulary text to render clearly */
+#page-vocab #vocab-words-view #words .vocab-paired-row .vocab-word-russian,
+#page-vocab #vocab-words-view #words .vocab-paired-row b.vocab-word-russian,
+#main-app #page-vocab #vocab-words-view #words .vocab-paired-row .vocab-word-russian{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#073B78!important;-webkit-text-fill-color:#073B78!important;
+ font-size:21px!important;font-weight:950!important;line-height:1.4!important;
+}
+#page-vocab #vocab-words-view #words .vocab-paired-row .vocab-word-translation,
+#main-app #page-vocab #vocab-words-view #words .vocab-paired-row .vocab-word-translation{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#C45D00!important;-webkit-text-fill-color:#C45D00!important;
+ font-size:17px!important;font-weight:900!important;line-height:1.5!important;
+}
+#page-vocab #vocab-words-view #words .vocab-paired-row .vocab-card-top,
+#page-vocab #vocab-words-view #words .vocab-paired-row .vocab-card-bottom{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+}
+#page-vocab #vocab-words-view #words .vocab-paired-row{
+ color:#073B78!important;visibility:visible!important;opacity:1!important;
+}
+</style>
+
 </body>
 </html>
