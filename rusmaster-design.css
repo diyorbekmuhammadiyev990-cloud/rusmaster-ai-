@@ -1712,3 +1712,7 @@ body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="all
 body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="unlearned"]{
   flex-direction:row!important;min-height:42px!important;line-height:1.2!important;
 }
+
+
+/* VOCABULARY — HIDE WORD SEARCH BELOW FILTER TABS */
+body.vw-lock #vocab-words-view #search{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;}
