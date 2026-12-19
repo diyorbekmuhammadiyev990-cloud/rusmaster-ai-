@@ -6734,18 +6734,26 @@ async function rmOpenVocabularyCategory(categoryId) {
         detailView.classList.remove('vw-scrolled');
         return;
       }
-      const inner = detailView.querySelector('.vw-inner');
-      const scrolled = detailView.scrollTop > 35 ||
-        (inner && inner.scrollTop > 35) ||
-        window.scrollY > 35;
-      detailView.classList.toggle('vw-scrolled', !!scrolled);
+      const words = document.getElementById('words');
+      const wordsTop = words ? words.getBoundingClientRect().top : Infinity;
+      const scrollTop = Math.max(
+        detailView.scrollTop || 0,
+        detailView.querySelector('.vw-inner')?.scrollTop || 0,
+        window.scrollY || 0
+      );
+      /* Ro‘yxatning yuqori cheti ekranning yuqori qismiga chiqqanda
+         qidiruv va ortga tugmasi yashiriladi. */
+      detailView.classList.toggle('vw-scrolled', scrollTop > 35 || wordsTop < 105);
     };
     detailView.addEventListener('scroll', syncVocabScrollState, { passive: true });
     detailView.addEventListener('touchmove', syncVocabScrollState, { passive: true });
+    detailView.querySelector('.vw-inner')?.addEventListener('scroll', syncVocabScrollState, { passive: true });
     document.addEventListener('scroll', syncVocabScrollState, true);
     window.addEventListener('scroll', syncVocabScrollState, { passive: true });
     detailView._rmSyncVocabScrollState = syncVocabScrollState;
   }
+  detailView.scrollTop = 0;
+  detailView.querySelector('.vw-inner')?.scrollTo?.(0, 0);
   detailView.classList.remove('vw-scrolled');
   window.rmVocabOverlayOpen = true;
   if (!window.rmVocabHistoryEntry) {
