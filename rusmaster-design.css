@@ -1108,3 +1108,44 @@ html body.rm-fullscreen-section #main-app>.main>#page-lessons.section.active{
 @media(prefers-reduced-motion:reduce){
  #page-speaking .mascot,#page-speaking .mascot-area:before{animation:none!important}
 }
+
+
+/* AI SPEAKING — TRUE EDGE-TO-EDGE FULLSCREEN VIEW */
+html body.rm-fullscreen-section #main-app>.rm-side,
+html body.rm-fullscreen-section #main-app>#main-mobile-nav{
+  display:none!important;
+}
+html body.rm-fullscreen-section #main-app>.main{
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+  min-width:0!important;overflow:visible!important;
+}
+html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active{
+  position:fixed!important;inset:0!important;z-index:10010!important;
+  display:flex!important;align-items:stretch!important;justify-content:stretch!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:100vh!important;min-height:100dvh!important;max-height:none!important;
+  margin:0!important;padding:clamp(10px,1.5vw,22px)!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  box-sizing:border-box!important;
+}
+html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active #live-speaking-studio{
+  width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;
+  max-height:none!important;margin:0!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  box-sizing:border-box!important;border-radius:0!important;
+}
+@media(max-width:900px){
+ html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active{
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active #live-speaking-studio{
+  width:100%!important;height:100%!important;min-height:0!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto auto auto!important;
+  border-radius:0!important;padding:clamp(12px,3vw,22px)!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>#page-speaking.section.active .mascot-area{
+  width:min(72vw,42dvh,390px)!important;max-height:42dvh!important;
+ }
+}
