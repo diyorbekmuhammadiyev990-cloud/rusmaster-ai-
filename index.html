@@ -6682,11 +6682,15 @@ function rmCreateVocabularyWord(word, displayNumber = 1) {
   row.dataset.word = `${word.word_ru} ${word.word_uz}`.toLowerCase();
 
   const top = document.createElement('div');
-  top.className = 'vocab-card-top';
+  top.className = 'vocab-card-top vocab-card-inline';
 
   const russian = document.createElement('b');
   russian.className = 'vocab-word-russian';
   russian.textContent = word.word_ru || '—';
+
+  const translation = document.createElement('span');
+  translation.className = 'vocab-word-translation';
+  translation.textContent = word.word_uz || 'Tarjima kiritilmagan';
 
   const audio = document.createElement('button');
   audio.type = 'button';
@@ -6700,24 +6704,17 @@ function rmCreateVocabularyWord(word, displayNumber = 1) {
   number.className = 'vocab-word-number';
   number.textContent = displayNumber;
 
-  const divider = document.createElement('div');
-  divider.className = 'vocab-card-divider';
-
-  const bottom = document.createElement('div');
-  bottom.className = 'vocab-card-bottom';
-
-  const translation = document.createElement('span');
-  translation.className = 'vocab-word-translation';
-  translation.textContent = word.word_uz || 'Tarjima kiritilmagan';
-
   const learned = document.createElement('button');
   learned.type = 'button';
   learned.className = 'word-learn-toggle';
   learned.textContent = 'O‘rgandim';
 
-  top.append(russian, audio, number);
-  bottom.append(translation, learned);
-  row.append(top, divider, bottom);
+  const separator = document.createElement('span');
+  separator.className = 'vocab-inline-separator';
+  separator.textContent = '—';
+
+  top.append(russian, separator, translation, audio, number, learned);
+  row.append(top);
   return row;
 }
 
@@ -11815,6 +11812,47 @@ body{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fd 100%)!important}
 }
 #page-vocab #vocab-words-view #words .vocab-paired-row{
  color:#073B78!important;visibility:visible!important;opacity:1!important;
+}
+</style>
+
+
+<style id="rm-vocabulary-one-line-cards">
+/* Russian headword and Uzbek translation share one horizontal card row */
+#page-vocab #vocab-words-view #words .vocab-paired-row{
+  display:flex!important; flex-direction:row!important; align-items:center!important;
+  width:100%!important; min-height:76px!important; padding:14px 16px!important;
+  margin:0 0 10px!important; background:#fff!important; border-radius:18px!important;
+  box-shadow:0 4px 14px rgba(0,35,95,.12)!important; overflow:visible!important;
+}
+#page-vocab #vocab-words-view #words .vocab-card-inline{
+  display:flex!important; flex-direction:row!important; align-items:center!important;
+  flex-wrap:nowrap!important; gap:10px!important; width:100%!important; min-width:0!important;
+}
+#page-vocab #vocab-words-view #words .vocab-word-russian{
+  display:inline!important; flex:0 1 auto!important; min-width:0!important;
+  color:#073B78!important; -webkit-text-fill-color:#073B78!important;
+  font-size:18px!important; font-weight:900!important; line-height:1.25!important;
+  overflow-wrap:anywhere!important;
+}
+#page-vocab #vocab-words-view #words .vocab-inline-separator{
+  flex:0 0 auto!important; color:#9AA8BA!important; font-weight:800!important;
+}
+#page-vocab #vocab-words-view #words .vocab-word-translation{
+  display:inline!important; flex:1 1 auto!important; min-width:0!important;
+  color:#C45D00!important; -webkit-text-fill-color:#C45D00!important;
+  font-size:16px!important; font-weight:850!important; line-height:1.3!important;
+  overflow-wrap:anywhere!important;
+}
+#page-vocab #vocab-words-view #words .vocab-pronounce,
+#page-vocab #vocab-words-view #words .vocab-word-number,
+#page-vocab #vocab-words-view #words .word-learn-toggle{flex:0 0 auto!important}
+@media(max-width:600px){
+ #page-vocab #vocab-words-view #words .vocab-paired-row{padding:12px 10px!important;min-height:64px!important}
+ #page-vocab #vocab-words-view #words .vocab-card-inline{gap:6px!important}
+ #page-vocab #vocab-words-view #words .vocab-word-russian{font-size:15px!important}
+ #page-vocab #vocab-words-view #words .vocab-word-translation{font-size:14px!important}
+ #page-vocab #vocab-words-view #words .vocab-pronounce{padding:4px!important}
+ #page-vocab #vocab-words-view #words .word-learn-toggle{font-size:11px!important;padding:5px 6px!important}
 }
 </style>
 
