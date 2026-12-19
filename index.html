@@ -12813,5 +12813,39 @@ html body #auth-screen textarea::placeholder{
 }
 </style>
 
+
+<style id="rm-fullscreen-section-opaque-background-fix">
+/* Ichki sahifalar asosiy sahifani tagidan ko'rsatmasligi uchun to'liq, shaffof bo'lmagan fon. */
+html body.rm-fullscreen-section #main-app,
+html body.rm-fullscreen-section #main-app>.main{
+ background:#f3f7fd!important;
+}
+html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels){
+ position:fixed!important;
+ inset:0!important;
+ z-index:10000!important;
+ width:100vw!important;
+ min-width:0!important;
+ height:100dvh!important;
+ min-height:100dvh!important;
+ max-height:100dvh!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+ background:#f3f7fd!important;
+ background-image:linear-gradient(145deg,#f7faff 0%,#edf4fc 58%,#ffffff 100%)!important;
+ isolation:isolate!important;
+}
+html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels)::before{
+ pointer-events:none!important;
+}
+@media(max-width:760px){
+ html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels){
+  padding:12px 12px 88px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+ }
+}
+</style>
+
 </body>
 </html>
