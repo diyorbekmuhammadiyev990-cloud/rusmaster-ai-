@@ -1716,3 +1716,82 @@ body.vw-lock #vocab-words-view #rm-vocab-detail-controls [data-vocab-filter="unl
 
 /* VOCABULARY — HIDE WORD SEARCH BELOW FILTER TABS */
 body.vw-lock #vocab-words-view #search{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;}
+
+
+/* VOCABULARY CATEGORY PROGRESS — PREMIUM BLUE / WHITE / AMBER */
+body.vw-lock #vocab-words-view #rm-vocab-detail-progress{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"label percent" "bar bar"!important;
+  align-items:center!important;
+  gap:11px 14px!important;
+  width:100%!important;
+  max-width:760px!important;
+  margin:14px auto 16px!important;
+  padding:15px 18px!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:17px!important;
+  background:linear-gradient(135deg,#fff 0%,#f2f7ff 100%)!important;
+  box-shadow:0 7px 22px rgba(8,43,104,.13),inset 0 1px 0 #fff!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-detail-progress .rm-vocab-progress-label{
+  display:contents!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-progress-copy{
+  grid-area:label!important;
+  color:#173765!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  letter-spacing:.1px!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-progress-percent{
+  grid-area:percent!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:54px!important;
+  min-height:32px!important;
+  padding:5px 11px!important;
+  border-radius:10px!important;
+  background:#fff0d5!important;
+  color:#a95b00!important;
+  border:1px solid #ffd28a!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  font-variant-numeric:tabular-nums!important;
+}
+body.vw-lock #vocab-words-view .rm-vocab-progress-track{
+  grid-area:bar!important;
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:10px!important;
+  overflow:hidden!important;
+  border-radius:999px!important;
+  background:#dce9fb!important;
+  box-shadow:inset 0 1px 2px rgba(16,43,85,.10)!important;
+}
+body.vw-lock #vocab-words-view #rm-vocab-progress-fill{
+  display:block!important;
+  width:0;
+  height:100%!important;
+  min-width:0!important;
+  border-radius:inherit!important;
+  background:linear-gradient(90deg,#1262dc 0%,#20a4f4 65%,#f5a623 100%)!important;
+  box-shadow:0 1px 8px rgba(18,98,220,.25)!important;
+  transition:width .45s cubic-bezier(.2,.75,.25,1)!important;
+}
+@media(max-width:600px){
+  body.vw-lock #vocab-words-view #rm-vocab-detail-progress{
+    gap:9px 10px!important;
+    margin:10px auto 13px!important;
+    padding:12px 13px!important;
+    border-radius:14px!important;
+  }
+  body.vw-lock #vocab-words-view #rm-vocab-progress-copy{font-size:12px!important}
+  body.vw-lock #vocab-words-view #rm-vocab-progress-percent{
+    min-width:48px!important;min-height:29px!important;font-size:13px!important;
+  }
+  body.vw-lock #vocab-words-view .rm-vocab-progress-track{height:9px!important}
+}
