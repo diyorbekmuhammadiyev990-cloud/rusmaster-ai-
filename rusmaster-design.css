@@ -1949,3 +1949,28 @@ body.vw-lock #vocab-words-view .rm-vocab-flashcard:active{transform:none!importa
   #vocab-words-view .rm-vocab-flashcard{height:220px!important;min-height:220px!important}
   #vocab-words-view .rm-vocab-flashcard-face{padding:38px 15px 20px!important;font-size:clamp(25px,7vw,34px)!important}
 }
+
+
+/* FLASHCARD WORD — LARGE, CENTERED TYPOGRAPHY */
+#vocab-words-view .rm-vocab-flashcard-face{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  padding:30px 24px!important;
+  font-size:clamp(36px,6vw,58px)!important;
+  line-height:1.12!important;
+  font-weight:1000!important;
+  letter-spacing:.2px!important;
+}
+#vocab-words-view .rm-vocab-flashcard-front,
+#vocab-words-view .rm-vocab-flashcard-back{
+  text-align:center!important;
+}
+@media(max-width:600px){
+  #vocab-words-view .rm-vocab-flashcard-face{
+    padding:24px 16px!important;
+    font-size:clamp(32px,9vw,46px)!important;
+    line-height:1.15!important;
+  }
+}
