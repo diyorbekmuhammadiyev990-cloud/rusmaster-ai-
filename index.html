@@ -6730,9 +6730,13 @@ async function rmOpenVocabularyCategory(categoryId) {
   detailView.hidden = false;
   if (!detailView.dataset.rmCompactScrollBound) {
     detailView.dataset.rmCompactScrollBound = '1';
+    let lastWordsTop = null;
+    let lastScrollTop = 0;
     const syncVocabScrollState = () => {
       if (!window.matchMedia('(max-width: 760px)').matches) {
         detailView.classList.remove('vw-scrolled');
+        lastWordsTop = null;
+        lastScrollTop = 0;
         return;
       }
       const words = document.getElementById('words');
@@ -6742,9 +6746,21 @@ async function rmOpenVocabularyCategory(categoryId) {
         detailView.querySelector('.vw-inner')?.scrollTop || 0,
         window.scrollY || 0
       );
-      /* Ro‘yxatning yuqori cheti ekranning yuqori qismiga chiqqanda
-         qidiruv va ortga tugmasi yashiriladi. */
-      detailView.classList.toggle('vw-scrolled', scrollTop > 35 || wordsTop < 105);
+
+      /* Kontent yuqoriga siljisa boshqaruvlar yashiriladi.
+         Foydalanuvchi pastga qaytsa barcha tugmalar qayta ko‘rinadi. */
+      if (lastWordsTop !== null) {
+        const movement = wordsTop - lastWordsTop;
+        if (movement < -2) detailView.classList.add('vw-scrolled');
+        else if (movement > 2) detailView.classList.remove('vw-scrolled');
+      }
+
+      /* Ro‘yxatning eng yuqorisiga qaytilganda boshqaruvlarni tiklash. */
+      if (scrollTop <= 2 && wordsTop > 105) {
+        detailView.classList.remove('vw-scrolled');
+      }
+      lastWordsTop = wordsTop;
+      lastScrollTop = scrollTop;
     };
     detailView.addEventListener('scroll', syncVocabScrollState, { passive: true });
     detailView.addEventListener('touchmove', syncVocabScrollState, { passive: true });
