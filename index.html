@@ -3734,6 +3734,9 @@ clearTimeout(window.tt);
 window.tt = setTimeout(() => x.classList.remove('show'), 2400);
 }
 
+const rmFixApos = value => String(value ?? '').replace(/[ʻʼ‘’`´]/g, "'");
+const rmHasCyr = value => /[\u0400-\u04FF]/.test(String(value || ''));
+
 function say(s) {
 if (!window.speechSynthesis) {
 toast('Talaffuz funksiyasi qo‘llab-quvvatlanmaydi');
@@ -3792,9 +3795,9 @@ function rmRenderVocabularyProgress() {
 
     button.classList.toggle('is-learned', learned);
 
-    button.textContent = learned
+    button.textContent = rmFixApos(learned
       ? '✓ O‘rganildi'
-      : 'O‘rgandim';
+      : 'O‘rgandim');
 
     button.setAttribute('aria-pressed', String(learned));
   });
@@ -3808,7 +3811,7 @@ function rmRenderVocabularyProgress() {
   const copy = document.getElementById('rm-vocab-progress-copy');
   const percentEl = document.getElementById('rm-vocab-progress-percent');
   const fill = document.getElementById('rm-vocab-progress-fill');
-  if (copy) copy.textContent = learned.toLocaleString('uz-UZ') + '/' + total.toLocaleString('uz-UZ') + ' so‘z o‘rganildi';
+  if (copy) copy.textContent = rmFixApos(learned.toLocaleString('uz-UZ') + '/' + total.toLocaleString('uz-UZ') + ' so‘z o‘rganildi');
   if (percentEl) percentEl.textContent = percent + '%';
   if (fill) fill.style.width = percent + '%';
   rmApplyVocabularyFilter?.();
@@ -4109,19 +4112,21 @@ function rmVocabShowMessage(message) {
 }
 
 function rmCreateVocabCard(category) {
+  const categoryTitle = rmFixApos(category.title || '');
+  const categoryDescription = rmFixApos(category.description || '');
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'vocab-category-card';
   card.dataset.categoryId = category.category_id;
   card.dataset.search =
-    `${category.title} ${category.description}`.toLowerCase();
+    `${categoryTitle} ${categoryDescription}`.toLowerCase();
 
   const imageBox = document.createElement('div');
   imageBox.className = 'vocab-card-image';
 
   const img = document.createElement('img');
   img.src = category.image_url || '';
-  img.alt = category.image_alt || category.title;
+  img.alt = rmFixApos(category.image_alt || categoryTitle);
   img.loading = 'lazy';
 
   img.onerror = () => {
@@ -4138,11 +4143,11 @@ function rmCreateVocabCard(category) {
   const title = document.createElement('div');
   title.className = 'vocab-card-title';
   title.textContent =
-    `${category.icon || '📚'} ${category.title}`;
+    `${category.icon || '📚'} ${categoryTitle}`;
 
   const description = document.createElement('div');
   description.className = 'vocab-card-description';
-  description.textContent = category.description || '';
+  description.textContent = categoryDescription;
 
   const footer = document.createElement('div');
   footer.className = 'vw-actions';
@@ -4281,10 +4286,10 @@ async function rmOpenVocabularyCategory(categoryId) {
   }
 
   document.getElementById('vocab-active-title').textContent =
-    category.title;
+    rmFixApos(category.title || 'Lug\'at');
 
   document.getElementById('vocab-active-description').textContent =
-    category.description || '';
+    rmFixApos(category.description || '');
 
   document.getElementById('vocab-active-count').textContent =
     (category.word_count || 0).toLocaleString('uz-UZ') + ' ta so‘z';
@@ -4300,11 +4305,9 @@ async function rmOpenVocabularyCategory(categoryId) {
 
 // So‘z kartasini yaratish
 function rmCreateVocabularyWord(word, displayNumber = 1) {
-  const normalizeApostrophes = value => String(value || '').replace(/[‘ʻ’\u0060]/g, "'");
-  const hasCyr = s => /[\u0400-\u04FF]/.test(String(s || ''));
-  let ruText = normalizeApostrophes(word.word_ru);
-  let uzText = normalizeApostrophes(word.word_uz);
-  if (!hasCyr(ruText) && hasCyr(uzText)) [ruText, uzText] = [uzText, ruText];
+  let ruText = rmFixApos(word.word_ru);
+  let uzText = rmFixApos(word.word_uz);
+  if (!rmHasCyr(ruText) && rmHasCyr(uzText)) [ruText, uzText] = [uzText, ruText];
   const row = document.createElement('article');
   row.className = 'vw-card';
   row.dataset.wordId = word.word_id;
@@ -4328,7 +4331,7 @@ function rmCreateVocabularyWord(word, displayNumber = 1) {
   const learned = document.createElement('button');
   learned.type = 'button';
   learned.className = 'word-learn-toggle';
-  learned.textContent = 'O‘rgandim';
+  learned.textContent = rmFixApos('O‘rgandim');
   row.append(number, russian, translation, audio, learned);
   return row;
 }
@@ -4395,7 +4398,7 @@ function rmEnsureVocabularyDetailUI(category) {
     controls = document.createElement('div');
     controls.id = 'rm-vocab-detail-controls';
     controls.className = 'rm-vocab-detail-controls';
-    controls.innerHTML = '<button type="button" data-vocab-filter="all" class="is-active">Hammasi</button><button type="button" data-vocab-filter="unlearned">O‘rganilmagan</button><button type="button" data-vocab-mode="flashcard">▣ Flashcard</button>';
+    controls.innerHTML = '<button type="button" data-vocab-filter="all" class="is-active">Hammasi</button><button type="button" data-vocab-filter="unlearned">O\'rganilmagan</button><button type="button" data-vocab-mode="flashcard">▣ Flashcard</button>';
     stickyHeader.appendChild(controls);
     controls.addEventListener('click', event => {
       const filter = event.target.closest('[data-vocab-filter]');
@@ -4500,7 +4503,7 @@ function rmRenderVocabularyFlashcard() {
   }
   rows.forEach(row => row.hidden = true);
   if (!available.length) {
-    stage.textContent = 'Barakalla! Hammasi o‘rganildi';
+    stage.textContent = rmFixApos('Barakalla! Hammasi o‘rganildi');
     return;
   }
   const row = available[rmVocabularyFlashcardIndex % available.length];
@@ -4547,7 +4550,7 @@ async function rmLoadVocabularyWords(reset = false) {
     loadMore.hidden = true;
   }
 
-  const queryText = search.value.trim();
+  const queryText = rmFixApos(search.value.trim());
 
   if (rmVocabularyOffset === 0) {
     wordsBox.innerHTML = '<div class="rm-vocab-skeleton"></div><div class="rm-vocab-skeleton"></div><div class="rm-vocab-skeleton"></div>';
@@ -4638,7 +4641,7 @@ document.getElementById('vocab-category-view')
 // Kategoriyalar bo‘yicha qidirish
 document.getElementById('vocab-category-search')
   ?.addEventListener('input', event => {
-    const q = event.target.value.trim().toLowerCase();
+    const q = rmFixApos(event.target.value.trim()).toLowerCase();
 
     document.querySelectorAll('.vocab-category-card')
       .forEach(card => {
