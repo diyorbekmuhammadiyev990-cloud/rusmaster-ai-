@@ -6164,14 +6164,12 @@ document.getElementById('page-' + p)?.classList.add('active');
 document.body.classList.toggle('rm-fullscreen-section', p !== 'home');
 document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
 let homeReturn = document.getElementById('rm-fullscreen-home-return');
-if (p === 'vocab') {
-  homeReturn?.remove();
-} else if (p !== 'home') {
+if (p !== 'home') {
   if (!homeReturn) {
     homeReturn = document.createElement('button');
     homeReturn.id = 'rm-fullscreen-home-return';
     homeReturn.type = 'button';
-    homeReturn.textContent = '← Bosh sahifa';
+    homeReturn.textContent = '← Ortga';
     homeReturn.setAttribute('aria-label', 'Bosh sahifaga qaytish');
     homeReturn.addEventListener('click', () => go('home'));
     document.getElementById('main-app')?.appendChild(homeReturn);
@@ -12034,5 +12032,56 @@ html:has(body.vw-lock),body.vw-lock{background:#0B63E0!important;min-height:100%
 .vw-page #words .word-learn-toggle.is-learned:before{content:none!important}
 .vw-page .rm-vocab-detail-controls button{font-size:12px!important}
 }
-</style></body>
+</style>
+<style id="rm-readable-inner-pages-and-back-button">
+/* Ichki bo'limlarda o'qilishi oson o'lchamlar */
+#main-app .section.active{font-size:16px!important}
+#main-app .section.active h1{font-size:clamp(25px,2.4vw,34px)!important;line-height:1.2!important;font-weight:850!important}
+#main-app .section.active h2{font-size:clamp(21px,2vw,27px)!important;line-height:1.3!important;font-weight:850!important}
+#main-app .section.active h3{font-size:clamp(18px,1.5vw,22px)!important;line-height:1.35!important;font-weight:800!important}
+#main-app .section.active p,
+#main-app .section.active li,
+#main-app .section.active label,
+#main-app .section.active .muted,
+#main-app .section.active .hint,
+#main-app .section.active .description{font-size:16px!important;line-height:1.6!important}
+#main-app .section.active small,
+#main-app .section.active .meta{font-size:14px!important;line-height:1.5!important}
+#main-app .section.active button,
+#main-app .section.active [role="button"],
+#main-app .section.active .btn,
+#main-app .section.active .button{font-size:15px!important;line-height:1.3!important;min-height:44px!important;padding:10px 15px!important;font-weight:800!important}
+#main-app .section.active input:not([type="checkbox"]):not([type="radio"]),
+#main-app .section.active select,
+#main-app .section.active textarea{font-size:16px!important;min-height:46px!important}
+#main-app .sidebar .nav button{font-size:15px!important;min-height:50px!important}
+#rm-fullscreen-home-return{
+ position:fixed!important;z-index:10030!important;top:14px!important;left:16px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:104px!important;min-height:46px!important;padding:0 18px!important;
+ border:2px solid rgba(255,255,255,.55)!important;border-radius:13px!important;
+ background:#1257e0!important;color:#fff!important;font:800 15px 'Manrope',sans-serif!important;
+ box-shadow:0 5px 16px rgba(8,48,112,.28)!important;cursor:pointer!important
+}
+#rm-fullscreen-home-return:focus-visible{outline:3px solid #f5a623!important;outline-offset:3px!important}
+@media(max-width:760px){
+ #main-app .section.active{font-size:16px!important}
+ #main-app .section.active h1{font-size:25px!important}
+ #main-app .section.active h2{font-size:21px!important}
+ #main-app .section.active h3{font-size:18px!important}
+ #main-app .section.active p,
+ #main-app .section.active li,
+ #main-app .section.active label,
+ #main-app .section.active .muted,
+ #main-app .section.active .hint{font-size:15px!important;line-height:1.55!important}
+ #main-app .section.active small{font-size:13px!important}
+ #main-app .section.active button,
+ #main-app .section.active [role="button"],
+ #main-app .section.active .btn,
+ #main-app .section.active .button{font-size:15px!important;min-height:46px!important;padding:11px 14px!important}
+ #rm-fullscreen-home-return{top:9px!important;left:10px!important;min-width:92px!important;min-height:42px!important;padding:0 13px!important;font-size:14px!important}
+}
+</style>
+
+</body>
 </html>
