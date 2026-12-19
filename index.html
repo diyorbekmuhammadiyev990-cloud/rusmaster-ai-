@@ -12426,5 +12426,51 @@ body.rm-night #rm-fullscreen-home-return{background:#f5a623!important;color:#263
  window.rmApplyUiPreferences=()=>{prefs=read();applyLanguage();applyTheme()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.rmApplyUiPreferences,{once:true});else window.rmApplyUiPreferences();
 })();
-</script></body>
+</script>
+<style id="rm-mobile-vocab-scroll-space">
+@media(max-width:760px){
+ #page-vocab.rm-vocab-scrolled>.heading{
+  display:none!important;
+ }
+ #page-vocab.rm-vocab-scrolled #vocab-words-view .vocab-back{
+  position:sticky!important;top:5px!important;z-index:30!important;
+  margin:0 0 8px!important;padding:7px 11px!important;
+  min-height:34px!important;box-shadow:0 3px 12px rgba(10,35,75,.12)!important;
+ }
+ #page-vocab.rm-vocab-scrolled #vocab-words-view .vocab-active-heading{
+  display:none!important;
+ }
+ #page-vocab #vocab-words-view #search{
+  margin-top:0!important;margin-bottom:10px!important;
+ }
+ #page-vocab #vocab-words-view .list{margin-top:0!important}
+}
+</style>
+<script id="rm-mobile-vocab-scroll-space-script">
+(()=>{
+ const page=document.getElementById('page-vocab');
+ if(!page)return;
+ const words=document.getElementById('vocab-words-view');
+ let ticking=false;
+ const update=()=>{
+  const isMobile=window.matchMedia('(max-width:760px)').matches;
+  const isWordsOpen=words&&!words.hidden&&page.classList.contains('active');
+  const y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0);
+  page.classList.toggle('rm-vocab-scrolled',!!(isMobile&&isWordsOpen&&y>70));
+  ticking=false;
+ };
+ const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',update,{passive:true});
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#vocab-back')){page.classList.remove('rm-vocab-scrolled');setTimeout(update,80)}
+  if(e.target.closest('[data-page="vocab"]')){page.classList.remove('rm-vocab-scrolled');setTimeout(update,80)}
+ });
+ const observer=new MutationObserver(update);
+ observer.observe(words,{attributes:true,attributeFilter:['hidden']});
+ observer.observe(page,{attributes:true,attributeFilter:['class']});
+ update();
+})();
+</script>
+</body>
 </html>
