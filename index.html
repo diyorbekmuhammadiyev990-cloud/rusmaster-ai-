@@ -4052,7 +4052,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#c9e5ff 0,transparent 34%),lin
     </div>
     <div style="font-size:12px;margin-top:8px;color:#d2eaff">
       O‘zlashtirilgan darslar:
-      <b id="rm-progress-text">0 / 150</b>
+      <b id="rm-progress-text">0 / 111</b>
     </div>
   </div>
 
@@ -4303,6 +4303,12 @@ body{background:radial-gradient(ellipse at 80% 0%,#c9e5ff 0,transparent 34%),lin
         ]
       }
     };
+
+window.rmCourseTotalLessons = Object.values(courses).reduce(
+  (total, course) => total + course.modules.reduce(
+    (moduleTotal, module) => moduleTotal + module[2].length, 0
+  ), 0
+);
 
 const questionBank = {
   'A1-0-0': [
@@ -5748,7 +5754,7 @@ window.sendSpeakingMessage = async function() {
       </div>
       <div class="rm-profile-analytics">
         <div class="rm-profile-chart-card rm-profile-course-card">
-          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">TA’LIM TAHLILI</span><h3>Kurs bo‘yicha natija</h3><p>150 ta darslik kursdagi o‘rningiz</p></div><span class="rm-profile-chart-icon">🎯</span></div>
+          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">TA’LIM TAHLILI</span><h3>Kurs bo‘yicha natija</h3><p id="rm-profile-course-subtitle">Darslar soni yuklanmoqda...</p></div><span class="rm-profile-chart-icon">🎯</span></div>
           <div class="rm-profile-ring-wrap">
             <svg class="rm-profile-ring" viewBox="0 0 120 120" role="img" aria-label="Kursni yakunlash foizi">
               <circle class="rm-profile-ring-track" cx="60" cy="60" r="46"></circle>
@@ -8395,7 +8401,9 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
   const levels=['A1','A2','B1','B2','C1'];let current='A1';
   for(const lv of levels){if(done.some(x=>x.level===lv))current=lv;}
-  const totalCourse=150,percent=Math.min(100,Math.round(done.length/totalCourse*100));
+  const totalCourse=Number(window.rmCourseTotalLessons)||150;
+  const percent=Math.min(100,Math.round(done.length/totalCourse*100));
+  set('rm-profile-course-subtitle',totalCourse+' ta dars mavjud · maqsad: 150 ta');
   set('rm-profile-xp',xp.toLocaleString('uz-UZ'));set('rm-profile-lessons',done.length.toLocaleString('uz-UZ'));
   set('rm-profile-words',vocab.length.toLocaleString('uz-UZ'));set('rm-profile-achievements',achievements.length.toLocaleString('uz-UZ'));
   set('rm-profile-level-badge',current);set('rm-profile-progress-label',percent+'%');
