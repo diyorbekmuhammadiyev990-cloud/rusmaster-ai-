@@ -1538,12 +1538,15 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 </style>
 
 
-<link rel="stylesheet" href="./rm-premium-blue-v5.css?v=8">\n
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="./rusmaster-design.css?v=7">\n
 
 
 
 
 
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("rm-ui-preferences-v1") && JSON.parse(localStorage.getItem("rm-ui-preferences-v1")).theme==="night" ? "dark" : "light");</script>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -1604,29 +1607,29 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
   </div>
 </section>
 
-<div class="app" id="main-app" style="display:none">
+<div class="app rm-app" id="main-app" style="display:none">
 
-<aside class="sidebar">
-  <a class="brand" href="#" onclick="go('home');return false" aria-label="RusMaster bosh sahifa">
-    <span class="logo" aria-hidden="true">R</span>
+<aside class="sidebar rm-side">
+  <a class="brand rm-brand" href="#" onclick="go('home');return false" aria-label="RusMaster bosh sahifa">
+    <span class="logo rm-logo" aria-hidden="true">R</span>
     <span class="brand-copy"><strong>RusMaster</strong><small>LEARN · SPEAK · MASTER</small></span>
   </a>
   <div class="rm-side-label">ASOSIY MENYU</div>
   <nav class="nav" aria-label="Asosiy navigatsiya">
-    <button class="active" data-page="home"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Bosh sahifa</span></button>
-    <button data-page="lessons"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/></svg></span><span>Darslar</span></button>
-    <button data-page="speaking"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></span><span>AI Speaking</span></button>
-    <button data-page="vocab"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span><span>Lug‘at</span></button>
-    <button data-page="games"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.8 5.2l-1.2 4A2.5 2.5 0 0 1 16 18l-2-2h-4l-2 2a2.5 2.5 0 0 1-4.6-.8l-1.2-4A4 4 0 0 1 6 8z"/><path d="M8 11v4m-2-2h4m6-1h.01M18 14h.01"/></svg></span><span>O‘yinlar</span></button>
-    <button data-page="reels"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4zM3 8h18M8 3l3 5m4-5 3 5"/></svg></span><span>Reels</span></button>
-    <button data-page="cinema"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3zM3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg></span><span>Kinolar</span></button>
-    <button data-page="stats"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span>Statistika</span></button>
-    <button data-page="profile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Profil</span></button>
-    <button data-page="settings"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a8 8 0 0 1-1.6.9l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-1.6-.9l-1.5.6-1.5-2.6 1.2-1a7 7 0 0 1 0-1.9l-1.2-1 1.5-2.6 1.5.6a8 8 0 0 1 1.6-.9l.3-1.6h3l.3 1.6a8 8 0 0 1 1.6.9l1.5-.6 1.5 2.6-1.2 1a7 7 0 0 1-.1 1.9z"/></svg></span><span>Sozlamalar</span></button>
-    <button id="admin-nav" data-page="admin" style="display:none"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.2 8 10 4.6-1.8 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Admin panel</span></button>
+    <button class="active" data-page="home" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Bosh sahifa</span></button>
+    <button data-page="lessons" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/></svg></span><span>Darslar</span></button>
+    <button data-page="speaking" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></span><span>AI Speaking</span></button>
+    <button data-page="vocab" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span><span>Lug‘at</span></button>
+    <button data-page="games" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.8 5.2l-1.2 4A2.5 2.5 0 0 1 16 18l-2-2h-4l-2 2a2.5 2.5 0 0 1-4.6-.8l-1.2-4A4 4 0 0 1 6 8z"/><path d="M8 11v4m-2-2h4m6-1h.01M18 14h.01"/></svg></span><span>O‘yinlar</span></button>
+    <button data-page="reels" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4zM3 8h18M8 3l3 5m4-5 3 5"/></svg></span><span>Reels</span></button>
+    <button data-page="cinema" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3zM3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg></span><span>Kinolar</span></button>
+    <button data-page="stats" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span>Statistika</span></button>
+    <button data-page="profile" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Profil</span></button>
+    <button data-page="settings" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a8 8 0 0 1-1.6.9l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-1.6-.9l-1.5.6-1.5-2.6 1.2-1a7 7 0 0 1 0-1.9l-1.2-1 1.5-2.6 1.5.6a8 8 0 0 1 1.6-.9l.3-1.6h3l.3 1.6a8 8 0 0 1 1.6.9l1.5-.6 1.5 2.6-1.2 1a7 7 0 0 1-.1 1.9z"/></svg></span><span>Sozlamalar</span></button>
+    <button id="admin-nav" data-page="admin" style="display:none" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.2 8 10 4.6-1.8 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Admin panel</span></button>
   </nav>
   <div class="rm-sidebar-bottom">
-    <div class="premium">
+    <div class="premium rm-premium">
       <span class="rm-premium-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
       <b>Premium imkoniyatlar</b>
       <p>O‘rganish tajribangizni yangi bosqichga olib chiqing.</p>
@@ -1636,16 +1639,16 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
   </div>
 </aside>
 
-<main class="main">
+<main class="main rm-main">
 
-<header class="top">
+<header class="top rm-top">
   <div class="date"><span id="today">Bugun</span><small>Rus tilidagi rivojlanish maydoningiz</small></div>
   <div class="right">
     <button class="rm-top-search" type="button" onclick="go('vocab');document.getElementById('search')?.focus()" aria-label="Lug‘atdan qidirish" title="Lug‘atdan qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Qidirish</span><kbd>/</kbd></button>
     <span class="rm-top-xp" title="Joriy XP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><b id="rm-top-xp-value">XP</b></span>
     <span class="rm-top-streak" title="Kunlik seriya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-2.8 7-6.5 0-2.8-1.7-4.8-4.5-7.5.1 2-1 3.2-2 3.8C12.5 7.8 10.6 4.9 8 2 8.2 6.7 5 9.2 5 14.5 5 18.8 7.8 22 12 22z"/></svg><b id="rm-top-streak-value">0</b></span>
     <button class="bell" type="button" onclick="toast('Yangi bildirishnomalar yo‘q')" aria-label="Bildirishnomalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
-    <button class="user rm-home-profile-shortcut" type="button" data-page="profile" aria-label="Profil bo‘limini ochish" title="Profil">
+    <button class="user rm-home-profile-shortcut" type="button" data-page="profile" aria-label="Profil bo‘limini ochish" title="Profil" class="rm-nav-item">
       <div class="avatar" id="top-user-avatar">R</div><span id="top-user-name">Foydalanuvchi</span><span class="rm-profile-chevron">⌄</span>
     </button>
   </div>
@@ -3327,7 +3330,7 @@ window.sendSpeakingMessage = async function() {
     <p>RusMaster AI platformasini boshqarish</p>
   </div>
 
-  <button type="button" class="rowitem" data-page="admin-lessons">
+  <button type="button" class="rowitem" data-page="admin-lessons" class="rm-nav-item">
     <div>
       <b>📚 Darslarni boshqarish</b>
       <small>A1–C1 kurslari, nazariya, mashqlar va testlar</small>
@@ -3343,7 +3346,7 @@ window.sendSpeakingMessage = async function() {
     <span>Video boshqaruvi</span>
   </div>
 
-  <button type="button" class="rowitem" data-page="admin-members">
+  <button type="button" class="rowitem" data-page="admin-members" class="rm-nav-item">
     <div>
       <b>👨‍🎓 A’zolar va XP reytingi</b>
       <small>A’zolar soni, darslar, test ballari va XP tangalari</small>
@@ -3376,7 +3379,7 @@ window.sendSpeakingMessage = async function() {
   </div>
 
 
-  <button type="button" class="rowitem" data-page="admin-vocabulary">
+  <button type="button" class="rowitem" data-page="admin-vocabulary" class="rm-nav-item">
     <div>
       <b>📖 49 997 ta so‘zni tayyorlash</b>
       <small>AI tarjima, talaffuz, misollar va A1–C1 darajalari</small>
@@ -3393,7 +3396,7 @@ window.sendSpeakingMessage = async function() {
     <h1>👨‍🎓 A’zolar va XP reytingi</h1>
     <p>Ro‘yxatdan o‘tgan a’zolar, o‘quv faolligi va yig‘ilgan tangalar.</p>
   </div>
-  <button type="button" class="link" data-page="admin">← Admin panelga qaytish</button>
+  <button type="button" class="link" data-page="admin" class="rm-nav-item">← Admin panelga qaytish</button>
   <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px">
     <div class="stat"><span class="stat-ico">👥</span><div><strong id="rm-admin-member-count">—</strong><small>Jami a’zolar</small></div></div>
     <div class="stat"><span class="stat-ico">🟢</span><div><strong id="rm-admin-active-count">—</strong><small>7 kunda faol</small></div></div>
@@ -3424,7 +3427,7 @@ window.sendSpeakingMessage = async function() {
     <h1>📚 Lug‘at bloklarini boshqarish</h1>
     <p>Blok yarating, so‘zlarni bittalab kiriting yoki CSV fayldan ommaviy yuklang.</p>
   </div>
-  <button type="button" class="link" data-page="admin">← Admin panelga qaytish</button>
+  <button type="button" class="link" data-page="admin" class="rm-nav-item">← Admin panelga qaytish</button>
 
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">
     <div class="stat"><span class="stat-ico">🗂️</span><div><strong id="rm-vb-block-count">0</strong><small>Jami blok</small></div></div>
@@ -3517,7 +3520,7 @@ window.sendSpeakingMessage = async function() {
     <p>A1–C1 darajadagi barcha darslarni boshqaring.</p>
   </div>
 
-  <button type="button" data-page="admin">
+  <button type="button" data-page="admin" class="rm-nav-item">
     ← Admin panelga qaytish
   </button>
 
@@ -3532,7 +3535,7 @@ window.sendSpeakingMessage = async function() {
   <div class="heading">
     
 
-<button type="button" class="rowitem" data-page="admin-lesson-create">
+<button type="button" class="rowitem" data-page="admin-lesson-create" class="rm-nav-item">
   <div>
     <b>➕ Yangi dars yaratish</b>
     <small>Yangi dars qo‘shish va nashr qilish</small>
@@ -3593,7 +3596,7 @@ window.sendSpeakingMessage = async function() {
     <p>RusMaster AI akademiyasiga yangi dars qo‘shish</p>
   </div>
 
-  <button type="button" data-page="admin-lessons">
+  <button type="button" data-page="admin-lessons" class="rm-nav-item">
     ← Darslar boshqaruviga qaytish
   </button>
 
@@ -3669,12 +3672,12 @@ window.sendSpeakingMessage = async function() {
 </main>
 </div>
 
-<nav class="mobile" id="main-mobile-nav" aria-label="Mobil navigatsiya" style="display:none">
-<button class="active" data-page="home"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span>Bosh</button>
-<button data-page="lessons"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Darslar</button>
-<button data-page="speaking"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>AI Speaking</button>
-<button data-page="vocab"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Lug‘at</button>
-<button data-page="reels"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4zM3 8h18M8 3l3 5m4-5 3 5"/></svg></span>Reels</button>
+<nav class="mobile rm-tabbar" id="main-mobile-nav" aria-label="Mobil navigatsiya" style="display:none">
+<button class="active" data-page="home" class="rm-nav-item"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span>Bosh</button>
+<button data-page="lessons" class="rm-nav-item"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Darslar</button>
+<button data-page="speaking" class="rm-nav-item"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>AI Speaking</button>
+<button data-page="vocab" class="rm-nav-item"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Lug‘at</button>
+<button data-page="reels" class="rm-nav-item"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4zM3 8h18M8 3l3 5m4-5 3 5"/></svg></span>Reels</button>
 
 </nav>
 
@@ -7048,6 +7051,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  }
  function applyTheme(){
   document.body.classList.toggle('rm-night',prefs.theme==='night');
+  document.documentElement.setAttribute('data-theme',prefs.theme==='night'?'dark':'light');
   document.querySelectorAll('[data-rm-theme]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.rmTheme===prefs.theme)));
   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=prefs.theme==='night'?'#061329':'#1257e0';
  }
@@ -7265,6 +7269,6 @@ body.vw-lock{overflow:hidden!important;overscroll-behavior:none!important}
 body.vw-lock>*:not(#vocab-words-view){display:none!important}
 
 </style>
-<link rel="stylesheet" href="./rm-vocab-word-list.css?v=2">
+
 </body>
 </html>
