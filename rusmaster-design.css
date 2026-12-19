@@ -15,3 +15,15 @@ undefined
   min-height:34px!important;
   margin:0 0 4px!important;
 }
+
+
+/* VOCABULARY WORD LIST — TOP HEADER SLIDES AWAY WHEN LIST SCROLLS UP */
+#vocab-words-view.vw-scrolled .vw-sticky{
+  display:none!important;
+}
+#vocab-words-view.vw-scrolled .vw-inner{
+  padding-top:max(6px,env(safe-area-inset-top))!important;
+}
+#vocab-words-view:not(.vw-scrolled) .vw-sticky{
+  display:block;
+}
