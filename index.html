@@ -4305,22 +4305,38 @@ async function rmOpenVocabularyCategory(categoryId) {
 
 // So‘z kartasini yaratish
 function rmCreateVocabularyWord(word, displayNumber = 1) {
-  let ruText = rmFixApos(word.word_ru);
-  let uzText = rmFixApos(word.word_uz);
+  const cleanDisplayText = value => rmFixApos(value)
+    .replace(/\\n/g, ' ')
+    .replace(/[\r\n]+/g, ' ')
+    .trim();
+  let ruText = cleanDisplayText(word.word_ru);
+  let uzText = cleanDisplayText(word.word_uz);
   if (!rmHasCyr(ruText) && rmHasCyr(uzText)) [ruText, uzText] = [uzText, ruText];
+
   const row = document.createElement('article');
   row.className = 'vw-card';
   row.dataset.wordId = word.word_id;
   row.dataset.word = (ruText + ' ' + uzText).toLowerCase();
+
   const number = document.createElement('span');
   number.className = 'vw-badge';
-  number.textContent = displayNumber;
+  number.textContent = String(displayNumber);
+
   const russian = document.createElement('b');
   russian.className = 'vw-ru';
   russian.textContent = ruText || '—';
+
+  const divider = document.createElement('span');
+  divider.className = 'vw-divider';
+  divider.setAttribute('aria-hidden', 'true');
+
   const translation = document.createElement('span');
   translation.className = 'vw-uz';
   translation.textContent = uzText || 'Tarjima kiritilmagan';
+
+  const actions = document.createElement('div');
+  actions.className = 'vw-card-actions';
+
   const audio = document.createElement('button');
   audio.type = 'button';
   audio.className = 'vocab-pronounce';
@@ -4328,11 +4344,14 @@ function rmCreateVocabularyWord(word, displayNumber = 1) {
   audio.title = 'Ruscha talaffuzni tinglash';
   audio.setAttribute('aria-label', 'Ruscha talaffuzni tinglash');
   audio.textContent = '🔊';
+
   const learned = document.createElement('button');
   learned.type = 'button';
   learned.className = 'word-learn-toggle';
   learned.textContent = rmFixApos('O‘rgandim');
-  row.append(number, russian, translation, audio, learned);
+
+  actions.append(audio, learned);
+  row.append(number, russian, divider, translation, actions);
   return row;
 }
 function rmEnsureVocabularyDetailUI(category) {
@@ -4354,6 +4373,20 @@ function rmEnsureVocabularyDetailUI(category) {
     sticky.appendChild(placeholder);
     view.querySelectorAll(':scope > *:not(.vw-inner)').forEach(node => inner.appendChild(node));
   }
+
+  let homeButton = inner.querySelector('.vw-home-button');
+  if (!homeButton) {
+    homeButton = document.createElement('button');
+    homeButton.type = 'button';
+    homeButton.className = 'vw-home-button';
+    homeButton.textContent = '← Bosh sahifa';
+    homeButton.addEventListener('click', () => {
+      rmCloseVocabularyOverlay(false);
+      go('home');
+    });
+    inner.insertBefore(homeButton, inner.firstChild);
+  }
+
   const stickyHeader = inner.querySelector('.vw-sticky');
 
   back.textContent = '←';
@@ -4597,7 +4630,7 @@ async function rmLoadVocabularyWords(reset = false) {
 
       data.forEach((word, index) => {
         const originalNumber = Number(word.sort_order);
-        fragment.appendChild(rmCreateVocabularyWord(word, Number.isFinite(originalNumber) && originalNumber > 0 ? originalNumber : rmVocabularyOffset + index + 1));
+        fragment.appendChild(rmCreateVocabularyWord(word, rmVocabularyOffset + index + 1));
       });
 
       wordsBox.appendChild(fragment);
@@ -7232,5 +7265,6 @@ body.vw-lock{overflow:hidden!important;overscroll-behavior:none!important}
 body.vw-lock>*:not(#vocab-words-view){display:none!important}
 
 </style>
+<link rel="stylesheet" href="./rm-vocab-word-list.css?v=1">
 </body>
 </html>
