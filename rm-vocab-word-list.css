@@ -1,6 +1,8 @@
 /* RusMaster AI — Vocabulary Word List: complete visual refresh */
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
+#vocab-words-view[hidden]{display:none!important}
+
 #vocab-words-view.vw-page{
   position:fixed!important;
   inset:0!important;
