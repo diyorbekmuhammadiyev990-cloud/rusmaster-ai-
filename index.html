@@ -12318,6 +12318,79 @@ body.rm-night #auth-screen h1,body.rm-night #auth-screen h2,
 body.rm-night #auth-screen label{color:#edf4ff!important}
 
 @media(max-width:760px){#page-settings .rm-language-grid{grid-template-columns:1fr}#page-settings .rm-theme-grid{grid-template-columns:1fr}#page-settings .rm-settings-panel{padding:17px!important}}
+
+/* WARM NIGHT MODE: mavjud ko‘k-oq dizayn saqlanadi, faqat rang harorati yumshatiladi */
+html:has(body.rm-night){color-scheme:light}
+body.rm-night{background:#f3edda!important;color:#26334a!important}
+body.rm-night .app,body.rm-night .main,body.rm-night main,
+body.rm-night .section.active,body.rm-night #page-home,
+body.rm-night #page-lessons,body.rm-night #page-speaking,
+body.rm-night #page-vocab,body.rm-night #page-games,
+body.rm-night #page-reels,body.rm-night #page-cinema,
+body.rm-night #page-stats,body.rm-night #page-profile,
+body.rm-night #page-settings,body.rm-night #page-admin{
+ background:#f3edda!important;color:#26334a!important
+}
+body.rm-night .sidebar,body.rm-night .mobile{
+ background:#eee5cb!important;border-color:#dfd3b4!important
+}
+body.rm-night .sidebar .nav button,body.rm-night .mobile button{color:#35435a!important}
+body.rm-night .sidebar .nav button.active{
+ background:#dce7f8!important;color:#1257b8!important;border-color:#b9cbed!important;box-shadow:none!important
+}
+body.rm-night .section.active .panel,
+body.rm-night .section.active .stat,
+body.rm-night .section.active .game,
+body.rm-night .section.active .rowitem,
+body.rm-night .section.active .card,
+body.rm-night .section.active .current,
+body.rm-night .section.active [class*="card"],
+body.rm-night .section.active [class*="panel"],
+body.rm-night .section.active [class*="stat"],
+body.rm-night .section.active [class*="item"]{
+ background-color:#fffaf0!important;border-color:#e7dcc1!important;color:#26334a!important;
+ box-shadow:0 5px 18px #77643a12!important
+}
+body.rm-night .section.active h1,body.rm-night .section.active h2,
+body.rm-night .section.active h3,body.rm-night .section.active h4,
+body.rm-night .section.active b,body.rm-night .section.active strong,
+body.rm-night .section.active .title,body.rm-night .section.active .heading{color:#243653!important}
+body.rm-night .section.active p,body.rm-night .section.active label,
+body.rm-night .section.active small,body.rm-night .section.active span,
+body.rm-night .section.active .muted{color:#5e6470!important}
+body.rm-night .section.active input,body.rm-night .section.active select,
+body.rm-night .section.active textarea{
+ background:#fffdf7!important;color:#26334a!important;border-color:#dfd2b4!important
+}
+body.rm-night .section.active input::placeholder,
+body.rm-night .section.active textarea::placeholder{color:#898477!important}
+body.rm-night .top .date,body.rm-night .top .bell,
+body.rm-night .top .rm-top-search{
+ background:#fff8e9!important;color:#35435a!important;border-color:#e3d7bd!important
+}
+body.rm-night .premium{background:#fff3d5!important;border-color:#e8c77b!important;color:#26334a!important}
+body.rm-night .premium b,body.rm-night .premium p{color:#26334a!important}
+body.rm-night #page-settings .rm-settings-panel{background:#fffaf0!important;border-color:#e7dcc1!important}
+body.rm-night #page-settings .rm-settings-heading h2,
+body.rm-night #page-settings .rm-choice b{color:#243653!important}
+body.rm-night #page-settings .rm-settings-heading p,
+body.rm-night #page-settings .rm-choice small{color:#626875!important}
+body.rm-night #page-settings .rm-settings-icon{background:#f5e9c9!important}
+body.rm-night #page-settings .rm-choice{background:#fffdf7!important;border-color:#e4d8bd!important;color:#26334a!important}
+body.rm-night #page-settings .rm-choice[aria-pressed="true"]{background:#eaf1ff!important;border-color:#7fa7e8!important}
+body.rm-night #page-settings .rm-settings-note{color:#626875!important}
+body.rm-night #auth-screen{background:#f3edda!important;color:#26334a!important}
+body.rm-night #auth-screen .panel{background:#fffaf0!important;color:#26334a!important;border-color:#e7dcc1!important}
+body.rm-night #auth-screen h1,body.rm-night #auth-screen h2,
+body.rm-night #auth-screen label{color:#243653!important}
+body.rm-night #auth-screen input{background:#fffdf7!important;color:#26334a!important;border-color:#dfd2b4!important}
+body.rm-night #page-vocab .panel,body.rm-night #page-vocab .vocab-card,
+body.rm-night #page-vocab .vocab-word-card{background:#fffaf0!important;color:#26334a!important}
+body.rm-night #page-vocab .vocab-word-russian{color:#1257b8!important}
+body.rm-night #page-vocab .vocab-example-ru{color:#26334a!important}
+body.rm-night #page-vocab .vocab-example-uz{color:#8a5b16!important}
+body.rm-night #rm-fullscreen-home-return{background:#f5a623!important;color:#26334a!important}
+
 </style><script id="rm-settings-language-theme-script">
 (()=>{
  const STORE='rm-ui-preferences-v1';
