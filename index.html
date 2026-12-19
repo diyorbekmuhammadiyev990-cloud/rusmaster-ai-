@@ -4545,16 +4545,31 @@ function rmRenderVocabularyFlashcard() {
   const ru = row.querySelector('.vw-ru')?.textContent || '';
   const uz = row.querySelector('.vw-uz')?.textContent || '';
   stage.innerHTML = '';
+
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'rm-vocab-flashcard';
-  const front = document.createElement('strong');
+  card.setAttribute('aria-label', 'Kartani aylantirish: ruscha va o‘zbekcha');
+  card.setAttribute('aria-pressed', 'false');
+
+  const inner = document.createElement('span');
+  inner.className = 'rm-vocab-flashcard-inner';
+  const front = document.createElement('span');
+  front.className = 'rm-vocab-flashcard-face rm-vocab-flashcard-front';
   front.textContent = ru;
+  front.setAttribute('lang', 'ru');
   const back = document.createElement('span');
+  back.className = 'rm-vocab-flashcard-face rm-vocab-flashcard-back';
   back.textContent = uz;
-  back.hidden = true;
-  card.append(front, back);
-  card.addEventListener('click', () => { back.hidden = !back.hidden; });
+  back.setAttribute('lang', 'uz');
+  inner.append(front, back);
+  card.append(inner);
+
+  card.addEventListener('click', () => {
+    const flipped = card.classList.toggle('is-flipped');
+    card.setAttribute('aria-pressed', String(flipped));
+  });
+
   const nav = document.createElement('div');
   nav.className = 'rm-vocab-flashcard-nav';
   const prev = document.createElement('button');
