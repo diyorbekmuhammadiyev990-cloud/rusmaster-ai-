@@ -5820,7 +5820,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
  const stage=document.getElementById('rm-game-stage');
  if(!stage)return;
  const $=id=>document.getElementById(id);
- let words=[],mode='',score=0,question=0,timer=null,seconds=30,lives=3,roundEnded=false,onLivesEmpty=null,matched=new Set(),opened=[],busy=false,roundToken=0;
+ let words=[],mode='',score=0,question=0,timer=null,seconds=30,lives=3,recordBest=0,roundEnded=false,onLivesEmpty=null,matched=new Set(),opened=[],busy=false,roundToken=0;
  const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function awardGameXP(gameType,finalScore){
@@ -5848,7 +5848,26 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   if(words.length<4)throw new Error('O‘yin uchun bazada kamida 4 ta nashr qilingan so‘z bo‘lishi kerak.');
  }
  function updateHud(){const el=$('rm-game-lives');if(el)el.textContent='❤️ Jon: '+lives;}
- function header(title,sub){return '<div class="rm-game-top"><div><button type="button" class="rm-game-back" data-rm-back>← O‘yinlarga qaytish</button><h2>'+title+'</h2><small style="color:#718198">'+sub+'</small></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><b id="rm-game-lives" aria-live="polite">❤️ Jon: '+lives+'</b><div class="rm-game-score" id="rm-game-score">Ball: '+score+'</div></div></div>';}
+ async function loadBestRecord(gameType){
+  recordBest=0;const client=window.rmSupabase;if(!client)return;
+  try{const {data:userData}=await client.auth.getUser();const user=userData?.user;if(!user)return;
+   const {data,error}=await client.from('rm_game_records').select('best_score').eq('user_id',user.id).eq('game_type',gameType).maybeSingle();
+   if(error)throw error;recordBest=Number(data?.best_score||0);
+  }catch(error){console.warn('O‘yin rekordi yuklanmadi:',error.message);}
+ }
+ async function saveBestRecord(gameType,finalScore){
+  const value=Math.max(0,Number(finalScore)||0);const client=window.rmSupabase;if(!client)return;
+  try{const {data:userData}=await client.auth.getUser();const user=userData?.user;if(!user)return;
+   const {data:old,error:readError}=await client.from('rm_game_records').select('best_score').eq('user_id',user.id).eq('game_type',gameType).maybeSingle();
+   if(readError)throw readError;
+   const previous=Number(old?.best_score||0);if(value<=previous){recordBest=previous;return;}
+   const {error}=await client.from('rm_game_records').upsert({user_id:user.id,game_type:gameType,best_score:value,updated_at:new Date().toISOString()},{onConflict:'user_id,game_type'});
+   if(error)throw error;recordBest=value;
+   const feedback=$('rm-game-feedback');if(feedback)feedback.textContent+=' · 🏆 Yangi rekord!';
+   const badge=$('rm-game-record');if(badge)badge.textContent='Rekord: '+recordBest;
+  }catch(error){console.warn('O‘yin rekordi saqlanmadi:',error.message);}
+ } 
+ function header(title,sub){return '<div class="rm-game-top"><div><button type="button" class="rm-game-back" data-rm-back>← O‘yinlarga qaytish</button><h2>'+title+'</h2><small style="color:#718198">'+sub+'</small><div id="rm-game-record" style="margin-top:6px;font-weight:800;color:#1257e0">🏆 Rekord: '+recordBest+' ball</div></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><b id="rm-game-lives" aria-live="polite">❤️ Jon: '+lives+'</b><div class="rm-game-score" id="rm-game-score">Ball: '+score+'</div></div></div>';}
  function gameOver(message){if(roundEnded)return;roundEnded=true;if(timer){clearInterval(timer);timer=null;}stage.innerHTML='<div class="rm-game-empty"><span>💔</span><b>'+message+'</b><small>Yakuniy natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="'+mode+'">Qayta o‘ynash</button><button class="rm-game-back" data-rm-back>O‘yinlarga qaytish</button></div>';awardGameXP(mode,score);}
  function loseLife(){if(roundEnded)return false;lives=Math.max(0,lives-1);updateHud();if(lives===0){if(onLivesEmpty)onLivesEmpty();else gameOver('Jonlaringiz tugadi!');return false;}return true;}
  function showError(e){stage.innerHTML='<div class="rm-game-empty"><b>O‘yinni yuklab bo‘lmadi</b><small>'+esc(e.message)+'</small><button class="rm-game-action" data-rm-retry="'+mode+'">Qayta urinish</button></div>';}
@@ -5859,7 +5878,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   stage.classList.toggle('rm-speed-active',which==='speed');
   if(timer){clearInterval(timer);timer=null;}
   stage.innerHTML='<div class="rm-game-empty"><span>⏳</span><b>Lug‘at tayyorlanmoqda...</b></div>';
-  try{await loadWords();if(token!==roundToken)return;if(which==='pairs')renderPairs();if(which==='speed')startSpeed();if(which==='memory')renderMemory();}
+  try{await loadWords();if(token!==roundToken)return;await loadBestRecord(which);if(token!==roundToken)return;if(which==='pairs')renderPairs();if(which==='speed')startSpeed();if(which==='memory')renderMemory();}
   catch(e){if(token===roundToken)showError(e);}
  }
  function renderPairs(){
@@ -5879,7 +5898,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    if(selected.dataset.pair===btn.dataset.pair){
     selected.classList.remove('selected');selected.classList.add('correct');btn.classList.add('correct');selected.disabled=btn.disabled=true;
     matched.add(btn.dataset.pair);score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Ajoyib! '+matched.size+'/5 juftlik topildi.';
-    if(matched.size===5){roundEnded=true;$('rm-game-feedback').textContent='🏆 Barcha juftliklar topildi! Ball: '+score;awardGameXP('pairs',score);}
+    if(matched.size===5){roundEnded=true;$('rm-game-feedback').textContent='🏆 Barcha juftliklar topildi! Ball: '+score;saveBestRecord('pairs',score);awardGameXP('pairs',score);}
    }else{
     const a=selected;selected=null;a.classList.remove('selected');a.classList.add('wrong');btn.classList.add('wrong');
     $('rm-game-feedback').textContent='Noto‘g‘ri juftlik! 1 jon kamaydi.';
@@ -5906,7 +5925,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    }));
    updateHud();
   }
-  function finish(message){if(finished||token!==roundToken)return;finished=true;roundEnded=true;if(timer){clearInterval(timer);timer=null;}stage.innerHTML='<div class="rm-game-empty"><span>'+(lives===0?'💔':'🏁')+'</span><b>'+message+'</b><small>Qolgan jon: '+lives+' · Natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="speed">Qayta o‘ynash</button><button class="rm-game-back" data-rm-back>O‘yinlarga qaytish</button></div>';awardGameXP('speed',score);}
+  function finish(message){if(finished||token!==roundToken)return;finished=true;roundEnded=true;saveBestRecord('speed',score);if(timer){clearInterval(timer);timer=null;}stage.innerHTML='<div class="rm-game-empty"><span>'+(lives===0?'💔':'🏁')+'</span><b>'+message+'</b><small>Qolgan jon: '+lives+' · Natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="speed">Qayta o‘ynash</button><button class="rm-game-back" data-rm-back>O‘yinlarga qaytish</button></div>';awardGameXP('speed',score);}
   onLivesEmpty=()=>finish('Jonlaringiz tugadi!');
   draw();timer=setInterval(()=>{if(finished||roundEnded||token!==roundToken){clearInterval(timer);timer=null;return;}seconds=Math.max(0,seconds-1);const el=$('rm-speed-time');if(el)el.textContent=seconds;if(seconds<=0)finish('Vaqt tugadi!')},1000);
  }
@@ -5922,7 +5941,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     busy=true;const [a,b]=opened;
     if(a.id===b.id){
      matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;
-     if(matched.size===8){roundEnded=true;$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;awardGameXP('memory',score);}
+     if(matched.size===8){roundEnded=true;$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;saveBestRecord('memory',score);awardGameXP('memory',score);}
     }else{
      const mismatch=opened.slice();opened=[];$('rm-game-feedback').textContent='Mos kelmadi! 1 jon kamaydi.';
      const alive=loseLife();const token=roundToken;
