@@ -1607,7 +1607,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
   </div>
 </section>
 
-<div class="app rm-app" id="main-app" style="display:none">
+<div class="app rm-app" id="main-app" hidden style="display:none">
 
 <aside class="sidebar rm-side">
   <a class="brand rm-brand" href="#" onclick="go('home');return false" aria-label="RusMaster bosh sahifa">
@@ -7689,3 +7689,15 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
  }
 }
 </style>
+
+
+<style id="rm-auth-screen-isolation-fix">
+/* Ro‘yxatdan o‘tish vaqtida asosiy ilova DOMda tursa ham mutlaqo ko‘rinmasin. */
+#main-app[hidden]{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+#auth-screen[hidden]{display:none!important}
+</style>
+
