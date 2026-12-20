@@ -5861,11 +5861,13 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
  }
  function renderPairs(){
   const set=shuffle(words).slice(0,5);matched.clear();
-  const left=shuffle(set.map((w,i)=>({id:String(i),label:w.word_ru})));
-  const right=shuffle(set.map((w,i)=>({id:String(i),label:w.word_uz})));
-  stage.innerHTML=header('🧩 So‘z juftligi','Ruscha so‘z va mos tarjimasini tanlang.')+
-   '<div class="rm-game-board" id="rm-pair-board">'+left.map(x=>'<button class="rm-game-choice" data-pair="'+x.id+'">'+esc(x.label)+'</button>').join('')+
-   right.map(x=>'<button class="rm-game-choice" data-pair="'+x.id+'">'+esc(x.label)+'</button>').join('')+'</div><div class="rm-game-feedback" id="rm-game-feedback">Mos juftliklarni toping: 0/5</div><button class="rm-game-action" data-rm-next-pairs>Yangi raund</button>';
+  const left=shuffle(set.map((w,i)=>({id:String(i),label:w.word_uz})));
+  const right=shuffle(set.map((w,i)=>({id:String(i),label:w.word_ru})));
+  stage.innerHTML=header('🧩 So‘z juftligi','O‘zbekcha so‘zni ruscha tarjimasi bilan moslang.')+
+   '<div class="rm-pair-columns" id="rm-pair-board">'+
+    '<section class="rm-pair-column" aria-label="O‘zbekcha so‘zlar"><h3>O‘ZBEKCHA</h3>'+left.map(x=>'<button class="rm-game-choice" data-pair="'+x.id+'">'+esc(x.label)+'</button>').join('')+'</section>'+
+    '<section class="rm-pair-column" aria-label="Ruscha so‘zlar"><h3>РУССКИЙ</h3>'+right.map(x=>'<button class="rm-game-choice" data-pair="'+x.id+'">'+esc(x.label)+'</button>').join('')+'</section>'+
+   '</div><div class="rm-game-feedback" id="rm-game-feedback">Mos juftliklarni toping: 0/5</div><button class="rm-game-action" data-rm-next-pairs>Yangi raund</button>';
   let selected=null;
   stage.querySelectorAll('[data-pair]').forEach(btn=>btn.addEventListener('click',()=>{
    if(btn.disabled||matched.has(btn.dataset.pair))return;
