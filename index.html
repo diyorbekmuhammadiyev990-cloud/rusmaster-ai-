@@ -8136,3 +8136,30 @@ html body #main-app #page-reels .rm-reels-brand-footer{
   }
 }
 </style>
+
+
+<style id="rm-marra-dedicated-scroll-fix">
+<!-- MARRA DEDICATED SCROLL CONTAINER FIX -->
+/* Marra must scroll inside its own full-screen page, not the clipped app shell. */
+html body.rm-fullscreen-section #main-app>.main>.section.active#page-marra{
+ position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+ display:block!important;width:100vw!important;height:auto!important;min-height:100dvh!important;
+ max-height:none!important;margin:0!important;padding:clamp(18px,3vw,34px)!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;
+ -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+ box-sizing:border-box!important;scrollbar-gutter:stable;
+}
+html body.rm-fullscreen-section #main-app>.main>.section.active#page-marra>.rm-marra-shell{
+ display:flex!important;flex-direction:column!important;width:min(1160px,100%)!important;
+ height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+ margin:0 auto!important;padding:0 0 calc(34px + env(safe-area-inset-bottom))!important;
+}
+@media(max-width:760px){
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-marra{
+  padding:14px 12px calc(22px + env(safe-area-inset-bottom))!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-marra>.rm-marra-shell{
+  padding-bottom:calc(105px + env(safe-area-inset-bottom))!important;
+ }
+}
+</style>
