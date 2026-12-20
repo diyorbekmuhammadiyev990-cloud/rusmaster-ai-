@@ -932,6 +932,45 @@ gap:3px;
 }
 
 
+/* XP wallet: restore vivid blue/cyan and high-contrast text */
+.rm-xp-wallet{
+  border:1.5px solid #167cff!important;
+  background:linear-gradient(112deg,#071d49 0%,#0b3d91 48%,#0879df 100%)!important;
+  box-shadow:0 10px 26px #075cf233!important;
+  color:#fff!important;
+}
+.rm-xp-wallet-copy{min-width:240px;flex:1}
+.rm-xp-wallet .rm-xp-wallet-title{
+  display:flex;align-items:center;gap:8px;
+  color:#ffd34f!important;font-size:18px;font-weight:900;
+  text-shadow:0 1px 8px #ffb80033;
+}
+.rm-xp-wallet-title svg{width:20px;height:20px;fill:#ffd34f;stroke:#fff0b3;stroke-width:1}
+.rm-xp-wallet-copy p{margin:6px 0 0!important;color:#e5f2ff!important;font-size:12px;line-height:1.5}
+.rm-xp-wallet .rm-xp-rankline{
+  padding:9px 13px;border:1px solid #78caff;border-radius:16px;
+  background:linear-gradient(110deg,#fff 0%,#eaf6ff 100%);
+  box-shadow:0 5px 16px #001a4433;
+}
+.rm-xp-wallet .rm-xp-rankcopy b{color:#092b67!important;font-size:14px;font-weight:900}
+.rm-xp-wallet .rm-xp-rankcopy small{color:#315783!important;font-size:11px;font-weight:700}
+.rm-xp-wallet .rm-xp-rank-track{height:9px;background:#c9d9ed!important;border:1px solid #b4c9e2;max-width:240px}
+.rm-xp-wallet .rm-xp-rank-track i{background:linear-gradient(90deg,#08b8ed 0%,#0875ff 65%,#ffc83d 100%)!important;box-shadow:0 0 10px #078bff66}
+.rm-xp-wallet .rm-xp-balance{
+  color:#092b67!important;font:900 25px Manrope,sans-serif!important;
+  background:linear-gradient(135deg,#ffe978,#ffb72d);
+  border:1px solid #fff0a8;border-radius:14px;padding:10px 14px;
+  text-shadow:0 1px 0 #fff8;
+  box-shadow:0 5px 16px #001a4433;
+}
+@media(max-width:760px){
+  .rm-xp-wallet{gap:12px!important;padding:14px!important}
+  .rm-xp-wallet-copy{flex-basis:100%}
+  .rm-xp-wallet .rm-xp-rankline{flex-basis:100%;order:2}
+  .rm-xp-wallet .rm-xp-rank-track{max-width:none}
+  .rm-xp-wallet .rm-xp-balance{margin-left:auto;font-size:22px!important}
+}
+
 /* XP rank progression — original blue/cyan RusMaster theme */
 .rm-xp-rankline{display:flex;align-items:center;gap:11px;min-width:220px;flex:1}
 .rm-xp-rank-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(145deg,#167cff,#0750b5);font-size:23px;box-shadow:0 8px 20px #075cf244;border:1px solid #66c9ff}
@@ -1900,13 +1939,13 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
 
 
 
-<div class="panel" style="margin:0 0 18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-color:#b88625;background:linear-gradient(110deg,#302510,#0a2144 72%)">
-  <div>
-    <b class="rm-xp-wallet-title" style="font-size:16px;color:#ffda67"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg> XP hamyon</b>
-    <p style="margin:5px 0 0;color:#c7d8ee;font-size:12px">Har o‘rganilgan yangi so‘z +1 XP · Har bir darsni birinchi marta muvaffaqiyatli tugatish +30 XP.</p>
+<div class="panel rm-xp-wallet" style="margin:0 0 18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <div class="rm-xp-wallet-copy">
+    <b class="rm-xp-wallet-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg> XP hamyon</b>
+    <p>Har o‘rganilgan yangi so‘z +1 XP · Har bir darsni birinchi marta muvaffaqiyatli tugatish +30 XP.</p>
   </div>
   <div class="rm-xp-rankline rm-rank-open" id="rm-rank-open" role="button" tabindex="0" aria-label="XP darajalari va talablarini ko‘rish"><span class="rm-xp-rank-icon" id="home-xp-rank-icon">🌱</span><div class="rm-xp-rankcopy"><b id="home-xp-rank">Yangi boshlovchi</b><small id="home-xp-next">100 XP — Izlanuvchi</small><span class="rm-xp-rank-track"><i id="home-xp-rank-bar"></i></span></div></div>
-  <strong id="home-xp-balance" style="font:800 25px Manrope;color:#ffe17b">0 XP</strong>
+  <strong id="home-xp-balance" class="rm-xp-balance">0 XP</strong>
 </div>
 
 <div class="lower">
