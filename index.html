@@ -5853,6 +5853,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   const token=++roundToken;
   mode=which;score=0;question=0;matched.clear();opened=[];busy=false;
   $('page-games')?.classList.add('rm-game-playing');
+  stage.classList.toggle('rm-speed-active',which==='speed');
   if(timer){clearInterval(timer);timer=null;}
   stage.innerHTML='<div class="rm-game-empty"><span>⏳</span><b>Lug‘at tayyorlanmoqda...</b></div>';
   try{await loadWords();if(token!==roundToken)return;if(which==='pairs')renderPairs();if(which==='speed')startSpeed();if(which==='memory')renderMemory();}
@@ -7424,4 +7425,24 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 }
 #page-games .rm-game-back:focus-visible{outline:3px solid #f5a623;outline-offset:3px}
 #page-games.rm-game-playing .rm-game-stage{margin-top:0}
+</style>
+
+<style id="rm-speed-question-centered">
+/* Tezkor test savoli ekranning markazida ko‘rinadi */
+#page-games .rm-game-stage.rm-speed-active{
+ display:flex!important;flex-direction:column!important;
+ min-height:calc(100dvh - 150px)!important;
+}
+#page-games .rm-game-stage.rm-speed-active .rm-game-prompt{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:1 0 180px!important;width:100%!important;min-height:180px!important;
+ margin:0!important;padding:28px 8px!important;
+ text-align:center!important;line-height:1.25!important;
+}
+#page-games .rm-game-stage.rm-speed-active .rm-game-board,
+#page-games .rm-game-stage.rm-speed-active .rm-game-feedback{width:100%}
+@media(max-width:760px){
+ #page-games .rm-game-stage.rm-speed-active{min-height:calc(100dvh - 125px)!important}
+ #page-games .rm-game-stage.rm-speed-active .rm-game-prompt{flex-basis:160px!important;min-height:160px!important;font-size:clamp(28px,8vw,38px)!important}
+}
 </style>
