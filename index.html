@@ -1547,6 +1547,64 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 <link rel="stylesheet" href="./rusmaster-design.css?v=34">
+<style id="rm-reels-video-only-fullscreen-v3">
+/* Reels oynasi: butun viewport, faqat video. */
+#page-reels.section.active{
+ position:fixed!important;inset:0!important;z-index:10001!important;
+ display:block!important;width:100vw!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ background:#000!important;isolation:isolate!important;box-sizing:border-box!important;
+}
+#page-reels .rm-reels-heading,
+#page-reels #rm-reels-admin-bar,
+#page-reels #rm-reels-admin-panel,
+#page-reels .rm-reels-feed-head,
+#page-reels .rm-reels-overlay,
+#page-reels .rm-reels-shade,
+#page-reels .rm-reels-progress,
+#page-reels .rm-reels-sound-hint,
+#page-reels .rm-reels-center-toggle,
+#page-reels .rm-reels-card-actions,
+#page-reels .rm-reels-action-rail{display:none!important}
+#page-reels .rm-reels-feed{
+ position:absolute!important;inset:0!important;display:flex!important;
+ flex-flow:column nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
+ width:100vw!important;max-width:none!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ scroll-snap-type:y mandatory!important;overscroll-behavior-y:contain!important;
+ -webkit-overflow-scrolling:touch!important;background:#000!important;box-sizing:border-box!important;
+}
+#page-reels .rm-reels-card{
+ position:relative!important;display:block!important;flex:0 0 100dvh!important;
+ width:100vw!important;max-width:none!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+ background:#000!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;
+}
+#page-reels .rm-reels-video-wrap{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:100%!important;max-height:none!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:0!important;background:#000!important;
+}
+#page-reels .rm-reels-video-wrap>video{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;outline:0!important;
+ object-fit:cover!important;object-position:center center!important;background:#000!important;
+ transform:none!important;
+}
+@media(max-width:760px){
+ #page-reels.section.active{padding:0!important}
+ #page-reels .rm-reels-feed,#page-reels .rm-reels-card{
+  width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+ }
+}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -7520,63 +7578,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 </style>
 
 
-<style id="rm-reels-video-only-fullscreen-v2">
-/* Reels: Instagram kabi to‘liq ekran video, ramkasiz va ortiqcha panellarsiz. */
-html body #main-app>.main>#page-reels.section.active{
- position:fixed!important;inset:0!important;z-index:10001!important;
- width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
- margin:0!important;padding:0!important;overflow:hidden!important;
- background:#000!important;isolation:isolate!important;
-}
-#page-reels .rm-reels-heading,
-#page-reels .rm-reels-admin-bar,
-#page-reels .rm-reels-admin-panel,
-#page-reels .rm-reels-feed-head,
-#page-reels .rm-reels-overlay,
-#page-reels .rm-reels-shade,
-#page-reels .rm-reels-progress,
-#page-reels .rm-reels-sound-hint,
-#page-reels .rm-reels-center-toggle{
- display:none!important;visibility:hidden!important;pointer-events:none!important;
-}
-#page-reels .rm-reels-feed{
- position:absolute!important;inset:0!important;
- display:flex!important;flex-direction:column!important;align-items:stretch!important;
- width:100vw!important;max-width:100vw!important;
- height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
- margin:0!important;padding:0!important;gap:0!important;
- overflow-x:hidden!important;overflow-y:auto!important;
- scroll-snap-type:y mandatory!important;overscroll-behavior-y:contain!important;
- -webkit-overflow-scrolling:touch!important;background:#000!important;
-}
-#page-reels .rm-reels-card{
- position:relative!important;display:block!important;flex:0 0 100dvh!important;
- width:100vw!important;max-width:100vw!important;
- height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
- margin:0!important;padding:0!important;overflow:hidden!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
- background:#000!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;
-}
-#page-reels .rm-reels-video-wrap{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- min-height:100%!important;margin:0!important;padding:0!important;
- overflow:hidden!important;border:0!important;border-radius:0!important;background:#000!important;
-}
-#page-reels .rm-reels-video-wrap>video{
- position:absolute!important;inset:0!important;display:block!important;
- width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
- max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
- border:0!important;border-radius:0!important;object-fit:cover!important;object-position:center center!important;
- background:#000!important;transform:none!important;
-}
-#page-reels .rm-reels-card + .rm-reels-card{border:0!important}
-@media(max-width:760px){
- html body #main-app>.main>#page-reels.section.active{padding:0!important}
- #page-reels .rm-reels-feed,#page-reels .rm-reels-card{
-  width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
- }
-}
-</style>
+
 
 </body>
 </html>
