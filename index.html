@@ -7480,6 +7480,45 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 }
 </style>
 
+
+<style id="rm-reels-responsive-video-fit-v1">
+/* Reels videolari telefon va kompyuter ekraniga mos tushadi; tasvir kesilmaydi. */
+#page-reels{width:100%!important;max-width:100vw!important;box-sizing:border-box!important}
+#page-reels .rm-reels-feed{width:100%!important;max-width:100vw!important;box-sizing:border-box!important}
+#page-reels .rm-reels-card{
+ position:relative!important;flex:0 0 min(100vw,500px)!important;
+ width:min(100vw,500px)!important;max-width:100vw!important;
+ height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+}
+#page-reels .rm-reels-video-wrap{
+ position:relative!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:100%!important;overflow:hidden!important;
+ background:#000!important;box-sizing:border-box!important;
+}
+#page-reels .rm-reels-video-wrap>video{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center center!important;
+ background:#000!important;margin:0!important;padding:0!important;
+}
+#page-reels .rm-reels-overlay{position:absolute!important;inset:0!important;z-index:3!important;pointer-events:none}
+#page-reels .rm-reels-overlay button,
+#page-reels .rm-reels-center-toggle{pointer-events:auto!important}
+#page-reels .rm-reels-shade{position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none}
+#page-reels .rm-reels-progress{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:5!important}
+@media(max-width:760px){
+ #page-reels .rm-reels-card{
+  flex-basis:100vw!important;width:100vw!important;max-width:100vw!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+ }
+}
+@media(max-height:560px) and (orientation:landscape){
+ #page-reels .rm-reels-card{width:min(100vw,calc(100dvh * 0.5625))!important;flex-basis:min(100vw,calc(100dvh * 0.5625))!important}
+}
+</style>
+
 </body>
 </html>
 
