@@ -7762,3 +7762,41 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 #auth-screen[hidden]{display:none!important}
 </style>
 
+
+<style id="rm-reels-video-full-width-v4">
+/* Reels: ramka/500px cheklovisiz, har bir video lentaning to‘liq enini egallaydi. */
+html body #page-reels.section.active{
+ position:fixed!important;inset:0!important;z-index:10001!important;
+ width:100vw!important;max-width:none!important;height:100dvh!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important;
+}
+html body #page-reels .rm-reels-feed{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100vw!important;max-width:none!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;gap:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+}
+html body #page-reels .rm-reels-card{
+ flex:0 0 100dvh!important;width:100vw!important;max-width:none!important;
+ min-width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;overflow:hidden!important;align-self:stretch!important;
+}
+html body #page-reels .rm-reels-video-wrap{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+}
+html body #page-reels .rm-reels-video-wrap>video{
+ position:absolute!important;inset:0!important;left:0!important;top:0!important;
+ width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;transform:none!important;
+ object-fit:cover!important;object-position:center center!important;
+}
+@media(max-width:760px){
+ html body #page-reels .rm-reels-feed,
+ html body #page-reels .rm-reels-card{width:100vw!important;max-width:none!important}
+}
+</style>
+
