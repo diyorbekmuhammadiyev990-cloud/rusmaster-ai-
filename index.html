@@ -5847,11 +5847,12 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   words=(data||[]).filter(w=>w.word_ru&&w.word_uz&&!seen.has(w.word_id)&&(seen.add(w.word_id),true));
   if(words.length<4)throw new Error('O‘yin uchun bazada kamida 4 ta nashr qilingan so‘z bo‘lishi kerak.');
  }
- function header(title,sub){return '<div class="rm-game-top"><div><h2>'+title+'</h2><small style="color:#718198">'+sub+'</small></div><div class="rm-game-score" id="rm-game-score">Ball: '+score+'</div></div>';}
+ function header(title,sub){return '<div class="rm-game-top"><div><button type="button" class="rm-game-back" data-rm-back>← O‘yinlarga qaytish</button><h2>'+title+'</h2><small style="color:#718198">'+sub+'</small></div><div class="rm-game-score" id="rm-game-score">Ball: '+score+'</div></div>';}
  function showError(e){stage.innerHTML='<div class="rm-game-empty"><b>O‘yinni yuklab bo‘lmadi</b><small>'+esc(e.message)+'</small><button class="rm-game-action" data-rm-retry="'+mode+'">Qayta urinish</button></div>';}
  async function start(which){
   const token=++roundToken;
   mode=which;score=0;question=0;matched.clear();opened=[];busy=false;
+  $('page-games')?.classList.add('rm-game-playing');
   if(timer){clearInterval(timer);timer=null;}
   stage.innerHTML='<div class="rm-game-empty"><span>⏳</span><b>Lug‘at tayyorlanmoqda...</b></div>';
   try{await loadWords();if(token!==roundToken)return;if(which==='pairs')renderPairs();if(which==='speed')startSpeed();if(which==='memory')renderMemory();}
@@ -5897,7 +5898,16 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    if(opened.length===2){busy=true;const [a,b]=opened;if(a.id===b.id){matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;if(matched.size===8){$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;awardGameXP('memory',score);}}else{const mismatch=opened.slice();opened=[];const token=roundToken;setTimeout(()=>{if(token!==roundToken)return;mismatch.forEach(x=>{x.btn.classList.remove('open');x.btn.innerHTML='❔<small>Kartani ochish</small>'});busy=false},850);}}
   }));
  }
+ function exitGame(){
+  roundToken++;
+  if(timer){clearInterval(timer);timer=null;}
+  mode='';busy=false;opened=[];matched.clear();
+  $('page-games')?.classList.remove('rm-game-playing');
+  stage.innerHTML='<div class="rm-game-empty"><span>🎯</span><b>O‘yinni tanlang</b><small>Har bir mashq lug‘at bazangizdagi so‘zlardan tuziladi.</small></div>';
+  $('page-games')?.scrollTo({top:0,behavior:'smooth'});
+ }
  stage.addEventListener('click',e=>{
+  if(e.target.closest('[data-rm-back]')){exitGame();return;}
   const retry=e.target.closest('[data-rm-retry]');if(retry)start(retry.dataset.rmRetry);
   if(e.target.closest('[data-rm-next-pairs]'))start('pairs');
  });
@@ -7401,3 +7411,17 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 
 </body>
 </html>
+
+<style id="rm-games-playing-view-style">
+/* O‘yin tanlanganda katalog kartalari va sahifa sarlavhasi yashiriladi */
+#page-games.rm-game-playing > .heading,
+#page-games.rm-game-playing > .rm-game-grid{display:none!important}
+#page-games .rm-game-back{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:40px;margin:0 0 12px;padding:8px 14px;
+ border:1px solid #c8dcff;border-radius:12px;background:#edf5ff;
+ color:#124cae;font:800 14px/1.2 inherit;cursor:pointer;
+}
+#page-games .rm-game-back:focus-visible{outline:3px solid #f5a623;outline-offset:3px}
+#page-games.rm-game-playing .rm-game-stage{margin-top:0}
+</style>
