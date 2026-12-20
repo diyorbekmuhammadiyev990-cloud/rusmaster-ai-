@@ -6641,7 +6641,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
     feed.innerHTML=visible.map((item,index)=>{
       const url=publicUrl(item.video_path),poster=safeHttps(item.poster_url);
       return '<article class="rm-reels-card" data-reel-card="'+esc(item.id)+'" data-reel-index="'+index+'">'+
-        '<div class="rm-reels-video-wrap"><video '+(soundEnabled?'':'muted ')+'playsinline webkit-playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div><button type="button" class="rm-reels-center-toggle" data-reel-play-toggle aria-label="Videoni to‘xtatish"><span>Ⅱ</span></button>'+
+        '<div class="rm-reels-video-wrap"><video '+(soundEnabled?'':'muted ')+'playsinline webkit-playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(url)+'">Brauzeringiz video formatini qo‘llab-quvvatlamaydi.</video><div class="rm-reels-brand-footer">RusMaster AI</div><div class="rm-reels-sound-hint">🔊 Ovoz yoqildi</div><button type="button" class="rm-reels-center-toggle" data-reel-play-toggle aria-label="Videoni to‘xtatish"><span>Ⅱ</span></button>'+
         '<div class="rm-reels-shade"></div>'+
         '<div class="rm-reels-overlay">'+
           '<div class="rm-reels-copy"><div class="rm-reels-content-kicker"><span></span> RUSSIAN IMMERSION · '+String(index+1).padStart(2,'0')+'</div>'+(!item.is_published?'<span class="rm-reels-hidden-tag">YASHIRILGAN</span>':'')+'<div class="rm-reels-channel"><span class="rm-reels-channel-logo">🇷🇺</span><b>RusMaster AI</b><span class="rm-reels-short-tag">SHORTS</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p>'+
@@ -6662,6 +6662,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
               if(other!==video){other.pause();other.preload='none';}
             });
             video.preload='auto';
+            video.playbackRate=1;
             video.muted=!soundEnabled;
             const play=video.play();
             if(play&&play.catch)play.catch(()=>{
@@ -6673,6 +6674,8 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
       feed.querySelectorAll('.rm-reels-card').forEach(card=>reelObserver.observe(card));
     }
     feed.querySelectorAll('.rm-reels-card video').forEach(video=>{
+      video.playbackRate=1;
+      video.defaultPlaybackRate=1;
       const card=video.closest('.rm-reels-card');
       const fill=card?.querySelector('[data-reel-progress-fill]');
       const toggle=card?.querySelector('[data-reel-play-toggle]');
@@ -6712,8 +6715,9 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
         restoringReelsProgress=true;
         const targetVideo=target.querySelector('video');
         const restore=()=>{
-          // Foydalanuvchi qaytganida oxirgi ko‘rilgan REEL tanlanadi, lekin video boshidan boshlanadi.
-          try{targetVideo.currentTime=0;}catch(e){}
+          // Oxirgi ko‘rilgan video aynan to‘xtagan soniyasidan davom etadi.
+          try{targetVideo.currentTime=Math.max(0,Number(saved.currentTime)||0);}catch(e){}
+          targetVideo.playbackRate=1;
           feed.scrollTo({top:target.offsetTop-feed.offsetTop,behavior:'auto'});
           restoringReelsProgress=false;
           saveReelsProgress(target,targetVideo);
@@ -7921,5 +7925,22 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
   width:100vw!important;min-width:100vw!important;max-width:100vw!important;
   height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
  }
+}
+</style>
+
+<style id="rm-reels-brand-resume-normal-speed-v9">
+#page-reels .rm-reels-brand-footer{
+ position:absolute!important;left:0!important;right:0!important;bottom:22px!important;
+ z-index:20!important;display:block!important;width:100%!important;
+ padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;
+ box-sizing:border-box!important;text-align:center!important;
+ color:#fff!important;font-family:Nunito,system-ui,sans-serif!important;
+ font-size:clamp(18px,2.2vw,25px)!important;font-weight:900!important;
+ letter-spacing:1.5px!important;text-shadow:0 2px 12px rgba(0,0,0,.95)!important;
+ pointer-events:none!important;
+ background:linear-gradient(transparent,rgba(0,0,0,.34))!important;
+}
+@media(max-width:760px){
+ #page-reels .rm-reels-brand-footer{bottom:12px!important;font-size:20px!important}
 }
 </style>
