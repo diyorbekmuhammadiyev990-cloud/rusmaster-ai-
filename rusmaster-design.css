@@ -2001,3 +2001,59 @@ body.vw-lock #vocab-words-view .rm-vocab-flashcard:active{transform:none!importa
 #vocab-words-view:not(.vw-scrolled) .vw-sticky{
   display:block;
 }
+
+
+/* O‘YINLAR — interaktiv mashqlar */
+#page-games .rm-game-grid{align-items:stretch}
+#page-games .rm-game-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:220px;padding:22px!important;border:1px solid #d7e5fb!important;border-radius:22px!important;background:linear-gradient(145deg,#fff 0%,#f2f7ff 100%)!important;box-shadow:0 10px 28px rgba(12,55,120,.08)!important;transition:transform .2s ease,box-shadow .2s ease}
+#page-games .rm-game-card:before{content:"";position:absolute;inset:auto -34px -55px auto;width:150px;height:150px;border-radius:50%;background:rgba(18,100,224,.07);pointer-events:none}
+#page-games .rm-game-card .symbol{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#e8f1ff;font-size:30px;filter:none!important}
+#page-games .rm-game-card h3{margin:3px 0 0!important;color:#102c57!important;font-size:19px;font-weight:900}
+#page-games .rm-game-card p{margin:0 0 8px!important;color:#526783!important;line-height:1.55}
+#page-games .rm-game-card button{margin-top:auto;min-height:46px;padding:0 18px;border-radius:14px!important;background:linear-gradient(110deg,#1264df,#0b4fbe)!important;color:#fff!important;font-weight:900;box-shadow:0 7px 16px rgba(18,100,223,.2)}
+#page-games .rm-game-card button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#page-games .rm-game-stage{margin-top:22px;padding:clamp(16px,3vw,26px);min-height:220px;border:1px solid #d8e6fb;border-radius:24px;background:linear-gradient(145deg,#fff,#f4f8ff);box-shadow:0 12px 32px rgba(11,54,116,.08);color:#102c57}
+#page-games .rm-game-empty{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#17365f}
+#page-games .rm-game-empty>span{font-size:42px}
+#page-games .rm-game-empty>b{font-size:20px;font-weight:900}
+#page-games .rm-game-empty small{max-width:420px;color:#61748e;line-height:1.55}
+#page-games .rm-game-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+#page-games .rm-game-top h2{margin:0 0 5px;color:#102c57;font-size:clamp(19px,3vw,24px);font-weight:900}
+#page-games .rm-game-top small{color:#60748f!important}
+#page-games .rm-game-score{flex:0 0 auto;padding:10px 15px;border:1px solid #d8e6fb;border-radius:14px;background:#eaf2ff;color:#104da9;font-weight:900;font-variant-numeric:tabular-nums}
+#page-games .rm-game-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#page-games .rm-game-choice{min-width:0;min-height:58px;padding:12px 14px;border:1.5px solid #d5e2f5!important;border-radius:15px!important;background:#fff!important;color:#18375f!important;font-size:16px!important;font-weight:800!important;white-space:normal;overflow-wrap:anywhere;box-shadow:0 4px 12px rgba(14,55,108,.05);transition:border-color .15s,background .15s,transform .15s}
+#page-games .rm-game-choice:hover:not(:disabled){border-color:#2b78e8!important;background:#f2f7ff!important;transform:translateY(-1px)}
+#page-games .rm-game-choice.selected{border-color:#1767df!important;background:#eaf2ff!important;color:#104da9!important}
+#page-games .rm-game-choice.correct{border-color:#15945a!important;background:#e6f8ef!important;color:#087044!important}
+#page-games .rm-game-choice.wrong{border-color:#e05b5b!important;background:#fff0f0!important;color:#a32626!important}
+#page-games .rm-game-choice:disabled{opacity:1;cursor:default}
+#page-games .rm-game-feedback{margin-top:15px;padding:12px 15px;border-radius:13px;background:#edf4ff;color:#23466f;font-weight:800;line-height:1.5}
+#page-games .rm-game-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;padding:0 18px;border:0;border-radius:14px;background:#f5a623;color:#352000;font-weight:900;cursor:pointer}
+#page-games .rm-game-action:hover{filter:brightness(1.04)}
+#page-games .rm-game-timer{color:#b45309;font-weight:900}
+#page-games .rm-game-question{color:#60748f;font-weight:800}
+#page-games .rm-game-prompt{margin:18px 0!important;color:#102c57!important;font-size:clamp(25px,5vw,34px)!important;font-weight:900}
+#page-games .rm-memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#page-games .rm-memory-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:100px;padding:10px;border:1.5px solid #d5e2f5!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important;color:#1557b4!important;font-size:19px!important;font-weight:900!important;overflow-wrap:anywhere;box-shadow:0 5px 13px rgba(14,55,108,.06)}
+#page-games .rm-memory-card small{color:#71839b;font-size:11px;font-weight:700}
+#page-games .rm-memory-card.open{border-color:#1767df!important;background:#e8f1ff!important;color:#102c57!important}
+#page-games .rm-memory-card:disabled{border-color:#15945a!important;background:#e6f8ef!important;color:#087044!important;opacity:1}
+@media(max-width:640px){
+ #page-games .rm-game-card{min-height:195px;padding:16px!important;border-radius:18px!important}
+ #page-games .rm-game-card .symbol{width:50px;height:50px;border-radius:15px;font-size:26px}
+ #page-games .rm-game-card h3{font-size:17px}
+ #page-games .rm-game-stage{padding:14px;border-radius:19px}
+ #page-games .rm-game-top{align-items:flex-start}
+ #page-games .rm-game-score{padding:8px 10px;font-size:13px}
+ #page-games .rm-game-board{gap:9px}
+ #page-games .rm-game-choice{min-height:54px;padding:10px;font-size:14px!important}
+ #page-games .rm-memory-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ #page-games .rm-memory-card{min-height:82px;padding:7px;border-radius:12px!important;font-size:15px!important}
+}
+@media(max-width:380px){
+ #page-games .rm-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-games .rm-game-card,#page-games .rm-game-choice{transition:none}
+}
