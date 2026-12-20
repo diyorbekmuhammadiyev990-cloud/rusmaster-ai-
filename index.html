@@ -1666,6 +1666,27 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
 }
 </style>
 
+<style id="rm-reels-center-video-v7">
+/* Har bir Reels videosi viewport markaziga aniq joylashtiriladi. */
+html body #main-app #page-reels #rm-reels-feed{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+}
+html body #main-app #page-reels #rm-reels-feed>.rm-reels-card{
+ align-self:center!important;margin-left:auto!important;margin-right:auto!important;
+}
+html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wrap{
+ left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;
+}
+html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wrap>video{
+ left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;
+ object-position:50% 50%!important;
+}
+@media(min-width:761px){
+ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card{
+  width:min(56.25dvh,100vw)!important;max-width:100vw!important;
+ }
+}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
