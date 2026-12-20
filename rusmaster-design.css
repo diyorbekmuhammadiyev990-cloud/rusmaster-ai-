@@ -3003,3 +3003,90 @@ html[data-theme="dark"] #page-home .quick b{color:#eaf2ff!important}
 @media(prefers-reduced-motion:reduce){
   #main-mobile-nav.rm-tabbar *,#page-home *{scroll-behavior:auto!important;animation-duration:.01ms!important}
 }
+
+
+/* HOME — compact greeting card + readable black XP typography */
+#page-home .hero{
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#page-home .hero-copy{
+  min-height:0!important;
+  height:auto!important;
+  padding:23px 28px!important;
+  justify-content:center!important;
+}
+#page-home .hero .home-greeting-title{
+  margin:5px 0 0!important;
+  font-size:clamp(25px,2.15vw,32px)!important;
+  line-height:1.12!important;
+}
+#page-home .hero .hero-sub{
+  margin-top:7px!important;
+  font-size:13px!important;
+  line-height:1.4!important;
+}
+#page-home .goal.rm-daily-mission-button{
+  margin-top:12px!important;
+  min-height:62px!important;
+  padding:8px 11px!important;
+}
+#page-home #home-personal-stats>.panel.rm-xp-wallet{
+  min-height:118px!important;
+  padding:17px 20px!important;
+}
+#page-home .rm-xp-wallet,
+#page-home .rm-xp-wallet *{
+  color:#111827!important;
+  text-shadow:none!important;
+}
+#page-home .rm-xp-wallet .rm-xp-wallet-title{
+  color:#111827!important;
+  font-size:18px!important;
+  font-weight:900!important;
+}
+#page-home .rm-xp-wallet .rm-xp-wallet-title svg{
+  fill:#f2ad2e!important;stroke:#9a670b!important;
+}
+#page-home .rm-xp-wallet-copy p{
+  color:#303b4b!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.5!important;
+}
+#page-home .rm-xp-rankline{
+  background:#edf5ff!important;
+  border-color:#c6d8ed!important;
+}
+#page-home .rm-xp-rankcopy b,
+#page-home .rm-xp-rankcopy small{
+  color:#111827!important;
+  opacity:1!important;
+  font-weight:800!important;
+}
+#page-home .rm-xp-rank-track{
+  background:#cfdeef!important;
+  border-color:#aebfd4!important;
+}
+#page-home #home-xp-balance{
+  color:#111827!important;
+  font-weight:1000!important;
+}
+@media(max-width:760px){
+  #page-home .hero-copy{
+    padding:17px 15px!important;
+  }
+  #page-home .hero .home-greeting-title{
+    font-size:clamp(22px,5.7vw,28px)!important;
+    line-height:1.12!important;
+  }
+  #page-home .hero .hero-sub{font-size:11px!important}
+  #page-home .goal.rm-daily-mission-button{margin-top:10px!important}
+  #page-home #home-personal-stats>.panel.rm-xp-wallet{
+    min-height:0!important;padding:14px!important;
+  }
+  #page-home .rm-xp-wallet .rm-xp-wallet-title{font-size:16px!important}
+  #page-home .rm-xp-wallet-copy p{font-size:11px!important}
+}
