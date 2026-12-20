@@ -5896,8 +5896,9 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    if(!selected){selected=btn;btn.classList.add('selected');return;}
    if(selected===btn){btn.classList.remove('selected');selected=null;return;}
    if(selected.dataset.pair===btn.dataset.pair){
-    selected.classList.remove('selected');selected.classList.add('correct');btn.classList.add('correct');selected.disabled=btn.disabled=true;
+    const matchedButtons=[selected,btn];matchedButtons.forEach(x=>{x.classList.remove('selected');x.classList.add('correct','rm-game-found');x.disabled=true;});
     matched.add(btn.dataset.pair);score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Ajoyib! '+matched.size+'/5 juftlik topildi.';
+    setTimeout(()=>matchedButtons.forEach(x=>x.remove()),260);
     if(matched.size===5){roundEnded=true;$('rm-game-feedback').textContent='🏆 Barcha juftliklar topildi! Ball: '+score;saveBestRecord('pairs',score);awardGameXP('pairs',score);}
    }else{
     const a=selected;selected=null;a.classList.remove('selected');a.classList.add('wrong');btn.classList.add('wrong');
@@ -5940,7 +5941,8 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    if(opened.length===2){
     busy=true;const [a,b]=opened;
     if(a.id===b.id){
-     matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;
+     matched.add(a.id);[a.btn,b.btn].forEach(x=>{x.classList.add('matched','rm-game-found');x.disabled=true;});score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;
+     setTimeout(()=>{[a.btn,b.btn].forEach(x=>x.remove());},260);
      if(matched.size===8){roundEnded=true;$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;saveBestRecord('memory',score);awardGameXP('memory',score);}
     }else{
      const mismatch=opened.slice();opened=[];$('rm-game-feedback').textContent='Mos kelmadi! 1 jon kamaydi.';
@@ -7459,6 +7461,22 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
   html body.rm-fullscreen-section #main-app>.main>.section.active#page-games{
     padding:14px 12px calc(96px + env(safe-area-inset-bottom))!important;
   }
+}
+</style>
+
+
+<style id="rm-found-game-items-disappear">
+#page-games .rm-game-found{
+  animation:rmGameFoundAway .26s ease forwards!important;
+  pointer-events:none!important;
+}
+@keyframes rmGameFoundAway{
+  0%{opacity:1;transform:scale(1);filter:brightness(1.2)}
+  55%{opacity:.55;transform:scale(.88)}
+  100%{opacity:0;transform:scale(.65);filter:blur(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-games .rm-game-found{animation:none!important;opacity:0!important}
 }
 </style>
 
