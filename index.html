@@ -7944,3 +7944,139 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
  #page-reels .rm-reels-brand-footer{bottom:12px!important;font-size:20px!important}
 }
 </style>
+
+
+<style id="rm-reels-premium-player-v10">
+/* REELS PLAYER — premium overlay, typography and controls */
+html body #main-app #page-reels .rm-reels-overlay{
+  position:absolute!important;inset:0!important;z-index:8!important;
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  padding:28px clamp(16px,3vw,42px) 82px!important;
+  box-sizing:border-box!important;pointer-events:none!important;
+  background:transparent!important;
+}
+html body #main-app #page-reels .rm-reels-shade{
+  display:block!important;position:absolute!important;inset:0!important;z-index:4!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(0,10,28,.24) 0%,transparent 24%,transparent 48%,rgba(0,8,22,.24) 63%,rgba(0,7,20,.88) 100%),
+             linear-gradient(90deg,rgba(0,8,22,.2),transparent 42%,transparent 78%,rgba(0,8,22,.12))!important;
+}
+html body #main-app #page-reels .rm-reels-copy{
+  position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;gap:9px!important;width:min( min(660px, calc(100% - 94px)), 66vw)!important;
+  max-width:660px!important;min-width:0!important;margin:0!important;padding:0!important;
+  color:#fff!important;text-align:left!important;pointer-events:auto!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.55)!important;
+}
+html body #main-app #page-reels .rm-reels-channel{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  width:max-content!important;max-width:100%!important;padding:7px 13px 7px 8px!important;
+  border:1px solid rgba(255,255,255,.3)!important;border-radius:999px!important;
+  background:rgba(5,20,44,.48)!important;backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;color:#fff!important;
+  font-size:13px!important;font-weight:900!important;letter-spacing:.2px!important;
+}
+html body #main-app #page-reels .rm-reels-channel-logo{
+  display:grid!important;place-items:center!important;width:32px!important;height:32px!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#fff,#dceaff)!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.22)!important;font-size:17px!important;
+}
+html body #main-app #page-reels .rm-reels-copy h3{
+  display:block!important;margin:5px 0 0!important;color:#fff!important;
+  font:900 clamp(22px,3vw,34px)/1.12 Nunito,system-ui,sans-serif!important;
+  letter-spacing:-.55px!important;max-width:100%!important;overflow-wrap:anywhere!important;
+}
+html body #main-app #page-reels .rm-reels-copy p{
+  display:block!important;margin:0!important;max-width:580px!important;
+  color:rgba(255,255,255,.92)!important;font:600 clamp(13px,1.25vw,16px)/1.5 Nunito,system-ui,sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+html body #main-app #page-reels .rm-reels-action-rail{
+  position:relative!important;z-index:3!important;display:flex!important;flex:0 0 58px!important;
+  flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
+  gap:17px!important;margin:0 0 4px auto!important;padding:13px 8px!important;
+  border:1px solid rgba(255,255,255,.17)!important;border-radius:30px!important;
+  background:rgba(4,17,39,.38)!important;backdrop-filter:blur(13px)!important;
+  -webkit-backdrop-filter:blur(13px)!important;pointer-events:auto!important;
+}
+html body #main-app #page-reels .rm-reels-action-rail button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;width:46px!important;min-width:46px!important;height:49px!important;min-height:49px!important;
+  padding:3px!important;border:0!important;border-radius:16px!important;
+  background:transparent!important;color:#fff!important;cursor:pointer!important;
+  text-shadow:0 2px 8px #000!important;transition:transform .18s ease,background .18s ease!important;
+}
+html body #main-app #page-reels .rm-reels-action-rail button:hover{
+  transform:translateY(-2px) scale(1.06)!important;background:rgba(255,255,255,.15)!important;
+}
+html body #main-app #page-reels .rm-reels-action-rail button span{
+  display:block!important;font:800 27px/1 Arial,sans-serif!important;color:#fff!important;
+}
+html body #main-app #page-reels .rm-reels-action-rail button small{
+  display:block!important;color:#fff!important;font:800 10px/1.1 Nunito,system-ui,sans-serif!important;
+  white-space:nowrap!important;text-shadow:0 1px 6px #000!important;
+}
+html body #main-app #page-reels .rm-reels-action-rail button[data-reel-like].is-liked span,
+html body #main-app #page-reels .rm-reels-action-rail button[data-reel-like][aria-pressed="true"] span{
+  color:#ff5577!important;
+}
+html body #main-app #page-reels .rm-reels-progress{
+  display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:12!important;height:4px!important;overflow:hidden!important;background:rgba(255,255,255,.2)!important;
+}
+html body #main-app #page-reels .rm-reels-progress span{
+  display:block!important;width:0;height:100%!important;
+  background:linear-gradient(90deg,#22d3ee,#fff,#f5a623)!important;
+  box-shadow:0 0 12px rgba(34,211,238,.8)!important;
+}
+html body #main-app #page-reels .rm-reels-card-actions{
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:5px!important;
+  pointer-events:auto!important;
+}
+html body #main-app #page-reels .rm-reels-card-actions button{
+  min-height:38px!important;padding:8px 12px!important;border:1px solid rgba(255,255,255,.28)!important;
+  border-radius:12px!important;background:rgba(5,20,44,.72)!important;color:#fff!important;
+  font:800 12px Nunito,system-ui,sans-serif!important;backdrop-filter:blur(10px)!important;
+}
+html body #main-app #page-reels .rm-reels-hidden-tag{
+  display:inline-flex!important;padding:5px 9px!important;border-radius:8px!important;
+  background:#f5a623!important;color:#2b1b00!important;font-size:11px!important;font-weight:900!important;
+}
+html body #main-app #page-reels .rm-reels-brand-footer{
+  bottom:12px!important;z-index:11!important;padding:7px 12px!important;
+  font-size:clamp(13px,1.4vw,17px)!important;letter-spacing:2px!important;
+  text-transform:uppercase!important;opacity:.92!important;
+  background:linear-gradient(transparent,rgba(0,0,0,.18))!important;
+}
+html body #main-app #page-reels .rm-reels-sound-hint{
+  display:none!important;position:absolute!important;left:50%!important;top:18%!important;
+  z-index:15!important;transform:translateX(-50%)!important;padding:10px 16px!important;
+  border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;
+  background:rgba(4,17,39,.72)!important;color:#fff!important;font-weight:900!important;
+  backdrop-filter:blur(12px)!important;
+}
+@media(max-width:760px){
+ html body #main-app #page-reels .rm-reels-overlay{
+  padding:18px 12px calc(66px + env(safe-area-inset-bottom))!important;
+ }
+ html body #main-app #page-reels .rm-reels-copy{
+  width:calc(100% - 67px)!important;max-width:none!important;gap:7px!important;
+ }
+ html body #main-app #page-reels .rm-reels-channel{padding:5px 10px 5px 6px!important;font-size:12px!important}
+ html body #main-app #page-reels .rm-reels-channel-logo{width:28px!important;height:28px!important}
+ html body #main-app #page-reels .rm-reels-copy h3{font-size:clamp(20px,5.5vw,27px)!important}
+ html body #main-app #page-reels .rm-reels-copy p{font-size:13px!important;line-height:1.42!important}
+ html body #main-app #page-reels .rm-reels-action-rail{
+  flex-basis:49px!important;gap:13px!important;padding:10px 4px!important;border-radius:25px!important;
+ }
+ html body #main-app #page-reels .rm-reels-action-rail button{
+  width:39px!important;min-width:39px!important;height:44px!important;min-height:44px!important;
+ }
+ html body #main-app #page-reels .rm-reels-action-rail button span{font-size:24px!important}
+ html body #main-app #page-reels .rm-reels-action-rail button small{font-size:9px!important}
+ html body #main-app #page-reels .rm-reels-brand-footer{bottom:8px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #main-app #page-reels .rm-reels-action-rail button{transition:none!important}
+}
+</style>
