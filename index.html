@@ -1606,44 +1606,63 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 }
 </style>
 
-<style id="rm-reels-video-full-width-v5">
-/* Asosiy sabab: kartadagi 500px limit butunlay bekor qilindi. */
+<style id="rm-reels-video-full-width-v6">
+/* Reels: desktopda markaziy 9:16 vertikal video, telefonda to‘liq ekran. */
 html body #main-app #page-reels.section.active{
  position:fixed!important;inset:0!important;z-index:10001!important;
- display:block!important;box-sizing:border-box!important;
- width:100vw!important;max-width:100vw!important;min-width:100vw!important;
- height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
- margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important;
+ display:block!important;width:100vw!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ background:#000!important;box-sizing:border-box!important;
 }
 html body #main-app #page-reels #rm-reels-feed{
  position:absolute!important;inset:0!important;display:flex!important;
- flex-direction:column!important;align-items:stretch!important;
- width:100vw!important;max-width:100vw!important;min-width:100vw!important;
- height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
- margin:0!important;padding:0!important;gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;
- box-sizing:border-box!important;background:#000!important;
+ flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ width:100vw!important;max-width:100vw!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;gap:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ scroll-snap-type:y mandatory!important;overscroll-behavior-y:contain!important;
+ background:#000!important;box-sizing:border-box!important;
 }
 html body #main-app #page-reels #rm-reels-feed>.rm-reels-card{
  position:relative!important;display:block!important;flex:0 0 100dvh!important;
- width:100vw!important;min-width:100vw!important;max-width:100vw!important;
+ width:100vw!important;max-width:100vw!important;min-width:0!important;
  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
  margin:0!important;padding:0!important;box-sizing:border-box!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+ background:#000!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;
 }
 html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wrap{
  position:absolute!important;inset:0!important;display:block!important;
- width:100vw!important;min-width:100vw!important;max-width:100vw!important;
- height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+ width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;
  margin:0!important;padding:0!important;box-sizing:border-box!important;
- border:0!important;border-radius:0!important;overflow:hidden!important;
+ border:0!important;border-radius:0!important;overflow:hidden!important;background:#000!important;
 }
 html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wrap>video{
  position:absolute!important;inset:0!important;display:block!important;
- width:100vw!important;min-width:100vw!important;max-width:100vw!important;
- height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
- margin:0!important;padding:0!important;box-sizing:border-box!important;
+ width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
  border:0!important;border-radius:0!important;transform:none!important;
- object-fit:cover!important;object-position:center!important;
+ object-fit:cover!important;object-position:center center!important;background:#000!important;
+}
+/* Katta ekranlarda Instagram Reels kabi 9:16 vertikal kadr markazda turadi. */
+@media(min-width:761px){
+ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card{
+  width:min(100vw,56.25dvh)!important;min-width:0!important;max-width:100vw!important;
+ }
+ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wrap{
+  width:100%!important;height:100%!important;
+ }
+ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wrap>video{
+  width:100%!important;height:100%!important;min-width:100%!important;
+ }
+}
+@media(max-width:760px){
+ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card{
+  width:100vw!important;min-width:100vw!important;max-width:100vw!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+ }
 }
 </style>
 
