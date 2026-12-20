@@ -5820,7 +5820,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
  const stage=document.getElementById('rm-game-stage');
  if(!stage)return;
  const $=id=>document.getElementById(id);
- let words=[],mode='',score=0,question=0,timer=null,seconds=30,matched=new Set(),opened=[],busy=false;
+ let words=[],mode='',score=0,question=0,timer=null,seconds=30,matched=new Set(),opened=[],busy=false,roundToken=0;
  const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function awardGameXP(gameType,finalScore){
@@ -5850,11 +5850,12 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
  function header(title,sub){return '<div class="rm-game-top"><div><h2>'+title+'</h2><small style="color:#718198">'+sub+'</small></div><div class="rm-game-score" id="rm-game-score">Ball: '+score+'</div></div>';}
  function showError(e){stage.innerHTML='<div class="rm-game-empty"><b>O‘yinni yuklab bo‘lmadi</b><small>'+esc(e.message)+'</small><button class="rm-game-action" data-rm-retry="'+mode+'">Qayta urinish</button></div>';}
  async function start(which){
+  const token=++roundToken;
   mode=which;score=0;question=0;matched.clear();opened=[];busy=false;
   if(timer){clearInterval(timer);timer=null;}
   stage.innerHTML='<div class="rm-game-empty"><span>⏳</span><b>Lug‘at tayyorlanmoqda...</b></div>';
-  try{await loadWords();if(which==='pairs')renderPairs();if(which==='speed')startSpeed();if(which==='memory')renderMemory();}
-  catch(e){showError(e);}
+  try{await loadWords();if(token!==roundToken)return;if(which==='pairs')renderPairs();if(which==='speed')startSpeed();if(which==='memory')renderMemory();}
+  catch(e){if(token===roundToken)showError(e);}
  }
  function renderPairs(){
   const set=shuffle(words).slice(0,5);matched.clear();
@@ -5874,15 +5875,16 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
   }));
  }
  function startSpeed(){
-  const pool=shuffle(words);let idx=0;seconds=30;score=0;
+  const pool=shuffle(words);let idx=0,finished=false;const token=roundToken;seconds=30;score=0;
   function draw(){
+   if(finished||token!==roundToken)return;
    if(seconds<=0){finish();return;}
    const w=pool[idx%pool.length];const opts=shuffle([w,...shuffle(words.filter(x=>x.word_id!==w.word_id)).slice(0,3)]);
-   stage.innerHTML=header('⚡ Tezkor test','To‘g‘ri tarjimani tanlang.')+'<div class="rm-game-top"><b style="color:#b33">Vaqt: <span id="rm-speed-time">'+seconds+'</span>s</b><span style="color:#718198">Savol '+(idx+1)+'</span></div><h2 style="color:#173858;font-size:28px;margin:20px 0">'+esc(w.word_ru)+'</h2><div class="rm-game-board">'+opts.map((x,i)=>'<button class="rm-game-choice" data-answer="'+(x.word_id===w.word_id)+'">'+esc(x.word_uz)+'</button>').join('')+'</div><div class="rm-game-feedback" id="rm-game-feedback">Javobni tanlang.</div>';
-   stage.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;busy=true;const ok=b.dataset.answer==='true';if(ok){score+=10;b.classList.add('correct')}else{b.classList.add('wrong');stage.querySelector('[data-answer="true"]')?.classList.add('correct')}$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent=ok?'To‘g‘ri! +10 ball':'Noto‘g‘ri. To‘g‘ri javob yashil rangda.';setTimeout(()=>{idx++;busy=false;draw()},650)}));
+   stage.innerHTML=header('⚡ Tezkor test','To‘g‘ri tarjimani tanlang.')+'<div class="rm-game-top"><b class="rm-game-timer">Vaqt: <span id="rm-speed-time">'+seconds+'</span>s</b><span class="rm-game-question">Savol '+(idx+1)+'</span></div><h2 class="rm-game-prompt">'+esc(w.word_ru)+'</h2><div class="rm-game-board">'+opts.map(x=>'<button class="rm-game-choice" data-answer="'+(x.word_id===w.word_id)+'">'+esc(x.word_uz)+'</button>').join('')+'</div><div class="rm-game-feedback" id="rm-game-feedback">Javobni tanlang.</div>';
+   stage.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{if(busy||finished||token!==roundToken)return;busy=true;const ok=b.dataset.answer==='true';if(ok){score+=10;b.classList.add('correct')}else{b.classList.add('wrong');stage.querySelector('[data-answer="true"]')?.classList.add('correct')}$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent=ok?'To‘g‘ri! +10 ball':'Noto‘g‘ri. To‘g‘ri javob yashil rangda.';setTimeout(()=>{if(finished||token!==roundToken)return;idx++;busy=false;draw()},650)}));
   }
-  function finish(){clearInterval(timer);timer=null;stage.innerHTML='<div class="rm-game-empty"><span>🏁</span><b>Vaqt tugadi!</b><small>Natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="speed">Qayta o‘ynash</button></div>';awardGameXP('speed',score);}
-  draw();timer=setInterval(()=>{seconds--;const el=$('rm-speed-time');if(el)el.textContent=seconds;if(seconds<=0)finish()},1000);
+  function finish(){if(finished||token!==roundToken)return;finished=true;clearInterval(timer);timer=null;stage.innerHTML='<div class="rm-game-empty"><span>🏁</span><b>Vaqt tugadi!</b><small>Natijangiz: '+score+' ball</small><button class="rm-game-action" data-rm-retry="speed">Qayta o‘ynash</button></div>';awardGameXP('speed',score);}
+  draw();timer=setInterval(()=>{if(finished||token!==roundToken){clearInterval(timer);timer=null;return;}seconds=Math.max(0,seconds-1);const el=$('rm-speed-time');if(el)el.textContent=seconds;if(seconds<=0)finish()},1000);
  }
  function renderMemory(){
   const set=shuffle(words).slice(0,8);opened=[];matched=new Set();busy=false;
@@ -5892,7 +5894,7 @@ document.getElementById('rm-admin-members-refresh')?.addEventListener('click', (
    if(busy||btn.classList.contains('open')||matched.has(btn.dataset.memory))return;
    const card=cards.find(c=>c.id===btn.dataset.memory&&c.side===btn.dataset.side);
    btn.classList.add('open');btn.innerHTML=esc(card.label);opened.push({btn,id:card.id});
-   if(opened.length===2){busy=true;const [a,b]=opened;if(a.id===b.id){matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;if(matched.size===8){$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;awardGameXP('memory',score);}}else{setTimeout(()=>{opened.forEach(x=>{x.btn.classList.remove('open');x.btn.innerHTML='❔<small>Kartani ochish</small>'});opened=[];busy=false},850);}}
+   if(opened.length===2){busy=true;const [a,b]=opened;if(a.id===b.id){matched.add(a.id);a.btn.disabled=b.btn.disabled=true;score+=10;$('rm-game-score').textContent='Ball: '+score;$('rm-game-feedback').textContent='Topildi: '+matched.size+'/8';opened=[];busy=false;if(matched.size===8){$('rm-game-feedback').textContent='🎉 Ajoyib! Barcha juftliklar topildi. Ball: '+score;awardGameXP('memory',score);}}else{const mismatch=opened.slice();opened=[];const token=roundToken;setTimeout(()=>{if(token!==roundToken)return;mismatch.forEach(x=>{x.btn.classList.remove('open');x.btn.innerHTML='❔<small>Kartani ochish</small>'});busy=false},850);}}
   }));
  }
  stage.addEventListener('click',e=>{
