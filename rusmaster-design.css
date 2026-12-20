@@ -2207,3 +2207,34 @@ body.vw-lock #vocab-words-view .rm-vocab-flashcard:active{transform:none!importa
 @media(prefers-reduced-motion:reduce){
  #page-marra *,#page-marra *:before,#page-marra *:after{animation:none!important;transition:none!important}
 }
+
+
+/* MARRA SCROLL RECOVERY — allow the whole dashboard to scroll */
+html,body{
+ height:auto!important;min-height:100%!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+}
+#main-app.rm-app{
+ height:auto!important;min-height:100dvh!important;
+ overflow:visible!important;
+}
+#main-app.rm-app>.rm-main{
+ height:auto!important;min-height:100dvh!important;
+ max-height:none!important;overflow:visible!important;
+}
+#main-app.rm-app>.rm-main>#page-marra.section.active,
+#page-marra.rm-marra-page.active{
+ display:block!important;position:relative!important;
+ height:auto!important;min-height:max-content!important;
+ max-height:none!important;overflow:visible!important;
+ flex:0 0 auto!important;align-self:stretch!important;
+}
+#page-marra .rm-marra-shell{
+ height:auto!important;min-height:0!important;
+ max-height:none!important;overflow:visible!important;
+ padding-bottom:24px!important;
+}
+@media(max-width:900px){
+ #main-app.rm-app>.rm-main{padding-bottom:110px!important}
+ #page-marra.rm-marra-page{padding-bottom:125px!important}
+}
