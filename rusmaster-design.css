@@ -2445,3 +2445,59 @@ html[data-theme="dark"] #page-home .quick b{color:#eaf2ff!important}
  #page-home .quick .qicon{flex:0 0 34px!important}
  #page-home .quick b,#page-home .quick small{width:auto!important;text-align:left!important}
 }
+
+
+/* =========================================================
+   DESKTOP SIDEBAR — FIXED IN VIEWPORT, INDEPENDENT SCROLL
+   The content page scrolls without moving the left navigation.
+   Sidebar itself remains vertically scrollable when its items
+   exceed the viewport. Mobile navigation is left unchanged.
+   ========================================================= */
+@media(min-width:901px){
+  html body #main-app.rm-app{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+  }
+  html body #main-app.rm-app>.rm-side{
+    display:flex!important;
+    position:fixed!important;
+    top:0!important;left:0!important;bottom:0!important;
+    width:248px!important;min-width:248px!important;max-width:248px!important;
+    height:100vh!important;height:100dvh!important;
+    max-height:100vh!important;max-height:100dvh!important;
+    flex:0 0 248px!important;align-self:auto!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(210,231,255,.42) transparent;
+    z-index:100!important;
+  }
+  html body #main-app.rm-app>.rm-side::-webkit-scrollbar{width:6px}
+  html body #main-app.rm-app>.rm-side::-webkit-scrollbar-track{background:transparent}
+  html body #main-app.rm-app>.rm-side::-webkit-scrollbar-thumb{
+    background:rgba(210,231,255,.38);border-radius:10px
+  }
+  html body #main-app.rm-app>.rm-side>.nav{
+    flex:0 0 auto!important;
+    min-height:min-content!important;
+  }
+  html body #main-app.rm-app>.rm-side>.rm-sidebar-bottom{
+    flex:0 0 auto!important;
+    margin-top:auto!important;
+  }
+  html body #main-app.rm-app>.rm-main{
+    display:flex!important;
+    width:calc(100% - 248px)!important;
+    max-width:none!important;
+    min-width:0!important;
+    min-height:100vh!important;min-height:100dvh!important;
+    margin:0 0 0 248px!important;
+    padding:22px 26px 36px!important;
+    overflow:visible!important;
+  }
+}
