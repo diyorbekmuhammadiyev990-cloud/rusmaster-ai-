@@ -2501,3 +2501,301 @@ html[data-theme="dark"] #page-home .quick b{color:#eaf2ff!important}
     overflow:visible!important;
   }
 }
+
+
+/* =========================================================
+   RUSMASTER HOME — ART DIRECTION REFINEMENT v2
+   Fixes clipped hero content, weak XP contrast and uneven card
+   proportions. Visual-only: existing IDs and app logic untouched.
+   ========================================================= */
+#main-app.rm-app>.rm-main>#page-home{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow:visible!important;
+}
+#page-home .rm-home-speaking-feature{
+  min-height:190px!important;
+  height:auto!important;
+  padding:28px 34px!important;
+  border-radius:25px!important;
+  margin:0 0 2px!important;
+  gap:24px!important;
+}
+#page-home .rm-speaking-sticker{
+  width:76px!important;height:76px!important;min-width:76px!important;
+  border-radius:23px!important;
+}
+#page-home .rm-speaking-feature-copy{
+  gap:8px!important;
+  max-width:760px!important;
+  padding:0!important;
+}
+#page-home .rm-speaking-feature-copy>strong{
+  font-size:clamp(25px,2.35vw,34px)!important;
+  line-height:1.16!important;
+  letter-spacing:-.65px!important;
+}
+#page-home .rm-speaking-feature-description{
+  max-width:720px!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+}
+#page-home .rm-speaking-feature-cta{
+  margin-top:9px!important;
+  min-height:44px!important;
+  padding:0 22px!important;
+  border-radius:14px!important;
+}
+#page-home .hero-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(245px,285px)!important;
+  align-items:stretch!important;
+  gap:18px!important;
+}
+#page-home .hero{
+  display:flex!important;
+  align-items:stretch!important;
+  height:auto!important;
+  min-height:300px!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  border-radius:25px!important;
+}
+#page-home .hero-copy{
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:30px 34px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+}
+#page-home .hero .home-greeting-title{
+  margin:9px 0 0!important;
+  font-size:clamp(28px,2.55vw,38px)!important;
+  line-height:1.16!important;
+  letter-spacing:-.8px!important;
+}
+#page-home .hero .hero-sub{
+  margin:8px 0 0!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+}
+#page-home #home-greeting-details{
+  display:block!important;
+  width:100%!important;
+}
+#page-home .goal.rm-daily-mission-button{
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  width:100%!important;
+  min-height:68px!important;
+  height:auto!important;
+  margin:17px 0 0!important;
+  padding:10px 12px!important;
+  gap:12px!important;
+  border-radius:16px!important;
+}
+#page-home .goal .target{
+  display:grid!important;
+  place-items:center!important;
+  width:46px!important;height:46px!important;
+  margin:0!important;
+}
+#page-home .rm-daily-mission-copy{
+  display:flex!important;flex-direction:column!important;
+  gap:2px!important;min-width:0!important;
+}
+#page-home .rm-daily-mission-copy small{
+  color:#71839b!important;font-size:12px!important;line-height:1.3!important;
+}
+#page-home .rm-daily-mission-copy b{
+  color:#123e78!important;font-size:17px!important;line-height:1.3!important;
+}
+#page-home .rm-daily-mission-arrow{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:40px!important;padding:0 15px!important;border-radius:12px!important;
+  background:#0b63e0!important;color:#fff!important;font-size:12px!important;
+  font-weight:900!important;white-space:nowrap!important;
+}
+#page-home .rm-motivation-line{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:7px!important;margin-top:15px!important;
+  font-size:11px!important;line-height:1.45!important;
+}
+#page-home .rm-learning-dynamics{
+  align-self:stretch!important;
+  min-width:0!important;
+  padding:21px!important;
+  border-radius:20px!important;
+}
+#page-home .rm-marra-launcher{
+  min-height:220px!important;
+  height:auto!important;
+  padding:25px 22px!important;
+  display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;gap:13px!important;
+  border-radius:24px!important;
+}
+#page-home .rm-marra-launcher-check{
+  flex:0 0 52px!important;width:52px!important;height:52px!important;
+}
+#page-home .rm-marra-launcher-copy{
+  flex:1 1 auto!important;min-width:0!important;
+}
+#page-home .rm-marra-launcher-copy b{
+  display:block!important;margin-bottom:5px!important;
+  color:#153e73!important;font-size:21px!important;line-height:1.2!important;
+}
+#page-home .rm-marra-launcher-copy small{
+  display:block!important;color:#647a98!important;
+  font-size:12px!important;line-height:1.45!important;
+}
+#page-home .rm-marra-launcher-copy em{
+  display:block!important;margin-top:9px!important;
+  color:#a66a0b!important;font-size:10px!important;
+  font-style:normal!important;font-weight:900!important;
+}
+#page-home .rm-marra-launcher-arrow{
+  flex:0 0 auto!important;color:#b77a19!important;font-size:23px!important;
+}
+#page-home #home-personal-stats>.stats{
+  gap:14px!important;margin:0 0 16px!important;
+}
+#page-home #home-personal-stats>.stats>.stat{
+  min-height:116px!important;padding:19px!important;
+  border-radius:20px!important;gap:13px!important;
+}
+#page-home .stat .stat-ico{
+  width:50px!important;height:50px!important;flex-basis:50px!important;
+  border-radius:16px!important;
+}
+#page-home .stat strong{
+  color:#123d78!important;font-size:27px!important;line-height:1.1!important;
+}
+#page-home .stat small{
+  display:block!important;margin-top:5px!important;
+  color:#627894!important;font-size:12px!important;line-height:1.4!important;
+}
+
+/* XP hamyon: aniq iyerarxiya va kontrast, barcha matnlar o'qiladi. */
+#page-home #home-personal-stats>.panel.rm-xp-wallet{
+  display:grid!important;
+  grid-template-columns:minmax(210px,1.15fr) minmax(260px,1fr) auto!important;
+  align-items:center!important;
+  gap:20px!important;
+  min-height:132px!important;
+  margin:0 0 18px!important;
+  padding:20px 22px!important;
+  border:1px solid #dce8f7!important;
+  border-radius:22px!important;
+  background:linear-gradient(110deg,#fff 0%,#f8fbff 100%)!important;
+  color:#173d70!important;
+  box-shadow:0 9px 24px rgba(19,62,117,.08)!important;
+}
+#page-home .rm-xp-wallet-copy{
+  min-width:0!important;flex:initial!important;
+}
+#page-home .rm-xp-wallet .rm-xp-wallet-title{
+  color:#174b91!important;font-size:18px!important;font-weight:900!important;
+}
+#page-home .rm-xp-wallet-title svg{
+  width:21px!important;height:21px!important;
+  fill:#f2ad2e!important;stroke:#b9790d!important;
+}
+#page-home .rm-xp-wallet-copy p{
+  max-width:430px!important;margin:8px 0 0!important;
+  color:#617792!important;font-size:12px!important;
+  font-weight:700!important;line-height:1.55!important;
+}
+#page-home .rm-xp-rankline{
+  display:flex!important;align-items:center!important;gap:13px!important;
+  width:100%!important;min-width:0!important;
+  padding:13px 15px!important;
+  border:1px solid #d6e5f7!important;border-radius:17px!important;
+  background:linear-gradient(120deg,#f0f7ff,#e7f3ff)!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+#page-home .rm-xp-rank-icon{
+  display:grid!important;place-items:center!important;
+  flex:0 0 48px!important;width:48px!important;height:48px!important;
+  border-radius:15px!important;background:#0b63e0!important;
+  box-shadow:0 5px 12px #0b63e033!important;font-size:25px!important;
+}
+#page-home .rm-xp-rankcopy{
+  display:flex!important;flex:1 1 auto!important;
+  flex-direction:column!important;gap:5px!important;min-width:0!important;
+}
+#page-home .rm-xp-rankcopy b{
+  color:#17427c!important;font-size:14px!important;line-height:1.3!important;
+}
+#page-home .rm-xp-rankcopy small{
+  color:#617995!important;font-size:11px!important;line-height:1.35!important;
+}
+#page-home .rm-xp-rank-track{
+  display:block!important;width:100%!important;max-width:none!important;
+  height:9px!important;margin-top:3px!important;
+  border:1px solid #bfd2e8!important;border-radius:99px!important;
+  background:#d2e0f0!important;overflow:hidden!important;
+}
+#page-home .rm-xp-rank-track i{
+  display:block!important;height:100%!important;border-radius:99px!important;
+}
+#page-home #home-xp-balance{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:62px!important;padding:0 19px!important;
+  border:1px solid #efc75b!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#ffe88a,#f5b52f)!important;
+  color:#714600!important;font-size:25px!important;font-weight:1000!important;
+  line-height:1!important;box-shadow:0 7px 16px #c28a2528!important;
+}
+@media(max-width:1100px){
+ #page-home .hero-row{grid-template-columns:minmax(0,1fr) 235px!important}
+ #page-home .hero-copy{padding:25px!important}
+ #page-home #home-personal-stats>.panel.rm-xp-wallet{
+  grid-template-columns:minmax(0,1fr) minmax(230px,1fr)!important;
+ }
+ #page-home #home-xp-balance{grid-column:2;justify-self:end;min-height:48px}
+}
+@media(max-width:760px){
+ #page-home .rm-home-speaking-feature{
+  min-height:0!important;padding:21px 18px!important;
+  border-radius:20px!important;gap:13px!important;
+ }
+ #page-home .rm-speaking-sticker{
+  width:52px!important;height:52px!important;min-width:52px!important;
+  border-radius:16px!important;
+ }
+ #page-home .rm-speaking-feature-copy>strong{font-size:20px!important}
+ #page-home .rm-speaking-feature-description{font-size:12px!important}
+ #page-home .rm-speaking-feature-cta{min-height:39px!important;padding:0 15px!important}
+ #page-home .hero-row{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #page-home .hero{min-height:0!important;height:auto!important}
+ #page-home .hero-copy{padding:22px 18px!important}
+ #page-home .hero .home-greeting-title{font-size:26px!important}
+ #page-home .hero .hero-sub{font-size:12px!important}
+ #page-home .goal.rm-daily-mission-button{
+  grid-template-columns:40px minmax(0,1fr)!important;
+  min-height:0!important;padding:10px!important;gap:9px!important;
+ }
+ #page-home .goal .target{width:38px!important;height:38px!important}
+ #page-home .rm-daily-mission-arrow{grid-column:2;justify-self:start;min-height:35px!important}
+ #page-home .rm-marra-launcher{min-height:112px!important;padding:17px!important}
+ #page-home .rm-marra-launcher-check{flex-basis:42px!important;width:42px!important;height:42px!important}
+ #page-home .rm-marra-launcher-copy b{font-size:18px!important}
+ #page-home #home-personal-stats>.stats>.stat{min-height:92px!important;padding:12px!important}
+ #page-home .stat .stat-ico{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #page-home .stat strong{font-size:21px!important}
+ #page-home .stat small{font-size:10px!important}
+ #page-home #home-personal-stats>.panel.rm-xp-wallet{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:12px!important;padding:16px!important;min-height:0!important;
+ }
+ #page-home .rm-xp-wallet-copy{width:100%!important}
+ #page-home .rm-xp-wallet-copy p{font-size:11px!important}
+ #page-home .rm-xp-rankline{width:100%!important;padding:11px!important}
+ #page-home #home-xp-balance{align-self:flex-end!important;min-height:44px!important;font-size:21px!important}
+}
