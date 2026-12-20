@@ -3090,3 +3090,12 @@ html[data-theme="dark"] #page-home .quick b{color:#eaf2ff!important}
   #page-home .rm-xp-wallet .rm-xp-wallet-title{font-size:16px!important}
   #page-home .rm-xp-wallet-copy p{font-size:11px!important}
 }
+
+
+/* XP wallet explanatory sentence — readable black text */
+#page-home .rm-xp-wallet-copy p{
+  color:#111827!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#111827!important;
+  font-weight:700!important;
+}
