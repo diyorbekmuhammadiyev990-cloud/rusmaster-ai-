@@ -7368,5 +7368,36 @@ body.vw-lock>*:not(#vocab-words-view){display:none!important}
 })();
 </script>
 
+
+<style id="rm-games-page-scroll-fix">
+/* O‘yinlar sahifasi: butun ekran ichida mustaqil vertikal scroll */
+html body.rm-fullscreen-section #main-app>.main>.section.active#page-games{
+  position:fixed!important;
+  inset:0!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:scroll!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;
+  padding:20px 16px calc(40px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+  scrollbar-gutter:stable;
+}
+html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-game-grid,
+html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-game-stage{
+  overflow:visible!important;
+}
+@media(max-width:760px){
+  html body.rm-fullscreen-section #main-app>.main>.section.active#page-games{
+    padding:14px 12px calc(96px + env(safe-area-inset-bottom))!important;
+  }
+}
+</style>
+
 </body>
 </html>
