@@ -2057,3 +2057,12 @@ body.vw-lock #vocab-words-view .rm-vocab-flashcard:active{transform:none!importa
 @media(prefers-reduced-motion:reduce){
  #page-games .rm-game-card,#page-games .rm-game-choice{transition:none}
 }
+
+
+/* So'z juftligi: chapda faqat o'zbekcha, o'ngda faqat ruscha */
+#page-games .rm-pair-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;align-items:start}
+#page-games .rm-pair-column{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;padding:12px;border:1px solid #d8e6fb;border-radius:18px;background:#f4f8ff}
+#page-games .rm-pair-column h3{margin:0 0 3px;padding:9px 6px;text-align:center;border-radius:11px;background:#e4efff;color:#104da9;font-size:13px;font-weight:900;letter-spacing:.06em}
+#page-games .rm-pair-column:nth-child(2) h3{background:#fff0d6;color:#925300}
+#page-games .rm-pair-column .rm-game-choice{width:100%;text-align:center}
+@media(max-width:480px){#page-games .rm-pair-columns{gap:8px}#page-games .rm-pair-column{padding:8px;gap:8px;border-radius:14px}#page-games .rm-pair-column .rm-game-choice{padding:10px 6px;font-size:13px!important;min-height:50px}#page-games .rm-pair-column h3{font-size:11px}}
