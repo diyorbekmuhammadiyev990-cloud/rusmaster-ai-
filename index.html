@@ -1585,7 +1585,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-statistics">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-statistics-scrollmsg">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -7873,7 +7873,21 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
    renderLeaders(leaderboard);
    const tier=[{min:6000,name:'💎 Poliglot afsonasi'},{min:3000,name:'👑 Rus tili bilimdoni'},{min:1500,name:'🎙️ Muloqot ustasi'},{min:700,name:'🧭 Til sayyohi'},{min:300,name:'📘 Bilim izlovchi'},{min:100,name:'🔎 Izlanuvchi'},{min:0,name:'🌱 Yangi boshlovchi'}].find(x=>xp>=x.min);
    $('rm-stats-xp-title').textContent=tier.name;
-   $('rm-stats-encouragement').textContent=week>0?'Ajoyib! So‘nggi 7 kunda '+duration(week)+' vaqt ajratdingiz. Davom eting!':'Bugun birinchi mashg‘ulotingizni boshlang — har bir daqiqa hisoblanadi.';
+   const todayTrend=Number(today)-Number(usage.yesterday_seconds||0);
+   const weekTrend=Number(week)-Number(usage.previous_7_seconds||0);
+   let encouragement;
+   if(today>=3600&&todayTrend>0) encouragement='🔥 Bugun '+duration(today)+' faol bo‘ldingiz — kechagidan ham ko‘proq! Shu sur’atni saqlang.';
+   else if(today>=1800) encouragement='👏 Bugungi faolligingiz '+duration(today)+'. Vaqtingizni bilimga sarflayotganingiz sezilyapti — davom eting!';
+   else if(today>0&&todayTrend<0) encouragement='🌱 Bugun faollik kechagidan biroz kam. Hali kun tugamadi — kichik mashg‘ulot bilan natijani yaxshilashingiz mumkin.';
+   else if(week>=7200&&weekTrend>0) encouragement='🚀 Haftalik faolligingiz '+duration(week)+' va oldingi haftaga nisbatan oshgan. Barqaror mehnatingiz samara beryapti!';
+   else if(week>0&&weekTrend<0) encouragement='💪 Bu hafta '+duration(week)+' vaqt ajratdingiz. Oldingi haftaga nisbatan faollik pasaygan — bugun ozgina mashq bilan ritmga qayting.';
+   else if(week>=3600) encouragement='⭐ So‘nggi 7 kunda '+duration(week)+' mashq qildingiz. Har kuni oz-ozdan shug‘ullanish sizni maqsadga yaqinlashtiradi.';
+   else if(weekXp>=100) encouragement='🪙 Bu hafta '+fmt(weekXp)+' XP to‘pladingiz! Faolligingizni davom ettirib, keyingi marraga intiling.';
+   else if(words.length>=15) encouragement='📚 Siz '+fmt(words.length)+' ta so‘zni o‘rgandingiz. Lug‘atingiz kengaymoqda — yangi so‘zlarni takrorlashni unutmang!';
+   else if(lessons.filter(x=>x.completed).length>0) encouragement='🎓 Siz allaqachon '+fmt(lessons.filter(x=>x.completed).length)+' ta darsni tugatdingiz. Keyingi darsga o‘tib, rivojlanishni davom ettiring!';
+   else if(awards.length>0) encouragement='🏅 Sizda '+fmt(awards.length)+' ta yutuq bor. Yangi marralarni zabt etish uchun bugun ham mashq qiling!';
+   else encouragement='🌱 Bugun kichik qadamdan boshlang: 15 ta yangi so‘z yoki bitta dars. Har bir mashg‘ulot natijangizga qo‘shiladi.';
+   $('rm-stats-encouragement').textContent=encouragement;
    if(status)status.textContent='Ma’lumotlar yangilandi · '+new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});
    window.rmLoadPublicMemberCounts?.();
   }catch(error){
