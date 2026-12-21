@@ -4538,3 +4538,84 @@ body:has(#page-stats.active) .rm-marra-launcher{
  body:has(#page-stats.active) #main-app.rm-app>.rm-main{margin-left:0!important;left:0!important}
  body:has(#page-stats.active) #page-stats .rm-stats-shell{left:0!important;transform:none!important}
 }
+
+
+/* STATISTIKA V3 — premium haftalik faollik va jiddiy vizual til */
+#page-stats .rm-stats-chart-card{
+ position:relative!important;overflow:hidden!important;
+ padding:24px 26px 18px!important;border:1px solid #dce7f3!important;
+ border-radius:24px!important;
+ background:linear-gradient(135deg,#ffffff 0%,#f7faff 58%,#eef5ff 100%)!important;
+ box-shadow:0 18px 42px rgba(19,55,96,.075)!important;
+}
+#page-stats .rm-stats-chart-card:before{
+ content:"";position:absolute;inset:0 0 auto;height:3px;
+ background:linear-gradient(90deg,#1459ad,#22b8c7,#e7a83b);
+}
+#page-stats .rm-stats-chart-head{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 20px!important}
+#page-stats .rm-stats-chart-head h3{font-size:18px!important;font-weight:900!important;letter-spacing:-.35px!important;color:#102d50!important}
+#page-stats .rm-stats-chart-head p{margin-top:5px!important;font-size:11px!important;color:#7890aa!important}
+#page-stats .rm-stats-chart-badge{border:1px solid #d7e5f5!important;border-radius:9px!important;background:#edf4fc!important;color:#315d8e!important;font-size:9px!important;font-weight:900!important;letter-spacing:1px!important}
+#page-stats .rm-stats-week-bars{gap:9px!important}
+#page-stats .rm-stats-day{
+ display:grid!important;grid-template-columns:48px minmax(0,1fr) 82px!important;gap:15px!important;
+ min-height:42px!important;padding:8px 12px!important;border:1px solid #e8eef6!important;
+ border-radius:13px!important;background:rgba(255,255,255,.8)!important;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+#page-stats .rm-stats-day:hover{transform:translateX(3px)!important;border-color:#c8d9ed!important;box-shadow:0 5px 15px #173b6310!important}
+#page-stats .rm-stats-day>b{font-size:11px!important;font-weight:900!important;letter-spacing:.2px!important;color:#526b87!important}
+#page-stats .rm-stats-bar-track{height:9px!important;background:#e8eff7!important;box-shadow:inset 0 1px 2px #173b630c!important}
+#page-stats .rm-stats-bar-track i{border-radius:99px!important;background:linear-gradient(90deg,#1c69c4,#24b8c5)!important;box-shadow:0 2px 7px #1b75b52a!important}
+#page-stats .rm-stats-day>small{font-size:10px!important;font-weight:800!important;color:#607994!important}
+#page-stats .rm-stats-day.is-today{border-color:#e6c77f!important;background:linear-gradient(100deg,#fffaf0,#fff)!important;box-shadow:0 4px 14px #c48a2114!important}
+#page-stats .rm-stats-day.is-today>b{color:#a56c12!important}
+#page-stats .rm-stats-day.is-today .rm-stats-bar-track{background:#f4ead4!important}
+#page-stats .rm-stats-day.is-today .rm-stats-bar-track i{background:linear-gradient(90deg,#d99a27,#f0c35e)!important;box-shadow:0 2px 8px #d99a2733!important}
+#page-stats .rm-stats-day.is-today>small{color:#a56c12!important}
+#page-stats .rm-stats-chart-note{margin-top:16px!important;padding-top:12px!important;border-top:1px solid #e7eef6!important;color:#8a9bb0!important;font-size:9px!important}
+
+/* Stikerlar: bolalarcha emoji ko‘rinishini bosib, ixcham professional ikonka plitalari */
+#page-stats .rm-stats-hero-art{opacity:.82!important;filter:saturate(.68)!important}
+#page-stats .rm-stats-trophy{font-size:0!important;display:grid!important;place-items:center!important;
+ width:112px!important;height:112px!important;border-radius:32px!important;
+ color:transparent!important;background:linear-gradient(145deg,#ffffff20,#ffffff08)!important;
+ border:1px solid #ffffff38!important;box-shadow:0 18px 45px #061b3c2b!important;
+}
+#page-stats .rm-stats-trophy:before{content:"";width:47px;height:47px;border:5px solid #e9bd65;border-top-color:#fff0c7;border-radius:14px 14px 19px 19px;transform:rotate(45deg);box-shadow:inset 0 0 0 5px #ffffff18,0 8px 18px #071b3c38!important}
+#page-stats .rm-stats-star{font-size:0!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#f2cb78!important;box-shadow:0 0 16px #f2cb78!important}
+#page-stats .rm-stats-orbit{border-color:#ffffff30!important}
+#page-stats .rm-stats-mini-sticker,#page-stats .rm-stats-crown{
+ display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:48px!important;
+ border-radius:15px!important;border:1px solid #d9e6f3!important;
+ background:linear-gradient(145deg,#f4f8fd,#e8f1fb)!important;
+ color:#235b91!important;font-size:0!important;box-shadow:0 7px 18px #163b6010!important;
+}
+#page-stats .rm-stats-mini-sticker:before{content:"";width:17px;height:17px;border:3px solid #2676b8;border-radius:50%;box-shadow:0 0 0 5px #2676b817}
+#page-stats .rm-stats-crown:before{content:"";width:22px;height:15px;border:2px solid #c38b2e;border-top:0;border-radius:2px 2px 5px 5px;clip-path:polygon(0 20%,25% 48%,45% 0,68% 48%,100% 15%,88% 100%,12% 100%)}
+#page-stats .rm-stats-metric>span,#page-stats .rm-stats-time-icon,
+#page-stats .rm-stats-my-rank-icon{
+ display:grid!important;place-items:center!important;
+ border:1px solid #dce8f4!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#f5f9fe,#e8f1fa)!important;
+ filter:saturate(.65)!important;text-shadow:none!important;
+}
+#page-stats .rm-stats-metric>span{font-size:19px!important}
+#page-stats .rm-stats-time-icon{font-size:17px!important}
+#page-stats .rm-stats-my-rank-icon{font-size:18px!important}
+#page-stats .rm-stats-hero-tags span{background:#ffffff17!important;border:1px solid #ffffff27!important}
+#page-stats .rm-stats-hero h2{letter-spacing:-.5px!important}
+#page-stats .rm-stats-hero p{max-width:620px!important;line-height:1.65!important}
+#page-stats .rm-stats-metric{box-shadow:0 10px 28px #173b630c!important}
+#page-stats .rm-stats-section-title>div:first-child>span{letter-spacing:1.2px!important;font-weight:900!important}
+@media(max-width:600px){
+ #page-stats .rm-stats-chart-card{padding:18px 13px 13px!important;border-radius:18px!important}
+ #page-stats .rm-stats-chart-head h3{font-size:15px!important}
+ #page-stats .rm-stats-day{grid-template-columns:34px minmax(0,1fr) 62px!important;gap:9px!important;min-height:37px!important;padding:7px 9px!important}
+ #page-stats .rm-stats-day>b{font-size:10px!important}
+ #page-stats .rm-stats-day>small{font-size:9px!important}
+ #page-stats .rm-stats-trophy{width:78px!important;height:78px!important;border-radius:23px!important}
+ #page-stats .rm-stats-trophy:before{width:33px;height:33px;border-width:4px}
+ #page-stats .rm-stats-mini-sticker,#page-stats .rm-stats-crown{flex-basis:39px!important;width:39px!important;height:39px!important;border-radius:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#page-stats .rm-stats-day{transition:none!important}}
