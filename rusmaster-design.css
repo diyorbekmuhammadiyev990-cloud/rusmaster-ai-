@@ -3659,3 +3659,75 @@ html[data-theme="dark"] #main-app.rm-app #page-home .quick b{color:#eaf2ff!impor
 @media(max-width:360px){
  #main-app.rm-app #page-home .rm-path-level-name{font-size:7px!important}
 }
+
+
+/* DAILY MISSION — polished vocabulary list and completion toast modal */
+#page-vocab #vocab-words-view{min-width:0!important}
+#page-vocab #words .rowitem{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:38px minmax(0,1fr) 38px auto!important;
+  align-items:center!important;gap:11px!important;
+  min-width:0!important;padding:12px 14px!important;margin:0 0 9px!important;
+  border:1px solid #dfeafb!important;border-radius:15px!important;
+  background:linear-gradient(110deg,#fff,#f7fbff)!important;
+  box-shadow:0 4px 13px rgba(15,65,125,.055)!important;
+}
+#page-vocab #words .rowitem .symbol{
+  width:36px!important;height:36px!important;display:grid!important;place-items:center!important;
+  border-radius:11px!important;background:#eaf3ff!important;font-size:19px!important;
+}
+#page-vocab #words .vocab-word-info{min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+#page-vocab #words .vocab-word-russian{font-size:16px!important;line-height:1.25!important;color:#123d73!important;overflow-wrap:anywhere!important}
+#page-vocab #words .vocab-word-translation{font-size:12px!important;line-height:1.3!important;color:#627894!important;overflow-wrap:anywhere!important}
+#page-vocab #words .vocab-pronounce{
+  width:36px!important;height:36px!important;border-radius:11px!important;
+  background:#edf5ff!important;border:1px solid #dce9fa!important;
+}
+#page-vocab #words .word-learn-toggle{
+  min-height:36px!important;padding:0 13px!important;border:0!important;border-radius:11px!important;
+  background:#0b63e0!important;color:#fff!important;font-size:11px!important;font-weight:900!important;
+}
+.rm-daily-complete-overlay{
+  position:fixed!important;inset:0!important;z-index:100500!important;
+  display:grid!important;place-items:center!important;padding:18px!important;
+  background:rgba(5,20,44,.48)!important;backdrop-filter:blur(5px)!important;
+  animation:rmDailyFade .2s ease both;
+}
+.rm-daily-complete-card{
+  position:relative!important;box-sizing:border-box!important;width:min(340px,100%)!important;
+  padding:27px 22px 23px!important;border:1px solid #dce9fa!important;border-radius:23px!important;
+  background:linear-gradient(155deg,#fff 0%,#f1f7ff 100%)!important;
+  box-shadow:0 22px 65px rgba(0,25,70,.24)!important;text-align:center!important;
+  animation:rmDailyPop .28s cubic-bezier(.2,.8,.2,1) both;
+}
+.rm-daily-complete-close{
+  position:absolute!important;right:11px!important;top:10px!important;
+  width:31px!important;height:31px!important;border:0!important;border-radius:10px!important;
+  background:#eaf1fb!important;color:#355575!important;font-size:24px!important;
+  line-height:1!important;cursor:pointer!important;
+}
+.rm-daily-complete-sticker{font-size:43px!important;line-height:1.2!important;margin:3px 0 10px!important}
+.rm-daily-complete-kicker{font-size:9px!important;font-weight:1000!important;letter-spacing:1.5px!important;color:#0b63e0!important}
+.rm-daily-complete-card h2{margin:7px 0!important;color:#123d73!important;font-size:27px!important;font-weight:1000!important}
+.rm-daily-complete-card p{margin:0 auto 15px!important;max-width:260px!important;color:#5d7190!important;font-size:12px!important;line-height:1.5!important}
+.rm-daily-complete-count{
+  display:inline-flex!important;align-items:baseline!important;gap:5px!important;
+  padding:9px 17px!important;border-radius:13px!important;
+  background:#e7f6ed!important;color:#13864d!important;font-size:22px!important;font-weight:1000!important;
+}
+.rm-daily-complete-count span{font-size:11px!important;font-weight:800!important}
+@keyframes rmDailyFade{from{opacity:0}to{opacity:1}}
+@keyframes rmDailyPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){
+ #page-vocab #words .rowitem{grid-template-columns:32px minmax(0,1fr) 32px auto!important;gap:7px!important;padding:9px!important}
+ #page-vocab #words .rowitem .symbol{width:32px!important;height:32px!important;font-size:17px!important}
+ #page-vocab #words .vocab-word-russian{font-size:14px!important}
+ #page-vocab #words .vocab-word-translation{font-size:11px!important}
+ #page-vocab #words .vocab-pronounce{width:32px!important;height:32px!important}
+ #page-vocab #words .word-learn-toggle{min-height:32px!important;padding:0 9px!important;font-size:10px!important}
+ .rm-daily-complete-card{padding:24px 17px 19px!important}
+}
+@media(max-width:360px){
+ #page-vocab #words .rowitem{grid-template-columns:30px minmax(0,1fr) 30px!important}
+ #page-vocab #words .word-learn-toggle{grid-column:2;justify-self:start}
+}
