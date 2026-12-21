@@ -5060,12 +5060,37 @@ async function rmStartDailyMission() {
     wordsBox.appendChild(fragment);
     rmRenderVocabularyProgress();
 
+    const completionKey = 'rmDailyMissionCompletedNotice:' + user.id + ':' + todayKey;
+    const showMissionComplete = () => {
+      if (document.getElementById('rm-daily-complete-modal')) return;
+      if (sessionStorage.getItem(completionKey) === '1') return;
+      sessionStorage.setItem(completionKey, '1');
+      const overlay = document.createElement('div');
+      overlay.id = 'rm-daily-complete-modal';
+      overlay.className = 'rm-daily-complete-overlay';
+      overlay.innerHTML = `
+        <section class="rm-daily-complete-card" role="dialog" aria-modal="true" aria-labelledby="rm-daily-complete-title">
+          <button type="button" class="rm-daily-complete-close" aria-label="Yopish">×</button>
+          <div class="rm-daily-complete-sticker" aria-hidden="true">🎉</div>
+          <div class="rm-daily-complete-kicker">KUNLIK MISSIYA</div>
+          <h2 id="rm-daily-complete-title">Bajarildi!</h2>
+          <p>Barakalla! Bugungi 15 ta yangi so‘zni o‘rgandingiz.</p>
+          <div class="rm-daily-complete-count">15 <span>/ 15 so‘z</span></div>
+        </section>`;
+      document.body.appendChild(overlay);
+      const close = () => overlay.remove();
+      overlay.querySelector('.rm-daily-complete-close').addEventListener('click', close);
+      overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+      const onKey = event => { if (event.key === 'Escape' && document.getElementById('rm-daily-complete-modal')) { close(); document.removeEventListener('keydown', onKey); } };
+      document.addEventListener('keydown', onKey);
+    };
     const updateMissionCount = () => {
       const done = selected.filter(w => rmLearnedWordIds.has(w.word_id)).length;
       count.textContent = done + '/' + selected.length + ' ta o‘rganildi';
       description.textContent = done === selected.length
         ? '🏆 Ajoyib! Bugungi 15 ta so‘zlik missiyani bajardingiz.'
         : 'Bugun ' + selected.length + ' ta yangi so‘z. Yana ' + (selected.length - done) + ' tasi qoldi.';
+      if (selected.length === 15 && done === 15) showMissionComplete();
     };
     updateMissionCount();
     window.rmDailyMissionUpdateCount = updateMissionCount;
