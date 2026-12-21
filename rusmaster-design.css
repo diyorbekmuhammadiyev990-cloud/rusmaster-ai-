@@ -4328,3 +4328,33 @@ html body.rm-fullscreen-section #main-app>.main>#page-cinema.section.active *{
 @media(prefers-reduced-motion:reduce){
  #page-stats .rm-stats-sticker,#page-stats .rm-stats-trophy,#page-stats .rm-stats-orbit,#page-stats .rm-stats-star,#page-stats .rm-stats-metric,#page-stats .rm-stats-hero:after{animation:none!important}
 }
+
+
+/* STATISTIKA: ichki sahifa qobig‘idagi 100dvh/overflow:hidden cheklovini bekor qilib,
+   butun kontentni tabiiy ravishda vertikal aylantirish. */
+html,body:has(#page-stats.active){height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.rm-fullscreen-section:has(#page-stats.active){height:auto!important;min-height:100dvh!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+body.rm-fullscreen-section #main-app:has(#page-stats.active){
+ height:auto!important;min-height:100dvh!important;max-height:none!important;
+ overflow:visible!important;overflow-y:visible!important;
+}
+body.rm-fullscreen-section #main-app:has(#page-stats.active)>.main{
+ height:auto!important;min-height:100dvh!important;max-height:none!important;
+ overflow:visible!important;overflow-y:visible!important;
+ padding-bottom:calc(36px + env(safe-area-inset-bottom))!important;
+}
+body.rm-fullscreen-section #main-app:has(#page-stats.active) #page-stats.section.active{
+ display:block!important;position:relative!important;
+ height:auto!important;min-height:calc(100dvh - 24px)!important;max-height:none!important;
+ overflow:visible!important;overflow-y:visible!important;
+ padding-bottom:30px!important;touch-action:pan-y!important;
+}
+#page-stats .rm-stats-shell{height:auto!important;min-height:0!important;overflow:visible!important;padding-bottom:48px!important}
+#page-stats .rm-stats-hero p{transition:opacity .25s ease}
+@media(max-width:900px){
+ body.rm-fullscreen-section #main-app:has(#page-stats.active),
+ body.rm-fullscreen-section #main-app:has(#page-stats.active)>.main{width:100%!important}
+ body.rm-fullscreen-section #main-app:has(#page-stats.active) #page-stats.section.active{
+  padding:12px 14px calc(110px + env(safe-area-inset-bottom))!important;
+ }
+}
