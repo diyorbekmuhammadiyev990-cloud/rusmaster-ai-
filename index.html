@@ -4930,44 +4930,9 @@ document.getElementById('words')
     }
   });
 
-// Kunlik missiya kartasi: faqat ruscha so‘z va o‘zbekcha tarjima.
-function rmCreateDailyMissionWord(word) {
-  const row = document.createElement('div');
-  row.className = 'rowitem';
-  row.dataset.wordId = word.word_id;
-  row.dataset.word = (word.word_ru + ' ' + word.word_uz).toLowerCase();
-
-  const symbol = document.createElement('span');
-  symbol.className = 'symbol';
-  symbol.textContent = '🇷🇺';
-
-  const info = document.createElement('div');
-  info.className = 'vocab-word-info';
-
-  const russian = document.createElement('b');
-  russian.className = 'vocab-word-russian';
-  russian.textContent = word.word_ru;
-
-  const translation = document.createElement('small');
-  translation.className = 'vocab-word-translation';
-  translation.textContent = word.word_uz;
-
-  info.append(russian, translation);
-
-  const audio = document.createElement('button');
-  audio.type = 'button';
-  audio.className = 'vocab-pronounce';
-  audio.dataset.sayWord = word.word_ru;
-  audio.title = 'So‘z talaffuzini tinglash';
-  audio.textContent = '🔊';
-
-  const learned = document.createElement('button');
-  learned.type = 'button';
-  learned.className = 'word-learn-toggle';
-  learned.textContent = 'O‘rgandim';
-
-  row.append(symbol, info, audio, learned);
-  return row;
+// Kunlik missiya so‘zlari oddiy lug‘atdagi aynan bir xil kartochka dizaynida.
+function rmCreateDailyMissionWord(word, displayNumber = 1) {
+  return rmCreateVocabularyWord(word, displayNumber);
 }
 
 // Kunlik missiya: har bir foydalanuvchiga har kuni avval o‘rganmagan 15 ta so‘z.
@@ -5076,7 +5041,7 @@ async function rmStartDailyMission() {
       return;
     }
     const fragment = document.createDocumentFragment();
-    selected.forEach(word => fragment.appendChild(rmCreateDailyMissionWord(word)));
+    selected.forEach((word, index) => fragment.appendChild(rmCreateDailyMissionWord(word, index + 1)));
     wordsBox.appendChild(fragment);
     rmRenderVocabularyProgress();
 
