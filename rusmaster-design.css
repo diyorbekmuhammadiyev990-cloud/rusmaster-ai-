@@ -3826,3 +3826,23 @@ body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard{
     padding:34px 16px!important;
   }
 }
+
+
+/* FLASHCARD — reduce the gap below the “Bosh sahifa” button */
+body.vw-lock #vocab-words-view.is-flashcard-mode .vw-inner>.vw-home-button{
+  position:relative!important;
+  z-index:31!important;
+  align-self:flex-start!important;
+  margin:0 0 4px 12px!important;
+}
+body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard-stage{
+  transform:translateY(-34px)!important;
+}
+@media(max-width:760px){
+  body.vw-lock #vocab-words-view.is-flashcard-mode .vw-inner>.vw-home-button{
+    margin:0 0 2px 10px!important;
+  }
+  body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard-stage{
+    transform:translateY(-26px)!important;
+  }
+}
