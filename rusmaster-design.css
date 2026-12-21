@@ -4619,3 +4619,67 @@ body:has(#page-stats.active) .rm-marra-launcher{
  #page-stats .rm-stats-mini-sticker,#page-stats .rm-stats-crown{flex-basis:39px!important;width:39px!important;height:39px!important;border-radius:12px!important}
 }
 @media(prefers-reduced-motion:reduce){#page-stats .rm-stats-day{transition:none!important}}
+
+
+/* HAFTALIK FAOLLIK V2 — 7 kunlik ixcham dashboard kartalari */
+#page-stats .rm-stats-chart-card{
+ padding:25px 24px 18px!important;
+ background:linear-gradient(155deg,#fff 0%,#f4f8fd 100%)!important;
+}
+#page-stats .rm-stats-week-bars{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:10px!important;
+ height:auto!important;
+}
+#page-stats .rm-stats-day{
+ min-width:0!important;min-height:116px!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:space-between!important;align-items:stretch!important;
+ gap:12px!important;padding:13px 10px 11px!important;
+ border:1px solid #e3ebf4!important;border-radius:15px!important;
+ background:#fff!important;box-shadow:0 5px 16px rgba(20,55,90,.035)!important;
+}
+#page-stats .rm-stats-day:hover{transform:translateY(-3px)!important;box-shadow:0 10px 22px rgba(20,55,90,.09)!important}
+#page-stats .rm-stats-day>b{
+ display:block!important;text-align:center!important;
+ font-size:11px!important;font-weight:900!important;color:#627991!important;
+}
+#page-stats .rm-stats-bar-track{
+ display:block!important;width:100%!important;height:7px!important;
+ margin-top:auto!important;border-radius:20px!important;background:#eaf0f6!important;
+ overflow:hidden!important;
+}
+#page-stats .rm-stats-bar-track i{
+ display:block!important;height:100%!important;max-width:100%!important;
+ border-radius:20px!important;background:linear-gradient(90deg,#2869b8,#38b8c2)!important;
+}
+#page-stats .rm-stats-day>small{
+ display:block!important;text-align:center!important;white-space:normal!important;
+ font-size:9px!important;font-weight:800!important;color:#5f7893!important;
+ line-height:1.25!important;
+}
+#page-stats .rm-stats-day.is-today{
+ position:relative!important;border:1px solid #e5bd68!important;
+ background:linear-gradient(180deg,#fff9ed 0%,#fff 100%)!important;
+ box-shadow:0 7px 19px rgba(191,137,39,.12)!important;
+}
+#page-stats .rm-stats-day.is-today:after{
+ content:"BUGUN";display:block;position:absolute;top:-7px;left:50%;
+ transform:translateX(-50%);padding:2px 7px;border-radius:20px;
+ background:#dca43b;color:#fff;font:900 7px/1.5 Manrope,sans-serif;letter-spacing:.5px;
+}
+#page-stats .rm-stats-day.is-today>b,#page-stats .rm-stats-day.is-today>small{color:#a36c17!important}
+#page-stats .rm-stats-day.is-today .rm-stats-bar-track{background:#f2e7d2!important}
+#page-stats .rm-stats-day.is-today .rm-stats-bar-track i{background:linear-gradient(90deg,#d59a2c,#efc76e)!important}
+@media(max-width:760px){
+ #page-stats .rm-stats-week-bars{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+ #page-stats .rm-stats-day{min-height:100px!important;padding:12px 9px 10px!important}
+}
+@media(max-width:420px){
+ #page-stats .rm-stats-week-bars{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+ #page-stats .rm-stats-day{min-height:91px!important;padding:11px 7px 8px!important;border-radius:12px!important}
+ #page-stats .rm-stats-day>b{font-size:10px!important}
+ #page-stats .rm-stats-day>small{font-size:8px!important}
+}
