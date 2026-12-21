@@ -4803,3 +4803,19 @@ body:has(#page-stats.active) .rm-marra-launcher{
     padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;
   }
 }
+
+/* MOBILE TYPOGRAPHY — larger, clearer reading across every app section. */
+@media(max-width:760px){
+ #main-app.rm-app .section{font-size:16px!important}
+ #main-app.rm-app .section p,#main-app.rm-app .section .description,#main-app.rm-app .section .subtitle{font-size:15px!important;line-height:1.55!important}
+ #main-app.rm-app .section small,#main-app.rm-app .section .hint,#main-app.rm-app .section .muted{font-size:13px!important;line-height:1.45!important}
+ #main-app.rm-app .section label{font-size:14px!important;line-height:1.4!important}
+ #main-app.rm-app .section input,#main-app.rm-app .section select,#main-app.rm-app .section textarea{font-size:16px!important;line-height:1.45!important}
+ #main-app.rm-app .section button{font-size:14px!important;line-height:1.35!important}
+ #main-app.rm-app .section h1{font-size:clamp(25px,6.5vw,30px)!important;line-height:1.2!important}
+ #main-app.rm-app .section h2{font-size:clamp(20px,5.3vw,24px)!important;line-height:1.25!important}
+ #main-app.rm-app .section h3{font-size:18px!important;line-height:1.3!important}
+ #main-app.rm-app #page-home .eyebrow,#main-app.rm-app #page-home .rm-path-kicker,#main-app.rm-app #page-home .rm-dynamics-label{font-size:12px!important}
+ #main-mobile-nav.rm-tabbar button{min-height:54px!important;height:54px!important;gap:3px!important;font-size:11px!important;line-height:1.2!important}
+}
+@media(max-width:380px){#main-app.rm-app .section p{font-size:14.5px!important}#main-app.rm-app .section button{font-size:13.5px!important}#main-mobile-nav.rm-tabbar button{font-size:10px!important}}
