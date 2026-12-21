@@ -4358,3 +4358,91 @@ body.rm-fullscreen-section #main-app:has(#page-stats.active) #page-stats.section
   padding:12px 14px calc(110px + env(safe-area-inset-bottom))!important;
  }
 }
+
+
+/* STATISTIKA: kontentni ekranning markaziga tekislash */
+#page-stats.section,
+#page-stats.section.active{
+ width:100%!important;max-width:none!important;
+ margin-left:0!important;margin-right:0!important;
+ box-sizing:border-box!important;
+}
+#page-stats .rm-stats-shell{
+ display:block!important;width:min(100%,1220px)!important;
+ max-width:1220px!important;margin-left:auto!important;margin-right:auto!important;
+ padding-left:clamp(12px,2.2vw,28px)!important;
+ padding-right:clamp(12px,2.2vw,28px)!important;
+ box-sizing:border-box!important;
+}
+#page-stats .rm-stats-heading,
+#page-stats .rm-stats-hero,
+#page-stats .rm-stats-metrics,
+#page-stats .rm-stats-usage,
+#page-stats .rm-stats-leaderboard-panel,
+#page-stats .rm-public-community,
+#page-stats .rm-stats-status{
+ width:100%!important;max-width:100%!important;
+ margin-left:auto!important;margin-right:auto!important;
+ box-sizing:border-box!important;
+}
+/* Haftalik faollik — ixcham gorizontal progress ro‘yxati */
+#page-stats .rm-stats-chart-card{
+ margin-top:16px!important;padding:22px!important;
+ border:1px solid #d8e7fa!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#fff 0%,#f5f9ff 100%)!important;
+ box-shadow:0 14px 34px #164b8510!important;
+}
+#page-stats .rm-stats-chart-head{margin-bottom:18px!important}
+#page-stats .rm-stats-chart-head h3{font-size:16px!important;color:#12365f!important}
+#page-stats .rm-stats-chart-head p{font-size:11px!important;color:#7188a5!important}
+#page-stats .rm-stats-chart-badge{padding:7px 12px!important;background:#e8f2ff!important;color:#1764c4!important}
+#page-stats .rm-stats-week-bars{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ height:auto!important;margin:0!important;padding:0!important;
+}
+#page-stats .rm-stats-day{
+ display:grid!important;grid-template-columns:42px minmax(0,1fr) 66px!important;
+ align-items:center!important;gap:12px!important;
+ height:auto!important;min-height:35px!important;padding:7px 10px!important;
+ border:1px solid transparent!important;border-radius:12px!important;
+ background:#f2f7fd!important;
+}
+#page-stats .rm-stats-day>b{
+ text-align:left!important;color:#496582!important;
+ font:900 11px Manrope,sans-serif!important;
+}
+#page-stats .rm-stats-bar-track{
+ display:block!important;position:relative!important;
+ width:100%!important;height:11px!important;overflow:hidden!important;
+ border-radius:99px!important;background:#dce9f8!important;
+}
+#page-stats .rm-stats-bar-track i{
+ display:block!important;min-width:0!important;height:100%!important;
+ border-radius:99px!important;
+ background:linear-gradient(90deg,#20c6d8 0%,#1767d4 100%)!important;
+ box-shadow:0 2px 8px #1767d433!important;
+}
+#page-stats .rm-stats-day>small{
+ text-align:right!important;color:#68809c!important;
+ font:800 10px "DM Sans",sans-serif!important;white-space:nowrap!important;
+}
+#page-stats .rm-stats-day.is-today{
+ border-color:#f0d38f!important;
+ background:linear-gradient(90deg,#fff8e8,#fffdf7)!important;
+ box-shadow:0 5px 14px #d89c2714!important;
+}
+#page-stats .rm-stats-day.is-today>b{color:#bd7b09!important}
+#page-stats .rm-stats-day.is-today .rm-stats-bar-track i{
+ background:linear-gradient(90deg,#ffd36a,#eea51b)!important;
+ box-shadow:0 2px 9px #e9a51b44!important;
+}
+#page-stats .rm-stats-day.is-today>small{color:#ad760e!important}
+#page-stats .rm-stats-chart-note{margin-top:15px!important;font-size:10px!important}
+@media(max-width:600px){
+ #page-stats .rm-stats-shell{width:100%!important;padding-left:12px!important;padding-right:12px!important}
+ #page-stats .rm-stats-chart-card{padding:15px 12px!important;border-radius:17px!important}
+ #page-stats .rm-stats-week-bars{gap:8px!important}
+ #page-stats .rm-stats-day{grid-template-columns:32px minmax(0,1fr) 54px!important;gap:8px!important;padding:7px 8px!important}
+ #page-stats .rm-stats-day>b{font-size:10px!important}
+ #page-stats .rm-stats-day>small{font-size:9px!important}
+}
