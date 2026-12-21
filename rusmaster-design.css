@@ -3801,3 +3801,28 @@ body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard-face{
     min-height:clamp(280px,52vh,430px)!important;padding:42px 18px!important;
   }
 }
+
+
+/* FLASHCARD — SLIGHTLY SMALLER CARD */
+body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard-stage{
+  width:min(100%,560px)!important;
+  min-height:calc(100dvh - 140px)!important;
+  gap:14px!important;
+  padding:clamp(12px,2.2vw,20px)!important;
+}
+body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard{
+  width:92%!important;
+  min-height:clamp(230px,40vh,330px)!important;
+  padding:38px 20px!important;
+  border-radius:19px!important;
+}
+@media(max-width:760px){
+  body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard-stage{
+    width:100%!important;min-height:calc(100dvh - 110px)!important;
+    padding:8px!important;gap:13px!important;
+  }
+  body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard{
+    width:90%!important;min-height:clamp(230px,40vh,340px)!important;
+    padding:34px 16px!important;
+  }
+}
