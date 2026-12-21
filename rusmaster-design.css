@@ -4683,3 +4683,39 @@ body:has(#page-stats.active) .rm-marra-launcher{
  #page-stats .rm-stats-day>b{font-size:10px!important}
  #page-stats .rm-stats-day>small{font-size:8px!important}
 }
+
+
+/* STATISTIKA — haftalik faollik kartalarini blok markaziga tekislash */
+#page-stats .rm-stats-week-bars{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,112px))!important;
+ justify-content:center!important;
+ justify-items:stretch!important;
+ align-items:stretch!important;
+ width:100%!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+}
+#page-stats .rm-stats-day{
+ width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#page-stats .rm-stats-day>b,
+#page-stats .rm-stats-day>small{
+ text-align:center!important;
+}
+@media(max-width:760px){
+ #page-stats .rm-stats-week-bars{
+  grid-template-columns:repeat(4,minmax(0,112px))!important;
+  justify-content:center!important;
+ }
+}
+
+/* Sahifalarni qat'iy ajratish: bosh sahifada faqat faol bo'lim ko'rinsin */
+#main-app>.rm-main>.section:not(.active){
+ display:none!important;
+}
+#main-app>.rm-main>.section.active{
+ display:block!important;
+}
