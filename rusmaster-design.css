@@ -4726,3 +4726,45 @@ body:has(#page-stats.active) .rm-marra-launcher{
 #page-home .rm-xp-wallet:hover{transform:translateY(-2px)!important;box-shadow:0 12px 28px rgba(18,83,155,.15)!important}
 #page-home .rm-xp-wallet:active{transform:scale(.995)!important}
 #page-home .rm-xp-wallet .rm-xp-rankline{cursor:pointer!important}
+
+
+/* MARRA MOBILE: open as an independent full-screen page, not the home dashboard. */
+@media(max-width:760px){
+  html body.rm-marra-scroll-mode #main-app.rm-app>.rm-main>#page-marra.section.active{
+    display:block!important;
+    position:fixed!important;
+    inset:0!important;
+    z-index:10020!important;
+    width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    margin:0!important;
+    padding:64px 12px calc(28px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    background:#f4f8ff!important;
+    visibility:visible!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+  html body.rm-marra-scroll-mode #main-app.rm-app>.rm-main>#page-marra.section.active>.rm-marra-shell{
+    width:100%!important;
+    max-width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    margin:0 auto!important;
+    padding:0 0 calc(24px + env(safe-area-inset-bottom))!important;
+  }
+  html body.rm-marra-scroll-mode #rm-fullscreen-home-return{
+    position:fixed!important;
+    top:calc(9px + env(safe-area-inset-top))!important;
+    left:12px!important;
+    z-index:10030!important;
+  }
+}
