@@ -4219,6 +4219,8 @@ document.getElementById('words')?.addEventListener('click', async event => {
   }
 
   rmRenderVocabularyProgress();
+  window.rmDailyMissionUpdateCount?.();
+  window.rmDailyMissionUpdateCount?.();
 
   try {
     const { data: { user }, error: authError } =
