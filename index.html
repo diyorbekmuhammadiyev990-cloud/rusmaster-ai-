@@ -4985,9 +4985,29 @@ async function rmStartDailyMission() {
   const loadMore = document.getElementById('vocab-load-more');
   if (!wordsView || !categoryView || !wordsBox) return;
 
+  // Kunlik missiyani lug‘at ichidagi to‘liq ekran oynasi sifatida ochamiz.
   go('vocab');
-  categoryView.hidden = true;
+  rmEnsureVocabularyDetailUI({
+    title: 'Bugungi kunlik missiya',
+    description: 'Bugun uchun tanlangan 15 ta yangi ruscha so‘z.',
+    level: '15 SO‘Z'
+  });
+  if (!window.rmVocabOverlayPlaceholder) {
+    window.rmVocabOverlayPlaceholder = document.createComment('vocab-detail-position');
+    wordsView.parentNode.insertBefore(window.rmVocabOverlayPlaceholder, wordsView);
+  }
+  document.body.appendChild(wordsView);
+  document.body.classList.add('vw-lock');
   wordsView.hidden = false;
+  wordsView.classList.remove('vw-scrolled');
+  wordsView.scrollTop = 0;
+  wordsView.querySelector('.vw-inner')?.scrollTo?.(0, 0);
+  window.rmVocabOverlayOpen = true;
+  if (!window.rmVocabHistoryEntry) {
+    window.history.pushState({ rmVocabOverlay: true }, '', '#vocab-word-list');
+    window.rmVocabHistoryEntry = true;
+  }
+  categoryView.hidden = true;
   loadMore.hidden = true;
   searchBox.value = '';
   searchBox.hidden = true;
