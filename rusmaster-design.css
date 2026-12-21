@@ -4516,3 +4516,25 @@ body:has(#page-stats.active) .rm-marra-launcher{
   #page-stats .rm-stats-shell{padding:4px 2px 36px!important}
   #page-stats .rm-stats-heading{margin-bottom:16px!important}
 }
+
+
+/* STATISTIKA: panelni chapga siljitish, kartalarni butun ekran markaziga joylash */
+@media(min-width:901px){
+ body:has(#page-stats.active) #main-app.rm-app>.rm-main{
+  display:flex!important;justify-content:center!important;align-items:stretch!important;
+  width:calc(100% - 248px)!important;max-width:none!important;min-width:0!important;
+  margin-left:248px!important;margin-right:0!important;
+ }
+ body:has(#page-stats.active) #main-app.rm-app>.rm-main>#page-stats.section.active{
+  width:100%!important;max-width:none!important;margin:0!important;
+ }
+ body:has(#page-stats.active) #page-stats .rm-stats-shell{
+  position:relative!important;left:-124px!important;
+  width:min(100%,1160px)!important;max-width:1160px!important;
+  margin-left:auto!important;margin-right:auto!important;
+ }
+}
+@media(max-width:900px){
+ body:has(#page-stats.active) #main-app.rm-app>.rm-main{margin-left:0!important;left:0!important}
+ body:has(#page-stats.active) #page-stats .rm-stats-shell{left:0!important;transform:none!important}
+}
