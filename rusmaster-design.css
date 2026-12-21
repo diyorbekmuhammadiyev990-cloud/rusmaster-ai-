@@ -4120,3 +4120,30 @@ body.vw-lock #vocab-words-view.is-flashcard-mode .rm-vocab-flashcard-stage{
   #page-cinema .rm-cinema-grid{grid-template-columns:1fr!important}
   #page-cinema .rm-cinema-art-live{aspect-ratio:16/9!important}
 }
+
+
+
+/* CINEMA SCROLL FIX — keep the cinema section vertically scrollable
+   inside the fullscreen section layout on desktop and mobile. */
+html body.rm-fullscreen-section #main-app>.main>#page-cinema.section.active{
+  position:fixed!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  overflow-x:hidden!important;overflow-y:scroll!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;
+  padding:28px clamp(18px,3vw,48px) 110px!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+  scrollbar-width:thin!important;
+}
+html body.rm-fullscreen-section #main-app>.main>#page-cinema.section.active *{
+  touch-action:pan-y;
+}
+@media(max-width:760px){
+  html body.rm-fullscreen-section #main-app>.main>#page-cinema.section.active{
+    padding:54px 12px calc(125px + env(safe-area-inset-bottom))!important;
+  }
+}
