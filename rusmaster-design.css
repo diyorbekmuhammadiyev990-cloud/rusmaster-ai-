@@ -4719,3 +4719,10 @@ body:has(#page-stats.active) .rm-marra-launcher{
 #main-app>.rm-main>.section.active{
  display:block!important;
 }
+
+
+/* XP hamyoni: butun karta bosiladigan interaktiv maydon */
+#page-home .rm-xp-wallet{cursor:pointer!important;transition:transform .2s ease,box-shadow .2s ease!important}
+#page-home .rm-xp-wallet:hover{transform:translateY(-2px)!important;box-shadow:0 12px 28px rgba(18,83,155,.15)!important}
+#page-home .rm-xp-wallet:active{transform:scale(.995)!important}
+#page-home .rm-xp-wallet .rm-xp-rankline{cursor:pointer!important}
