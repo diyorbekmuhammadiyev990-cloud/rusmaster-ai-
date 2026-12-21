@@ -1585,7 +1585,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-cinema-scroll">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-statistics">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -3282,34 +3282,85 @@ window.sendSpeakingMessage = async function() {
 };
 </script>
 <section class="section" id="page-stats">
-<div class="heading"><h1>Statistika</h1><p>O‘rganish natijalaringiz.</p></div>
-<div class="panel" id="rm-public-community" style="margin:0 0 18px;padding:16px 20px;border-color:#17618a;background:linear-gradient(110deg,#082b4c,#071a35 75%)">
-  <div class="panel-head" style="margin-bottom:12px">
-    <div>
-      <b style="font-size:16px;color:#eaf7ff">🌐 RusMaster hamjamiyati</b>
-      <p style="margin:4px 0 0;color:#9fc5df;font-size:12px">Platformadagi o‘quvchilar faolligi</p>
+  <div class="rm-stats-shell">
+    <header class="rm-stats-heading">
+      <div>
+        <span class="rm-stats-kicker">RUSMASTER ANALYTICS</span>
+        <h1>📊 Sizning natijalaringiz</h1>
+        <p>Har bir daqiqa va har bir XP — maqsadingiz sari qadam.</p>
+      </div>
+      <div class="rm-stats-sticker" aria-hidden="true"><span class="rm-stats-spark">✦</span><b>🐻‍❄️</b><i>⭐</i></div>
+    </header>
+
+    <section class="rm-stats-hero">
+      <div class="rm-stats-hero-copy">
+        <span class="rm-stats-hero-label">BUGUNGI RIVOJLANISHINGIZ</span>
+        <h2 id="rm-stats-greeting">Bugun ham olg‘a! 🚀</h2>
+        <p id="rm-stats-encouragement">Kichik qadamlar katta natijalarga olib keladi.</p>
+        <div class="rm-stats-hero-tags">
+          <span>🪙 <b id="rm-stats-total-xp">—</b> jami XP</span>
+          <span>🏅 <b id="rm-stats-xp-title">Yangi boshlovchi</b></span>
+        </div>
+      </div>
+      <div class="rm-stats-hero-art" aria-hidden="true">
+        <span class="rm-stats-orbit rm-orbit-one"></span><span class="rm-stats-orbit rm-orbit-two"></span>
+        <span class="rm-stats-trophy">🏆</span><span class="rm-stats-star star-one">✨</span><span class="rm-stats-star star-two">⭐</span>
+      </div>
+    </section>
+
+    <div class="rm-stats-metrics">
+      <article class="rm-stats-metric metric-xp"><span>🪙</span><div><small>Jami XP</small><strong id="rm-stats-metric-xp">—</strong><em id="rm-stats-week-xp">Bu haftada +— XP</em></div></article>
+      <article class="rm-stats-metric metric-words"><span>📚</span><div><small>O‘rganilgan so‘zlar</small><strong id="rm-stats-metric-words">—</strong><em>Bilim xazinangiz</em></div></article>
+      <article class="rm-stats-metric metric-lessons"><span>🎓</span><div><small>Tugatilgan darslar</small><strong id="rm-stats-metric-lessons">—</strong><em>150 darslik yo‘l</em></div></article>
+      <article class="rm-stats-metric metric-awards"><span>🏅</span><div><small>Yutuqlar</small><strong id="rm-stats-metric-awards">—</strong><em>Qulflar ochilmoqda</em></div></article>
     </div>
-    <span style="font-size:11px;color:#8ce7c3">● Jonli statistika</span>
+
+    <section class="rm-stats-usage">
+      <div class="rm-stats-section-title"><div><span>⏱️ FAOLLIK TAHLILI</span><h2>Ilovada qancha vaqt o‘tkazyapsiz?</h2></div><div class="rm-stats-mini-sticker">⌛✨</div></div>
+      <div class="rm-stats-time-grid">
+        <article class="rm-stats-time-card today-time">
+          <div class="rm-stats-time-top"><span class="rm-stats-time-icon">☀️</span><small>BUGUN</small></div>
+          <strong id="rm-stats-today-time">0 daqiqa</strong>
+          <p id="rm-stats-today-trend">Kecha bilan taqqoslash tayyorlanmoqda</p>
+          <div class="rm-stats-time-foot"><span>Bugungi faol foydalanish</span><b>📍</b></div>
+        </article>
+        <article class="rm-stats-time-card week-time">
+          <div class="rm-stats-time-top"><span class="rm-stats-time-icon">🗓️</span><small>SO‘NGGI 7 KUN</small></div>
+          <strong id="rm-stats-week-time">0 daqiqa</strong>
+          <p id="rm-stats-week-trend">Oldingi 7 kun bilan taqqoslash tayyorlanmoqda</p>
+          <div class="rm-stats-time-foot"><span>Haftalik faol foydalanish</span><b>🚀</b></div>
+        </article>
+      </div>
+      <div class="rm-stats-chart-card">
+        <div class="rm-stats-chart-head"><div><h3>Haftalik faollik</h3><p>Har bir kun uchun ilovada o‘tkazilgan vaqt</p></div><span class="rm-stats-chart-badge">7 KUN</span></div>
+        <div id="rm-stats-week-bars" class="rm-stats-week-bars" aria-label="Haftalik foydalanish grafigi"><div class="rm-stats-chart-empty">Faollik ma’lumotlari yuklanmoqda...</div></div>
+        <p class="rm-stats-chart-note">Vaqt faqat ilova ochiq va faol oynada bo‘lganida hisoblanadi.</p>
+      </div>
+    </section>
+
+    <section class="rm-stats-leaderboard-panel">
+      <div class="rm-stats-section-title"><div><span>🏆 RUSMASTER LIGASI</span><h2>XP bo‘yicha yetakchilar</h2><p>Eng ko‘p XP jamg‘argan o‘quvchilar reytingi.</p></div><div class="rm-stats-crown">👑</div></div>
+      <div class="rm-stats-my-rank" id="rm-stats-my-rank">
+        <div class="rm-stats-my-rank-icon">🎯</div><div><small>SIZNING O‘RNINGIZ</small><strong id="rm-stats-my-rank-position">—</strong></div><div class="rm-stats-my-rank-xp"><b id="rm-stats-my-rank-xp">— XP</b><small id="rm-stats-my-rank-total">Reyting yuklanmoqda</small></div>
+      </div>
+      <div id="rm-stats-leaderboard" class="rm-stats-leaderboard"><div class="rm-stats-chart-empty">🏅 Reyting yuklanmoqda...</div></div>
+      <p class="rm-stats-footnote" id="rm-stats-leaderboard-note">Reyting foydalanuvchilarning jami XP ballari asosida yangilanadi.</p>
+    </section>
+
+    <section class="panel rm-public-community">
+      <div class="panel-head">
+        <div><b>🌐 RusMaster hamjamiyati</b><p>Platformadagi o‘quvchilar faolligi</p></div>
+        <span class="rm-stats-live">● Jonli statistika</span>
+      </div>
+      <div class="rm-stats-community-grid">
+        <div class="rm-stats-community-item"><span>👥</span><div><strong id="rm-public-members-total">—</strong><small>Foydalanuvchilar soni</small></div></div>
+        <div class="rm-stats-community-item"><span>🟢</span><div><strong id="rm-public-members-online">—</strong><small>Ayni paytda online</small></div></div>
+        <div class="rm-stats-community-item"><span>📅</span><div><strong id="rm-public-members-month">—</strong><small>Shu oy qo‘shilganlar</small></div></div>
+      </div>
+      <small id="rm-public-members-updated" class="rm-stats-updated">Ma’lumot yangilanmoqda...</small>
+    </section>
+    <p class="rm-stats-status" id="rm-stats-status" role="status">Statistika yuklanmoqda...</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">
-    <div class="stat" style="background:#0b3155;border:1px solid #1b5b83">
-      <span class="stat-ico">👥</span><div><strong id="rm-public-members-total">—</strong><small>Foydalanuvchilar soni</small></div>
-    </div>
-    <div class="stat" style="background:#0b3155;border:1px solid #1b5b83">
-      <span class="stat-ico">🟢</span><div><strong id="rm-public-members-online">—</strong><small>Ayni paytda online</small></div>
-    </div>
-    <div class="stat" style="background:#0b3155;border:1px solid #1b5b83">
-      <span class="stat-ico">📅</span><div><strong id="rm-public-members-month">—</strong><small>Shu oy qo‘shilganlar</small></div>
-    </div>
-  </div>
-  <small id="rm-public-members-updated" style="display:block;margin-top:9px;color:#789fbe">Ma’lumot yangilanmoqda...</small>
-</div>
-<div class="stats">
-<div class="stat"><span class="stat-ico">📘</span><div><strong>0</strong><small>Kun davomida</small></div></div>
-<div class="stat"><span class="stat-ico">⭐</span><div><strong>0</strong><small>Yangi so‘zlar</small></div></div>
-<div class="stat"><span class="stat-ico">🏆</span><div><strong>0</strong><small>Yutuqlar</small></div></div>
-<div class="stat"><span class="stat-ico">🔥</span><div><strong>0</strong><small>Kunlik seriya</small></div></div>
-</div>
 </section>
 
 
@@ -3898,6 +3949,7 @@ if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
 if (p === 'marra') window.rmMarraLoad?.();
+if (p === 'stats') window.rmLoadStatistics?.();
 
 document.querySelectorAll('[data-page]').forEach(x => {
 x.classList.toggle('active', x.dataset.page === p);
@@ -5169,6 +5221,7 @@ window.rmLoadPublicMemberCounts = async function () {
 window.rmStartPresence = async function () {
   const client = window.rmSupabase;
   if (!client) return;
+  window.rmStartAppUsageTracking?.();
   const touch = async () => {
     if (document.visibilityState === 'hidden') return;
     try {
@@ -7720,6 +7773,156 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 
 
 
+<script id="rm-statistics-controller-v1">
+(function(){
+ const $=id=>document.getElementById(id);
+ const fmt=n=>Number(n||0).toLocaleString('uz-UZ');
+ const duration=n=>{
+  n=Math.max(0,Math.floor(Number(n)||0));
+  const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;
+  if(h)return h+' soat '+m+' daq';
+  if(m)return m+' daqiqa';
+  return s+' soniya';
+ };
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function trend(current,previous,period){
+  current=Number(current||0);previous=Number(previous||0);
+  if(!previous&&!current)return 'Taqqoslash uchun hali ma’lumot yo‘q';
+  if(!previous&&current)return '✨ Yangi faollik boshlandi';
+  const diff=current-previous,pct=Math.round(Math.abs(diff)/previous*100);
+  if(diff>0)return '↗ '+pct+'% ko‘proq — '+period+'ga nisbatan';
+  if(diff<0)return '↘ '+pct+'% kamroq — '+period+'ga nisbatan';
+  return '→ O‘zgarish yo‘q — '+period+' bilan bir xil';
+ }
+ function renderBars(rows){
+  const root=$('rm-stats-week-bars');if(!root)return;
+  const last=(Array.isArray(rows)?rows:[]).slice(-7);
+  if(!last.length){root.innerHTML='<div class="rm-stats-chart-empty">Hali foydalanish ma’lumoti yo‘q.</div>';return;}
+  const max=Math.max(60,...last.map(x=>Number(x.seconds||0)));
+  const names=['Ya','Du','Se','Ch','Pa','Ju','Sh'];
+  root.innerHTML=last.map(item=>{
+   const date=new Date(item.date+'T12:00:00');
+   const seconds=Number(item.seconds||0),height=Math.max(4,Math.round(seconds/max*100));
+   const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tashkent'});
+   const isToday=item.date===today;
+   return '<div class="rm-stats-day '+(isToday?'is-today':'')+'" title="'+safe(date.toLocaleDateString('uz-UZ'))+': '+safe(duration(seconds))+'">'+
+    '<div class="rm-stats-bar-track"><i style="height:'+height+'%"></i></div>'+
+    '<b>'+names[date.getDay()]+'</b><small>'+(seconds?Math.round(seconds/60)+'m':'—')+'</small></div>';
+  }).join('');
+ }
+ function renderLeaders(data){
+  const list=$('rm-stats-leaderboard');if(!list)return;
+  const leaders=Array.isArray(data?.leaders)?data.leaders:[];
+  const medals=['🥇','🥈','🥉'];
+  list.innerHTML=leaders.length?leaders.map(row=>
+   '<div class="rm-stats-leader-row '+(Number(row.position)<=3?'top-three':'')+'">'+
+    '<span class="rm-stats-leader-place">'+(medals[Number(row.position)-1]||('#'+row.position))+'</span>'+
+    '<span class="rm-stats-leader-avatar">'+(Number(row.position)===1?'👑':'🎓')+'</span>'+
+    '<b class="rm-stats-leader-name">'+safe(row.name)+'</b>'+
+    '<strong class="rm-stats-leader-score">'+fmt(row.xp)+' <small>XP</small></strong></div>'
+  ).join(''):'<div class="rm-stats-chart-empty">Hali reyting uchun ma’lumot yo‘q.</div>';
+  const me=data?.my_rank;
+  if(me){
+   $('rm-stats-my-rank-position').textContent='#'+fmt(me.position);
+   $('rm-stats-my-rank-xp').textContent=fmt(me.xp)+' XP';
+   $('rm-stats-my-rank-total').textContent='Jami '+fmt(data.total_users)+' nafar o‘quvchi orasida';
+   const inTop=leaders.some(x=>Number(x.position)===Number(me.position));
+   $('rm-stats-leaderboard-note').textContent=inTop?'Sizning natijangiz yuqoridagi reytingda ajratib ko‘rsatilgan.':'Top-10 ro‘yxatidan tashqarida bo‘lsangiz ham, o‘rningiz yuqorida ko‘rsatiladi.';
+  }else{
+   $('rm-stats-my-rank-position').textContent='—';
+   $('rm-stats-my-rank-xp').textContent='0 XP';
+   $('rm-stats-my-rank-total').textContent='Reytingga qo‘shilish uchun XP to‘plang';
+  }
+ }
+ let loading=false;
+ window.rmLoadStatistics=async function(){
+  const client=window.rmSupabase;if(!client||loading)return;
+  loading=true;
+  const status=$('rm-stats-status');if(status)status.textContent='Natijalaringiz yangilanmoqda...';
+  try{
+   const {data:auth,error:authError}=await client.auth.getUser();
+   if(authError)throw authError;if(!auth?.user)throw new Error('Avval hisobingizga kiring.');
+   const user=auth.user;
+   const from=new Date(Date.now()-7*86400000).toISOString();
+   const results=await Promise.allSettled([
+    client.rpc('rm_app_usage_dashboard'),
+    client.rpc('rm_public_xp_leaderboard'),
+    client.from('user_xp').select('total_xp').eq('user_id',user.id).maybeSingle(),
+    client.from('user_vocabulary_progress').select('word_id').eq('user_id',user.id),
+    client.from('course_lesson_progress').select('lesson_key,completed').eq('user_id',user.id),
+    client.from('user_achievements').select('achievement_key').eq('user_id',user.id),
+    client.from('xp_transactions').select('xp_amount,created_at').eq('user_id',user.id).gte('created_at',from)
+   ]);
+   const val=i=>results[i].status==='fulfilled'&&!results[i].value.error?results[i].value.data:null;
+   const usage=val(0)||{},leaderboard=val(1)||{},wallet=val(2)||{},words=val(3)||[],lessons=val(4)||[],awards=val(5)||[],tx=val(6)||[];
+   const xp=Number(wallet.total_xp||0),weekXp=tx.reduce((sum,row)=>sum+Number(row.xp_amount||0),0);
+   const name=user.user_metadata?.full_name||user.user_metadata?.name||'o‘quvchi';
+   $('rm-stats-greeting').textContent='Salom, '+name+'! 🌟';
+   $('rm-stats-total-xp').textContent=fmt(xp);
+   $('rm-stats-metric-xp').textContent=fmt(xp);
+   $('rm-stats-week-xp').textContent='Bu haftada +'+fmt(weekXp)+' XP';
+   $('rm-stats-metric-words').textContent=fmt(words.length);
+   $('rm-stats-metric-lessons').textContent=fmt(lessons.filter(x=>x.completed).length);
+   $('rm-stats-metric-awards').textContent=fmt(awards.length);
+   const today=Number(usage.today_seconds||0),week=Number(usage.last_7_seconds||0);
+   $('rm-stats-today-time').textContent=duration(today);
+   $('rm-stats-week-time').textContent=duration(week);
+   $('rm-stats-today-trend').textContent=trend(today,usage.yesterday_seconds,'kechaga');
+   $('rm-stats-week-trend').textContent=trend(week,usage.previous_7_seconds,'oldingi 7 kunga');
+   renderBars(usage.daily||[]);
+   renderLeaders(leaderboard);
+   const tier=[{min:6000,name:'💎 Poliglot afsonasi'},{min:3000,name:'👑 Rus tili bilimdoni'},{min:1500,name:'🎙️ Muloqot ustasi'},{min:700,name:'🧭 Til sayyohi'},{min:300,name:'📘 Bilim izlovchi'},{min:100,name:'🔎 Izlanuvchi'},{min:0,name:'🌱 Yangi boshlovchi'}].find(x=>xp>=x.min);
+   $('rm-stats-xp-title').textContent=tier.name;
+   $('rm-stats-encouragement').textContent=week>0?'Ajoyib! So‘nggi 7 kunda '+duration(week)+' vaqt ajratdingiz. Davom eting!':'Bugun birinchi mashg‘ulotingizni boshlang — har bir daqiqa hisoblanadi.';
+   if(status)status.textContent='Ma’lumotlar yangilandi · '+new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});
+   window.rmLoadPublicMemberCounts?.();
+  }catch(error){
+   console.error('Statistika yuklash xatosi:',error);
+   if(status)status.textContent='Statistikani yuklashda xatolik: '+(error.message||error);
+  }finally{loading=false}
+ };
+
+ window.rmStartAppUsageTracking=function(){
+  const client=window.rmSupabase;
+  if(!client||!window.rmAuthenticated||window.rmAppUsageTimer)return;
+  let checkpoint=Date.now(),newSession=true,saving=false,lastStatsRefresh=0;
+  const active=()=>document.visibilityState==='visible'&&document.hasFocus();
+  const flush=async(force)=>{
+   if(saving||!window.rmAuthenticated)return;
+   const now=Date.now(),seconds=Math.floor((now-checkpoint)/1000);
+   checkpoint=now;
+   if(seconds<1||(!force&&!active())){if(!active())newSession=true;return;}
+   saving=true;
+   try{
+    const {error}=await client.rpc('rm_app_usage_add',{p_seconds:Math.min(45,seconds),p_new_session:newSession});
+    if(error)throw error;
+    newSession=false;
+    if($('page-stats')?.classList.contains('active')&&now-lastStatsRefresh>60000){
+     lastStatsRefresh=now;window.rmLoadStatistics?.();
+    }
+   }catch(error){console.warn('Ilovadan foydalanish vaqti saqlanmadi:',error.message||error);}
+   finally{saving=false;}
+  };
+  const pause=()=>flush(true);
+  const resume=()=>{checkpoint=Date.now();newSession=true;};
+  const onVisibility=()=>{if(document.visibilityState==='hidden')pause();else resume();};
+  window.rmAppUsageHandlers={pause,resume,onVisibility};
+  window.addEventListener('blur',pause);
+  window.addEventListener('focus',resume);
+  window.addEventListener('pagehide',pause);
+  document.addEventListener('visibilitychange',onVisibility);
+  window.rmAppUsageTimer=setInterval(()=>flush(false),30000);
+ };
+ window.rmStopAppUsageTracking=function(){
+  if(window.rmAppUsageTimer)clearInterval(window.rmAppUsageTimer);
+  window.rmAppUsageTimer=null;
+  const h=window.rmAppUsageHandlers;if(!h)return;
+  window.removeEventListener('blur',h.pause);window.removeEventListener('focus',h.resume);
+  window.removeEventListener('pagehide',h.pause);document.removeEventListener('visibilitychange',h.onVisibility);
+  window.rmAppUsageHandlers=null;
+ };
+})();
+</script>
 </body>
 </html>
 
