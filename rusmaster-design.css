@@ -3604,3 +3604,23 @@ html[data-theme="dark"] #main-app.rm-app #page-home .rm-path-summary b,
 html[data-theme="dark"] #main-app.rm-app #page-home .rm-path-level-name,
 html[data-theme="dark"] #main-app.rm-app #page-home .rm-path-next .current-info b,
 html[data-theme="dark"] #main-app.rm-app #page-home .quick b{color:#eaf2ff!important}
+
+
+/* MARRA CARD — slightly larger, clearer typography */
+#main-app.rm-app #page-home .rm-marra-launcher-copy b{
+  font-size:21px!important;
+  line-height:1.2!important;
+}
+#main-app.rm-app #page-home .rm-marra-launcher-copy small{
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+#main-app.rm-app #page-home .rm-marra-launcher-copy em{
+  font-size:9px!important;
+  line-height:1.4!important;
+}
+@media(max-width:700px){
+  #main-app.rm-app #page-home .rm-marra-launcher-copy b{font-size:19px!important}
+  #main-app.rm-app #page-home .rm-marra-launcher-copy small{font-size:10px!important}
+  #main-app.rm-app #page-home .rm-marra-launcher-copy em{font-size:8px!important}
+}
