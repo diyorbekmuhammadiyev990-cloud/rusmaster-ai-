@@ -1584,7 +1584,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-phase2">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-redesign1">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -3513,22 +3513,28 @@ window.sendSpeakingMessage = async function() {
 </section>
 
 <section class="section" id="page-settings">
-  <div class="heading rm-settings-page-heading">
-    <div class="rm-settings-kicker">RUSZABON • SHAXSIY SOZLAMALAR</div>
-    <h1 data-rm-i18n="settings_title">Sozlamalar</h1>
-    <p data-rm-i18n="settings_subtitle">Ilovani o‘zingizga moslang — tanlovlaringiz avtomatik saqlanadi.</p>
-  </div>
-
-  <div class="rm-settings-hero">
-    <div class="rm-settings-hero-icon">⚙️</div>
-    <div class="rm-settings-hero-copy">
-      <strong data-rm-i18n="settings_hero_title">O‘zingizga qulay muhit yarating</strong>
-      <span data-rm-i18n="settings_hero_desc">Til, ko‘rinish va o‘qish qulayligini bir joydan boshqaring.</span>
+  <header class="rm-settings-header">
+    <div class="rm-settings-topbar" aria-label="Sozlamalar navigatsiyasi"></div>
+    <div class="rm-settings-user">
+      <div class="rm-settings-user-avatar" id="rm-settings-user-avatar">R</div>
+      <div class="rm-settings-user-copy">
+        <h1 data-rm-i18n="settings_title">Sozlamalar</h1>
+        <p><span id="rm-settings-user-level">A1</span><span class="rm-settings-user-dot">•</span><span id="rm-settings-user-xp">XP</span> XP</p>
+      </div>
+      <span class="rm-settings-autosave"><i></i><span data-rm-i18n="settings_auto">Avtomatik saqlash</span></span>
     </div>
-    <span class="rm-settings-live"><i></i><span data-rm-i18n="settings_auto">Avtomatik saqlash</span></span>
-  </div>
+  </header>
 
-  <div class="rm-settings-grid">\n    <div class="panel rm-settings-panel rm-settings-learning">
+  <div class="rm-settings-shell">
+    <nav class="rm-settings-nav" aria-label="Sozlamalar bo‘limlari">
+      <button type="button" class="active" data-settings-target="rm-settings-learning"><span>🎯</span> Maqsad</button>
+      <button type="button" data-settings-target="rm-settings-language"><span>🌐</span> Til</button>
+      <button type="button" data-settings-target="rm-settings-appearance"><span>🎨</span> Ko‘rinish</button>
+      <button type="button" data-settings-target="rm-settings-reading"><span>📖</span> O‘qish</button>
+      <button type="button" data-settings-target="rm-settings-motion"><span>✨</span> Animatsiya</button>
+    </nav>
+    <div class="rm-settings-content">
+      <div class="rm-settings-grid">    <div id="rm-settings-learning" class="panel rm-settings-panel rm-settings-learning">
       <div class="rm-settings-heading">
         <span class="rm-settings-icon">🎯</span>
         <div><h2 data-rm-i18n="learning_title">O‘rganish maqsadlari</h2><p data-rm-i18n="learning_desc">Kunlik reja va o‘quv darajangizni belgilang.</p></div>
@@ -3560,7 +3566,7 @@ window.sendSpeakingMessage = async function() {
       <p class="rm-learning-status" id="rm-learning-status" role="status" aria-live="polite"></p>
     </div>
     
-    <div class="panel rm-settings-panel rm-settings-language">
+    <div id="rm-settings-language" class="panel rm-settings-panel rm-settings-language">
       <div class="rm-settings-heading">
         <span class="rm-settings-icon">🌐</span>
         <div><h2 data-rm-i18n="language_title">Ilova tili</h2><p data-rm-i18n="language_desc">Interfeys tilini tanlang.</p></div>
@@ -3572,7 +3578,7 @@ window.sendSpeakingMessage = async function() {
       </div>
     </div>
 
-    <div class="panel rm-settings-panel rm-settings-appearance">
+    <div id="rm-settings-appearance" class="panel rm-settings-panel rm-settings-appearance">
       <div class="rm-settings-heading">
         <span class="rm-settings-icon">🎨</span>
         <div><h2 data-rm-i18n="appearance_title">Tashqi ko‘rinish</h2><p data-rm-i18n="appearance_desc">O‘zingizga qulay rang rejimini tanlang.</p></div>
@@ -3583,7 +3589,7 @@ window.sendSpeakingMessage = async function() {
       </div>
     </div>
 
-    <div class="panel rm-settings-panel rm-settings-reading">
+    <div id="rm-settings-reading" class="panel rm-settings-panel rm-settings-reading">
       <div class="rm-settings-heading">
         <span class="rm-settings-icon">📖</span>
         <div><h2 data-rm-i18n="reading_title">O‘qish qulayligi</h2><p data-rm-i18n="reading_desc">Matnlar orasidagi masofani sozlang.</p></div>
@@ -3595,7 +3601,7 @@ window.sendSpeakingMessage = async function() {
       </div>
     </div>
 
-    <div class="panel rm-settings-panel rm-settings-motion">
+    <div id="rm-settings-motion" class="panel rm-settings-panel rm-settings-motion">
       <div class="rm-settings-heading">
         <span class="rm-settings-icon">✨</span>
         <div><h2 data-rm-i18n="motion_title">Animatsiyalar</h2><p data-rm-i18n="motion_desc">Harakat effektlarini o‘zingizga moslang.</p></div>
@@ -3607,6 +3613,10 @@ window.sendSpeakingMessage = async function() {
     </div>
   </div>
 
+      </div>
+    </div>
+  </div>
+
   <div class="panel rm-settings-reset-panel">
     <div class="rm-settings-reset-copy">
       <span class="rm-settings-reset-icon">↺</span>
@@ -3615,6 +3625,29 @@ window.sendSpeakingMessage = async function() {
     <button type="button" class="rm-settings-reset-btn" data-rm-reset><span>↺</span> <span data-rm-i18n="reset_button">Standart holatga qaytarish</span></button>
   </div>
   <p class="rm-settings-note" id="rm-settings-status" role="status" aria-live="polite" data-rm-i18n="settings_saved_note">Tanlovlaringiz avtomatik saqlanadi.</p>
+  <script id="rm-settings-header-sync">
+  (function(){
+    const sync=(sourceId,targetId)=>{
+      const source=document.getElementById(sourceId),target=document.getElementById(targetId);
+      if(!source||!target)return;
+      const update=()=>{const v=(source.textContent||'').trim();if(v)target.textContent=v;};
+      update();new MutationObserver(update).observe(source,{childList:true,subtree:true,characterData:true});
+    };
+    const avatar=document.getElementById('top-user-avatar');
+    const target=document.getElementById('rm-settings-user-avatar');
+    if(avatar&&target){const update=()=>target.textContent=(avatar.textContent||'R').trim().slice(0,2);update();new MutationObserver(update).observe(avatar,{childList:true,subtree:true,characterData:true});}
+    sync('rm-top-xp-value','rm-settings-user-xp');
+    const level=document.getElementById('rm-settings-level'),levelOut=document.getElementById('rm-settings-user-level');
+    const updateLevel=()=>{if(level&&levelOut)levelOut.textContent=level.value||'A1';};
+    updateLevel();level?.addEventListener('change',updateLevel);
+  })();
+  (function(){
+    document.querySelectorAll('[data-settings-target]').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-settings-target]').forEach(x=>x.classList.toggle('active',x===btn));
+      document.getElementById(btn.dataset.settingsTarget)?.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+  })();
+  </script>
 </section>
 
 
