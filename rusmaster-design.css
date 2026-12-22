@@ -4838,3 +4838,31 @@ html body #page-stats.active{display:block!important;visibility:visible!importan
     padding-bottom:58px!important;
   }
 }
+
+
+/* HOME CONTENT HEIGHT FIX v2 — bosh sahifa mazmuni tugagan joyda tugasin. */
+html body #main-app.rm-app:has(>#main-app.rm-app>.rm-main>#page-home.active){
+  min-height:0!important;
+}
+html body #main-app.rm-app>.rm-main:has(>#page-home.active){
+  flex:0 0 auto!important;
+  align-self:flex-start!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+  gap:12px!important;
+}
+html body #main-app.rm-app>.rm-main>#page-home.active{
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+  height:auto!important;
+  min-height:0!important;
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+html body #main-app.rm-app>.rm-main>#page-home.active>.footer{
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
