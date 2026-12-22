@@ -3950,8 +3950,9 @@ window.sendSpeakingMessage = async function() {
 <nav class="mobile rm-tabbar" id="main-mobile-nav" aria-label="Mobil navigatsiya" style="display:none">
 <button class="active rm-tab" data-page="home"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span>Bosh</button>
 <button class="rm-tab" data-page="lessons"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Darslar</button>
-<button class="rm-tab" data-page="speaking"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>AI suhbatdosh</button>
+<button class="rm-tab" data-page="speaking"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>AI</button>
 <button class="rm-tab" data-page="vocab"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>Lug‘at</button>
+<button class="rm-tab" data-page="reels"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4l4 6m2-6 4 6m-5 3 5 3-5 3z"/></svg></span>Reels</button>
 <button class="rm-tab" data-page="profile"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profil</button>
 </nav>
 
@@ -8668,3 +8669,106 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
   document.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
 })();
 </script>
+
+
+<!-- RUSZABON MOBILE NAV ALWAYS VISIBLE + REELS TAB -->
+<style id="rm-mobile-nav-always-visible-v2">
+@media (max-width:900px), (pointer:coarse) {
+  html body.rm-app-ready #main-mobile-nav.mobile,
+  html body.rm-app-ready.rm-home-nav-visible #main-mobile-nav.mobile,
+  html body.rm-app-ready:has(#page-reels.active) #main-mobile-nav.mobile {
+    position:fixed!important;
+    display:grid!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    left:0!important;
+    right:0!important;
+    top:auto!important;
+    bottom:0!important;
+    z-index:10090!important;
+    width:100%!important;
+    max-width:100vw!important;
+    min-height:70px!important;
+    height:auto!important;
+    max-height:calc(86px + env(safe-area-inset-bottom))!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    grid-template-rows:1fr!important;
+    grid-auto-flow:column!important;
+    align-items:center!important;
+    justify-items:stretch!important;
+    gap:1px!important;
+    padding:5px 3px calc(5px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    background:rgba(3,14,34,.98)!important;
+    border-top:1px solid rgba(57,136,255,.48)!important;
+    box-shadow:0 -8px 28px rgba(0,12,34,.32)!important;
+    backdrop-filter:blur(16px)!important;
+  }
+  html body.rm-app-ready:has(#auth-screen:not([style*="display: none"])) #main-mobile-nav.mobile,
+  html body.rm-app-ready:has(#auth-screen:not([style*="display:none"])) #main-mobile-nav.mobile {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  html body.rm-app-ready #main-mobile-nav.mobile>button {
+    display:flex!important;
+    flex:0 1 auto!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-height:56px!important;
+    height:56px!important;
+    margin:0!important;
+    padding:3px 1px!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    border:1px solid transparent!important;
+    border-radius:11px!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:clip!important;
+    color:#d7e8ff!important;
+    background:transparent!important;
+    font-size:clamp(8px,2.35vw,10px)!important;
+    font-weight:800!important;
+    line-height:1.05!important;
+  }
+  html body.rm-app-ready #main-mobile-nav.mobile>button>span {
+    display:block!important;
+    flex:0 0 auto!important;
+    font-size:19px!important;
+    line-height:1!important;
+  }
+  html body.rm-app-ready #main-mobile-nav.mobile>button>span svg {
+    display:block!important;
+    width:20px!important;
+    height:20px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+  }
+  html body.rm-app-ready #main-mobile-nav.mobile>button.active {
+    color:#62efff!important;
+    background:linear-gradient(145deg,rgba(16,91,190,.42),rgba(19,191,215,.16))!important;
+    border-color:rgba(65,211,255,.24)!important;
+    box-shadow:inset 0 0 12px rgba(32,216,244,.08)!important;
+  }
+  html body.rm-app-ready #main-mobile-nav.mobile>button:active {
+    transform:scale(.94)!important;
+  }
+  /* Ichki sahifa kontenti menyu tagiga kirib ketmasin. */
+  html body.rm-fullscreen-section #main-app>.main>.section.active:not(#page-reels) {
+    padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  }
+  html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels {
+    padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  }
+}
+</style>
