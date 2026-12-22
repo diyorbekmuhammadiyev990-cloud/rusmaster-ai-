@@ -5058,3 +5058,147 @@ body.rm-reduce-motion *,body.rm-reduce-motion *::before,body.rm-reduce-motion *:
  #page-settings .rm-language-grid{grid-template-columns:1fr}
  #page-settings .rm-choice{min-height:55px}
 }
+
+
+/* RUSZABON HEADER ALIGNMENT — 40px controls, compact mobile row */
+#main-app.rm-app>.rm-main>.top.rm-top{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  min-width:0!important;
+}
+#main-app.rm-app .top.rm-top .right{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  min-width:0!important;
+}
+#main-app.rm-app .top.rm-top .rm-top-search,
+#main-app.rm-app .top.rm-top .bell,
+#main-app.rm-app .top.rm-top .user.rm-home-profile-shortcut{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:12px!important;
+}
+#main-app.rm-app .top.rm-top .rm-top-search svg{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  flex:0 0 19px!important;
+}
+#main-app.rm-app .top.rm-top .rm-top-search span,
+#main-app.rm-app .top.rm-top .rm-top-search kbd,
+#main-app.rm-app .top.rm-top .user #top-user-name,
+#main-app.rm-app .top.rm-top .user .rm-profile-chevron{
+  display:none!important;
+}
+#main-app.rm-app .top.rm-top .rm-top-xp,
+#main-app.rm-app .top.rm-top .rm-top-streak{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 1 auto!important;
+  min-width:58px!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  padding:0 8px!important;
+  gap:5px!important;
+  white-space:nowrap!important;
+}
+#main-app.rm-app .top.rm-top .bell svg{
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+}
+#main-app.rm-app .top.rm-top .user .avatar,
+#main-app.rm-app .top.rm-top #top-user-avatar{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:50%!important;
+  font-size:16px!important;
+  line-height:1!important;
+  font-weight:900!important;
+}
+#main-app.rm-app .top.rm-top .user.rm-home-profile-shortcut{
+  overflow:hidden!important;
+  border:0!important;
+  background:transparent!important;
+  cursor:pointer!important;
+}
+@media (min-width:431px) and (max-width:760px){
+  #main-app.rm-app .top.rm-top .right{gap:8px!important}
+}
+@media (min-width:320px) and (max-width:430px){
+  #main-app.rm-app>.rm-main>.top.rm-top{
+    width:100%!important;
+    min-width:0!important;
+    gap:0!important;
+    margin:0 0 12px!important;
+    padding:0 0 10px!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+  }
+  #main-app.rm-app>.rm-main>.top.rm-top>.date{display:none!important}
+  #main-app.rm-app .top.rm-top .right{
+    display:grid!important;
+    grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 40px 40px!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    gap:8px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  #main-app.rm-app .top.rm-top .right>*{min-width:0!important;justify-self:stretch!important}
+  #main-app.rm-app .top.rm-top .rm-top-xp,
+  #main-app.rm-app .top.rm-top .rm-top-streak{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding:0 6px!important;
+    gap:4px!important;
+    overflow:hidden!important;
+  }
+  #main-app.rm-app .top.rm-top .rm-top-xp svg,
+  #main-app.rm-app .top.rm-top .rm-top-streak svg{
+    flex:0 0 16px!important;
+    width:16px!important;
+    height:16px!important;
+  }
+  #main-app.rm-app .top.rm-top .rm-top-xp b,
+  #main-app.rm-app .top.rm-top .rm-top-streak b{
+    min-width:0!important;
+    font-size:11px!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+}
