@@ -4886,3 +4886,30 @@ html body.rm-fullscreen-section #main-app.rm-app>.main>#page-home.section.active
     padding-bottom:0!important;
   }
 }
+
+
+/* RUSZABON HOME FINAL FIX v4
+   Correct selectors for the actual .main.rm-main layout.
+   Keep the home page content-height driven; remove the trailing blank area. */
+html body #main-app.rm-app>.main.rm-main{
+  height:auto!important;
+  min-height:0!important;
+  align-self:flex-start!important;
+  overflow:visible!important;
+}
+html body #main-app.rm-app>.main.rm-main>#page-home.section.active{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  flex:none!important;
+  margin:0!important;
+  padding-bottom:0!important;
+  overflow:visible!important;
+}
+html body #main-app.rm-app>.main.rm-main>#page-home .footer{
+  margin-bottom:0!important;
+}
