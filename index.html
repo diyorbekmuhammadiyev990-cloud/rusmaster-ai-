@@ -7610,7 +7610,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
    level.value=current;
   }
   const time=$('rm-settings-reminder-time');if(time){time.value=prefs.reminderTime;time.disabled=!prefs.reminderEnabled;}
-  const toggle=$('rm-settings-reminder-toggle'),time=$('rm-settings-reminder-time');if(toggle)toggle.setAttribute('aria-pressed',String(prefs.reminderEnabled));if(time)time.disabled=!prefs.reminderEnabled;
+  const toggle=$('rm-settings-reminder-toggle');if(toggle)toggle.setAttribute('aria-pressed',String(prefs.reminderEnabled));
  }
  document.addEventListener('click',async e=>{
   const goal=e.target.closest('[data-rm-daily-goal]');
