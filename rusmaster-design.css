@@ -4866,3 +4866,23 @@ html body #main-app.rm-app>.rm-main>#page-home.active>.footer{
   margin-bottom:0!important;
   padding-bottom:0!important;
 }
+
+
+/* HOME GAP FIX v3 — override the global fullscreen section min-height on Home only. */
+html body.rm-fullscreen-section #main-app.rm-app>.main>#page-home.section.active{
+  position:relative!important;
+  inset:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+  overflow:visible!important;
+}
+@media(max-width:700px){
+  html body.rm-fullscreen-section #main-app.rm-app>.main>#page-home.section.active{
+    min-height:0!important;
+    padding-bottom:0!important;
+  }
+}
