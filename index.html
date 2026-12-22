@@ -3974,6 +3974,7 @@ function rmCloseSettingsPortal(){
   window.scrollTo(0,rmSettingsHomeScrollY);
 }
 function go(p) {
+  const rmReturningFromSettings = p !== 'settings' && document.body.classList.contains('rm-settings-open');
   if(p==='settings') rmOpenSettingsPortal();
   else if(document.body.classList.contains('rm-settings-open')) rmCloseSettingsPortal();
 
@@ -4023,7 +4024,7 @@ document.querySelectorAll('[data-page]').forEach(x => {
 x.classList.toggle('active', x.dataset.page === p);
 });
 
-window.scrollTo({top:0,behavior:'smooth'});
+if(!rmReturningFromSettings) window.scrollTo({top:0,behavior:'smooth'});
 }
 
 document.querySelectorAll('[data-page]').forEach(x => {
