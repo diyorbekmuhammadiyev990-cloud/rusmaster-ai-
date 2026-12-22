@@ -8614,3 +8614,57 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
   }
 }
 </style>
+
+
+<!-- RUSZABON MOBILE SWIPE BACK + SAFE BACK BUTTON -->
+<style id="rm-mobile-back-control-v1">
+/* Mobil ichki sahifalarda ortga tugmasini Telegram yuqori panelidan uzoqlashtirish. */
+@media (max-width:900px), (pointer:coarse) {
+  html body.rm-fullscreen-section #rm-fullscreen-home-return {
+    top:auto!important;
+    left:auto!important;
+    right:16px!important;
+    bottom:calc(18px + env(safe-area-inset-bottom))!important;
+    z-index:10080!important;
+    min-height:46px!important;
+    padding:0 17px!important;
+    border:1px solid rgba(255,255,255,.45)!important;
+    border-radius:16px!important;
+    box-shadow:0 8px 24px rgba(0,35,95,.32)!important;
+    font-size:13px!important;
+  }
+}
+</style>
+<script id="rm-mobile-edge-swipe-back-v1">
+(function initRuszabonMobileSwipeBack(){
+  if(window.__rmMobileSwipeBackInstalled) return;
+  window.__rmMobileSwipeBackInstalled=true;
+  let startX=0, startY=0, tracking=false;
+  const isMobile=()=>window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  document.addEventListener('touchstart',event=>{
+    if(!isMobile() || !document.body.classList.contains('rm-fullscreen-section')) return;
+    const page=document.querySelector('#main-app .section.active');
+    if(!page || page.id==='page-reels') return;
+    const touch=event.touches && event.touches[0];
+    if(!touch) return;
+    const target=event.target;
+    if(target && target.closest('input,textarea,select,button,[contenteditable="true"]')) return;
+    startX=touch.clientX;
+    startY=touch.clientY;
+    tracking=startX<=42;
+  },{passive:true});
+  document.addEventListener('touchend',event=>{
+    if(!tracking) return;
+    tracking=false;
+    const touch=event.changedTouches && event.changedTouches[0];
+    if(!touch) return;
+    const dx=touch.clientX-startX;
+    const dy=Math.abs(touch.clientY-startY);
+    if(dx>=95 && dy<=75 && document.body.classList.contains('rm-fullscreen-section')){
+      const page=document.querySelector('#main-app .section.active');
+      if(page && page.id!=='page-reels' && typeof window.go==='function') window.go('home');
+    }
+  },{passive:true});
+  document.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
+})();
+</script>
