@@ -3441,49 +3441,29 @@ window.sendSpeakingMessage = async function() {
 </section>
 
 <section class="section" id="page-profile">
-
-  <!-- Profil sahifasida ortiqcha “Shaxsiy kabinet” sarlavhasi olib tashlandi. -->
-
-  <!-- TIZIMGA KIRGAN FOYDALANUVCHI -->
   <div id="auth-logged-in" hidden>
+    <div id="rm-profile-dashboard" class="rm-profile-dashboard rm-profile-game">
+      <header class="rm-game-profile-hero">
+        <div class="rm-game-profile-topline"><span>RUSZABON • PLAYER CARD</span><span class="rm-game-online"><i></i> O‘quvchi profili</span></div>
+        <div class="rm-game-profile-identity">
+          <div class="rm-game-avatar" id="profile-avatar">D</div>
+          <div class="rm-game-profile-name"><span>XO‘SH KELIBSIZ</span><h1 id="profile-name">Hurmatli foydalanuvchi</h1><p id="profile-role">Ruszabon o‘quvchisi</p></div>
+          <div class="rm-game-level"><small>JORIY DARAJA</small><strong id="rm-profile-level-badge">A1</strong></div>
+        </div>
+        <div class="rm-game-profile-motto"><span>🎯</span><div><b>Har kuni bir qadam oldinga!</b><small>Bilimingizni oshiring, XP to‘plang va yangi marralarni zabt eting.</small></div></div>
+      </header>
 
-    <!-- Google akkaunt emaili va foydalanuvchi ma’lumotlari profil oynasidan olib tashlandi. -->
+      <div class="rm-profile-metrics rm-game-metrics">
+        <article><span>⚡</span><strong id="rm-profile-xp">—</strong><small>JAMI XP</small></article>
+        <article><span>🎓</span><strong id="rm-profile-lessons">—</strong><small>TUGATILGAN DARSLAR</small></article>
+        <article><span>📖</span><strong id="rm-profile-words">—</strong><small>O‘RGANILGAN SO‘ZLAR</small></article>
+        <article><span>🏆</span><strong id="rm-profile-achievements">—</strong><small>YUTUQLAR</small></article>
+      </div>
 
-    <div class="rowitem">
-      <div>
-        <b>📚 Ta'lim darajasi</b>
-        <small id="profile-level">A1</small>
-      </div>
-    </div>
-
-    <div class="rowitem">
-      <div>
-        <b>📱 Telefon raqam</b>
-        <small id="profile-phone">Telefon raqam yuklanmoqda...</small>
-      </div>
-    </div>
-
-    <div class="rowitem">
-      <div>
-        <b>🛡️ Hisob xavfsizligi</b>
-        <small id="profile-security">Email va parol bilan himoyalangan hisob</small>
-      </div>
-    </div>
-
-    <div id="rm-profile-dashboard" class="rm-profile-dashboard">
-      <div class="rm-profile-welcome">
-        <div><span class="rm-profile-kicker">SHAXSIY NATIJALAR</span><h2>O‘quv faoliyatingiz</h2><p>Har bir qadam — rus tilida yangi marraga yaqinlashish.</p></div>
-        <div class="rm-profile-level" id="rm-profile-level-badge">A1</div>
-      </div>
-      <div class="rm-profile-metrics">
-        <article><span>🪙</span><strong id="rm-profile-xp">—</strong><small>Jami XP</small></article>
-        <article><span>🎓</span><strong id="rm-profile-lessons">—</strong><small>Tugatilgan darslar</small></article>
-        <article><span>📖</span><strong id="rm-profile-words">—</strong><small>O‘rganilgan so‘zlar</small></article>
-        <article><span>🏅</span><strong id="rm-profile-achievements">—</strong><small>Yutuqlar</small></article>
-      </div>
-      <div class="rm-profile-analytics">
-        <div class="rm-profile-chart-card rm-profile-course-card">
-          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">TA’LIM TAHLILI</span><h3>Kurs bo‘yicha natija</h3><p id="rm-profile-course-subtitle">Darslar soni yuklanmoqda...</p></div><span class="rm-profile-chart-icon">🎯</span></div>
+      <div class="rm-game-section-heading"><div><span>YOUR JOURNEY</span><h2>O‘quv sayohatingiz</h2></div><span class="rm-game-heading-icon">🚀</span></div>
+      <div class="rm-profile-analytics rm-game-analytics">
+        <div class="rm-profile-chart-card rm-profile-course-card rm-game-card">
+          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">KATTA MAQSAD</span><h3>Kurs bo‘yicha natija</h3><p id="rm-profile-course-subtitle">Darslar soni yuklanmoqda...</p></div><span class="rm-profile-chart-icon">🎯</span></div>
           <div class="rm-profile-ring-wrap">
             <svg class="rm-profile-ring" viewBox="0 0 120 120" role="img" aria-label="Kursni yakunlash foizi">
               <circle class="rm-profile-ring-track" cx="60" cy="60" r="46"></circle>
@@ -3493,33 +3473,34 @@ window.sendSpeakingMessage = async function() {
           </div>
           <div class="rm-profile-chart-foot"><b id="rm-profile-ring-count">0 / 150</b><span>yakunlangan darslar</span></div>
         </div>
-        <div class="rm-profile-chart-card rm-profile-activity-card">
-          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">OXIRGI FAOLLIK</span><h3>XP faolligi</h3><p>So‘nggi 6 ta XP amaliyoti</p></div><span class="rm-profile-chart-icon">⚡</span></div>
+        <div class="rm-profile-chart-card rm-profile-activity-card rm-game-card">
+          <div class="rm-profile-chart-title"><div><span class="rm-profile-eyebrow">FAOLLIK</span><h3>XP faolligi</h3><p>So‘nggi 7 kunlik natija</p></div><span class="rm-profile-chart-icon">⚡</span></div>
           <div id="rm-profile-xp-chart" class="rm-profile-xp-chart"><div class="rm-profile-chart-empty">XP ma’lumotlari yuklanmoqda</div></div>
           <div class="rm-profile-chart-legend"><span><i></i> Olingan XP</span><b id="rm-profile-chart-total">0 XP</b></div>
         </div>
       </div>
-      <div class="rm-profile-panel">
-        <div class="rm-profile-panel-head"><div><h3>📈 O‘quv rivojlanishi</h3><p>Ruszabon’dagi shaxsiy progress</p></div><b id="rm-profile-progress-label">0%</b></div>
+
+      <div class="rm-profile-panel rm-game-progress-card">
+        <div class="rm-profile-panel-head"><div><span class="rm-profile-eyebrow">LEVEL UP</span><h3>📈 O‘quv rivojlanishi</h3><p>Keyingi marrangizga yaqinlashyapsiz</p></div><b id="rm-profile-progress-label">0%</b></div>
         <div class="rm-profile-progress"><span id="rm-profile-progress-bar"></span></div>
         <div class="rm-profile-progress-foot"><span id="rm-profile-progress-detail">0 ta dars yakunlangan</span><span id="rm-profile-avg-score">O‘rtacha natija: —</span></div>
       </div>
-      <div class="rm-profile-columns">
-        <div class="rm-profile-panel"><h3>🧾 Hisob ma’lumotlari</h3><div class="rm-profile-info"><span>Ro‘yxatdan o‘tgan</span><b id="rm-profile-joined">—</b></div><div class="rm-profile-info"><span>Oxirgi faollik</span><b id="rm-profile-lastseen">—</b></div><div class="rm-profile-info"><span>Hisob turi</span><b id="rm-profile-account-type">Bepul</b></div></div>
-        <div class="rm-profile-panel"><h3>✨ So‘nggi yutuqlar</h3><div id="rm-profile-achievement-list" class="rm-profile-feed"><small>Ma’lumot yuklanmoqda...</small></div></div>
+
+      <div class="rm-profile-columns rm-game-columns">
+        <div class="rm-profile-panel rm-game-card"><div class="rm-game-panel-title"><span>🛡️</span><div><h3>Hisob ma’lumotlari</h3><p>Akkauntingiz haqida</p></div></div>
+          <div class="rm-profile-info"><span>Ro‘yxatdan o‘tgan</span><b id="rm-profile-joined">—</b></div>
+          <div class="rm-profile-info"><span>Oxirgi faollik</span><b id="rm-profile-lastseen">—</b></div>
+          <div class="rm-profile-info"><span>Hisob turi</span><b id="rm-profile-account-type">Bepul hisob</b></div>
+          <div class="rm-profile-info"><span>Telefon raqam</span><b id="profile-phone">Yuklanmoqda...</b></div>
+          <div class="rm-profile-info"><span>Xavfsizlik</span><b id="profile-security">Himoyalangan hisob</b></div>
+        </div>
+        <div class="rm-profile-panel rm-game-card"><div class="rm-game-panel-title"><span>🏅</span><div><h3>So‘nggi yutuqlar</h3><p>Ochilgan mukofotlaringiz</p></div></div><div id="rm-profile-achievement-list" class="rm-profile-feed"><small>Ma’lumot yuklanmoqda...</small></div></div>
       </div>
-      <div class="rm-profile-panel"><div class="rm-profile-panel-head"><div><h3>🪙 XP tarixi</h3><p>O‘quv harakatlaringiz uchun olingan ballar</p></div></div><div id="rm-profile-xp-history" class="rm-profile-feed"><small>Ma’lumot yuklanmoqda...</small></div></div>
+      <div class="rm-profile-panel rm-game-card"><div class="rm-profile-panel-head"><div><span class="rm-profile-eyebrow">YOUR ACTIVITY</span><h3>🪙 XP tarixi</h3><p>O‘quv harakatlaringiz uchun olingan ballar</p></div></div><div id="rm-profile-xp-history" class="rm-profile-feed"><small>Ma’lumot yuklanmoqda...</small></div></div>
       <p id="rm-profile-status" class="rm-profile-status" role="status">Statistika yuklanmoqda...</p>
     </div>
-
-    <button id="google-logout-btn" type="button">
-      Hisobdan chiqish
-    </button>
-
+    <button id="google-logout-btn" type="button">Hisobdan chiqish</button>
   </div>
-
-
-
 </section>
 
 <section class="section" id="page-settings">
