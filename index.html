@@ -7262,6 +7262,84 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
 
 
 
+<style id="rm-xp-rank-roadmap-style">
+.rm-rank-modal{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:18px;background:rgba(2,12,31,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rm-rank-modal[hidden]{display:none!important}
+.rm-rank-dialog{position:relative;display:flex;flex-direction:column;width:min(640px,100%);max-height:min(900px,calc(100dvh - 36px));overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:26px;background:#f7faff;color:#142844;box-shadow:0 28px 90px rgba(0,0,0,.34)}
+.rm-rank-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 14px;background:linear-gradient(125deg,#083f94,#0b63e0);color:#fff}
+.rm-rank-kicker{display:block;margin-bottom:6px;color:#ffe08a;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.rm-rank-head h2{margin:0;color:#fff;font:900 23px/1.2 Nunito,system-ui,sans-serif}
+.rm-rank-head p{margin:7px 0 0;color:#dceaff;font-size:12px;line-height:1.45}
+.rm-rank-close{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.rm-rank-current{display:flex;align-items:center;gap:14px;margin:14px 18px 8px;padding:15px;border:1px solid #d9e6f8;border-radius:18px;background:#fff;box-shadow:0 5px 16px #0b3d9110}
+.rm-rank-current-icon{display:grid;place-items:center;flex:0 0 56px;width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,#0b63e0,#16b9e8);font-size:30px;box-shadow:0 7px 18px #0b63e033}
+.rm-rank-current-copy{display:grid;gap:4px;min-width:0;flex:1}
+.rm-rank-current-copy b{color:#102e58;font:900 17px Nunito,system-ui,sans-serif}
+.rm-rank-current-copy small{color:#4c6686;font-size:12px}
+.rm-rank-current-copy .rm-rank-next{color:#0b63e0;font-weight:800}
+.rm-rank-current-progress{height:7px;margin-top:5px;overflow:hidden;border-radius:20px;background:#e7eef8}
+.rm-rank-current-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0b63e0,#16b9e8,#f3a32b);transition:width .7s ease}
+.rm-rank-road-scroll{position:relative;flex:1;min-height:180px;overflow:auto;padding:8px 18px 14px;overscroll-behavior:contain;scrollbar-width:thin}
+.rm-rank-road{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(100px,auto);gap:0 12px;max-width:470px;margin:0 auto;padding:4px 0}
+.rm-rank-road-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rm-rank-road-line path{fill:none;stroke:#b9d3f5;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1500;stroke-dashoffset:1500;animation:rmRankRoadDraw 1.15s ease forwards}
+.rm-rank-station{position:relative;z-index:1;display:flex;align-items:center;gap:9px;width:100%;max-width:220px;min-height:72px;align-self:center;padding:9px;border:1px solid #dbe5f2;border-radius:16px;background:#fff;color:#213b5d;text-align:left;box-shadow:0 5px 14px #153d7010;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.rm-rank-station:nth-of-type(odd){grid-column:1;justify-self:start}
+.rm-rank-station:nth-of-type(even){grid-column:2;justify-self:end}
+.rm-rank-station:nth-of-type(1){grid-row:1}
+.rm-rank-station:nth-of-type(2){grid-row:2}
+.rm-rank-station:nth-of-type(3){grid-row:3}
+.rm-rank-station:nth-of-type(4){grid-row:4}
+.rm-rank-station:nth-of-type(5){grid-row:5}
+.rm-rank-station:nth-of-type(6){grid-row:6}
+.rm-rank-station:nth-of-type(7){grid-row:7}
+.rm-rank-station.is-earned{border-color:#a8d8c1;background:linear-gradient(130deg,#f0fff7,#fff);color:#155d40}
+.rm-rank-station.is-current{border:2px solid #0b63e0;background:#edf5ff;box-shadow:0 0 0 5px #0b63e018,0 8px 20px #0b63e022;animation:rmRankPulse 2s ease-in-out infinite}
+.rm-rank-station.is-locked{border-color:#e1e5eb;background:#f0f2f5;color:#8993a1;filter:saturate(.45)}
+.rm-rank-station-medal{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#eaf2ff;font-size:23px}
+.rm-rank-station.is-earned .rm-rank-station-medal{background:#dff7e9}
+.rm-rank-station.is-current .rm-rank-station-medal{background:#d9eaff}
+.rm-rank-station.is-locked .rm-rank-station-medal{background:#e3e6eb}
+.rm-rank-station-copy{display:grid;gap:4px;min-width:0}
+.rm-rank-station-copy b{font:900 12px/1.25 Nunito,system-ui,sans-serif}
+.rm-rank-station-copy small{font-size:10px;font-weight:750;opacity:.82}
+.rm-rank-station-state{margin-left:auto;font-size:17px;font-weight:900}
+.rm-rank-station-detail{margin:0 18px 12px;padding:13px 15px;border:1px solid #cbdcf3;border-radius:15px;background:#fff;box-shadow:0 5px 16px #0b3d9110}
+.rm-rank-station-detail[hidden]{display:none!important}
+.rm-rank-station-detail b{display:block;color:#123968;font:900 14px Nunito,system-ui,sans-serif}
+.rm-rank-station-detail p{margin:5px 0 0;color:#526982;font-size:12px;line-height:1.5}
+.rm-rank-station-detail small{display:block;margin-top:7px;color:#0b63e0;font-size:11px;font-weight:800}
+.rm-rank-note{margin:0;padding:11px 20px 16px;border-top:1px solid #e3ebf6;color:#60748d;font-size:11px;line-height:1.5}
+@keyframes rmRankRoadDraw{to{stroke-dashoffset:0}}
+@keyframes rmRankPulse{0%,100%{box-shadow:0 0 0 4px #0b63e012,0 8px 20px #0b63e018}50%{box-shadow:0 0 0 8px #0b63e022,0 8px 24px #0b63e02b}}
+html[data-theme="dark"] .rm-rank-dialog{background:#091b36;color:#eaf2ff;border-color:#254775}
+html[data-theme="dark"] .rm-rank-current,html[data-theme="dark"] .rm-rank-station,html[data-theme="dark"] .rm-rank-station-detail{background:#10294d;border-color:#2a4e7d;color:#eaf2ff}
+html[data-theme="dark"] .rm-rank-current-copy b,html[data-theme="dark"] .rm-rank-station-detail b{color:#f3f7ff}
+html[data-theme="dark"] .rm-rank-current-copy small,html[data-theme="dark"] .rm-rank-station-detail p{color:#b9cce7}
+html[data-theme="dark"] .rm-rank-station-copy small{color:#bfd2ed}
+html[data-theme="dark"] .rm-rank-station.is-earned{background:#103b36;border-color:#237c65;color:#bff5dd}
+html[data-theme="dark"] .rm-rank-station.is-current{background:#12396d;border-color:#39a6ff}
+html[data-theme="dark"] .rm-rank-station.is-locked{background:#1a2a40;border-color:#34445a;color:#8393a9}
+html[data-theme="dark"] .rm-rank-road-line path{stroke:#355b89}
+html[data-theme="dark"] .rm-rank-note{border-color:#254775;color:#9fb5d3}
+body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:before,body.rm-reduce-motion .rm-rank-dialog *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){.rm-rank-dialog *,.rm-rank-dialog *:before,.rm-rank-dialog *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rm-rank-road-line path{stroke-dashoffset:0!important}}
+@media(max-width:760px){
+ .rm-rank-modal{display:block;padding:0;background:#f7faff;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .rm-rank-dialog{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .rm-rank-head{padding:calc(16px + env(safe-area-inset-top)) 16px 13px}
+ .rm-rank-head h2{font-size:21px}
+ .rm-rank-current{margin:11px 12px 6px;padding:12px}
+ .rm-rank-road-scroll{padding:5px 12px 12px}
+ .rm-rank-road{max-width:390px;grid-auto-rows:minmax(92px,auto);gap:0 7px}
+ .rm-rank-station{max-width:100%;min-height:68px;padding:7px;gap:7px}
+ .rm-rank-station-medal{width:36px;height:36px;flex-basis:36px;font-size:20px}
+ .rm-rank-station-copy b{font-size:11px}
+ .rm-rank-station-copy small{font-size:9px}
+ .rm-rank-station-detail{margin:0 12px 9px}
+ .rm-rank-note{padding:9px 14px calc(12px + env(safe-area-inset-bottom))}
+}
+</style>
 <script id="rm-xp-rank-showcase-script">
 (function(){
  const trigger=document.getElementById('rm-rank-open');
@@ -7278,29 +7356,67 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  ];
  const modal=document.createElement('div');
  modal.className='rm-rank-modal';modal.hidden=true;
- modal.innerHTML='<section class="rm-rank-dialog" role="dialog" aria-modal="true" aria-labelledby="rm-rank-title"><header class="rm-rank-head"><div><span class="rm-rank-kicker">RUSZABON XP • RANK SYSTEM</span><h2 id="rm-rank-title">Darajalar olamiga xush kelibsiz</h2><p>XP to‘plang, yangi unvonlarni oching va til o‘rganishdagi yutuqlaringizni namoyish eting.</p></div><button class="rm-rank-close" type="button" aria-label="Yopish">×</button></header><div class="rm-rank-current"><span class="rm-rank-current-icon" id="rm-rank-live-icon">🌱</span><div><b id="rm-rank-live-title">Joriy darajangiz</b><small id="rm-rank-live-xp">Jami: 0 XP</small></div></div><div class="rm-rank-grid" id="rm-rank-grid"></div><p class="rm-rank-note">XP olish: har bir yangi o‘rganilgan so‘z uchun +1 XP, darsni birinchi marta muvaffaqiyatli yakunlash uchun +30 XP. Daraja avtomatik yangilanadi.</p></section>';
+ modal.innerHTML='<section class="rm-rank-dialog" role="dialog" aria-modal="true" aria-labelledby="rm-rank-title"><header class="rm-rank-head"><div><span class="rm-rank-kicker">RUSZABON XP • DARAJALAR YO‘LI</span><h2 id="rm-rank-title">Darajalar yo‘li</h2><p>XP to‘plang va unvonlaringizni ketma-ket oching.</p></div><button class="rm-rank-close" type="button" aria-label="Yopish">×</button></header><div class="rm-rank-current"><span class="rm-rank-current-icon" id="rm-rank-live-icon">🌱</span><div class="rm-rank-current-copy"><b id="rm-rank-live-title">Yangi boshlovchi</b><small id="rm-rank-live-xp">0 XP</small><small class="rm-rank-next" id="rm-rank-live-next">Keyingi darajagacha 100 XP</small><span class="rm-rank-current-progress"><i id="rm-rank-live-bar"></i></span></div></div><div class="rm-rank-road-scroll" id="rm-rank-road-scroll"><div class="rm-rank-road" id="rm-rank-road"><svg class="rm-rank-road-line" viewBox="0 0 300 820" preserveAspectRatio="none" aria-hidden="true"><path d="M75 52 C75 100 225 100 225 172 L225 272 C225 340 75 340 75 412 L75 512 C75 580 225 580 225 652 L225 770"/></svg></div></div><div class="rm-rank-station-detail" id="rm-rank-station-detail" hidden aria-live="polite"></div><p class="rm-rank-note">Har bir yangi o‘rganilgan so‘z uchun +1 XP, darsni birinchi marta muvaffaqiyatli tugatish uchun +30 XP.</p></section>';
  document.body.appendChild(modal);
- const close=()=>{modal.hidden=true;document.body.style.overflow='';trigger.focus();};
- modal.querySelector('.rm-rank-close').addEventListener('click',close);
+ const closeButton=modal.querySelector('.rm-rank-close');
+ let previousOverflow='',opened=false;
+ const reduced=()=>document.body.classList.contains('rm-reduce-motion')||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ const close=(fromHistory=false)=>{
+  if(!opened)return;
+  opened=false;modal.hidden=true;document.body.style.overflow=previousOverflow;
+  if(!fromHistory&&history.state?.rmXpRankRoad)history.back();
+  trigger.focus({preventScroll:true});
+ };
+ closeButton.addEventListener('click',()=>close());
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){e.preventDefault();close();}});
+ window.addEventListener('popstate',()=>{if(opened)close(true);});
  function open(){
   const raw=(document.getElementById('home-xp-balance')?.textContent||'0').replace(/[^0-9]/g,'');
   const xp=Number(raw)||0;
-  const current=[...ranks].reverse().find(r=>xp>=r.min)||ranks[0];
+  const currentIndex=ranks.reduce((found,r,i)=>xp>=r.min?i:found,0);
+  const current=ranks[currentIndex],next=ranks[currentIndex+1];
   modal.querySelector('#rm-rank-live-icon').textContent=current.icon;
-  modal.querySelector('#rm-rank-live-title').textContent='Sizning darajangiz: '+current.title;
-  modal.querySelector('#rm-rank-live-xp').textContent='Jami to‘plangan ball: '+xp.toLocaleString('uz-UZ')+' XP';
-  modal.querySelector('#rm-rank-grid').innerHTML=ranks.map((r,i)=>{
-   const next=ranks[i+1],earned=xp>=r.min,active=r===current;
-   return '<article class="rm-rank-card '+(active?'is-current ':'')+(earned?'is-earned':'')+'"><span class="rm-rank-medal">'+r.icon+'</span><div><b>'+r.title+'</b><small class="rm-rank-threshold">'+r.min.toLocaleString('uz-UZ')+' XP'+(next?' dan':' va undan yuqori')+'</small><small>'+r.desc+'</small></div></article>';
-  }).join('');
-  modal.hidden=false;document.body.style.overflow='hidden';
-  modal.querySelector('.rm-rank-close').focus();
+  modal.querySelector('#rm-rank-live-title').textContent=current.title;
+  modal.querySelector('#rm-rank-live-xp').textContent=xp.toLocaleString('uz-UZ')+' XP to‘pladingiz';
+  modal.querySelector('#rm-rank-live-next').textContent=next?'Keyingi darajagacha yana '+(next.min-xp).toLocaleString('uz-UZ')+' XP':'Eng yuqori darajaga yetdingiz!';
+  modal.querySelector('#rm-rank-live-bar').style.width=next?Math.min(100,Math.max(0,(xp-current.min)/(next.min-current.min)*100))+'%':'100%';
+  const road=modal.querySelector('#rm-rank-road');
+  road.querySelectorAll('.rm-rank-station').forEach(el=>el.remove());
+  ranks.forEach((r,i)=>{
+   const earned=xp>=r.min,active=i===currentIndex,locked=!earned;
+   const station=document.createElement('button');
+   station.type='button';station.className='rm-rank-station '+(active?'is-current':earned?'is-earned':'is-locked');
+   station.setAttribute('aria-label',r.title+', '+r.min.toLocaleString('uz-UZ')+' XP');
+   const state=active?'★':earned?'✓':'🔒';
+   station.innerHTML='<span class="rm-rank-station-medal"></span><span class="rm-rank-station-copy"><b></b><small></small></span><span class="rm-rank-station-state"></span>';
+   station.querySelector('.rm-rank-station-medal').textContent=r.icon;
+   station.querySelector('.rm-rank-station-copy b').textContent=r.title;
+   station.querySelector('.rm-rank-station-copy small').textContent=r.min.toLocaleString('uz-UZ')+' XP';
+   station.querySelector('.rm-rank-station-state').textContent=state;
+   station.addEventListener('click',()=>{
+    const detail=modal.querySelector('#rm-rank-station-detail');
+    detail.hidden=false;
+    const nextRank=ranks[i+1];
+    detail.replaceChildren();
+    const title=document.createElement('b');title.textContent=r.icon+' '+r.title;
+    const desc=document.createElement('p');desc.textContent=r.desc;
+    const info=document.createElement('small');
+    info.textContent=earned?'Ushbu unvon ochilgan. Talab: '+r.min.toLocaleString('uz-UZ')+' XP.': 'Ochish uchun '+Math.max(0,r.min-xp).toLocaleString('uz-UZ')+' XP kerak. Jami talab: '+r.min.toLocaleString('uz-UZ')+' XP.';
+    detail.append(title,desc,info);
+    if(nextRank){const nextInfo=document.createElement('small');nextInfo.textContent='Keyingi unvon: '+nextRank.title+' — '+nextRank.min.toLocaleString('uz-UZ')+' XP';detail.append(nextInfo);}
+    if(!reduced())detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+   });
+   road.appendChild(station);
+  });
+  modal.hidden=false;opened=true;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+  if(!history.state?.rmXpRankRoad)history.pushState({...history.state,rmXpRankRoad:true},'');
+  closeButton.focus();
+  const activeStation=road.querySelector('.is-current');
+  requestAnimationFrame(()=>{if(opened&&activeStation)activeStation.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});});
  }
  trigger.addEventListener('click',open);
  trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
- // XP hamyonining istalgan joyi bosilganda ham ma'lumot oynasi ochiladi.
  wallet?.addEventListener('click',e=>{if(!trigger.contains(e.target))open();});
 })();
 </script>
