@@ -5276,3 +5276,88 @@ body.rm-reduce-motion *,body.rm-reduce-motion *::before,body.rm-reduce-motion *:
  #page-profile .rm-game-level{min-width:54px}
  #page-profile .rm-game-profile-identity{gap:9px}
 }
+
+
+/* SETTINGS PHASE 1 — heading clearance, legible copy, stable choices */
+#page-settings{
+  position:relative!important;
+  isolation:isolate!important;
+  padding-top:14px!important;
+  padding-bottom:28px!important;
+}
+#page-settings .rm-settings-page-heading{
+  position:relative!important;
+  z-index:3!important;
+  display:block!important;
+  min-height:0!important;
+  padding:12px 8px 8px!important;
+  margin:0 0 18px!important;
+  background:#fff!important;
+  border-radius:14px!important;
+}
+#page-settings .rm-settings-kicker{
+  color:#1762bd!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+#page-settings .rm-settings-page-heading h1{
+  color:#102d59!important;
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+#page-settings .rm-settings-page-heading p{
+  color:#536b8d!important;
+  line-height:1.55!important;
+  margin:6px 0 0!important;
+}
+#page-settings .rm-choice,
+#page-settings .rm-settings-segment button{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+}
+#page-settings .rm-choice{
+  flex-wrap:nowrap!important;
+  white-space:normal!important;
+}
+#page-settings .rm-choice>span:nth-child(2){
+  flex:1 1 auto!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+#page-settings .rm-choice b,
+#page-settings .rm-choice small,
+#page-settings .rm-settings-segment b,
+#page-settings .rm-settings-segment small{
+  display:block!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.35!important;
+}
+#page-settings .rm-choice>i{display:none!important;flex:0 0 auto!important}
+#page-settings .rm-choice[aria-pressed="true"]>i{display:block!important}
+#page-settings .rm-settings-segment button{align-items:flex-start!important;justify-content:center!important}
+#page-settings .rm-settings-note{color:#536b8d!important}
+@media(max-width:760px){
+  #page-settings{padding-top:58px!important}
+  #page-settings .rm-settings-page-heading{
+    padding:12px 10px!important;
+    margin-bottom:14px!important;
+    scroll-margin-top:70px!important;
+  }
+  #page-settings .rm-settings-page-heading h1{font-size:27px!important}
+  #page-settings .rm-language-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #page-settings .rm-choice{gap:6px!important;padding:9px 7px!important}
+  #page-settings .rm-choice-flag{font-size:18px!important}
+  #page-settings .rm-choice b{font-size:11px!important}
+  #page-settings .rm-choice small{font-size:9px!important}
+}
+@media(max-width:390px){
+  #page-settings .rm-language-grid{grid-template-columns:1fr!important}
+  #page-settings .rm-choice{min-height:52px!important;padding:10px 12px!important}
+  #page-settings .rm-choice-flag{font-size:21px!important}
+  #page-settings .rm-choice b{font-size:12px!important}
+  #page-settings .rm-choice small{font-size:10px!important}
+}
