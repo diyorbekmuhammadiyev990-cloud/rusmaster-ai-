@@ -1585,6 +1585,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 <link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-status-scope1">
+<script src="./rm-premium-config.js?v=20261222-premium-config1"></script>
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -1853,11 +1854,10 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
     <button id="admin-nav" data-page="admin" style="display:none" class="rm-nav-item"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.2 8 10 4.6-1.8 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Admin panel</span></button>
   </nav>
   <div class="rm-sidebar-bottom">
-    <div class="premium rm-premium">
+    <div class="premium rm-premium" id="rm-premium-card">
       <span class="rm-premium-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
-      <b>Premium imkoniyatlar</b>
-      <p>O‘rganish tajribangizni yangi bosqichga olib chiqing.</p>
-      <button type="button" onclick="toast('Premium imkoniyatlari keyingi bosqichda ulanadi')">Batafsil <span aria-hidden="true">↗</span></button>
+      <div class="rm-premium-card-copy"><b>Premium imkoniyatlar</b><p>Ruszabon tajribasini kengaytiring.</p></div>
+      <button type="button" id="rm-premium-open">Batafsil <span aria-hidden="true">↗</span></button>
     </div>
     <div class="version">Ruszabon · v1.0.0</div>
   </div>
@@ -8509,6 +8509,106 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pageshow',sync);
   window.addEventListener('resize',sync,{passive:true});
+})();
+</script>
+<!-- Ruszabon Premium oynasi -->
+<div class="rm-premium-overlay" id="rm-premium-modal" hidden>
+  <section class="rm-premium-dialog" role="dialog" aria-modal="true" aria-labelledby="rm-premium-title" tabindex="-1">
+    <header class="rm-premium-dialog-head">
+      <div><span class="rm-premium-kicker">RUSZABON</span><h2 id="rm-premium-title">Ruszabon Premium</h2></div>
+      <button type="button" class="rm-premium-close" id="rm-premium-close" aria-label="Yopish">×</button>
+    </header>
+    <div class="rm-premium-main-view" id="rm-premium-main-view">
+      <p class="rm-premium-intro">O‘rganish imkoniyatlarini bir joyda ko‘ring.</p>
+      <div class="rm-premium-status" id="rm-premium-status">Hozirda barcha mavjud imkoniyatlardan bepul foydalanishingiz mumkin.</div>
+      <h3>Imkoniyatlar taqqoslanishi</h3>
+      <div class="rm-premium-table-wrap"><table class="rm-premium-table">
+        <thead><tr><th>Imkoniyat</th><th>Bepul</th><th>Premium</th></tr></thead>
+        <tbody id="rm-premium-feature-rows"></tbody>
+      </table></div>
+      <section class="rm-premium-pricing" id="rm-premium-pricing" hidden>
+        <h3>Tariflar</h3>
+        <div class="rm-premium-prices" id="rm-premium-prices"></div>
+        <button type="button" class="rm-premium-buy" id="rm-premium-buy">Sotib olish</button>
+        <p class="rm-premium-payment-note">To‘lov faqat xavfsiz server orqali tasdiqlanishi kerak. Ushbu tugma hozircha to‘lovni amalga oshirmaydi.</p>
+      </section>
+      <h3>Savol-javoblar</h3>
+      <div class="rm-premium-faq" id="rm-premium-faq"></div>
+      <footer class="rm-premium-legal-links">
+        <button type="button" data-rm-premium-page="terms">Foydalanish shartlari</button>
+        <button type="button" data-rm-premium-page="privacy">Maxfiylik siyosati</button>
+      </footer>
+    </div>
+    <div class="rm-premium-policy-view" id="rm-premium-policy-view" hidden>
+      <button type="button" class="rm-premium-policy-back" id="rm-premium-policy-back">← Orqaga</button>
+      <article id="rm-premium-policy-content"></article>
+    </div>
+  </section>
+</div>
+<script id="rm-premium-modal-controller">
+(()=>{
+ const cfg=window.RUSZABON_PREMIUM_CONFIG;
+ const modal=document.getElementById('rm-premium-modal');
+ if(!cfg||!modal||window.__rmPremiumModalReady)return;
+ window.__rmPremiumModalReady=true;
+ const main=document.getElementById('rm-premium-main-view');
+ const policy=document.getElementById('rm-premium-policy-view');
+ const dialog=modal.querySelector('.rm-premium-dialog');
+ const closeBtn=document.getElementById('rm-premium-close');
+ const openBtn=document.getElementById('rm-premium-open');
+ let opened=false,previousFocus=null,previousOverflow='';
+ const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const price=value=>value==null?'Narx belgilanmagan':Number(value).toLocaleString('uz-UZ')+' so‘m';
+ function render(){
+  const rows=document.getElementById('rm-premium-feature-rows');
+  const free=cfg.freeFeatures||[],premium=cfg.premiumFeatures||[];
+  rows.innerHTML=free.map((item,index)=>'<tr><td>'+esc(item)+'</td><td><span class="rm-premium-yes">✓</span></td><td>'+esc(premium[index]||'Hozircha mavjud emas')+'</td></tr>').join('');
+  document.getElementById('rm-premium-status').textContent=cfg.PREMIUM_ENABLED?'Premium tarifi faollashtirilgan.':'Hozirda ilova bepul. Premium hali faollashtirilmagan.';
+  const pricing=document.getElementById('rm-premium-pricing');
+  pricing.hidden=!cfg.PREMIUM_ENABLED;
+  if(cfg.PREMIUM_ENABLED){
+   document.getElementById('rm-premium-prices').innerHTML='<div><span>Oylik</span><b>'+esc(price(cfg.monthlyPrice))+'</b></div><div><span>Yillik</span><b>'+esc(price(cfg.yearlyPrice))+'</b></div>';
+  }
+  document.getElementById('rm-premium-faq').innerHTML=(cfg.faq||[]).map(item=>'<details><summary>'+esc(item.q)+'</summary><p>'+esc(item.a)+'</p></details>').join('');
+ }
+ const policies={
+  terms:{title:'Foydalanish shartlari',html:`<h3>1. Akkaunt</h3><p>Ilovadan foydalanish uchun taqdim etilgan ma’lumotlar to‘g‘ri bo‘lishi kerak. Akkaunt xavfsizligi va kirish ma’lumotlarini saqlash foydalanuvchi zimmasida. Ruxsatsiz foydalanish gumoni bo‘lsa, xizmat egasiga xabar bering.</p><h3>2. To‘lov va obuna</h3><p>Premium hozircha faollashtirilmagan va to‘lov qabul qilinmaydi. Kelajakda narx, to‘lov davri, avtomatik yangilanish va to‘lov provayderi shartlari xarid tasdiqlanishidan oldin alohida ko‘rsatiladi. To‘lov faqat serverda tekshirilgan tasdiqdan keyin obunani faollashtirishi mumkin.</p><h3>3. Obunani bekor qilish</h3><p>Obuna joriy qilinganda uni bekor qilish tartibi, amal qilish muddati va keyingi yechib olish sanasi foydalanuvchiga aniq ko‘rsatiladi. Bekor qilish keyingi davr uchun yangilanishni to‘xtatadi; amaldagi muddat bo‘yicha shartlar xarid paytida ko‘rsatiladi.</p><h3>4. Pulni qaytarish</h3><p>Pulni qaytarish masalasi amaldagi qonunchilik, to‘lov provayderi qoidalari va e’lon qilinadigan qaytarish siyosati asosida ko‘rib chiqiladi. Hozircha Premium to‘lovi mavjud emas.</p><h3>5. Shaxsiy ma’lumotlar</h3><p>Akkaunt va foydalanish uchun zarur ma’lumotlar xizmatni taqdim etish, xavfsizlik va ishlash sifatini yaxshilash maqsadida qayta ishlanishi mumkin. Batafsil ma’lumot Maxfiylik siyosatida beriladi.</p><h3>6. AI javoblari</h3><p>AI suhbatdosh javoblari xato, to‘liq bo‘lmagan yoki eskirgan bo‘lishi mumkin. Til o‘rganishdagi muhim qoidalarni ishonchli manbalar bilan tekshiring. AI javoblari professional maslahat o‘rnini bosmaydi.</p><h3>7. Bog‘lanish</h3><p>Telegram: ${cfg.contactTelegram?'<a href="'+esc(cfg.contactTelegram)+'" target="_blank" rel="noopener">Murojaat qilish</a>':'aloqa manzili hali belgilanmagan'}<br>Email: ${cfg.contactEmail?'<a href="mailto:'+esc(cfg.contactEmail)+'">'+esc(cfg.contactEmail)+'</a>':'email manzili hali belgilanmagan'}</p><p class="rm-premium-draft-note">Bu foydalanish shartlari loyihasi. Rasmiy ishga tushirishdan oldin aloqa ma’lumotlari va amaldagi huquqiy talablar bilan to‘ldirilishi kerak.</p>`},
+  privacy:{title:'Maxfiylik siyosati',html:`<h3>1. Qanday ma’lumotlar</h3><p>Akkaunt yaratish va xizmatdan foydalanishda ism, aloqa ma’lumotlari, o‘quv jarayoni va texnik foydalanish ma’lumotlari qayta ishlanishi mumkin. Faqat xizmat uchun zarur ma’lumotlarni taqdim eting.</p><h3>2. Ma’lumotlardan foydalanish</h3><p>Ma’lumotlar akkauntni boshqarish, darslar va progressni saqlash, xavfsizlikni ta’minlash hamda xizmatni yaxshilash uchun ishlatiladi.</p><h3>3. To‘lov ma’lumotlari</h3><p>Premium to‘lov tizimi hozircha ulanmagan. Kelajakda karta ma’lumotlari ilovaning o‘zida saqlanmasligi, to‘lov vakolatli provayder orqali amalga oshirilishi va serverda tasdiqlanishi kerak.</p><h3>4. AI xizmatlari</h3><p>AI suhbatdoshga yuborilgan matn yoki ovoz xizmat javobini yaratish uchun qayta ishlanishi mumkin. Maxfiy yoki keraksiz shaxsiy ma’lumotlarni yubormang. AI natijalarida xatolar bo‘lishi mumkin.</p><h3>5. Saqlash va himoya</h3><p>Ma’lumotlarga kirish texnik va tashkiliy choralar bilan cheklanadi. Internet orqali uzatishning mutlaq xavfsizligi kafolatlanmaydi.</p><h3>6. Foydalanuvchi huquqlari</h3><p>Ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish bo‘yicha xizmat egasiga murojaat qilishingiz mumkin. Saqlash muddatlari va o‘chirish tartibi amaldagi qonunchilikka muvofiq belgilanadi.</p><h3>7. Bog‘lanish</h3><p>Telegram: ${cfg.contactTelegram?'<a href="'+esc(cfg.contactTelegram)+'" target="_blank" rel="noopener">Murojaat qilish</a>':'aloqa manzili hali belgilanmagan'}<br>Email: ${cfg.contactEmail?'<a href="mailto:'+esc(cfg.contactEmail)+'">'+esc(cfg.contactEmail)+'</a>':'email manzili hali belgilanmagan'}</p><p class="rm-premium-draft-note">Bu maxfiylik siyosati loyihasi. Nashrdan oldin haqiqiy ma’lumotlar oqimi, Supabase sozlamalari va AI provayderi shartlariga moslab tekshirilishi kerak.</p>`}
+ };
+ function setPage(page){
+  const item=policies[page];if(!item)return;
+  document.getElementById('rm-premium-policy-content').innerHTML='<h2>'+item.title+'</h2>'+item.html;
+  main.hidden=true;policy.hidden=false;document.getElementById('rm-premium-policy-back').focus();
+ }
+ function showMain(){policy.hidden=true;main.hidden=false;closeBtn.focus();}
+ function open(){
+  if(opened)return;opened=true;previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;
+  modal.hidden=false;document.body.style.overflow='hidden';render();
+  try{history.pushState({...history.state,rmPremiumModal:true,rmPremiumPage:'main'},'','#ruszabon-premium')}catch(e){}
+  closeBtn.focus();
+ }
+ function closeNow(){
+  if(!opened)return;opened=false;modal.hidden=true;document.body.style.overflow=previousOverflow;
+  if(location.hash==='#ruszabon-premium'){try{history.back()}catch(e){}}
+  if(previousFocus?.focus)previousFocus.focus({preventScroll:true});
+ }
+ function requestClose(){if(!opened)return;if(location.hash==='#ruszabon-premium'){history.back()}else closeNow();}
+ openBtn?.addEventListener('click',open);
+ closeBtn.addEventListener('click',requestClose);
+ modal.addEventListener('click',e=>{if(e.target===modal)requestClose()});
+ document.getElementById('rm-premium-policy-back').addEventListener('click',()=>{if(location.hash==='#ruszabon-premium'){history.back()}else showMain()});
+ modal.querySelectorAll('[data-rm-premium-page]').forEach(btn=>btn.addEventListener('click',()=>{
+  const page=btn.dataset.rmPremiumPage;setPage(page);
+  try{history.pushState({...history.state,rmPremiumModal:true,rmPremiumPage:page},'','#ruszabon-premium-'+page)}catch(e){}
+ }));
+ document.getElementById('rm-premium-buy').addEventListener('click',()=>alert('To‘lov tizimi hali serverga ulanmagan. Xavfsiz xarid uchun server tomondagi to‘lov tekshiruvi zarur.'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){e.preventDefault();requestClose()}});
+ window.addEventListener('popstate',e=>{
+  if(!opened)return;
+  if(e.state?.rmPremiumModal){if(e.state.rmPremiumPage==='terms'||e.state.rmPremiumPage==='privacy'){setPage(e.state.rmPremiumPage)}else showMain()}
+  else closeNow();
+ });
+ render();
 })();
 </script>
 </body>
