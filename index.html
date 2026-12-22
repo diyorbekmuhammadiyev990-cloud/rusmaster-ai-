@@ -1731,6 +1731,47 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
  html body:has(#page-reels.active) #main-mobile-nav.mobile{display:none!important;visibility:hidden!important;pointer-events:none!important}
 }
 </style>
+
+<!-- Telegram Mini App: full-height and fullscreen support -->
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<script>
+(function initTelegramMiniApp() {
+  function start() {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) return;
+
+    try {
+      tg.ready();
+      tg.expand();
+    } catch (error) {
+      console.warn('Telegram Mini App expand xatosi:', error);
+    }
+
+    if (typeof tg.requestFullscreen === 'function') {
+      try {
+        if (typeof tg.isVersionAtLeast !== 'function' || tg.isVersionAtLeast('8.0')) {
+          tg.requestFullscreen();
+        }
+      } catch (error) {
+        console.warn('Telegram fullscreen hozircha mavjud emas:', error);
+      }
+    }
+
+    if (typeof tg.onEvent === 'function') {
+      tg.onEvent('fullscreenFailed', function (event) {
+        console.info('Telegram fullscreen qo‘llab-quvvatlanmadi:', event && event.error);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
