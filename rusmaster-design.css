@@ -5361,3 +5361,63 @@ body.rm-reduce-motion *,body.rm-reduce-motion *::before,body.rm-reduce-motion *:
   #page-settings .rm-choice b{font-size:12px!important}
   #page-settings .rm-choice small{font-size:10px!important}
 }
+
+
+/* RUSZABON SETTINGS — balanced readable sizing on phones and laptops */
+#page-settings{
+  width:100%!important;
+  max-width:1160px!important;
+  margin-inline:auto!important;
+  padding-inline:clamp(12px,2.2vw,30px)!important;
+}
+#page-settings .rm-settings-page-heading h1{
+  font-size:clamp(25px,2.2vw,34px)!important;
+}
+#page-settings .rm-settings-page-heading p,
+#page-settings .rm-settings-kicker{
+  font-size:clamp(13px,1vw,15px)!important;
+}
+#page-settings .rm-settings-hero{
+  gap:clamp(12px,1.5vw,20px)!important;
+  padding:clamp(16px,2vw,24px)!important;
+  border-radius:clamp(16px,1.8vw,22px)!important;
+}
+#page-settings .rm-settings-hero-icon{
+  width:clamp(46px,4.2vw,58px)!important;
+  height:clamp(46px,4.2vw,58px)!important;
+  min-width:clamp(46px,4.2vw,58px)!important;
+  font-size:clamp(23px,2vw,29px)!important;
+}
+#page-settings .rm-settings-hero-copy strong{font-size:clamp(15px,1.35vw,19px)!important;line-height:1.35!important}
+#page-settings .rm-settings-hero-copy span{font-size:clamp(12px,1vw,14px)!important;line-height:1.5!important}
+#page-settings .rm-settings-grid{gap:clamp(13px,1.5vw,20px)!important}
+#page-settings .rm-settings-panel{padding:clamp(16px,1.8vw,25px)!important}
+#page-settings .rm-settings-heading{gap:12px!important}
+#page-settings .rm-settings-heading h2{font-size:clamp(16px,1.3vw,19px)!important;line-height:1.3!important}
+#page-settings .rm-settings-heading p{font-size:clamp(12px,1vw,14px)!important;line-height:1.5!important}
+#page-settings .rm-settings-icon{font-size:clamp(20px,1.8vw,25px)!important}
+#page-settings .rm-choice{min-height:clamp(60px,5.4vw,76px)!important;padding:clamp(10px,1.2vw,15px)!important;gap:10px!important}
+#page-settings .rm-choice-flag{font-size:clamp(20px,1.8vw,25px)!important}
+#page-settings .rm-choice b{font-size:clamp(13px,1vw,15px)!important;line-height:1.35!important}
+#page-settings .rm-choice small{font-size:clamp(11px,.85vw,13px)!important;line-height:1.35!important}
+#page-settings .rm-settings-option-label,
+#page-settings .rm-settings-note{font-size:clamp(12px,.95vw,14px)!important;line-height:1.5!important}
+#page-settings .rm-settings-segment button{min-height:46px!important;padding:10px 13px!important;font-size:clamp(12px,.95vw,14px)!important}
+#page-settings .rm-settings-reset-btn{min-height:46px!important;padding:11px 17px!important;font-size:clamp(13px,1vw,15px)!important}
+@media(max-width:760px){
+  #page-settings{padding-inline:14px!important}
+  #page-settings .rm-settings-grid{gap:13px!important}
+  #page-settings .rm-settings-panel{padding:17px!important}
+  #page-settings .rm-settings-page-heading h1{font-size:28px!important}
+  #page-settings .rm-settings-heading h2{font-size:17px!important}
+  #page-settings .rm-choice{min-height:62px!important;padding:11px 10px!important}
+  #page-settings .rm-choice b{font-size:13px!important}
+  #page-settings .rm-choice small{font-size:11px!important}
+}
+@media(max-width:390px){
+  #page-settings{padding-inline:12px!important}
+  #page-settings .rm-settings-panel{padding:15px!important}
+  #page-settings .rm-choice{min-height:58px!important}
+  #page-settings .rm-choice b{font-size:13px!important}
+  #page-settings .rm-choice small{font-size:11px!important}
+}
