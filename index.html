@@ -1584,7 +1584,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-redesign1">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-minimal2">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -3514,61 +3514,57 @@ window.sendSpeakingMessage = async function() {
 
 <section class="section" id="page-settings">
   <header class="rm-settings-header">
-    <div class="rm-settings-topbar" aria-label="Sozlamalar navigatsiyasi"></div>
-    <div class="rm-settings-user">
-      <div class="rm-settings-user-avatar" id="rm-settings-user-avatar">R</div>
-      <div class="rm-settings-user-copy">
+    <div class="rm-settings-topbar">
+      <div class="rm-settings-title-row">
+        <span class="rm-settings-back-slot"></span>
         <h1 data-rm-i18n="settings_title">Sozlamalar</h1>
-        <p><span id="rm-settings-user-level">A1</span><span class="rm-settings-user-dot">•</span><span id="rm-settings-user-xp">XP</span> XP</p>
+        <div class="rm-settings-user-avatar" id="rm-settings-user-avatar" aria-label="Foydalanuvchi avatari">R</div>
       </div>
-      <span class="rm-settings-autosave"><i></i><span data-rm-i18n="settings_auto">Avtomatik saqlash</span></span>
     </div>
   </header>
 
   <div class="rm-settings-shell">
     <nav class="rm-settings-nav" aria-label="Sozlamalar bo‘limlari">
-      <button type="button" class="active" data-settings-target="rm-settings-learning"><span>🎯</span> Maqsad</button>
-      <button type="button" data-settings-target="rm-settings-language"><span>🌐</span> Til</button>
-      <button type="button" data-settings-target="rm-settings-appearance"><span>🎨</span> Ko‘rinish</button>
-      <button type="button" data-settings-target="rm-settings-reading"><span>📖</span> O‘qish</button>
-      <button type="button" data-settings-target="rm-settings-motion"><span>✨</span> Animatsiya</button>
+      <button type="button" class="active" data-settings-target="rm-settings-learning"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg> Maqsad</button>
+      <button type="button" data-settings-target="rm-settings-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3z"/></svg> Til</button>
+      <button type="button" data-settings-target="rm-settings-appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="16" cy="8.5" r=".8"/></svg> Ko‘rinish</button>
+      <button type="button" data-settings-target="rm-settings-reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.4-1.4 6.4-.8 9 1.2v13c-2.6-2-5.6-2.6-9-1.2zM21 5.5c-3.4-1.4-6.4-.8-9 1.2v13c2.6-2 5.6-2.6 9-1.2z"/></svg> O‘qish</button>
+      <button type="button" data-settings-target="rm-settings-motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c3-7 5-8 8-8s5 1 8-4M4 20c3-7 5-8 8-8s5 1 8-4M4 4h.01"/></svg> Animatsiya</button>
     </nav>
     <div class="rm-settings-content">
       <div class="rm-settings-grid">    <div id="rm-settings-learning" class="panel rm-settings-panel rm-settings-learning">
-      <div class="rm-settings-heading">
-        <span class="rm-settings-icon">🎯</span>
+      <div class="rm-settings-heading"><span class="rm-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
         <div><h2 data-rm-i18n="learning_title">O‘rganish maqsadlari</h2><p data-rm-i18n="learning_desc">Kunlik reja va o‘quv darajangizni belgilang.</p></div>
       </div>
-      <div class="rm-learning-block">
-        <b data-rm-i18n="daily_goal_label">Kunlik maqsad</b>
-        <p data-rm-i18n="daily_goal_desc">Har kuni o‘rganish uchun ajratadigan vaqtingiz.</p>
+      <div class="rm-learning-block rm-settings-row rm-settings-goal-row">
+        <div class="rm-settings-row-copy"><b data-rm-i18n="daily_goal_label">Kunlik maqsad</b>
+        <p data-rm-i18n="daily_goal_desc">Har kuni o‘rganish uchun ajratadigan vaqtingiz.</p></div>
         <div class="rm-learning-goals" role="group" aria-label="Kunlik maqsad">
           <button type="button" data-rm-daily-goal="5" aria-pressed="false">5 <small>min</small></button>
           <button type="button" data-rm-daily-goal="10" aria-pressed="true">10 <small>min</small></button>
           <button type="button" data-rm-daily-goal="20" aria-pressed="false">20 <small>min</small></button>
         </div>
       </div>
-      <div class="rm-learning-block">
+      <div class="rm-learning-block rm-settings-row"><div class="rm-settings-row-copy">
         <label for="rm-settings-level"><b data-rm-i18n="current_level_label">Joriy o‘quv darajasi</b></label>
         <select id="rm-settings-level" class="rm-learning-select">
           <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
         </select>
-        <small class="rm-learning-help" data-rm-i18n="level_rule_note">Keyingi daraja oldingi darajadagi barcha darslardan kamida 85% natija bilan o‘tilgandan keyin ochiladi.</small>
+        <small class="rm-learning-help" data-rm-i18n="level_rule_note">Keyingi daraja oldingi darajadagi barcha darslardan kamida 85% natija bilan o‘tilgandan keyin ochiladi.</small></div>
       </div>
-      <div class="rm-learning-block">
+      <div class="rm-learning-block rm-settings-row"><div class="rm-settings-row-copy">
         <label for="rm-settings-reminder-time"><b data-rm-i18n="reminder_label">Kundalik eslatma vaqti</b></label>
         <div class="rm-learning-reminder-row">
           <input id="rm-settings-reminder-time" type="time" value="19:00">
           <button type="button" id="rm-settings-reminder-toggle" class="rm-learning-reminder-btn" aria-pressed="false" data-rm-i18n="reminder_enable">Eslatmani yoqish</button>
         </div>
-        <small class="rm-learning-help" data-rm-i18n="reminder_note">Eslatma bildirishnomasi brauzer ochiq turganda ishlaydi. Ilova yopiq paytda yuborish uchun server push xizmati kerak.</small>
+        <small class="rm-learning-help" data-rm-i18n="reminder_note">Eslatma bildirishnomasi brauzer ochiq turganda ishlaydi. Ilova yopiq paytda yuborish uchun server push xizmati kerak.</small></div>
       </div>
       <p class="rm-learning-status" id="rm-learning-status" role="status" aria-live="polite"></p>
     </div>
     
-    <div id="rm-settings-language" class="panel rm-settings-panel rm-settings-language">
-      <div class="rm-settings-heading">
-        <span class="rm-settings-icon">🌐</span>
+    <div hidden id="rm-settings-language" class="panel rm-settings-panel rm-settings-language">
+      <div class="rm-settings-heading"><span class="rm-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3z"/></svg>
         <div><h2 data-rm-i18n="language_title">Ilova tili</h2><p data-rm-i18n="language_desc">Interfeys tilini tanlang.</p></div>
       </div>
       <div class="rm-choice-grid rm-language-grid" role="group" aria-label="Ilova tili">
@@ -3578,9 +3574,8 @@ window.sendSpeakingMessage = async function() {
       </div>
     </div>
 
-    <div id="rm-settings-appearance" class="panel rm-settings-panel rm-settings-appearance">
-      <div class="rm-settings-heading">
-        <span class="rm-settings-icon">🎨</span>
+    <div hidden id="rm-settings-appearance" class="panel rm-settings-panel rm-settings-appearance">
+      <div class="rm-settings-heading"><span class="rm-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="16" cy="8.5" r=".8"/></svg>
         <div><h2 data-rm-i18n="appearance_title">Tashqi ko‘rinish</h2><p data-rm-i18n="appearance_desc">O‘zingizga qulay rang rejimini tanlang.</p></div>
       </div>
       <div class="rm-choice-grid rm-theme-grid" role="group" aria-label="Ko‘rinish rejimi">
@@ -3589,9 +3584,8 @@ window.sendSpeakingMessage = async function() {
       </div>
     </div>
 
-    <div id="rm-settings-reading" class="panel rm-settings-panel rm-settings-reading">
-      <div class="rm-settings-heading">
-        <span class="rm-settings-icon">📖</span>
+    <div hidden id="rm-settings-reading" class="panel rm-settings-panel rm-settings-reading">
+      <div class="rm-settings-heading"><span class="rm-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.4-1.4 6.4-.8 9 1.2v13c-2.6-2-5.6-2.6-9-1.2zM21 5.5c-3.4-1.4-6.4-.8-9 1.2v13c2.6-2 5.6-2.6 9-1.2z"/></svg>
         <div><h2 data-rm-i18n="reading_title">O‘qish qulayligi</h2><p data-rm-i18n="reading_desc">Matnlar orasidagi masofani sozlang.</p></div>
       </div>
       <div class="rm-settings-option-label" data-rm-i18n="spacing_label">Matn oralig‘i</div>
@@ -3601,9 +3595,8 @@ window.sendSpeakingMessage = async function() {
       </div>
     </div>
 
-    <div id="rm-settings-motion" class="panel rm-settings-panel rm-settings-motion">
-      <div class="rm-settings-heading">
-        <span class="rm-settings-icon">✨</span>
+    <div hidden id="rm-settings-motion" class="panel rm-settings-panel rm-settings-motion">
+      <div class="rm-settings-heading"><span class="rm-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c3-7 5-8 8-8s5 1 8-4M4 20c3-7 5-8 8-8s5 1 8-4M4 4h.01"/></svg>
         <div><h2 data-rm-i18n="motion_title">Animatsiyalar</h2><p data-rm-i18n="motion_desc">Harakat effektlarini o‘zingizga moslang.</p></div>
       </div>
       <button type="button" class="rm-settings-toggle" data-rm-motion="reduced" aria-pressed="false">
@@ -3617,7 +3610,7 @@ window.sendSpeakingMessage = async function() {
     </div>
   </div>
 
-  <div class="panel rm-settings-reset-panel">
+  <div class="panel rm-settings-reset-panel" hidden id="rm-settings-reset">
     <div class="rm-settings-reset-copy">
       <span class="rm-settings-reset-icon">↺</span>
       <div><h2 data-rm-i18n="reset_title">Sozlamalarni tiklash</h2><p data-rm-i18n="reset_desc">Til, rang va qulaylik tanlovlarini standart holatga qaytaradi.</p></div>
@@ -3626,28 +3619,21 @@ window.sendSpeakingMessage = async function() {
   </div>
   <p class="rm-settings-note" id="rm-settings-status" role="status" aria-live="polite" data-rm-i18n="settings_saved_note">Tanlovlaringiz avtomatik saqlanadi.</p>
   <script id="rm-settings-header-sync">
-  (function(){
-    const sync=(sourceId,targetId)=>{
-      const source=document.getElementById(sourceId),target=document.getElementById(targetId);
-      if(!source||!target)return;
-      const update=()=>{const v=(source.textContent||'').trim();if(v)target.textContent=v;};
-      update();new MutationObserver(update).observe(source,{childList:true,subtree:true,characterData:true});
-    };
-    const avatar=document.getElementById('top-user-avatar');
-    const target=document.getElementById('rm-settings-user-avatar');
-    if(avatar&&target){const update=()=>target.textContent=(avatar.textContent||'R').trim().slice(0,2);update();new MutationObserver(update).observe(avatar,{childList:true,subtree:true,characterData:true});}
-    sync('rm-top-xp-value','rm-settings-user-xp');
-    const level=document.getElementById('rm-settings-level'),levelOut=document.getElementById('rm-settings-user-level');
-    const updateLevel=()=>{if(level&&levelOut)levelOut.textContent=level.value||'A1';};
-    updateLevel();level?.addEventListener('change',updateLevel);
-  })();
-  (function(){
-    document.querySelectorAll('[data-settings-target]').forEach(btn=>btn.addEventListener('click',()=>{
-      document.querySelectorAll('[data-settings-target]').forEach(x=>x.classList.toggle('active',x===btn));
-      document.getElementById(btn.dataset.settingsTarget)?.scrollIntoView({behavior:'smooth',block:'start'});
-    }));
-  })();
-  </script>
+(function(){
+ const avatar=document.getElementById('top-user-avatar'),out=document.getElementById('rm-settings-user-avatar');
+ if(avatar&&out){const sync=()=>{out.textContent=(avatar.textContent||'R').trim().slice(0,2)||'R';};sync();new MutationObserver(sync).observe(avatar,{childList:true,subtree:true,characterData:true});}
+ const xp=document.getElementById('rm-profile-xp'),xpOut=document.getElementById('rm-settings-user-xp');
+ if(xp&&xpOut){const sync=()=>{const n=(xp.textContent||'').replace(/[^0-9]/g,'');xpOut.textContent=n;};sync();new MutationObserver(sync).observe(xp,{childList:true,subtree:true,characterData:true});}
+ const nav=[...document.querySelectorAll('#page-settings [data-settings-target]')];
+ const panels=nav.map(b=>document.getElementById(b.dataset.settingsTarget)).filter(Boolean);
+ function activate(id){
+  nav.forEach(b=>{const active=b.dataset.settingsTarget===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
+  panels.forEach(p=>{p.hidden=p.id!==id;});
+ }
+ nav.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.settingsTarget)));
+ activate('rm-settings-learning');
+})();
+</script>
 </section>
 
 
@@ -7612,7 +7598,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  function render(){
   const currentGoal=Number($('rm-marra-goal')?.value||prefs.dailyGoal);
   document.querySelectorAll('[data-rm-daily-goal]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rmDailyGoal)===currentGoal)));
-  if(![5,10,20].includes(currentGoal))status(({uz:'Hozirgi maqsad: '+currentGoal+' daqiqa. Yangi maqsadni tanlang.',ru:'Текущая цель: '+currentGoal+' мин. Выберите новую цель.',en:'Current goal: '+currentGoal+' min. Choose a new goal.'}[lang()]||''));
+  if(![5,10,20].includes(currentGoal))status(({uz:'5, 10 yoki 20 daqiqalik yangi maqsadni tanlang.',ru:'Выберите новую цель: 5, 10 или 20 минут.',en:'Choose a new goal: 5, 10 or 20 minutes.'}[lang()]||''));
   const level=$('rm-settings-level');
   if(level){
    const options=window.rmGetCourseLevelOptions?.()||[{level:'A1',unlocked:true}];
