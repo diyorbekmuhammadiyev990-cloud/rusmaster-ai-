@@ -5459,3 +5459,64 @@ html body.rm-settings-open #page-settings input:focus-visible{outline-color:var(
   html body.rm-settings-open #page-settings .rm-settings-today-card,
   html body.rm-settings-open #page-settings .rm-settings-reset-panel{border-radius:17px!important}
 }
+
+
+/* HOME DOCUMENT HEIGHT — content-driven ending, without affecting inner pages. */
+html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active){
+  min-height:0!important;
+}
+html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active) #main-app.rm-app{
+  min-height:0!important;
+  height:auto!important;
+  align-items:flex-start!important;
+}
+html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active) #main-app.rm-app>main.rm-main{
+  display:flex!important;
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:flex-start!important;
+  padding-bottom:24px!important;
+  margin-bottom:0!important;
+  overflow:visible!important;
+}
+html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active) #main-app.rm-app>main.rm-main>#page-home.section.active{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active) #page-home>.footer{
+  margin-bottom:0!important;
+}
+#main-app.rm-app>main.rm-main>.section:not(.active){
+  display:none!important;
+}
+#main-app.rm-app>main.rm-main>.section.active{
+  display:block!important;
+}
+@media(max-width:760px){
+  html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active) #main-app.rm-app>main.rm-main{
+    min-height:0!important;
+    height:auto!important;
+    padding:14px 12px 24px!important;
+  }
+  html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active) #main-app.rm-app>main.rm-main>#page-home.section.active{
+    min-height:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  /* The bottom navigation is fixed to the viewport and does not add document height. */
+  html body:has(#main-app.rm-app>main.rm-main>#page-home.section.active) #main-mobile-nav.mobile{
+    position:fixed!important;
+    bottom:0!important;
+  }
+}
