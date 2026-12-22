@@ -1584,7 +1584,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-phase1">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-fix2">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -3940,37 +3940,44 @@ window.sendSpeakingMessage = async function() {
 <div class="toast" id="toast"></div>
 <script>
 let rmSettingsHomeScrollY = 0;
-let rmSettingsBodyStyle = null;
 let rmSettingsPlaceholder = null;
+let rmSettingsHtmlOverflow = '';
+let rmSettingsBodyOverflow = '';
 function rmOpenSettingsPortal(){
   const panel=document.getElementById('page-settings');
-  if(!panel || panel.parentElement===document.body) return;
-  rmSettingsHomeScrollY=window.scrollY||window.pageYOffset||0;
-  rmSettingsPlaceholder=document.createComment('Ruszabon settings return point');
-  panel.parentNode.insertBefore(rmSettingsPlaceholder,panel);
-  document.body.appendChild(panel);
-  rmSettingsBodyStyle={position:document.body.style.position,top:document.body.style.top,width:document.body.style.width,overflow:document.body.style.overflow};
+  if(!panel) return;
+  if(panel.parentElement!==document.body){
+    rmSettingsHomeScrollY=window.scrollY||window.pageYOffset||0;
+    rmSettingsPlaceholder=document.createComment('Ruszabon settings return point');
+    panel.parentNode.insertBefore(rmSettingsPlaceholder,panel);
+    document.body.appendChild(panel);
+  }
+  rmSettingsHtmlOverflow=document.documentElement.style.overflow;
+  rmSettingsBodyOverflow=document.body.style.overflow;
+  document.documentElement.classList.add('rm-settings-open');
   document.body.classList.add('rm-settings-open');
-  document.body.style.position='fixed';
-  document.body.style.top='-'+rmSettingsHomeScrollY+'px';
-  document.body.style.width='100%';
+  document.documentElement.style.overflow='hidden';
   document.body.style.overflow='hidden';
   let bar=panel.querySelector('.rm-settings-topbar');
-  if(!bar){bar=document.createElement('div');bar.className='rm-settings-topbar';bar.setAttribute('aria-label','Sahifa navigatsiyasi');panel.prepend(bar);}
+  if(!bar){
+    bar=document.createElement('div');
+    bar.className='rm-settings-topbar';
+    bar.setAttribute('aria-label','Sahifa navigatsiyasi');
+    panel.prepend(bar);
+  }
 }
 function rmCloseSettingsPortal(){
   const panel=document.getElementById('page-settings');
-  if(!panel || panel.parentElement!==document.body) return;
-  if(rmSettingsPlaceholder?.parentNode) rmSettingsPlaceholder.parentNode.insertBefore(panel,rmSettingsPlaceholder);
-  rmSettingsPlaceholder?.remove();rmSettingsPlaceholder=null;
-  document.body.classList.remove('rm-settings-open');
-  if(rmSettingsBodyStyle){
-    document.body.style.position=rmSettingsBodyStyle.position;
-    document.body.style.top=rmSettingsBodyStyle.top;
-    document.body.style.width=rmSettingsBodyStyle.width;
-    document.body.style.overflow=rmSettingsBodyStyle.overflow;
+  if(!panel) return;
+  if(rmSettingsPlaceholder?.parentNode){
+    rmSettingsPlaceholder.parentNode.insertBefore(panel,rmSettingsPlaceholder);
+    rmSettingsPlaceholder.remove();
   }
-  rmSettingsBodyStyle=null;
+  rmSettingsPlaceholder=null;
+  document.documentElement.classList.remove('rm-settings-open');
+  document.body.classList.remove('rm-settings-open');
+  document.documentElement.style.overflow=rmSettingsHtmlOverflow;
+  document.body.style.overflow=rmSettingsBodyOverflow;
   window.scrollTo(0,rmSettingsHomeScrollY);
 }
 function go(p) {
