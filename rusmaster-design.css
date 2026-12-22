@@ -4913,3 +4913,42 @@ html body #main-app.rm-app>.main.rm-main>#page-home.section.active{
 html body #main-app.rm-app>.main.rm-main>#page-home .footer{
   margin-bottom:0!important;
 }
+
+
+/* RUSZABON HOME FIX v5
+   Actual DOM: #main-app > main.main.rm-main > #page-home.
+   Prevent desktop flex growth from extending the home area after its footer. */
+@media (min-width: 761px){
+  html body #main-app.rm-app{
+    align-items:flex-start!important;
+  }
+  html body #main-app.rm-app>main.main.rm-main{
+    flex:0 0 calc(100% - 248px)!important;
+    width:calc(100% - 248px)!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    align-self:flex-start!important;
+    padding-bottom:0!important;
+  }
+  html body #main-app.rm-app>main.main.rm-main>#page-home.section.active{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    flex:0 0 auto!important;
+    margin-bottom:0!important;
+    padding-bottom:0!important;
+  }
+  html body #main-app.rm-app>main.main.rm-main>#page-home .footer{
+    margin-bottom:0!important;
+    padding-bottom:0!important;
+  }
+}
+@media (max-width:760px){
+  html body #main-app.rm-app>main.main.rm-main>#page-home.section.active{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin-bottom:0!important;
+  }
+}
