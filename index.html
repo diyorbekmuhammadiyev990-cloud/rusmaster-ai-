@@ -1584,7 +1584,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-stats-flow-fix1">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-status-scope1">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -3615,12 +3615,10 @@ window.sendSpeakingMessage = async function() {
     </div>
   </div>
 
-      </div>
-    </div>
-  </div>
-
   <p class="rm-settings-note" id="rm-settings-status" role="status" aria-live="polite" data-rm-i18n="settings_saved_note">Tanlovlaringiz avtomatik saqlanadi.</p>
   <div class="rm-settings-toast" id="rm-settings-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
   <script id="rm-settings-header-sync">
 (function(){
  const $=id=>document.getElementById(id);let timer=null;
@@ -3631,10 +3629,9 @@ window.sendSpeakingMessage = async function() {
  const nav=[...document.querySelectorAll('#page-settings [data-settings-target]')],panels=nav.map(b=>$(b.dataset.settingsTarget)).filter(Boolean);
  function activate(id){nav.forEach(b=>{const a=b.dataset.settingsTarget===id;b.classList.toggle('active',a);b.setAttribute('aria-current',a?'page':'false');});panels.forEach(p=>p.hidden=p.id!==id);}
  nav.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.settingsTarget)));activate('rm-settings-learning');
- const card=$('rm-settings-today-card'),ms=$('rm-marra-status');
- const update=()=>{if(!card||!ms||!/^Ma’lumotlar saqlandi/i.test((ms.textContent||'').trim()))return;const p=$('rm-marra-progress-text')?.textContent?.trim()||'',pct=$('rm-marra-progress-percent')?.textContent?.trim()||'',st=$('rm-marra-streak')?.textContent?.trim()||'';if(!/\d+\s*\/\s*\d+/.test(p)||!/^\d+%$/.test(pct)||!st)return;$('rm-settings-today-time').textContent=p;$('rm-settings-today-percent').textContent=pct;$('rm-settings-today-streak').textContent=st;$('rm-settings-today-bar').style.width=Math.max(0,Math.min(100,parseInt(pct,10)||0))+'%';card.hidden=false;};
- if(ms){new MutationObserver(update).observe(ms,{childList:true,subtree:true,characterData:true});update();}
- document.addEventListener('click',e=>{if(e.target.closest('[data-page="settings"]'))setTimeout(()=>{window.rmMarraLoad?.();update();},0);});
+ const card=$('rm-settings-today-card');
+ const update=()=>{if(!card)return;const p=$('rm-marra-progress-text')?.textContent?.trim()||'',pct=$('rm-marra-progress-percent')?.textContent?.trim()||'',st=$('rm-marra-streak')?.textContent?.trim()||'';if(!/\d+\s*\/\s*\d+/.test(p)||!/^\d+%$/.test(pct)||!st)return;$('rm-settings-today-time').textContent=p;$('rm-settings-today-percent').textContent=pct;$('rm-settings-today-streak').textContent=st;$('rm-settings-today-bar').style.width=Math.max(0,Math.min(100,parseInt(pct,10)||0))+'%';card.hidden=false;};
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page="settings"]'))setTimeout(async()=>{try{await window.rmMarraLoad?.({silent:true});}catch(err){console.warn('Settings progress refresh skipped:',err);}update();},0);});
 })();
 </script>
 </section>
@@ -7514,7 +7511,7 @@ body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:
   const leaders=Array.isArray(data.leaderboard)?data.leaderboard:[];
   $('rm-marra-leaderboard').innerHTML=leaders.length?leaders.map(row=>'<div class="rm-marra-leader '+(row.is_me?'is-me':'')+'"><span class="rm-marra-leader-rank">'+(Number(row.position)===1?'🥇':Number(row.position)===2?'🥈':Number(row.position)===3?'🥉':row.position)+'</span><b class="rm-marra-leader-name">'+esc(row.name)+(row.is_me?' · Siz':'')+'</b><span class="rm-marra-leader-time">'+fmtDuration(row.seconds)+'</span></div>').join(''):'<div class="rm-marra-empty">Bugungi reytingda hali ishtirokchi yo‘q.<br>Birinchi bo‘lib marrani boshlang!</div>';
  }
- async function load(){
+ async function load(options={}){
   if(loading)return;loading=true;
   try{
    const client=window.rmSupabase;if(!client)throw new Error('Server bilan aloqa yo‘q.');
@@ -7523,8 +7520,8 @@ body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:
    data=result||{};
    active=data.active_session||null;
    render();stopTicker();if(active){setTimer();ticker=setInterval(setTimer,1000);}
-   status('Ma’lumotlar saqlandi. Kunlik maqsad bajarilganda +10 XP beriladi.');
-  }catch(e){console.error('Marra yuklash xatosi:',e);status('Ma’lumotni yuklab bo‘lmadi: '+(e.message||e));}
+   if(!options.silent)status('Ma’lumotlar saqlandi. Kunlik maqsad bajarilganda +10 XP beriladi.');
+  }catch(e){console.error('Marra yuklash xatosi:',e);if(!options.silent)status('Ma’lumotni yuklab bo‘lmadi: '+(e.message||e));}
   finally{loading=false}
  }
  async function start(){
@@ -7728,7 +7725,7 @@ body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:
 (()=>{
  const KEY='rm-learning-preferences-v1';
  const defaults={dailyGoal:10,reminderTime:'19:00',reminderEnabled:false};
- const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}};
+ const read=()=>{try{const value={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(![5,10,20].includes(Number(value.dailyGoal)))value.dailyGoal=defaults.dailyGoal;return value;}catch(e){return {...defaults}}};
  let prefs=read();
  const $=id=>document.getElementById(id);
  const lang=()=>document.documentElement.lang||'uz';
@@ -7741,9 +7738,8 @@ body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){}}
  function status(text){if(text)window.rmSettingsToast?.(text);}
  function render(){
-  const currentGoal=Number($('rm-marra-goal')?.value||prefs.dailyGoal);
+  const currentGoal=Number(prefs.dailyGoal);
   document.querySelectorAll('[data-rm-daily-goal]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rmDailyGoal)===currentGoal)));
-  if(![5,10,20].includes(currentGoal))status(({uz:'5, 10 yoki 20 daqiqalik yangi maqsadni tanlang.',ru:'Выберите новую цель: 5, 10 или 20 минут.',en:'Choose a new goal: 5, 10 or 20 minutes.'}[lang()]||''));
   const level=$('rm-settings-level');
   if(level){
    const options=window.rmGetCourseLevelOptions?.()||[{level:'A1',unlocked:true}];
@@ -7765,7 +7761,7 @@ body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:
      if(error)throw error;
     }else throw new Error('Supabase unavailable');
     prefs.dailyGoal=minutes;persist();
-    if(nativeGoal){nativeGoal.value=String(minutes);await window.rmMarraLoad?.();}
+    if(nativeGoal){nativeGoal.value=String(minutes);await window.rmMarraLoad?.({silent:true});}
     render();status(msg('saved'));
    }catch(err){console.error('Daily goal save failed',err);status(msg('goalError'));}
   }
