@@ -5432,3 +5432,28 @@ html body.rm-settings-open #main-mobile-nav{display:none!important}
  html body.rm-settings-open #page-settings .rm-language-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 html body.rm-settings-open #page-settings *{min-width:0}
+
+
+/* SETTINGS PHASE 2 — learning goals card */
+#page-settings .rm-settings-learning{grid-column:1/-1}
+#page-settings .rm-learning-block{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #dbe7f5}
+#page-settings .rm-learning-block>b,
+#page-settings .rm-learning-block label b{font-size:14px;color:#172b49}
+#page-settings .rm-learning-block p{margin:0;color:#61738c;font-size:12px;line-height:1.5}
+#page-settings .rm-learning-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#page-settings .rm-learning-goals button{min-height:48px;border:1px solid #c9d9ef;border-radius:12px;background:#f4f8ff;color:#17365f;font-weight:850;font-size:17px}
+#page-settings .rm-learning-goals button[aria-pressed="true"]{background:#0b63e0;border-color:#0b63e0;color:#fff;box-shadow:0 5px 14px #0755c533}
+#page-settings .rm-learning-goals small{font-size:11px;font-weight:700}
+#page-settings .rm-learning-select{width:100%;min-height:46px;border:1px solid #c9d9ef;border-radius:12px;padding:0 12px;background:#fff;color:#17365f;font:700 14px inherit}
+#page-settings .rm-learning-select option:disabled{color:#9aa8ba}
+#page-settings .rm-learning-help{font-size:11px;color:#6b7d94;line-height:1.5}
+#page-settings .rm-learning-reminder-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#page-settings .rm-learning-reminder-row input{min-width:0;min-height:44px;border:1px solid #c9d9ef;border-radius:11px;padding:8px 12px;background:#fff;color:#17365f;font:700 14px inherit}
+#page-settings .rm-learning-reminder-btn{min-height:44px;padding:9px 14px;border:0;border-radius:11px;background:#0b63e0;color:#fff;font-size:12px;font-weight:800}
+#page-settings .rm-learning-reminder-btn[aria-pressed="true"]{background:#dceafe;color:#104a9e;border:1px solid #9bbce9}
+#page-settings .rm-learning-status{min-height:18px;margin:10px 0 0;color:#0a6a51;font-size:12px;font-weight:700}
+@media(max-width:760px){
+ #page-settings .rm-settings-learning{grid-column:1}
+ #page-settings .rm-learning-reminder-row{grid-template-columns:minmax(0,1fr)}
+ #page-settings .rm-learning-reminder-btn{width:100%}
+}
