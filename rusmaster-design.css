@@ -4819,3 +4819,7 @@ body:has(#page-stats.active) .rm-marra-launcher{
  #main-mobile-nav.rm-tabbar button{min-height:54px!important;height:54px!important;gap:3px!important;font-size:11px!important;line-height:1.2!important}
 }
 @media(max-width:380px){#main-app.rm-app .section p{font-size:14.5px!important}#main-app.rm-app .section button{font-size:13.5px!important}#main-mobile-nav.rm-tabbar button{font-size:10px!important}}
+
+/* Keep the standalone Statistics page out of the Home screen; show it only when explicitly opened. */
+html body #page-stats:not(.active){display:none!important;visibility:hidden!important;pointer-events:none!important;}
+html body #page-stats.active{display:block!important;visibility:visible!important;pointer-events:auto!important;}
