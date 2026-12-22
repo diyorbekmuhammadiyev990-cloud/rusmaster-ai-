@@ -1772,6 +1772,23 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
 })();
 </script>
 
+
+<style id="rm-home-bottom-gap-fix-v1">
+/* Bosh sahifadagi ortiqcha pastki bo‘shliqni olib tashlash. */
+#main-app:has(#page-home.active) > .main {
+  padding-bottom: 0 !important;
+}
+#main-app #page-home.active {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+@media (max-width:760px) {
+  #main-app:has(#page-home.active) > .main {
+    padding-bottom: 12px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="RusMaster AI ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
