@@ -4841,7 +4841,7 @@ html body #page-stats.active{display:block!important;visibility:visible!importan
 
 
 /* HOME CONTENT HEIGHT FIX v2 — bosh sahifa mazmuni tugagan joyda tugasin. */
-html body #main-app.rm-app:has(>#main-app.rm-app>.rm-main>#page-home.active){
+html body #main-app.rm-app:has(>.rm-main>#page-home.active){
   min-height:0!important;
 }
 html body #main-app.rm-app>.rm-main:has(>#page-home.active){
