@@ -4823,3 +4823,18 @@ body:has(#page-stats.active) .rm-marra-launcher{
 /* Keep the standalone Statistics page out of the Home screen; show it only when explicitly opened. */
 html body #page-stats:not(.active){display:none!important;visibility:hidden!important;pointer-events:none!important;}
 html body #page-stats.active{display:block!important;visibility:visible!important;pointer-events:auto!important;}
+
+
+/* HOME FOOTER GAP FIX — footer ostidagi ortiqcha masofani qisqartirish. */
+@media(max-width:700px){
+  #main-app.rm-app>.rm-main>#page-home.section.active{
+    padding-bottom:0!important;
+    margin-bottom:0!important;
+  }
+}
+@media(max-width:599px){
+  /* Pastki navigatsiya uchun kerakli joy saqlanadi, ortiqcha 98px bo'shliq kamaytiriladi. */
+  #main-app.rm-app>.rm-main{
+    padding-bottom:58px!important;
+  }
+}
