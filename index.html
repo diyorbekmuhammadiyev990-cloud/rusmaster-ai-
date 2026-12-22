@@ -7577,7 +7577,9 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){}}
  function status(text){const el=$('rm-learning-status');if(el)el.textContent=text||''}
  function render(){
-  document.querySelectorAll('[data-rm-daily-goal]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rmDailyGoal)===Number(prefs.dailyGoal))));
+  const currentGoal=Number($('rm-marra-goal')?.value||prefs.dailyGoal);
+  document.querySelectorAll('[data-rm-daily-goal]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rmDailyGoal)===currentGoal)));
+  if(![5,10,20].includes(currentGoal))status(({uz:'Hozirgi maqsad: '+currentGoal+' daqiqa. Yangi maqsadni tanlang.',ru:'Текущая цель: '+currentGoal+' мин. Выберите новую цель.',en:'Current goal: '+currentGoal+' min. Choose a new goal.'}[lang()]||''));
   const level=$('rm-settings-level');
   if(level){
    const options=window.rmGetCourseLevelOptions?.()||[{level:'A1',unlocked:true}];
@@ -7630,7 +7632,9 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
   if(hh+':'+mm!==prefs.reminderTime||localStorage.getItem('rm-learning-reminder-sent')===today)return;
   try{new Notification('Ruszabon',{body:({uz:'Bugungi rus tili mashg‘ulotingiz vaqti keldi!',ru:'Время сегодняшнего занятия по русскому языку!',en:'It is time for your Russian lesson!'}[lang()]||'Bugungi mashg‘ulot vaqti keldi!'),icon:'./favicon.ico'});localStorage.setItem('rm-learning-reminder-sent',today);}catch(err){console.warn('Reminder notification failed',err);}
  }
- render();setInterval(reminderCheck,30000);
+ render();
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page="settings"]'))setTimeout(render,0)});
+ setInterval(reminderCheck,30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reminderCheck()});
  window.rmRenderLearningSettings=render;
 })();
