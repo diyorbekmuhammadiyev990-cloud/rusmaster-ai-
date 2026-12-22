@@ -3524,14 +3524,19 @@ window.sendSpeakingMessage = async function() {
   </header>
 
   <div class="rm-settings-shell">
-    <nav class="rm-settings-nav" aria-label="Sozlamalar bo‘limlari">
-      <button type="button" class="active" data-settings-target="rm-settings-learning"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg> Maqsad</button>
-      <button type="button" data-settings-target="rm-settings-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3z"/></svg> Til</button>
-      <button type="button" data-settings-target="rm-settings-appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="16" cy="8.5" r=".8"/></svg> Ko‘rinish</button>
-      <button type="button" data-settings-target="rm-settings-reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.4-1.4 6.4-.8 9 1.2v13c-2.6-2-5.6-2.6-9-1.2zM21 5.5c-3.4-1.4-6.4-.8-9 1.2v13c2.6-2 5.6-2.6 9-1.2z"/></svg> O‘qish</button>
-      <button type="button" data-settings-target="rm-settings-motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c3-7 5-8 8-8s5 1 8-4M4 20c3-7 5-8 8-8s5 1 8-4M4 4h.01"/></svg> Animatsiya</button>
-    </nav>
+    <aside class="rm-settings-sidebar" aria-label="Sozlamalar menyusi">
+<section class="rm-settings-account-card"><div class="rm-settings-account-top"><div class="rm-settings-account-avatar" id="rm-settings-account-avatar">R</div><div class="rm-settings-account-identity"><strong id="rm-settings-account-name">Foydalanuvchi</strong><span><b id="rm-settings-account-level">—</b><i>·</i><span id="rm-settings-account-xp">— XP</span></span></div></div></section>
+<nav class="rm-settings-nav" aria-label="Sozlamalar bo‘limlari">
+<div class="rm-settings-nav-group"><span class="rm-settings-group-label">O‘QISH</span>
+<button type="button" class="active" data-settings-target="rm-settings-learning"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Maqsad</button>
+<button type="button" data-settings-target="rm-settings-reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.4-1.4 6.4-.8 9 1.2v13c-2.6-2-5.6-2.6-9-1.2zM21 5.5c-3.4-1.4-6.4-.8-9 1.2v13c2.6-2 5.6-2.6 9-1.2z"/></svg>O‘qish</button></div>
+<div class="rm-settings-nav-group"><span class="rm-settings-group-label">ILOVA</span>
+<button type="button" data-settings-target="rm-settings-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3z"/></svg>Til</button>
+<button type="button" data-settings-target="rm-settings-appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="16" cy="8.5" r=".8"/></svg>Ko‘rinish</button>
+<button type="button" data-settings-target="rm-settings-motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c3-7 5-8 8-8s5 1 8-4M4 20c3-7 5-8 8-8s5 1 8-4M4 4h.01"/></svg>Animatsiya</button></div>
+<div class="rm-settings-nav-group rm-settings-account-group"><span class="rm-settings-group-label">AKKAUNT</span><div id="rm-settings-sidebar-logout"></div></div></nav></aside>
     <div class="rm-settings-content">
+<section class="rm-settings-today-card" id="rm-settings-today-card" hidden aria-label="Bugungi o‘quv progressi"><div class="rm-settings-today-head"><div><span class="rm-settings-card-kicker">BUGUNGI NATIJA</span><h2>Bugungi progress</h2></div><strong id="rm-settings-today-streak">—</strong></div><div class="rm-settings-today-meta"><b id="rm-settings-today-time">—</b><span id="rm-settings-today-percent">—</span></div><div class="rm-settings-today-track"><i id="rm-settings-today-bar"></i></div><p>Ketma-ket o‘quv kunlari</p></section>
       <div class="rm-settings-grid">    <div id="rm-settings-learning" class="panel rm-settings-panel rm-settings-learning">
       <div class="rm-settings-heading"><span class="rm-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
         <div><h2 data-rm-i18n="learning_title">O‘rganish maqsadlari</h2><p data-rm-i18n="learning_desc">Kunlik reja va o‘quv darajangizni belgilang.</p></div>
@@ -3555,10 +3560,7 @@ window.sendSpeakingMessage = async function() {
       <div class="rm-learning-block rm-settings-row">
         <div class="rm-settings-row-copy"><label for="rm-settings-reminder-time"><b data-rm-i18n="reminder_label">Kundalik eslatma vaqti</b></label>
         <small class="rm-learning-help" data-rm-i18n="reminder_note">Eslatma brauzer ochiq turganda ishlaydi. Ilova yopiq paytda server push xizmati kerak.</small></div>
-        <div class="rm-learning-reminder-row">
-          <input id="rm-settings-reminder-time" type="time" value="19:00">
-          <button type="button" id="rm-settings-reminder-toggle" class="rm-learning-reminder-btn" aria-pressed="false" data-rm-i18n="reminder_enable">Eslatmani yoqish</button>
-        </div>
+        <div class="rm-learning-reminder-row"><button type="button" id="rm-settings-reminder-toggle" class="rm-settings-toggle rm-settings-reminder-switch" aria-pressed="false" aria-label="Eslatmani yoqish"><span class="rm-settings-switch" aria-hidden="true"><i></i></span><span class="rm-settings-sr-only" data-rm-i18n="reminder_enable">Eslatmani yoqish</span></button><input id="rm-settings-reminder-time" type="time" value="19:00" disabled></div>
       </div>
       <p class="rm-learning-status" id="rm-learning-status" role="status" aria-live="polite"></p>
     </div>
@@ -3618,20 +3620,21 @@ window.sendSpeakingMessage = async function() {
   </div>
 
   <p class="rm-settings-note" id="rm-settings-status" role="status" aria-live="polite" data-rm-i18n="settings_saved_note">Tanlovlaringiz avtomatik saqlanadi.</p>
+  <div class="rm-settings-toast" id="rm-settings-toast" role="status" aria-live="polite"></div>
   <script id="rm-settings-header-sync">
 (function(){
- const avatar=document.getElementById('top-user-avatar'),out=document.getElementById('rm-settings-user-avatar');
- if(avatar&&out){const sync=()=>{out.textContent=(avatar.textContent||'R').trim().slice(0,2)||'R';};sync();new MutationObserver(sync).observe(avatar,{childList:true,subtree:true,characterData:true});}
- const xp=document.getElementById('rm-profile-xp'),xpOut=document.getElementById('rm-settings-user-xp');
- if(xp&&xpOut){const sync=()=>{const n=(xp.textContent||'').replace(/[^0-9]/g,'');xpOut.textContent=n;};sync();new MutationObserver(sync).observe(xp,{childList:true,subtree:true,characterData:true});}
- const nav=[...document.querySelectorAll('#page-settings [data-settings-target]')];
- const panels=nav.map(b=>document.getElementById(b.dataset.settingsTarget)).filter(Boolean);
- function activate(id){
-  nav.forEach(b=>{const active=b.dataset.settingsTarget===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
-  panels.forEach(p=>{p.hidden=p.id!==id;});
- }
- nav.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.settingsTarget)));
- activate('rm-settings-learning');
+ const $=id=>document.getElementById(id);let timer=null;
+ window.rmSettingsToast=message=>{const el=$('rm-settings-toast');if(!el||!message)return;el.textContent=message;el.classList.add('is-visible');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('is-visible'),2000);};
+ const bind=(sid,tid,fmt=v=>v)=>{const s=$(sid),t=$(tid);if(!s||!t)return;const up=()=>{const v=(s.textContent||'').trim();if(v)t.textContent=fmt(v);};up();new MutationObserver(up).observe(s,{childList:true,subtree:true,characterData:true});};
+ bind('top-user-avatar','rm-settings-user-avatar',v=>v.slice(0,2));bind('top-user-avatar','rm-settings-account-avatar',v=>v.slice(0,2));bind('home-user-name','rm-settings-account-name');bind('rm-profile-level-badge','rm-settings-account-level');bind('rm-profile-xp','rm-settings-account-xp',v=>v==='—'?'— XP':v.replace(/[^0-9]/g,'')+' XP');
+ const logout=$('google-logout-btn'),slot=$('rm-settings-sidebar-logout');if(logout&&slot){logout.classList.add('rm-settings-logout');logout.textContent='Chiqish';slot.appendChild(logout);}
+ const nav=[...document.querySelectorAll('#page-settings [data-settings-target]')],panels=nav.map(b=>$(b.dataset.settingsTarget)).filter(Boolean);
+ function activate(id){nav.forEach(b=>{const a=b.dataset.settingsTarget===id;b.classList.toggle('active',a);b.setAttribute('aria-current',a?'page':'false');});panels.forEach(p=>p.hidden=p.id!==id);}
+ nav.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.settingsTarget)));activate('rm-settings-learning');
+ const card=$('rm-settings-today-card'),ms=$('rm-marra-status');
+ const update=()=>{if(!card||!ms||!/^Ma’lumotlar saqlandi/i.test((ms.textContent||'').trim()))return;const p=$('rm-marra-progress-text')?.textContent?.trim()||'',pct=$('rm-marra-progress-percent')?.textContent?.trim()||'',st=$('rm-marra-streak')?.textContent?.trim()||'';if(!/\d+\s*\/\s*\d+/.test(p)||!/^\d+%$/.test(pct)||!st)return;$('rm-settings-today-time').textContent=p;$('rm-settings-today-percent').textContent=pct;$('rm-settings-today-streak').textContent=st;$('rm-settings-today-bar').style.width=Math.max(0,Math.min(100,parseInt(pct,10)||0))+'%';card.hidden=false;};
+ if(ms){new MutationObserver(update).observe(ms,{childList:true,subtree:true,characterData:true});update();}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page="settings"]'))setTimeout(()=>{window.rmMarraLoad?.();update();},0);});
 })();
 </script>
 </section>
@@ -7538,7 +7541,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  const navKeys={home:'nav_home',lessons:'nav_lessons',speaking:'nav_speaking',vocab:'nav_vocab',games:'nav_games',reels:'nav_reels',cinema:'nav_cinema',stats:'nav_stats',profile:'nav_profile',settings:'nav_settings',admin:'nav_admin'};
  function persist(){try{localStorage.setItem(STORE,JSON.stringify(prefs))}catch(e){}}
  function dictionary(){return words[prefs.language]||words.uz}
- function status(key){const el=document.getElementById('rm-settings-status');if(el)el.textContent=dictionary()[key]||dictionary().settings_saved_note}
+ function status(key){window.rmSettingsToast?.(dictionary()[key]||dictionary().settings_saved_note);}
  function applyLanguage(){
   const dict=dictionary();
   document.documentElement.lang=prefs.language;
@@ -7594,7 +7597,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  };
  const msg=k=>(messages[lang()]||messages.uz)[k];
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){}}
- function status(text){const el=$('rm-learning-status');if(el)el.textContent=text||''}
+ function status(text){if(text)window.rmSettingsToast?.(text);}
  function render(){
   const currentGoal=Number($('rm-marra-goal')?.value||prefs.dailyGoal);
   document.querySelectorAll('[data-rm-daily-goal]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rmDailyGoal)===currentGoal)));
@@ -7606,9 +7609,8 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
    const current=window.rmGetCurrentCourseLevel?.()||'A1';
    level.value=current;
   }
-  const time=$('rm-settings-reminder-time');if(time)time.value=prefs.reminderTime;
-  const toggle=$('rm-settings-reminder-toggle');
-  if(toggle){toggle.setAttribute('aria-pressed',String(prefs.reminderEnabled));toggle.textContent=prefs.reminderEnabled?({uz:'Eslatmani o‘chirish',ru:'Отключить напоминание',en:'Disable reminder'}[lang()]||'Eslatmani o‘chirish'):({uz:'Eslatmani yoqish',ru:'Включить напоминание',en:'Enable reminder'}[lang()]||'Eslatmani yoqish');}
+  const time=$('rm-settings-reminder-time');if(time){time.value=prefs.reminderTime;time.disabled=!prefs.reminderEnabled;}
+  const toggle=$('rm-settings-reminder-toggle'),time=$('rm-settings-reminder-time');if(toggle)toggle.setAttribute('aria-pressed',String(prefs.reminderEnabled));if(time)time.disabled=!prefs.reminderEnabled;
  }
  document.addEventListener('click',async e=>{
   const goal=e.target.closest('[data-rm-daily-goal]');
