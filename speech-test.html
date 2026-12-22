@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruszabon — Nutqni tanish sinovi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8ff;color:#14243b;font:16px Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}
+main{width:min(620px,100%);background:white;border:1px solid #dce7f5;border-radius:20px;padding:24px;box-shadow:0 12px 35px #193b6414}
+h1{font-size:24px;margin:0 0 8px}p{line-height:1.5;color:#52647a}
+select,button{font-size:16px;border-radius:10px;padding:12px;border:1px solid #cbd8e8}
+select{width:100%;margin:12px 0}button{background:#145be8;color:white;border:0;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}button:disabled{opacity:.5;cursor:not-allowed}
+#status{font-weight:700;margin:16px 0;color:#145be8}#result{min-height:130px;padding:16px;background:#f5f8fd;border-radius:12px;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+small{color:#687b91;display:block;margin-top:16px;line-height:1.5}
+</style>
+</head>
+<body><main>
+<h1>Ruszabon — nutqni tanish sinovi</h1>
+<p>Avval tilni tanlang, mikrofonni yoqing va shu tilda 1–2 ta gap ayting. Natija quyida ko‘rinadi.</p>
+<label for="lang"><b>Sinov tili</b></label>
+<select id="lang"><option value="ru-RU">Rus tili (ru-RU)</option><option value="uz-UZ">O‘zbek tili (uz-UZ)</option></select>
+<button id="start">Mikrofonni yoqish</button><button id="stop" disabled>To‘xtatish</button>
+<div id="status">Tekshiruv kutilmoqda.</div>
+<div id="result">Tanish natijasi shu yerda chiqadi.</div>
+<small id="support"></small>
+<small>Eslatma: nutqni tanish brauzer va uning onlayn xizmatiga bog‘liq. Bu sinov Ruszabon ilovasining asosiy kodini o‘zgartirmaydi.</small>
+</main>
+<script>
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const statusEl=document.getElementById('status'),resultEl=document.getElementById('result');
+const start=document.getElementById('start'),stop=document.getElementById('stop'),lang=document.getElementById('lang');
+document.getElementById('support').textContent=SpeechRecognition?'Brauzer SpeechRecognition API ni qo‘llab-quvvatlaydi.':'Bu brauzer SpeechRecognition API ni qo‘llab-quvvatlamaydi.';
+let recognition;
+if(!SpeechRecognition){start.disabled=true;statusEl.textContent='Ushbu brauzerda sinov ishlamaydi.';}
+start.onclick=()=>{
+ try{
+  recognition=new SpeechRecognition();recognition.lang=lang.value;recognition.continuous=true;recognition.interimResults=true;
+  resultEl.textContent='Gapiring…';statusEl.textContent='Mikrofon tinglamoqda: '+lang.value;
+  recognition.onresult=e=>{let text='';for(let i=e.resultIndex;i<e.results.length;i++)text+=(e.results[i].isFinal?'':'…')+e.results[i][0].transcript+'\n';resultEl.textContent=text||'Nutq aniqlanmadi.';};
+  recognition.onerror=e=>{statusEl.textContent='Xatolik: '+e.error;};
+  recognition.onend=()=>{start.disabled=false;stop.disabled=true;if(statusEl.textContent.includes('tinglamoqda'))statusEl.textContent='Tinglash yakunlandi.';};
+  recognition.start();start.disabled=true;stop.disabled=false;
+ }catch(e){statusEl.textContent='Ishga tushmadi: '+e.message;}
+};
+stop.onclick=()=>{if(recognition)recognition.stop();stop.disabled=true;};
+lang.onchange=()=>{if(recognition){try{recognition.stop()}catch(e){}}};
+</script></body></html>
