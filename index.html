@@ -1584,7 +1584,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-fix2">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-phase2">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -2438,16 +2438,29 @@ const levelOrder = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
 function isLevelUnlocked(level) {
   const index = levelOrder.indexOf(level);
-
-  if (index <= 0) return true;
-
+  if (index < 0) return false;
+  if (index === 0) return true;
   const previousLevel = levelOrder[index - 1];
   const previousLessons = getLessons(previousLevel);
-
-  return previousLessons.every(lesson =>
-    completed.includes(lesson.id)
-  );
+  return previousLessons.every(lesson => completed.includes(lesson.id));
 }
+
+try {
+  const savedLevel = localStorage.getItem('rmCurrentCourseLevelV1');
+  if (savedLevel && isLevelUnlocked(savedLevel)) currentLevel = savedLevel;
+} catch (e) {}
+
+window.rmGetCourseLevelOptions = function() {
+  return levelOrder.map(level => ({ level, unlocked: isLevelUnlocked(level) }));
+};
+window.rmGetCurrentCourseLevel = function() { return currentLevel; };
+window.rmSetCourseLevel = function(level) {
+  if (!levelOrder.includes(level) || !isLevelUnlocked(level)) return false;
+  currentLevel = level;
+  try { localStorage.setItem('rmCurrentCourseLevelV1', level); } catch (e) {}
+  showModules();
+  return true;
+};
     function getLessons(level) {
       return courses[level].modules.flatMap((module, mi) =>
         module[2].map((title, li) => ({
@@ -2811,13 +2824,9 @@ function showContent(id, title) {
   btn.addEventListener('click', () => {
     const level = btn.dataset.level;
 
-    if (!isLevelUnlocked(level)) {
+    if (!window.rmSetCourseLevel(level)) {
       toast('Bu daraja oldingi bosqich tugatilgandan keyin ochiladi.');
-      return;
     }
-
-    currentLevel = level;
-    showModules();
   });
 });
     $('rm-back-modules').addEventListener('click', showModules);
@@ -3519,7 +3528,38 @@ window.sendSpeakingMessage = async function() {
     <span class="rm-settings-live"><i></i><span data-rm-i18n="settings_auto">Avtomatik saqlash</span></span>
   </div>
 
-  <div class="rm-settings-grid">
+  <div class="rm-settings-grid">\n    <div class="panel rm-settings-panel rm-settings-learning">
+      <div class="rm-settings-heading">
+        <span class="rm-settings-icon">🎯</span>
+        <div><h2 data-rm-i18n="learning_title">O‘rganish maqsadlari</h2><p data-rm-i18n="learning_desc">Kunlik reja va o‘quv darajangizni belgilang.</p></div>
+      </div>
+      <div class="rm-learning-block">
+        <b data-rm-i18n="daily_goal_label">Kunlik maqsad</b>
+        <p data-rm-i18n="daily_goal_desc">Har kuni o‘rganish uchun ajratadigan vaqtingiz.</p>
+        <div class="rm-learning-goals" role="group" aria-label="Kunlik maqsad">
+          <button type="button" data-rm-daily-goal="5" aria-pressed="false">5 <small>min</small></button>
+          <button type="button" data-rm-daily-goal="10" aria-pressed="true">10 <small>min</small></button>
+          <button type="button" data-rm-daily-goal="20" aria-pressed="false">20 <small>min</small></button>
+        </div>
+      </div>
+      <div class="rm-learning-block">
+        <label for="rm-settings-level"><b data-rm-i18n="current_level_label">Joriy o‘quv darajasi</b></label>
+        <select id="rm-settings-level" class="rm-learning-select">
+          <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+        </select>
+        <small class="rm-learning-help" data-rm-i18n="level_rule_note">Keyingi daraja oldingi darajadagi barcha darslardan kamida 85% natija bilan o‘tilgandan keyin ochiladi.</small>
+      </div>
+      <div class="rm-learning-block">
+        <label for="rm-settings-reminder-time"><b data-rm-i18n="reminder_label">Kundalik eslatma vaqti</b></label>
+        <div class="rm-learning-reminder-row">
+          <input id="rm-settings-reminder-time" type="time" value="19:00">
+          <button type="button" id="rm-settings-reminder-toggle" class="rm-learning-reminder-btn" aria-pressed="false" data-rm-i18n="reminder_enable">Eslatmani yoqish</button>
+        </div>
+        <small class="rm-learning-help" data-rm-i18n="reminder_note">Eslatma bildirishnomasi brauzer ochiq turganda ishlaydi. Ilova yopiq paytda yuborish uchun server push xizmati kerak.</small>
+      </div>
+      <p class="rm-learning-status" id="rm-learning-status" role="status" aria-live="polite"></p>
+    </div>
+    
     <div class="panel rm-settings-panel rm-settings-language">
       <div class="rm-settings-heading">
         <span class="rm-settings-icon">🌐</span>
@@ -7442,7 +7482,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){return {...defaults}}};
  let prefs=read();
  const words={
-  uz:{
+  uz:{\n   learning_title:'O‘rganish maqsadlari',learning_desc:'Kunlik reja va o‘quv darajangizni belgilang.',daily_goal_label:'Kunlik maqsad',daily_goal_desc:'Har kuni o‘rganish uchun ajratadigan vaqtingiz.',current_level_label:'Joriy o‘quv darajasi',level_rule_note:'Keyingi daraja oldingi darajadagi barcha darslardan kamida 85% natija bilan o‘tilgandan keyin ochiladi.',reminder_label:'Kundalik eslatma vaqti',reminder_enable:'Eslatmani yoqish',reminder_disable:'Eslatmani o‘chirish',reminder_note:'Eslatma bildirishnomasi brauzer ochiq turganda ishlaydi. Ilova yopiq paytda yuborish uchun server push xizmati kerak.',learning_saved:'O‘rganish sozlamasi saqlandi.',level_locked:'Bu daraja hali ochilmagan. Avval oldingi darajadagi darslarni kamida 85% natija bilan yakunlang.',notification_denied:'Bildirishnomaga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering.',notification_unsupported:'Bu brauzer bildirishnomalarni qo‘llab-quvvatlamaydi.',reminder_saved:'Eslatma vaqti saqlandi.',goal_error:'Kunlik maqsadni saqlab bo‘lmadi. Hisobingizga kirganingizni tekshiring.',
    settings_title:'Sozlamalar',settings_subtitle:'Ilovani o‘zingizga moslang — tanlovlaringiz avtomatik saqlanadi.',
    settings_hero_title:'O‘zingizga qulay muhit yarating',settings_hero_desc:'Til, ko‘rinish va o‘qish qulayligini bir joydan boshqaring.',settings_auto:'Avtomatik saqlash',
    language_title:'Ilova tili',language_desc:'Interfeys tilini tanlang.',appearance_title:'Tashqi ko‘rinish',appearance_desc:'O‘zingizga qulay rang rejimini tanlang.',
@@ -7453,7 +7493,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
    settings_saved_note:'Tanlovlaringiz avtomatik saqlanadi.',settings_reset_done:'Sozlamalar standart holatga qaytarildi.',settings_saved:'Sozlama saqlandi.',
    nav_home:'Bosh sahifa',nav_lessons:'Darslar',nav_speaking:'AI suhbatdosh',nav_vocab:'Lug‘at',nav_games:'O‘yinlar',nav_reels:'Reels',nav_cinema:'Kinolar',nav_stats:'Statistika',nav_profile:'Profil',nav_settings:'Sozlamalar',nav_admin:'Admin panel'
   },
-  ru:{
+  ru:{\n   learning_title:'Цели обучения',learning_desc:'Настройте ежедневный план и уровень.',daily_goal_label:'Ежедневная цель',daily_goal_desc:'Сколько времени вы хотите уделять обучению каждый день.',current_level_label:'Текущий уровень',level_rule_note:'Следующий уровень откроется после завершения всех уроков предыдущего уровня с результатом не ниже 85%.',reminder_label:'Время ежедневного напоминания',reminder_enable:'Включить напоминание',reminder_disable:'Отключить напоминание',reminder_note:'Уведомление работает, пока браузер открыт. Для отправки при закрытом приложении нужен серверный push-сервис.',learning_saved:'Настройка обучения сохранена.',level_locked:'Этот уровень пока закрыт. Сначала завершите все уроки предыдущего уровня с результатом не ниже 85%.',notification_denied:'Нет разрешения на уведомления. Разрешите их в настройках браузера.',notification_unsupported:'Этот браузер не поддерживает уведомления.',reminder_saved:'Время напоминания сохранено.',goal_error:'Не удалось сохранить цель. Проверьте, что вы вошли в аккаунт.',
    settings_title:'Настройки',settings_subtitle:'Настройте приложение под себя — выбор сохраняется автоматически.',
    settings_hero_title:'Создайте удобную среду',settings_hero_desc:'Управляйте языком, оформлением и удобством чтения в одном месте.',settings_auto:'Автосохранение',
    language_title:'Язык приложения',language_desc:'Выберите язык интерфейса.',appearance_title:'Внешний вид',appearance_desc:'Выберите удобную цветовую тему.',
@@ -7464,7 +7504,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
    settings_saved_note:'Ваш выбор сохраняется автоматически.',settings_reset_done:'Настройки сброшены.',settings_saved:'Настройка сохранена.',
    nav_home:'Главная',nav_lessons:'Уроки',nav_speaking:'AI suhbatdosh',nav_vocab:'Словарь',nav_games:'Игры',nav_reels:'Reels',nav_cinema:'Фильмы',nav_stats:'Статистика',nav_profile:'Профиль',nav_settings:'Настройки',nav_admin:'Админ-панель'
   },
-  en:{
+  en:{\n   learning_title:'Learning goals',learning_desc:'Set your daily plan and course level.',daily_goal_label:'Daily goal',daily_goal_desc:'How much time you want to spend learning each day.',current_level_label:'Current learning level',level_rule_note:'The next level unlocks only after all lessons in the previous level are completed with at least 85%.',reminder_label:'Daily reminder time',reminder_enable:'Enable reminder',reminder_disable:'Disable reminder',reminder_note:'Notifications work while the browser is open. Sending reminders while the app is closed requires a server push service.',learning_saved:'Learning preference saved.',level_locked:'This level is still locked. Complete all lessons in the previous level with at least 85% first.',notification_denied:'Notification permission was not granted. Allow it in your browser settings.',notification_unsupported:'This browser does not support notifications.',reminder_saved:'Reminder time saved.',goal_error:'Could not save the daily goal. Check that you are signed in.',
    settings_title:'Settings',settings_subtitle:'Personalize the app — your choices are saved automatically.',
    settings_hero_title:'Create your comfortable space',settings_hero_desc:'Manage language, appearance and reading comfort in one place.',settings_auto:'Auto-save',
    language_title:'App language',language_desc:'Choose your interface language.',appearance_title:'Appearance',appearance_desc:'Choose your preferred color theme.',
@@ -7520,7 +7560,82 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
  window.rmApplyUiPreferences=()=>{prefs=read();applyLanguage();applyTheme();applyReading();applyMotion()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.rmApplyUiPreferences,{once:true});else window.rmApplyUiPreferences();
 })();
+</script>\n\n<script id="rm-learning-settings-controller">
+(()=>{
+ const KEY='rm-learning-preferences-v1';
+ const defaults={dailyGoal:10,reminderTime:'19:00',reminderEnabled:false};
+ const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}};
+ let prefs=read();
+ const $=id=>document.getElementById(id);
+ const lang=()=>document.documentElement.lang||'uz';
+ const messages={
+  uz:{saved:'O‘rganish sozlamasi saqlandi.',locked:'Bu daraja hali ochilmagan. Avval oldingi darajadagi darslarni kamida 85% natija bilan yakunlang.',denied:'Bildirishnomaga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering.',unsupported:'Bu brauzer bildirishnomalarni qo‘llab-quvvatlamaydi.',reminder:'Eslatma vaqti saqlandi.',goalError:'Kunlik maqsadni saqlab bo‘lmadi. Hisobingizga kirganingizni tekshiring.'},
+  ru:{saved:'Настройка обучения сохранена.',locked:'Уровень закрыт. Сначала завершите все уроки предыдущего уровня с результатом не ниже 85%.',denied:'Нет разрешения на уведомления. Разрешите их в настройках браузера.',unsupported:'Браузер не поддерживает уведомления.',reminder:'Время напоминания сохранено.',goalError:'Не удалось сохранить цель. Проверьте вход в аккаунт.'},
+  en:{saved:'Learning preference saved.',locked:'This level is locked. Complete all lessons in the previous level with at least 85% first.',denied:'Notification permission was not granted. Allow it in browser settings.',unsupported:'This browser does not support notifications.',reminder:'Reminder time saved.',goalError:'Could not save the goal. Check that you are signed in.'}
+ };
+ const msg=k=>(messages[lang()]||messages.uz)[k];
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){}}
+ function status(text){const el=$('rm-learning-status');if(el)el.textContent=text||''}
+ function render(){
+  document.querySelectorAll('[data-rm-daily-goal]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rmDailyGoal)===Number(prefs.dailyGoal))));
+  const level=$('rm-settings-level');
+  if(level){
+   const options=window.rmGetCourseLevelOptions?.()||[{level:'A1',unlocked:true}];
+   [...level.options].forEach(o=>{const item=options.find(x=>x.level===o.value);o.disabled=!item?.unlocked});
+   const current=window.rmGetCurrentCourseLevel?.()||'A1';
+   level.value=current;
+  }
+  const time=$('rm-settings-reminder-time');if(time)time.value=prefs.reminderTime;
+  const toggle=$('rm-settings-reminder-toggle');
+  if(toggle){toggle.setAttribute('aria-pressed',String(prefs.reminderEnabled));toggle.textContent=prefs.reminderEnabled?({uz:'Eslatmani o‘chirish',ru:'Отключить напоминание',en:'Disable reminder'}[lang()]||'Eslatmani o‘chirish'):({uz:'Eslatmani yoqish',ru:'Включить напоминание',en:'Enable reminder'}[lang()]||'Eslatmani yoqish');}
+ }
+ document.addEventListener('click',async e=>{
+  const goal=e.target.closest('[data-rm-daily-goal]');
+  if(goal){
+   const minutes=Number(goal.dataset.rmDailyGoal);
+   const nativeGoal=$('rm-marra-goal');
+   try{
+    if(window.rmSupabase?.rpc){
+     const {error}=await window.rmSupabase.rpc('rm_marra_set_goal',{p_minutes:minutes});
+     if(error)throw error;
+    }else throw new Error('Supabase unavailable');
+    prefs.dailyGoal=minutes;persist();
+    if(nativeGoal){nativeGoal.value=String(minutes);await window.rmMarraLoad?.();}
+    render();status(msg('saved'));
+   }catch(err){console.error('Daily goal save failed',err);status(msg('goalError'));}
+  }
+  if(e.target.closest('#rm-settings-reminder-toggle')){
+   if(!('Notification' in window)){status(msg('unsupported'));return;}
+   if(!prefs.reminderEnabled){
+    let permission=Notification.permission;
+    if(permission!=='granted')permission=await Notification.requestPermission();
+    if(permission!=='granted'){status(msg('denied'));return;}
+    prefs.reminderEnabled=true;
+   }else prefs.reminderEnabled=false;
+   persist();render();status(msg('saved'));
+  }
+ });
+ $('rm-settings-reminder-time')?.addEventListener('change',e=>{
+  prefs.reminderTime=e.target.value||'19:00';persist();status(msg('reminder'));
+ });
+ $('rm-settings-level')?.addEventListener('change',e=>{
+  const ok=window.rmSetCourseLevel?.(e.target.value);
+  if(!ok){status(msg('locked'));render();return;}
+  render();status(msg('saved'));
+ });
+ function reminderCheck(){
+  if(!prefs.reminderEnabled||!('Notification' in window)||Notification.permission!=='granted')return;
+  const now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
+  const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  if(hh+':'+mm!==prefs.reminderTime||localStorage.getItem('rm-learning-reminder-sent')===today)return;
+  try{new Notification('Ruszabon',{body:({uz:'Bugungi rus tili mashg‘ulotingiz vaqti keldi!',ru:'Время сегодняшнего занятия по русскому языку!',en:'It is time for your Russian lesson!'}[lang()]||'Bugungi mashg‘ulot vaqti keldi!'),icon:'./favicon.ico'});localStorage.setItem('rm-learning-reminder-sent',today);}catch(err){console.warn('Reminder notification failed',err);}
+ }
+ render();setInterval(reminderCheck,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)reminderCheck()});
+ window.rmRenderLearningSettings=render;
+})();
 </script>
+
 <style id="rm-mobile-vocab-scroll-space">
 @media(max-width:760px){
  #page-vocab.rm-vocab-scrolled>.heading{
