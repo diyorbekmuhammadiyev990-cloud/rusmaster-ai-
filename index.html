@@ -1584,7 +1584,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-settings-status-scope1">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-premium-modal1">
 <script src="./rm-premium-config.js?v=20261222-premium-config1"></script>
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
@@ -8592,7 +8592,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
   if(location.hash==='#ruszabon-premium'){try{history.back()}catch(e){}}
   if(previousFocus?.focus)previousFocus.focus({preventScroll:true});
  }
- function requestClose(){if(!opened)return;if(location.hash==='#ruszabon-premium'){history.back()}else closeNow();}
+ function requestClose(){if(!opened)return;if(location.hash==='#ruszabon-premium-terms'||location.hash==='#ruszabon-premium-privacy'){history.go(-2)}else if(location.hash==='#ruszabon-premium'){history.back()}else closeNow();}
  openBtn?.addEventListener('click',open);
  closeBtn.addEventListener('click',requestClose);
  modal.addEventListener('click',e=>{if(e.target===modal)requestClose()});
