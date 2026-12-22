@@ -7543,7 +7543,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-reels{
   const btn=document.querySelector('[data-rm-motion="reduced"]');if(btn)btn.setAttribute('aria-pressed',String(!!prefs.reducedMotion));
  }
  function saveAndApply(message='settings_saved'){
-  persist();applyLanguage();applyTheme();applyReading();applyMotion();status(message);
+  persist();applyLanguage();applyTheme();applyReading();applyMotion();window.rmRenderLearningSettings?.();status(message);
  }
  document.addEventListener('click',e=>{
   const lang=e.target.closest('[data-rm-lang]');
