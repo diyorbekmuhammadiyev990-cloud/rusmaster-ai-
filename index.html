@@ -1584,7 +1584,7 @@ html{scroll-behavior:auto}body{background-attachment:scroll!important}
 
 
 
-<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-ruszabon-settings-v1">
+<link rel="stylesheet" href="./rusmaster-design.css?v=20261222-ruszabon-header-v1">
 <style id="rm-reels-video-only-fullscreen-v3">
 /* Reels oynasi: butun viewport, faqat video. */
 #page-reels.section.active{
@@ -1868,12 +1868,12 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
 <header class="top rm-top">
   <div class="date"><span id="today">Bugun</span><small>Rus tilidagi rivojlanish maydoningiz</small></div>
   <div class="right">
-    <button class="rm-top-search" type="button" onclick="go('vocab');document.getElementById('search')?.focus()" aria-label="Lug‘atdan qidirish" title="Lug‘atdan qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Qidirish</span><kbd>/</kbd></button>
+    <button class="rm-top-search" type="button" onclick="go('vocab');document.getElementById('search')?.focus()" aria-label="Qidirish" title="Qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
     <span class="rm-top-xp" title="Joriy XP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><b id="rm-top-xp-value">XP</b></span>
     <span class="rm-top-streak" title="Kunlik seriya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-2.8 7-6.5 0-2.8-1.7-4.8-4.5-7.5.1 2-1 3.2-2 3.8C12.5 7.8 10.6 4.9 8 2 8.2 6.7 5 9.2 5 14.5 5 18.8 7.8 22 12 22z"/></svg><b id="rm-top-streak-value">0</b></span>
     <button class="bell" type="button" onclick="toast('Yangi bildirishnomalar yo‘q')" aria-label="Bildirishnomalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
     <button class="user rm-home-profile-shortcut rm-nav-item" type="button" data-page="profile" aria-label="Profil bo‘limini ochish" title="Profil">
-      <div class="avatar" id="top-user-avatar">R</div><span id="top-user-name">Foydalanuvchi</span><span class="rm-profile-chevron">⌄</span>
+      <div class="avatar" id="top-user-avatar" aria-label="Profil avatar">R</div><span id="top-user-name" hidden aria-hidden="true">Foydalanuvchi</span>
     </button>
   </div>
 </header>
@@ -8033,6 +8033,29 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
   window.removeEventListener('pagehide',h.pause);document.removeEventListener('visibilitychange',h.onVisibility);
   window.rmAppUsageHandlers=null;
  };
+})();
+</script>
+<script id="rm-header-avatar-initial-sync-v1">
+(function syncRuszabonHeaderAvatar(){
+  const avatar=document.getElementById('top-user-avatar');
+  const homeName=document.getElementById('home-user-name');
+  const storedName=document.getElementById('top-user-name');
+  if(!avatar) return;
+  const currentName=()=>{
+    const value=(homeName?.textContent||storedName?.textContent||'').trim();
+    return value && value!=='Foydalanuvchi' ? value : '';
+  };
+  const update=()=>{
+    const name=currentName();
+    avatar.textContent=Array.from(name)[0]?.toLocaleUpperCase('uz-UZ')||'R';
+    avatar.setAttribute('aria-label',name ? 'Profil: '+name : 'Profil');
+  };
+  update();
+  if(typeof MutationObserver!=='undefined'){
+    const observer=new MutationObserver(update);
+    if(homeName) observer.observe(homeName,{childList:true,characterData:true,subtree:true});
+    if(storedName) observer.observe(storedName,{childList:true,characterData:true,subtree:true});
+  }
 })();
 </script>
 </body>
