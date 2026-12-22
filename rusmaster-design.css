@@ -5337,3 +5337,10 @@ html body.rm-settings-open #page-settings .rm-choice-flag{color:#42536A;font-siz
  html body.rm-settings-open #page-settings .rm-settings-logout{width:auto;min-width:max-content;flex:0 0 auto}
  html body.rm-settings-open #page-settings #rm-settings-sidebar-logout{width:auto;flex:0 0 auto}
 }
+/* Keep account actions anchored at the bottom of the desktop settings panel. */
+html body.rm-settings-open #page-settings .rm-settings-sidebar{min-height:520px}
+html body.rm-settings-open #page-settings .rm-settings-account-group{margin-top:auto}
+@media(max-width:760px){
+ html body.rm-settings-open #page-settings .rm-settings-sidebar{min-height:0}
+ html body.rm-settings-open #page-settings .rm-settings-account-group{margin-top:0}
+}
