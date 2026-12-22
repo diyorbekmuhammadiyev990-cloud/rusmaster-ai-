@@ -5328,3 +5328,12 @@ html body.rm-settings-open #page-settings button:active{transform:scale(.985)}
  html body.rm-settings-open #page-settings .rm-settings-segment{padding-left:16px;padding-right:16px}
 }
 @media(prefers-reduced-motion:reduce){html body.rm-settings-open #page-settings *{transition:none!important;animation:none!important}}
+
+/* Settings control refinements */
+html body.rm-settings-open #page-settings .rm-settings-toggle.rm-settings-reminder-switch{width:46px!important;min-width:46px!important;min-height:28px!important;height:28px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html body.rm-settings-open #page-settings .rm-settings-reminder-switch .rm-settings-switch{width:42px;height:24px}
+html body.rm-settings-open #page-settings .rm-choice-flag{color:#42536A;font-size:12px;font-weight:800;letter-spacing:.3px}
+@media(max-width:760px){
+ html body.rm-settings-open #page-settings .rm-settings-logout{width:auto;min-width:max-content;flex:0 0 auto}
+ html body.rm-settings-open #page-settings #rm-settings-sidebar-logout{width:auto;flex:0 0 auto}
+}
