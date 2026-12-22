@@ -5294,7 +5294,7 @@ html body.rm-settings-open #page-settings{
 html body.rm-settings-open #page-settings *{box-sizing:border-box;min-width:0}
 html body.rm-settings-open #page-settings .rm-settings-header{
   width:100%;max-width:1240px;margin:0 auto 20px;padding:18px 22px 20px;
-  border-radius:22px;background:linear-gradient(115deg,#073B91 0%,#0968D8 58%,#1597E8 100%);
+  border-radius:22px;background:linear-gradient(115deg,#073B91 0%,#0968D8 58%,#0874C8 100%);
   color:#fff;box-shadow:0 12px 28px rgba(12,76,157,.2);overflow:hidden;
 }
 html body.rm-settings-open #page-settings .rm-settings-topbar{
@@ -5305,7 +5305,7 @@ html body.rm-settings-open #page-settings #rm-fullscreen-home-return{
   position:static!important;display:inline-flex!important;align-items:center!important;
   justify-content:center!important;min-height:38px!important;margin:0!important;
   padding:8px 14px!important;border:1px solid rgba(255,255,255,.3)!important;
-  border-radius:11px!important;background:rgba(255,255,255,.16)!important;
+  border-radius:11px!important;background:rgba(0,30,75,.34)!important;
   color:#fff!important;font:800 13px 'DM Sans',sans-serif!important;
   box-shadow:none!important;backdrop-filter:blur(8px);
 }
@@ -5330,7 +5330,7 @@ html body.rm-settings-open #page-settings .rm-settings-user-dot{opacity:.8}
 html body.rm-settings-open #page-settings .rm-settings-autosave{
   display:inline-flex;align-items:center;gap:7px;flex:none;
   padding:8px 11px;border:1px solid rgba(255,255,255,.3);
-  border-radius:999px;background:rgba(255,255,255,.13);
+  border-radius:999px;background:rgba(0,30,75,.32);
   color:#fff;font-size:11px;font-weight:800;
 }
 html body.rm-settings-open #page-settings .rm-settings-autosave i{
