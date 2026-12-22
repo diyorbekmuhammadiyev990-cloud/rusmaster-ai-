@@ -5344,3 +5344,118 @@ html body.rm-settings-open #page-settings .rm-settings-account-group{margin-top:
  html body.rm-settings-open #page-settings .rm-settings-sidebar{min-height:0}
  html body.rm-settings-open #page-settings .rm-settings-account-group{margin-top:0}
 }
+
+/* RUSZABON SETTINGS — align with the app-wide blue / navy / white / gold system */
+html body.rm-settings-open #page-settings{
+  background:var(--rm-bg)!important;color:var(--rm-ink)!important;
+  font-family:var(--rm-font)!important;
+}
+html body.rm-settings-open #page-settings .rm-settings-header,
+html body.rm-settings-open #page-settings .rm-settings-title-row h1{color:#fff!important;font-family:var(--rm-font)!important}
+html body.rm-settings-open #page-settings .rm-settings-title-row h1{font-weight:900;letter-spacing:-.45px}
+html body.rm-settings-open #page-settings #rm-fullscreen-home-return{
+  border:1px solid rgba(255,255,255,.2)!important;background:var(--rm-glass)!important;
+  color:#fff!important;border-radius:14px!important
+}
+html body.rm-settings-open #page-settings .rm-settings-user-avatar{
+  border:0!important;background:var(--rm-accent)!important;color:var(--rm-accent-ink)!important;
+  font-family:var(--rm-font)!important;font-weight:900
+}
+html body.rm-settings-open #page-settings .rm-settings-sidebar{
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important;
+  background:var(--rm-side)!important;color:#fff!important;
+  box-shadow:0 12px 30px rgba(3,24,65,.16)!important
+}
+html body.rm-settings-open #page-settings .rm-settings-account-card{border-color:rgba(255,255,255,.14)!important}
+html body.rm-settings-open #page-settings .rm-settings-account-avatar{
+  background:var(--rm-accent)!important;color:var(--rm-accent-ink)!important;border-radius:14px!important
+}
+html body.rm-settings-open #page-settings .rm-settings-account-identity strong{color:#fff!important;font-family:var(--rm-font)!important}
+html body.rm-settings-open #page-settings .rm-settings-account-identity>span{color:var(--rm-sub)!important}
+html body.rm-settings-open #page-settings .rm-settings-account-identity>span b{color:var(--rm-accent)!important}
+html body.rm-settings-open #page-settings .rm-settings-group-label{color:var(--rm-sub)!important}
+html body.rm-settings-open #page-settings .rm-settings-nav button{
+  color:rgba(255,255,255,.88)!important;font-family:var(--rm-font)!important;
+  font-weight:800!important;border-radius:13px!important
+}
+html body.rm-settings-open #page-settings .rm-settings-nav button svg{color:currentColor!important}
+html body.rm-settings-open #page-settings .rm-settings-nav button.active{
+  background:#fff!important;border-color:transparent!important;color:var(--rm-primary)!important
+}
+html[data-theme="dark"] body.rm-settings-open #page-settings .rm-settings-nav button.active{
+  background:var(--rm-accent)!important;color:var(--rm-accent-ink)!important
+}
+html body.rm-settings-open #page-settings .rm-settings-nav button:hover:not(.active){background:rgba(255,255,255,.1)!important;color:#fff!important}
+html body.rm-settings-open #page-settings .rm-settings-account-group{border-color:rgba(255,255,255,.14)!important}
+html body.rm-settings-open #page-settings .rm-settings-logout{
+  border:1px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.08)!important;
+  color:#FFE1E1!important;font-family:var(--rm-font)!important;border-radius:13px!important
+}
+html body.rm-settings-open #page-settings .rm-settings-logout:hover{background:rgba(255,255,255,.14)!important}
+html body.rm-settings-open #page-settings .rm-settings-today-card,
+html body.rm-settings-open #page-settings .rm-settings-panel,
+html body.rm-settings-open #page-settings .rm-settings-reset-panel{
+  border:1px solid var(--rm-card-bd)!important;border-radius:20px!important;
+  background:var(--rm-card)!important;color:var(--rm-ink)!important;
+  box-shadow:0 8px 24px rgba(3,24,65,.09)!important
+}
+html body.rm-settings-open #page-settings .rm-settings-heading{border-color:var(--rm-line)!important}
+html body.rm-settings-open #page-settings .rm-settings-heading h2,
+html body.rm-settings-open #page-settings .rm-settings-today-head h2,
+html body.rm-settings-open #page-settings .rm-settings-reset-copy h2{color:var(--rm-ink)!important;font-family:var(--rm-font)!important;font-weight:900!important}
+html body.rm-settings-open #page-settings .rm-settings-heading p,
+html body.rm-settings-open #page-settings .rm-settings-row-copy p,
+html body.rm-settings-open #page-settings .rm-settings-row-copy small,
+html body.rm-settings-open #page-settings .rm-learning-help,
+html body.rm-settings-open #page-settings .rm-settings-today-card>p,
+html body.rm-settings-open #page-settings .rm-settings-reset-copy p{color:var(--rm-muted)!important}
+html body.rm-settings-open #page-settings .rm-settings-icon{background:var(--rm-soft)!important;color:var(--rm-primary)!important;border-radius:13px!important}
+html body.rm-settings-open #page-settings .rm-settings-learning .rm-learning-block,
+html body.rm-settings-open #page-settings .rm-settings-row,
+html body.rm-settings-open #page-settings .rm-settings-toggle{border-color:var(--rm-line)!important}
+html body.rm-settings-open #page-settings .rm-settings-row-copy b,
+html body.rm-settings-open #page-settings .rm-settings-toggle-copy b,
+html body.rm-settings-open #page-settings .rm-settings-option-label{color:var(--rm-ink)!important;font-family:var(--rm-font)!important;font-weight:900!important}
+html body.rm-settings-open #page-settings .rm-learning-goals{border-color:var(--rm-line)!important;background:var(--rm-soft)!important}
+html body.rm-settings-open #page-settings .rm-learning-goals button{color:var(--rm-ink)!important;font-family:var(--rm-font)!important}
+html body.rm-settings-open #page-settings .rm-learning-goals button[aria-pressed="true"]{
+  border-color:var(--rm-primary)!important;background:var(--rm-card)!important;color:var(--rm-primary)!important
+}
+html body.rm-settings-open #page-settings .rm-learning-select,
+html body.rm-settings-open #page-settings .rm-learning-reminder-row input{
+  border-color:var(--rm-line)!important;background:var(--rm-card)!important;color:var(--rm-ink)!important;
+  font-family:var(--rm-font)!important
+}
+html body.rm-settings-open #page-settings .rm-learning-reminder-row input:disabled{background:var(--rm-soft)!important;color:var(--rm-muted)!important}
+html body.rm-settings-open #page-settings .rm-settings-switch{background:var(--rm-line)!important}
+html body.rm-settings-open #page-settings .rm-settings-reminder-switch[aria-pressed="true"] .rm-settings-switch,
+html body.rm-settings-open #page-settings .rm-settings-toggle[aria-pressed="true"] .rm-settings-switch{background:var(--rm-primary)!important}
+html body.rm-settings-open #page-settings .rm-choice{background:var(--rm-card)!important;color:var(--rm-ink)!important;border-color:var(--rm-line)!important}
+html body.rm-settings-open #page-settings .rm-choice b{color:var(--rm-ink)!important;font-family:var(--rm-font)!important}
+html body.rm-settings-open #page-settings .rm-choice small{color:var(--rm-muted)!important}
+html body.rm-settings-open #page-settings .rm-choice-flag{background:var(--rm-soft)!important;color:var(--rm-primary)!important}
+html body.rm-settings-open #page-settings .rm-choice[aria-pressed="true"]{color:var(--rm-primary)!important}
+html body.rm-settings-open #page-settings .rm-choice[aria-pressed="true"]:after{color:var(--rm-primary)!important}
+html body.rm-settings-open #page-settings .rm-settings-segment button,
+html body.rm-settings-open #page-settings .rm-settings-reset-btn{
+  border-color:var(--rm-line)!important;background:var(--rm-card)!important;color:var(--rm-ink)!important;
+  font-family:var(--rm-font)!important
+}
+html body.rm-settings-open #page-settings .rm-settings-segment button[aria-pressed="true"]{
+  border-color:var(--rm-primary)!important;background:var(--rm-soft)!important;color:var(--rm-primary)!important
+}
+html body.rm-settings-open #page-settings .rm-settings-segment button small{color:var(--rm-muted)!important}
+html body.rm-settings-open #page-settings .rm-settings-toast{
+  border-color:rgba(255,255,255,.16)!important;background:var(--rm-side)!important;
+  color:#fff!important;font-family:var(--rm-font)!important
+}
+html body.rm-settings-open #page-settings button:focus-visible,
+html body.rm-settings-open #page-settings select:focus-visible,
+html body.rm-settings-open #page-settings input:focus-visible{outline-color:var(--rm-accent)!important}
+@media(max-width:760px){
+  html body.rm-settings-open #page-settings{padding:14px 12px calc(28px + env(safe-area-inset-bottom))!important}
+  html body.rm-settings-open #page-settings .rm-settings-sidebar{border-radius:17px!important}
+  html body.rm-settings-open #page-settings .rm-settings-panel,
+  html body.rm-settings-open #page-settings .rm-settings-today-card,
+  html body.rm-settings-open #page-settings .rm-settings-reset-panel{border-radius:17px!important}
+}
