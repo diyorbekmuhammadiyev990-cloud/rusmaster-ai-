@@ -3869,6 +3869,14 @@ window.sendSpeakingMessage = async function() {
     <span>Ko‘rish →</span>
   </button>
 
+  <button type="button" class="rowitem rm-nav-item" data-page="admin-social-agent">
+    <div>
+      <b>🎬 AI Instagram agenti</b>
+      <small>Reels ssenariylari, tasdiqlash va kontent navbati</small>
+    </div>
+    <span>Boshqarish →</span>
+  </button>
+
   <div class="rowitem">
     <div>
       <b>⚙️ Platforma sozlamalari</b>
@@ -3911,6 +3919,55 @@ window.sendSpeakingMessage = async function() {
     </div>
     <p id="rm-tg-status" role="status" style="color:#a9c3e8">Ma’lumot yuklanmoqda...</p>
     <div id="rm-tg-users" style="display:grid;gap:10px"></div>
+  </div>
+</section>
+
+<!-- ADMIN: AI INSTAGRAM AGENT -->
+<section class="section" id="page-admin-social-agent">
+  <div class="heading">
+    <h1>🎬 AI Instagram agenti</h1>
+    <p>Ruszabon uchun Reels g‘oyasi va ssenariylarini tayyorlash, ko‘rib chiqish va tasdiqlash.</p>
+  </div>
+  <button type="button" class="link rm-nav-item" data-page="admin">← Admin panelga qaytish</button>
+
+  <div class="panel" style="margin-top:16px">
+    <div class="panel-head">
+      <h2>Yangi Reels ssenariysi</h2>
+      <span style="font-size:12px;color:#64748b">AI yordamida</span>
+    </div>
+    <p style="color:var(--muted,#64748b);font-size:13px;margin:0 0 14px">Mavzuni kiriting. Agent ruscha misollar, o‘zbekcha izohlar, 5 sahnali ssenariy, caption va hashtaglar tayyorlaydi.</p>
+    <label for="rm-social-topic" style="display:block;font-weight:700;margin:10px 0 6px">Video mavzusi</label>
+    <input id="rm-social-topic" type="text" maxlength="180" value="Rus tilida salomlashishning 5 xil usuli" placeholder="Masalan: Do‘konda ishlatiladigan 5 ta ruscha ibora" style="width:100%;box-sizing:border-box">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px">
+      <div>
+        <label for="rm-social-type" style="display:block;font-weight:700;margin-bottom:6px">Kontent turi</label>
+        <select id="rm-social-type" style="width:100%">
+          <option value="vocabulary">Yangi so‘z va iboralar</option>
+          <option value="dialogue">Kundalik dialog</option>
+          <option value="grammar">Grammatika</option>
+          <option value="common_mistakes">Ko‘p uchraydigan xatolar</option>
+          <option value="work_russian">Ish uchun rus tili</option>
+        </select>
+      </div>
+      <div>
+        <label for="rm-social-level" style="display:block;font-weight:700;margin-bottom:6px">Daraja</label>
+        <select id="rm-social-level" style="width:100%">
+          <option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" id="rm-social-generate" class="primary" style="margin-top:14px;width:100%">✨ AI bilan ssenariy yaratish</button>
+    <p id="rm-social-agent-status" role="status" style="font-size:13px;color:var(--muted,#64748b);margin:10px 0 0">Yaratilgan materiallar avval sizning tasdig‘ingizga keladi. Instagramga avtomatik joylanmaydi.</p>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <div class="panel-head">
+      <h2>Kontent navbati</h2>
+      <button type="button" class="link" id="rm-social-refresh">Yangilash ↻</button>
+    </div>
+    <div id="rm-social-drafts" style="display:grid;gap:12px">
+      <p style="color:var(--muted,#64748b)">Ssenariylar yuklanmoqda...</p>
+    </div>
   </div>
 </section>
 
@@ -4293,6 +4350,7 @@ if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
 if (p === 'admin-telegram-stats') window.rmLoadTelegramBotStats?.();
+if (p === 'admin-social-agent') window.rmSocialAgentLoad?.();
 if (p === 'marra') window.rmMarraLoad?.();
 if (p === 'stats') window.rmLoadStatistics?.();
 
@@ -8880,6 +8938,137 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
  render();
 })();
 </script>
+
+<script id="rm-social-agent-ui-v1">
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const supa = () => window.rmSupabase;
+  const esc = (value) => String(value ?? "");
+  const statusLabels = {
+    pending_review: "Tasdiq kutilmoqda",
+    approved: "Tasdiqlandi",
+    rejected: "Rad etildi",
+    rendered: "Video tayyor",
+    published: "Instagramga joylandi"
+  };
+
+  function setStatus(message, isError){
+    const el = $("rm-social-agent-status");
+    if(!el) return;
+    el.textContent = message;
+    el.style.color = isError ? "#b42318" : "var(--muted,#64748b)";
+  }
+
+  function makeText(tag, text, style){
+    const el = document.createElement(tag);
+    el.textContent = esc(text);
+    if(style) el.style.cssText = style;
+    return el;
+  }
+
+  window.rmSocialAgentLoad = async function(){
+    const root = $("rm-social-drafts");
+    if(!root || !supa()) return;
+    if(!window.rmIsAdmin){
+      root.replaceChildren(makeText("p","Bu bo‘lim faqat administrator uchun."));
+      return;
+    }
+    root.replaceChildren(makeText("p","Kontentlar yuklanmoqda..."));
+    const {data,error} = await supa().from("rm_social_video_drafts")
+      .select("*").order("created_at",{ascending:false}).limit(30);
+    if(error){
+      root.replaceChildren(makeText("p","Kontentlarni yuklashda xatolik: "+error.message,"color:#b42318"));
+      return;
+    }
+    root.replaceChildren();
+    if(!data || !data.length){
+      root.appendChild(makeText("p","Hozircha ssenariy yo‘q. Yuqoridan birinchi Reels ssenariysini yarating."));
+      return;
+    }
+    data.forEach(draft=>{
+      const card=document.createElement("article");
+      card.style.cssText="border:1px solid var(--border,#e5e7eb);border-radius:14px;padding:14px;background:var(--card,#fff);display:grid;gap:10px";
+      const top=document.createElement("div");
+      top.style.cssText="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap";
+      top.appendChild(makeText("strong",draft.topic,"font-size:15px"));
+      top.appendChild(makeText("span",statusLabels[draft.status]||draft.status,"font-size:12px;font-weight:700;padding:5px 9px;border-radius:20px;background:#edf4ff;color:#1557a6"));
+      card.appendChild(top);
+      card.appendChild(makeText("div","Daraja: "+draft.target_level+" · "+new Date(draft.created_at).toLocaleString("uz-UZ"),"font-size:12px;color:var(--muted,#64748b)"));
+      if(draft.hook) card.appendChild(makeText("p","🎯 "+draft.hook,"font-weight:700;margin:0"));
+      const details=document.createElement("details");
+      const summary=makeText("summary","Ssenariy va post matnini ko‘rish");
+      summary.style.cssText="cursor:pointer;font-weight:700";
+      details.appendChild(summary);
+      (Array.isArray(draft.scenes)?draft.scenes:[]).forEach((scene,index)=>{
+        const sceneBox=document.createElement("div");
+        sceneBox.style.cssText="padding:9px 0;border-bottom:1px solid var(--border,#e5e7eb)";
+        sceneBox.appendChild(makeText("b","Sahna "+(index+1)+" · "+(scene.duration_seconds||5)+" soniya"));
+        if(scene.headline_uz) sceneBox.appendChild(makeText("div","Ekran: "+scene.headline_uz));
+        if(scene.phrase_ru) sceneBox.appendChild(makeText("div","🇷🇺 "+scene.phrase_ru,"font-weight:700"));
+        if(scene.translation_uz) sceneBox.appendChild(makeText("div","🇺🇿 "+scene.translation_uz));
+        if(scene.narration) sceneBox.appendChild(makeText("div","Ovoz: "+scene.narration,"color:var(--muted,#64748b);font-size:13px"));
+        details.appendChild(sceneBox);
+      });
+      details.appendChild(makeText("p","Caption: "+(draft.caption||"")));
+      details.appendChild(makeText("p",(Array.isArray(draft.hashtags)?draft.hashtags:[]).join(" ")));
+      if(draft.call_to_action) details.appendChild(makeText("p","Chaqiriq: "+draft.call_to_action));
+      card.appendChild(details);
+      if(draft.status==="pending_review"){
+        const actions=document.createElement("div");
+        actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+        const approve=document.createElement("button");
+        approve.type="button"; approve.textContent="✓ Tasdiqlash"; approve.className="primary";
+        approve.addEventListener("click",()=>window.rmSocialAgentSetDraftStatus(draft.id,"approved"));
+        const reject=document.createElement("button");
+        reject.type="button"; reject.textContent="Rad etish"; reject.className="link";
+        reject.addEventListener("click",()=>window.rmSocialAgentSetDraftStatus(draft.id,"rejected"));
+        actions.append(approve,reject); card.appendChild(actions);
+      } else if(draft.status==="approved"){
+        card.appendChild(makeText("p","Keyingi bosqich: tasdiqlangan ssenariydan Reels videosini yaratish.","font-size:13px;color:#166534"));
+      }
+      root.appendChild(card);
+    });
+  };
+
+  window.rmSocialAgentSetDraftStatus = async function(id,status){
+    if(!supa() || !window.rmIsAdmin) return;
+    const patch={status,updated_at:new Date().toISOString()};
+    if(status==="approved") patch.approved_at=new Date().toISOString();
+    const {error}=await supa().from("rm_social_video_drafts").update(patch).eq("id",id);
+    if(error){setStatus("Holatni yangilashda xatolik: "+error.message,true);return;}
+    setStatus(status==="approved"?"Ssenariy tasdiqlandi. Keyingi bosqichda video yaratiladi.":"Ssenariy rad etildi.");
+    await window.rmSocialAgentLoad();
+  };
+
+  async function generate(){
+    const topic=$("rm-social-topic")?.value.trim();
+    const contentType=$("rm-social-type")?.value||"vocabulary";
+    const targetLevel=$("rm-social-level")?.value||"A1";
+    const button=$("rm-social-generate");
+    if(!topic || topic.length<4){setStatus("Mavzuni kamida 4 ta belgi bilan kiriting.",true);return;}
+    if(!supa()){setStatus("Supabase ulanishi topilmadi. Sahifani yangilang.",true);return;}
+    button.disabled=true; button.textContent="⏳ AI ssenariy tayyorlamoqda...";
+    setStatus("Gemini mavzuni ishlab chiqmoqda. Bu biroz vaqt olishi mumkin.");
+    try{
+      const {data,error}=await supa().functions.invoke("ruszabon-social-agent",{body:{topic,contentType,targetLevel}});
+      if(error) throw error;
+      if(!data?.success) throw new Error(data?.error||"AI javobi olinmadi.");
+      setStatus("Ssenariy tayyor! Endi uni ko‘rib chiqib, tasdiqlashingiz mumkin.");
+      await window.rmSocialAgentLoad();
+    }catch(error){
+      setStatus("Xatolik: "+(error?.message||String(error)),true);
+    }finally{
+      button.disabled=false; button.textContent="✨ AI bilan ssenariy yaratish";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded",()=>{
+    $("rm-social-generate")?.addEventListener("click",generate);
+    $("rm-social-refresh")?.addEventListener("click",()=>window.rmSocialAgentLoad());
+  });
+})();
+</script>
+
 </body>
 </html>
 
