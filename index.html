@@ -9105,12 +9105,21 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     s.textContent="Claude ssenariysi kontent navbatiga saqlandi.";
     await window.rmSocialAgentLoad();
   }
-  document.addEventListener("DOMContentLoaded",function(){
-    document.getElementById("rm-social-generate").addEventListener("click",generate);
-    document.getElementById("rm-social-refresh").addEventListener("click",function(){window.rmSocialAgentLoad();});
-    document.getElementById("rm-social-claude-copy").addEventListener("click",copyClaude);
-    document.getElementById("rm-social-claude-save").addEventListener("click",saveClaude);
-  });
+  function bindSocialAgentButtons(){
+    var generateBtn=document.getElementById("rm-social-generate");
+    var refreshBtn=document.getElementById("rm-social-refresh");
+    var copyBtn=document.getElementById("rm-social-claude-copy");
+    var saveBtn=document.getElementById("rm-social-claude-save");
+    if(generateBtn && !generateBtn.dataset.rmBound){generateBtn.dataset.rmBound="1";generateBtn.addEventListener("click",generate);}
+    if(refreshBtn && !refreshBtn.dataset.rmBound){refreshBtn.dataset.rmBound="1";refreshBtn.addEventListener("click",function(){window.rmSocialAgentLoad();});}
+    if(copyBtn && !copyBtn.dataset.rmBound){copyBtn.dataset.rmBound="1";copyBtn.addEventListener("click",copyClaude);}
+    if(saveBtn && !saveBtn.dataset.rmBound){saveBtn.dataset.rmBound="1";saveBtn.addEventListener("click",saveClaude);}
+  }
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",bindSocialAgentButtons,{once:true});
+  }else{
+    bindSocialAgentButtons();
+  }
 })();
 </script>
 
