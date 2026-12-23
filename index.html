@@ -3861,13 +3861,13 @@ window.sendSpeakingMessage = async function() {
     <span>AI boshqaruvi</span>
   </div>
 
-  <div class="rowitem">
+  <button type="button" class="rowitem rm-nav-item" data-page="admin-telegram-stats">
     <div>
-      <b>📊 Statistika</b>
-      <small>Platforma faoliyati va natijalari</small>
+      <b>📊 Telegram bot statistikasi</b>
+      <small>Botga kirganlar, faol foydalanuvchilar va xabarlar</small>
     </div>
-    <span>Analitika</span>
-  </div>
+    <span>Ko‘rish →</span>
+  </button>
 
   <div class="rowitem">
     <div>
@@ -3888,6 +3888,31 @@ window.sendSpeakingMessage = async function() {
 
 </section>
 
+
+<!-- ADMIN: TELEGRAM BOT STATISTIKASI -->
+<section class="section" id="page-admin-telegram-stats">
+  <div class="heading">
+    <h1>📊 Telegram bot statistikasi</h1>
+    <p>Ruszabon Telegram botidan foydalanish ko‘rsatkichlari.</p>
+  </div>
+  <button type="button" class="link rm-nav-item" data-page="admin">← Admin panelga qaytish</button>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">
+    <div class="stat"><span class="stat-ico">👥</span><div><strong id="rm-tg-total">—</strong><small>Jami foydalanuvchi</small></div></div>
+    <div class="stat"><span class="stat-ico">🟢</span><div><strong id="rm-tg-today">—</strong><small>Bugun faol</small></div></div>
+    <div class="stat"><span class="stat-ico">📅</span><div><strong id="rm-tg-7d">—</strong><small>7 kunda faol</small></div></div>
+    <div class="stat"><span class="stat-ico">📈</span><div><strong id="rm-tg-30d">—</strong><small>30 kunda faol</small></div></div>
+    <div class="stat"><span class="stat-ico">💬</span><div><strong id="rm-tg-interactions">—</strong><small>Jami murojaat</small></div></div>
+    <div class="stat"><span class="stat-ico">🚀</span><div><strong id="rm-tg-starts">—</strong><small>/start bosilgan</small></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="panel-head">
+      <h2>Oxirgi foydalanuvchilar</h2>
+      <button type="button" class="link" id="rm-tg-refresh">Yangilash ↻</button>
+    </div>
+    <p id="rm-tg-status" role="status" style="color:#a9c3e8">Ma’lumot yuklanmoqda...</p>
+    <div id="rm-tg-users" style="display:grid;gap:10px"></div>
+  </div>
+</section>
 
 <!-- ADMIN: A’ZOLAR, O‘QUV NATIJALARI VA XP -->
 <section class="section" id="page-admin-members">
@@ -4267,6 +4292,7 @@ if (p === 'vocab' && !window.rmVocabCategoriesLoaded) {
 if (p === 'cinema') window.rmLoadCinema?.();
 if (p === 'reels') window.rmLoadReels?.();
 if (p === 'admin-members') window.rmLoadAdminMembers?.();
+if (p === 'admin-telegram-stats') window.rmLoadTelegramBotStats?.();
 if (p === 'marra') window.rmMarraLoad?.();
 if (p === 'stats') window.rmLoadStatistics?.();
 
@@ -5629,6 +5655,65 @@ window.rmLoadAdminMembers = async function () {
   }
 };
 document.getElementById('rm-admin-members-refresh')?.addEventListener('click', () => window.rmLoadAdminMembers());
+
+// Telegram bot statistikasi: faqat serverdagi admin tekshiruvidan o‘tgan foydalanuvchi ko‘ra oladi.
+window.rmLoadTelegramBotStats = async function () {
+  const client = window.rmSupabase;
+  const status = document.getElementById('rm-tg-status');
+  const list = document.getElementById('rm-tg-users');
+  if (!client || !status || !list) return;
+  if (!window.rmIsAdmin) {
+    status.textContent = 'Bu bo‘lim faqat administrator uchun.';
+    return;
+  }
+  status.textContent = 'Telegram statistikasi yuklanmoqda...';
+  list.replaceChildren();
+  try {
+    const { data, error } = await client.rpc('rm_admin_telegram_bot_stats');
+    if (error) throw error;
+    const fmt = value => Number(value || 0).toLocaleString('uz-UZ');
+    document.getElementById('rm-tg-total').textContent = fmt(data.total_users);
+    document.getElementById('rm-tg-today').textContent = fmt(data.active_today);
+    document.getElementById('rm-tg-7d').textContent = fmt(data.active_7d);
+    document.getElementById('rm-tg-30d').textContent = fmt(data.active_30d);
+    document.getElementById('rm-tg-interactions').textContent = fmt(data.total_interactions);
+    document.getElementById('rm-tg-starts').textContent = fmt(data.total_starts);
+    const users = Array.isArray(data.recent_users) ? data.recent_users : [];
+    if (!users.length) {
+      status.textContent = 'Hozircha Telegram bot foydalanuvchilari yo‘q.';
+      return;
+    }
+    status.textContent = users.length + ' ta oxirgi foydalanuvchi ko‘rsatilyapti.';
+    users.forEach((user, index) => {
+      const card = document.createElement('div');
+      card.style.cssText = 'display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:11px;align-items:center;padding:13px;border:1px solid #174d82;border-radius:14px;background:linear-gradient(110deg,#0a2549,#071831)';
+      const rank = document.createElement('b');
+      rank.textContent = String(index + 1);
+      rank.style.cssText = 'font-size:18px;color:#63d8ff;text-align:center';
+      const details = document.createElement('div');
+      details.style.minWidth = '0';
+      const name = document.createElement('b');
+      name.textContent = user.name || 'Ismi ko‘rsatilmagan';
+      name.style.cssText = 'display:block;color:#f4f8ff;overflow-wrap:anywhere';
+      const handle = document.createElement('small');
+      handle.textContent = user.username ? '@' + user.username : 'Username ko‘rsatilmagan';
+      handle.style.cssText = 'display:block;margin-top:3px;color:#9bb9dc';
+      const last = document.createElement('small');
+      last.textContent = 'Oxirgi faollik: ' + (user.last_seen_at ? new Date(user.last_seen_at).toLocaleString('uz-UZ') : '—');
+      last.style.cssText = 'display:block;margin-top:4px;color:#7896b8;font-size:11px';
+      details.append(name, handle, last);
+      const count = document.createElement('strong');
+      count.textContent = fmt(user.interaction_count) + ' marta';
+      count.style.cssText = 'white-space:nowrap;color:#ffda67;font-size:12px';
+      card.append(rank, details, count);
+      list.append(card);
+    });
+  } catch (error) {
+    console.error('Telegram bot statistikasini yuklash xatosi:', error);
+    status.textContent = 'Yuklashda xatolik: ' + (error.message || error);
+  }
+};
+document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window.rmLoadTelegramBotStats());
 
 // Ruszabon — EMAIL/PASSWORD + GOOGLE AUTHENTICATION
 (function initRusMasterAuth() {
