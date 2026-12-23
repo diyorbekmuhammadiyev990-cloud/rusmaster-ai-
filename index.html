@@ -1272,6 +1272,7 @@ gap:3px;
     speechChunks = [];
     speechActive = false;
     silenceSamples = 0;
+    preRollChunks = [];
 
     if (speechSamples >= 4800 && totalLength > 0) {
       const combined = new Float32Array(totalLength);
