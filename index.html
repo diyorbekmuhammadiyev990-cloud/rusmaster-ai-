@@ -1034,6 +1034,7 @@ gap:3px;
   let activeWhisperSessionGeneration = 0;
   let pendingWhisperChunks = [];
   let whisperBusy = false;
+  let waitingForWhisper = false;
   let speechChunks = [];
   let preRollChunks = [];
   let speechActive = false;
@@ -1200,24 +1201,24 @@ gap:3px;
           whisperBusy = false;
           activeWhisperRequest = null;
 
-          if (
-            data.type === "result" &&
-            data.text &&
+          const sameSession =
             liveSession &&
-            activeWhisperSessionGeneration === liveSessionGeneration
-          ) {
+            activeWhisperSessionGeneration === liveSessionGeneration;
+
+          if (sameSession) {
             try {
-              liveSession.sendClientContent({
-                turns: [{ role: "user", parts: [{ text: data.text }] }],
-                turnComplete: true
-              });
+              if (data.type === "result" && data.text) {
+                liveSession.sendRealtimeInput({ text: data.text });
+              } else if (data.type === "error") {
+                console.warn("Whisper transkripsiya xatosi:", data.message);
+              }
+              liveSession.sendRealtimeInput({ activityEnd: {} });
             } catch (error) {
-              console.error("Tanish natijasini AI'ga yuborish xatosi:", error);
+              console.error("Nutq natijasini AI'ga yuborish xatosi:", error);
             }
-          } else if (data.type === "error") {
-            console.warn("Whisper transkripsiya xatosi:", data.message);
           }
 
+          waitingForWhisper = false;
           processNextWhisperChunk();
           return;
         }
@@ -1279,8 +1280,15 @@ gap:3px;
         combined.set(chunk, offset);
         offset += chunk.length;
       }
+      waitingForWhisper = true;
       pendingWhisperChunks.push(combined);
       processNextWhisperChunk();
+    } else if (liveSession) {
+      try {
+        liveSession.sendRealtimeInput({ activityEnd: {} });
+      } catch (error) {
+        console.warn("Nutq yakunini yuborish xatosi:", error);
+      }
     }
 
     speechSamples = 0;
@@ -1321,7 +1329,7 @@ gap:3px;
     silentGain.gain.value = 0;
 
     audioProcessor.onaudioprocess = (event) => {
-      if (!liveSession || !audioContext) return;
+      if (!liveSession || !audioContext || waitingForWhisper) return;
 
       if (assistantSpeaking) {
         if (audioContext.currentTime < playbackTime - 0.05) {
@@ -1346,14 +1354,47 @@ gap:3px;
           speechActive = true;
           speechChunks = preRollChunks.slice();
           speechSamples = speechChunks.reduce((sum, chunk) => sum + chunk.length, 0);
+          try {
+            liveSession.sendRealtimeInput({ activityStart: {} });
+            for (const previousFrame of speechChunks) {
+              liveSession.sendRealtimeInput({
+                audio: {
+                  data: toBase64(floatToPCM16(previousFrame)),
+                  mimeType: "audio/pcm;rate=16000"
+                }
+              });
+            }
+          } catch (error) {
+            console.error("Audio faolligi boshlanmadi:", error);
+          }
         }
         speechChunks.push(frame);
         speechSamples += frame.length;
+        try {
+          liveSession.sendRealtimeInput({
+            audio: {
+              data: toBase64(floatToPCM16(frame)),
+              mimeType: "audio/pcm;rate=16000"
+            }
+          });
+        } catch (error) {
+          console.error("Mikrofon ovozini yuborish xatosi:", error);
+        }
         silenceSamples = 0;
 
         if (speechSamples >= 16000 * 12) submitSpeechSegment();
       } else if (speechActive) {
         speechChunks.push(frame);
+        try {
+          liveSession.sendRealtimeInput({
+            audio: {
+              data: toBase64(floatToPCM16(frame)),
+              mimeType: "audio/pcm;rate=16000"
+            }
+          });
+        } catch (error) {
+          console.error("Sukut oralig‘idagi audio yuborilmadi:", error);
+        }
         silenceSamples += frame.length;
         if (silenceSamples >= 12800) {
           submitSpeechSegment();
@@ -1441,6 +1482,9 @@ gap:3px;
 
         config: {
           responseModalities: ["AUDIO"],
+          realtimeInputConfig: {
+            automaticActivityDetection: { disabled: true }
+          },
 
           speechConfig: {
             voiceConfig: { prebuiltVoiceConfig: { voiceName: "Orus" } }
@@ -1540,6 +1584,7 @@ startMicrophone();
     resetSpeechCapture();
     pendingWhisperChunks = [];
     whisperBusy = false;
+    waitingForWhisper = false;
     activeWhisperRequest = null;
 
     const startButton = getElement("live-start-btn");
