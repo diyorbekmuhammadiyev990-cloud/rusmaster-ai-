@@ -9105,21 +9105,15 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     s.textContent="Claude ssenariysi kontent navbatiga saqlandi.";
     await window.rmSocialAgentLoad();
   }
-  function bindSocialAgentButtons(){
-    var generateBtn=document.getElementById("rm-social-generate");
-    var refreshBtn=document.getElementById("rm-social-refresh");
-    var copyBtn=document.getElementById("rm-social-claude-copy");
-    var saveBtn=document.getElementById("rm-social-claude-save");
-    if(generateBtn && !generateBtn.dataset.rmBound){generateBtn.dataset.rmBound="1";generateBtn.addEventListener("click",generate);}
-    if(refreshBtn && !refreshBtn.dataset.rmBound){refreshBtn.dataset.rmBound="1";refreshBtn.addEventListener("click",function(){window.rmSocialAgentLoad();});}
-    if(copyBtn && !copyBtn.dataset.rmBound){copyBtn.dataset.rmBound="1";copyBtn.addEventListener("click",copyClaude);}
-    if(saveBtn && !saveBtn.dataset.rmBound){saveBtn.dataset.rmBound="1";saveBtn.addEventListener("click",saveClaude);}
-  }
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",bindSocialAgentButtons,{once:true});
-  }else{
-    bindSocialAgentButtons();
-  }
+  // Delegated click handling: also works when the admin page is rendered dynamically.
+  document.addEventListener("click",function(event){
+    var target=event.target && event.target.closest ? event.target.closest("#rm-social-generate,#rm-social-refresh,#rm-social-claude-copy,#rm-social-claude-save") : null;
+    if(!target) return;
+    if(target.id==="rm-social-generate"){event.preventDefault();generate();}
+    else if(target.id==="rm-social-refresh"){event.preventDefault();window.rmSocialAgentLoad();}
+    else if(target.id==="rm-social-claude-copy"){event.preventDefault();copyClaude();}
+    else if(target.id==="rm-social-claude-save"){event.preventDefault();saveClaude();}
+  },true);
 })();
 </script>
 
