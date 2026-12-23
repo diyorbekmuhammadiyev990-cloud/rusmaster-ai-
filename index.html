@@ -3961,6 +3961,15 @@ window.sendSpeakingMessage = async function() {
     <p id="rm-social-agent-status" role="status" style="font-size:13px;color:var(--muted,#64748b);margin:10px 0 0">Yaratilgan materiallar avval sizning tasdig‘ingizga keladi. Instagramga avtomatik joylanmaydi.</p>
   </div>
 
+  <div class="panel" style="margin-top:16px;border:1px solid #2563eb">
+    <div class="panel-head"><h2>🤖 Claude Free orqali ssenariy</h2><span style="font-size:12px;color:#16a34a;font-weight:700">Bepul usul</span></div>
+    <p style="font-size:13px;line-height:1.6;color:var(--muted,#64748b)">Claude bepul chatida ssenariy tayyorlang. Topshiriqni nusxalab Claude’ga yuboring, javobini quyidagi maydonga joylab saqlang.</p>
+    <button type="button" class="primary" id="rm-social-claude-copy" style="width:100%">📋 Claude uchun topshiriqni nusxalash</button>
+    <textarea id="rm-social-claude-json" rows="9" placeholder="Claude bergan JSON javobini shu yerga joylang" style="width:100%;box-sizing:border-box;margin-top:12px"></textarea>
+    <button type="button" class="primary" id="rm-social-claude-save" style="width:100%;margin-top:10px">Ssenariyni kontent navbatiga saqlash</button>
+    <p id="rm-social-claude-status" role="status" style="font-size:13px;color:var(--muted,#64748b)"></p>
+  </div>
+
   <div class="panel" style="margin-top:16px">
     <div class="panel-head">
       <h2>Kontent navbati</h2>
@@ -9067,9 +9076,39 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     }
   }
 
-  document.addEventListener("DOMContentLoaded",()=>{
-    $("rm-social-generate")?.addEventListener("click",generate);
-    $("rm-social-refresh")?.addEventListener("click",()=>window.rmSocialAgentLoad());
+  function makeClaudePrompt(){
+    var topic=document.getElementById("rm-social-topic").value;
+    var type=document.getElementById("rm-social-type");
+    var level=document.getElementById("rm-social-level").value;
+    return "Ruszabon uchun Instagram Reels ssenariysi yoz. Auditoriya o‘zbek tilida so‘zlashuvchilar. Mavzu: "+topic+". Kontent turi: "+type.options[type.selectedIndex].text+". Daraja: "+level+". 30 soniya, 9:16, aynan 5 sahna. Ruscha iboralar tabiiy bo‘lsin, har biriga o‘zbekcha tarjima va ovoz matni ber. Ovoz matni o‘zbekcha izohlasin, ruscha misollarni ruscha aytsin. Kuchli hook va yakunda Ruszabon’ga yumshoq chaqiriq bo‘lsin. Faqat quyidagi tuzilishdagi JSON qaytar, markdown ishlatma: "+JSON.stringify({hook:"Hook",scenes:[{duration_seconds:6,headline_uz:"Sarlavha",phrase_ru:"Ruscha ibora",translation_uz:"Tarjima",narration:"Ovoz matni"},{duration_seconds:6,headline_uz:"",phrase_ru:"",translation_uz:"",narration:""},{duration_seconds:6,headline_uz:"",phrase_ru:"",translation_uz:"",narration:""},{duration_seconds:6,headline_uz:"",phrase_ru:"",translation_uz:"",narration:""},{duration_seconds:6,headline_uz:"",phrase_ru:"",translation_uz:"",narration:""}],caption:"Instagram tavsifi",hashtags:["#ruszabon","#rus_tili"],call_to_action:"Chaqiriq"});
+  }
+  async function copyClaude(){
+    var p=makeClaudePrompt(),s=document.getElementById("rm-social-claude-status");
+    try{await navigator.clipboard.writeText(p);s.textContent="Topshiriq nusxalandi. Claude Free chatiga kirib yuboring.";}
+    catch(e){var t=document.createElement("textarea");t.value=p;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();s.textContent="Topshiriq nusxalandi. Claude Free chatiga yuboring.";}
+  }
+  async function saveClaude(){
+    var s=document.getElementById("rm-social-claude-status");
+    if(!supa()||!window.rmIsAdmin){s.textContent="Admin hisobiga qayta kiring.";return;}
+    var p;
+    try{p=JSON.parse(document.getElementById("rm-social-claude-json").value);}
+    catch(e){s.textContent="JSON noto‘g‘ri. Claude javobini to‘liq joylang.";return;}
+    if(!Array.isArray(p.scenes)||p.scenes.length!==5){s.textContent="JSON ichida 5 ta sahna bo‘lishi kerak.";return;}
+    var topic=document.getElementById("rm-social-topic").value.trim();
+    var type=document.getElementById("rm-social-type").value;
+    var level=document.getElementById("rm-social-level").value;
+    var row={topic:topic,content_type:type,target_level:level,hook:String(p.hook||""),scenes:p.scenes,caption:String(p.caption||""),hashtags:Array.isArray(p.hashtags)?p.hashtags:[],call_to_action:String(p.call_to_action||""),status:"pending_review",model_name:"claude-free-manual"};
+    var result=await supa().from("rm_social_video_drafts").insert(row);
+    if(result.error){s.textContent="Saqlashda xatolik: "+result.error.message;return;}
+    document.getElementById("rm-social-claude-json").value="";
+    s.textContent="Claude ssenariysi kontent navbatiga saqlandi.";
+    await window.rmSocialAgentLoad();
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    document.getElementById("rm-social-generate").addEventListener("click",generate);
+    document.getElementById("rm-social-refresh").addEventListener("click",function(){window.rmSocialAgentLoad();});
+    document.getElementById("rm-social-claude-copy").addEventListener("click",copyClaude);
+    document.getElementById("rm-social-claude-save").addEventListener("click",saveClaude);
   });
 })();
 </script>
