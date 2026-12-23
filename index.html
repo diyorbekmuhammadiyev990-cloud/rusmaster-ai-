@@ -1030,6 +1030,8 @@ gap:3px;
   let whisperModelReady = false;
   let whisperRequestId = 0;
   let activeWhisperRequest = null;
+  let liveSessionGeneration = 0;
+  let activeWhisperSessionGeneration = 0;
   let pendingWhisperChunks = [];
   let whisperBusy = false;
   let speechChunks = [];
@@ -1198,7 +1200,12 @@ gap:3px;
           whisperBusy = false;
           activeWhisperRequest = null;
 
-          if (data.type === "result" && data.text && liveSession) {
+          if (
+            data.type === "result" &&
+            data.text &&
+            liveSession &&
+            activeWhisperSessionGeneration === liveSessionGeneration
+          ) {
             try {
               liveSession.sendClientContent({
                 turns: [{ role: "user", parts: [{ text: data.text }] }],
@@ -1248,6 +1255,7 @@ gap:3px;
     const id = ++whisperRequestId;
     whisperBusy = true;
     activeWhisperRequest = id;
+    activeWhisperSessionGeneration = liveSessionGeneration;
 
     whisperWorker.postMessage(
       { type: "transcribe", id, audio: samples.buffer },
@@ -1490,6 +1498,7 @@ startMicrophone();
   };
 
   async function cleanupLive() {
+    liveSessionGeneration++;
     const oldSession = liveSession;
     liveSession = null;
 
@@ -1546,17 +1555,6 @@ startMicrophone();
 
   window.stopRusMasterLive = async function () {
     setLiveStatus("● Suhbat tugatilmoqda...");
-
-    if (liveSession) {
-      try {
-        liveSession.sendRealtimeInput({
-          audioStreamEnd: true
-        });
-      } catch (error) {
-        console.log("Audio oqimi yakunlandi.");
-      }
-    }
-
     await cleanupLive();
     setLiveStatus("● Suhbat tugatildi.");
   };
