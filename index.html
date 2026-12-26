@@ -3206,6 +3206,12 @@ window.sendSpeakingMessage = async function() {
       <article class="rm-stats-metric metric-awards"><span>🏅</span><div><small>Yutuqlar</small><strong id="rm-stats-metric-awards">—</strong><em>Qulflar ochilmoqda</em></div></article>
     </div>
 
+    <section id="rm-stats-personal-details" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:20px 0">
+      <article class="rm-stats-chart-card"><h3>Darajalar bo‘yicha darslar</h3><div id="rm-stats-level-progress">Hali natija yo‘q</div></article>
+      <article class="rm-stats-chart-card"><h3>Saqlangan test ballari</h3><div id="rm-stats-test-scores">Hali natija yo‘q</div><p>O‘tish bali: 85%</p></article>
+      <article class="rm-stats-chart-card"><h3>Ketma-ket faol kunlar</h3><strong id="rm-stats-streak">Hali natija yo‘q</strong></article>
+      <article class="rm-stats-chart-card"><h3>Takrorlanadigan nutq xatolari</h3><div id="rm-stats-speaking-errors">Hali natija yo‘q</div></article>
+    </section>
     <section class="rm-stats-usage">
       <div class="rm-stats-section-title"><div><span>⏱️ FAOLLIK TAHLILI</span><h2>Ilovada qancha vaqt o‘tkazyapsiz?</h2></div><div class="rm-stats-mini-sticker">⌛✨</div></div>
       <div class="rm-stats-time-grid">
@@ -8305,10 +8311,13 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     client.from('user_vocabulary_progress').select('word_id').eq('user_id',user.id),
     client.from('course_lesson_progress').select('lesson_key,completed').eq('user_id',user.id),
     client.from('user_achievements').select('achievement_key').eq('user_id',user.id),
-    client.from('xp_transactions').select('xp_amount,created_at').eq('user_id',user.id).gte('created_at',from)
+    client.from('xp_transactions').select('xp_amount,created_at').eq('user_id',user.id).gte('created_at',from),
+    client.from('lessons').select('id,level').eq('is_published',true),
+    client.from('rm_app_usage_days').select('activity_date,seconds').eq('user_id',user.id).order('activity_date',{ascending:false}).limit(400),
+    client.from('speaking_error_history').select('error_type,correction,explanation_uz,occurrence_count').eq('user_id',user.id).order('occurrence_count',{ascending:false}).limit(5)
    ]);
    const val=i=>results[i].status==='fulfilled'&&!results[i].value.error?results[i].value.data:null;
-   const usage=val(0)||{},leaderboard=val(1)||{},wallet=val(2)||{},words=val(3)||[],lessons=val(4)||[],awards=val(5)||[],tx=val(6)||[];
+   const usage=val(0)||{},leaderboard=val(1)||{},wallet=val(2)||{},words=val(3)||[],lessons=val(4)||[],awards=val(5)||[],tx=val(6)||[],published=val(7)||[],activity=val(8)||[],speakingErrors=val(9)||[];
    const xp=Number(wallet.total_xp||0),weekXp=tx.reduce((sum,row)=>sum+Number(row.xp_amount||0),0);
    const name=user.user_metadata?.full_name||user.user_metadata?.name||'o‘quvchi';
    $('rm-stats-greeting').textContent='Salom, '+name+'! 🌟';
@@ -8318,6 +8327,19 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
    $('rm-stats-metric-words').textContent=fmt(words.length);
    $('rm-stats-metric-lessons').textContent=fmt(lessons.filter(x=>x.completed).length);
    $('rm-stats-metric-awards').textContent=fmt(awards.length);
+   const levelRoot=$('rm-stats-level-progress');
+   if(levelRoot){
+    const levels=['A1','A2','B1','B2','C1'],doneBy={},totalBy={};
+    lessons.filter(x=>x.completed).forEach(x=>{const k=String(x.level||'').toUpperCase();doneBy[k]=(doneBy[k]||0)+1;});
+    published.forEach(x=>{const k=String(x.level||'').toUpperCase();totalBy[k]=(totalBy[k]||0)+1;});
+    levelRoot.innerHTML=levels.map(k=>{const total=totalBy[k]||0,done=doneBy[k]||0,pct=total?Math.min(100,Math.round(done/total*100)):0;return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+k+'</b><span>'+(total?fmt(done)+' / '+fmt(total)+' · '+pct+'%':'Hali natija yo‘q')+'</span></div>'+(total?'<div style="height:8px;background:#e8eef7;border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:'+pct+'%;background:#0B63E0"></i></div>':'')+'</div>';}).join('');
+   }
+   const scoreRoot=$('rm-stats-test-scores');
+   if(scoreRoot)scoreRoot.innerHTML=lessons.filter(x=>x.completed&&x.score!==null&&x.score!==undefined).length?lessons.filter(x=>x.completed&&x.score!==null&&x.score!==undefined).slice(0,5).map(x=>'<div style="padding:8px 0;border-bottom:1px solid #e8eef7"><b>'+fmt(x.score)+'%</b> · '+(Number(x.score)>=85?'O‘tdi':'O‘tmadi')+'</div>').join(''):'Hali natija yo‘q';
+   const streakRoot=$('rm-stats-streak');
+   if(streakRoot){const days=new Set(activity.filter(x=>Number(x.seconds)>0).map(x=>String(x.activity_date).slice(0,10)));let d=new Date(),key=d.toLocaleDateString('en-CA',{timeZone:'Asia/Tashkent'});if(!days.has(key))d.setDate(d.getDate()-1);let n=0;while(n<400&&days.has(d.toLocaleDateString('en-CA',{timeZone:'Asia/Tashkent'}))){n++;d.setDate(d.getDate()-1);}streakRoot.textContent=days.size?fmt(n)+' kun':'Hali natija yo‘q';}
+   const errorRoot=$('rm-stats-speaking-errors');
+   if(errorRoot)errorRoot.innerHTML=speakingErrors.length?speakingErrors.map(x=>'<div style="padding:8px 0;border-bottom:1px solid #e8eef7"><b>'+safe(x.error_type||'Nutq xatosi')+'</b><div>'+safe(x.correction||'')+'</div><small>'+safe(x.explanation_uz||'')+' · '+fmt(x.occurrence_count)+' marta</small></div>').join(''):'Hali natija yo‘q';
    const today=Number(usage.today_seconds||0),week=Number(usage.last_7_seconds||0);
    $('rm-stats-today-time').textContent=duration(today);
    $('rm-stats-week-time').textContent=duration(week);
