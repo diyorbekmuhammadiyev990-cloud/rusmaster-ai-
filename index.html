@@ -1214,7 +1214,7 @@ gap:3px;
     const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start){start.style.display="inline-block";start.disabled=false;}if(stop)stop.style.display="none";
   }
   async function saveSayraReport(){
-    if(!sayraSessionStartedAt||!sayraEvaluations.length)return;
+    if(!sayraSessionStartedAt)return;
     const {data:user}=await window.rmSupabase.auth.getUser(),id=user?.user?.id;if(!id)return;
     const errors=sayraEvaluations.flatMap(x=>x.errors||[]).filter(x=>Number(x.confidence||0)>=.78).sort((a,b)=>Number(b.severity||0)-Number(a.severity||0));
     const unique=[],seen=new Set();for(const e of errors){const k=e.error_key||e.correction;if(!seen.has(k)){seen.add(k);unique.push(e);}if(unique.length===3)break;}
