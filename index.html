@@ -4416,6 +4416,8 @@ x.classList.toggle('active', x.dataset.page === p);
 });
 const mobileMoreButton = document.getElementById('rm-mobile-more');
 if (mobileMoreButton) mobileMoreButton.classList.toggle('active', ['reels','cinema','profile'].includes(p));
+const mobileBottomNav = document.getElementById('main-mobile-nav');
+if (mobileBottomNav) mobileBottomNav.classList.toggle('rm-nav-hidden', p === 'speaking' || p === 'reels');
 
 if(!rmReturningFromSettings) window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -6855,10 +6857,10 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
  function openPlayer(url,title){
   const modal=$('rm-cinema-player-modal'),video=$('rm-cinema-player-video');
   $('rm-cinema-player-title').textContent=title||'Ruszabon Cinema';
-  video.src=url;modal.hidden=false;document.body.classList.add('rm-cinema-video-open');document.body.style.overflow='hidden';
+  video.src=url;modal.hidden=false;document.body.classList.add('rm-cinema-video-open');document.getElementById('main-mobile-nav')?.classList.add('rm-nav-hidden');document.body.style.overflow='hidden';
   video.play().catch(()=>{});
  }
- function closePlayer(){const modal=$('rm-cinema-player-modal'),video=$('rm-cinema-player-video');video.pause();video.removeAttribute('src');video.load();modal.hidden=true;document.body.classList.remove('rm-cinema-video-open');document.body.style.overflow='';}
+ function closePlayer(){const modal=$('rm-cinema-player-modal'),video=$('rm-cinema-player-video');video.pause();video.removeAttribute('src');video.load();modal.hidden=true;document.body.classList.remove('rm-cinema-video-open');document.getElementById('main-mobile-nav')?.classList.remove('rm-nav-hidden');document.body.style.overflow='';}
  function render(){
   const q=($('rm-cinema-search')?.value||'').trim().toLocaleLowerCase();
   const shown=items.filter(x=>(level==='all'||x.level===level)&&((x.title+' '+(x.title_ru||'')+' '+x.description).toLocaleLowerCase().includes(q)));
@@ -8961,9 +8963,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     visibility:visible!important;opacity:1!important;pointer-events:auto!important;
   }
   html body #main-app[hidden] + #main-mobile-nav.rm-bottom-nav,
-  html body.rm-cinema-video-open #main-mobile-nav.rm-bottom-nav,
-  html body:has(#page-speaking.active) #main-mobile-nav.rm-bottom-nav,
-  html body:has(#page-reels.active) #main-mobile-nav.rm-bottom-nav {
+  html body.rm-app-ready #main-app:not([hidden]) + #main-mobile-nav.rm-bottom-nav.rm-nav-hidden {
     display:none!important;visibility:hidden!important;pointer-events:none!important;
   }
   html body #main-mobile-nav.rm-bottom-nav .rm-bottom-nav-item {
