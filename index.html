@@ -1179,7 +1179,12 @@ gap:3px;
       microphoneStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
       audioContext=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});await audioContext.resume();
       const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:cfg.level,mode:cfg.mode,humorEnabled:cfg.humor,resumeHandle}});
-      if(error)throw error;if(!data?.token||!data?.config)throw new Error(data?.error||"Sayra uchun vaqtinchalik token olinmadi.");
+      if(error){
+        let detail=error.message||"Server tokenni qaytarmadi.";
+        try{const response=error.context;if(response?.clone){const payload=await response.clone().json();detail=payload.details||payload.error||detail;}}catch(_){}
+        throw new Error("Sayra serveri: "+detail);
+      }
+      if(!data?.token||!data?.config)throw new Error(data?.error||"Sayra uchun vaqtinchalik token olinmadi.");
       sayraEvaluations=[];sayraTtfaSamples=[];sayraSpeechEndAt=0;sayraSessionStartedAt=Date.now();latestTranscript="";captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
       if(start)start.style.display="none";if(stop)stop.style.display="inline-block";
       setLiveStatus(data.resumed?"● Oldingi suhbat tiklanmoqda...":"● Sayra bilan xavfsiz ulanish yaratilmoqda...");
