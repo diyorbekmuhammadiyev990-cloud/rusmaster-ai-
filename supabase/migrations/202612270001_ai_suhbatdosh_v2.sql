@@ -98,14 +98,13 @@ create policy "Authenticated users read active speaking questions" on public.spe
 drop policy if exists "Users read own speaking daily tasks" on public.speaking_daily_tasks;
 create policy "Users read own speaking daily tasks" on public.speaking_daily_tasks for select to authenticated using((select auth.uid())=user_id);
 drop policy if exists "Users update own speaking daily tasks" on public.speaking_daily_tasks;
-create policy "Users update own speaking daily tasks" on public.speaking_daily_tasks for update to authenticated using((select auth.uid())=user_id) with check((select auth.uid())=user_id);
 
 revoke all on public.speaking_tutor_sessions,public.speaking_tutor_messages,public.speaking_question_history,public.speaking_daily_tasks,public.speaking_question_bank from anon;
 grant select,insert,update on public.speaking_tutor_sessions to authenticated;
 grant select,insert on public.speaking_tutor_messages to authenticated;
 grant select,insert on public.speaking_question_history to authenticated;
 grant select on public.speaking_question_bank to authenticated;
-grant select,update on public.speaking_daily_tasks to authenticated;
+grant select on public.speaking_daily_tasks to authenticated;
 
 insert into public.speaking_question_bank(question_key,topic,level,question_type,scenario_key,question_ru,learning_goal_uz) values
 ('place_a1_name','introduction','A1','placement',null,'Как тебя зовут?','O‘zini tanishtirish'),
@@ -187,5 +186,83 @@ grant execute on function public.rm_award_speaking_xp(uuid) to authenticated;
 comment on table public.speaking_question_history is 'Per-user record of AI tutor questions; normalized_question uniqueness prevents exact repeats.';
 comment on table public.speaking_tutor_sessions is 'Persistent AI speaking practice sessions, placement checks and roleplays.';
 comment on table public.speaking_tutor_messages is 'Per-session transcript and correction history for the authenticated student.';
+
+
+-- Harden XP integrity: clients cannot forge session timestamps or edit daily-task rewards.
+create or replace function public.rm_guard_speaking_session()
+returns trigger language plpgsql set search_path=''
+as $
+begin
+ if tg_op='INSERT' then
+  new.started_at:=now(); new.created_at:=now(); new.ended_at:=null; new.xp_awarded:=0; new.status:='active';
+  return new;
+ end if;
+ if new.user_id is distinct from old.user_id then raise exception 'Suhbat egasini o‘zgartirib bo‘lmaydi.' using errcode='42501'; end if;
+ new.started_at:=old.started_at; new.created_at:=old.created_at; new.xp_awarded:=old.xp_awarded;
+ if old.status='active' and new.status in ('completed','abandoned') then new.ended_at:=now();
+ else new.status:=old.status; new.ended_at:=old.ended_at; end if;
+ return new;
+end; $;
+drop trigger if exists trg_rm_guard_speaking_session on public.speaking_tutor_sessions;
+create trigger trg_rm_guard_speaking_session before insert or update on public.speaking_tutor_sessions
+for each row execute function public.rm_guard_speaking_session();
+
+create or replace function public.rm_guard_speaking_message()
+returns trigger language plpgsql set search_path=''
+as $
+begin
+ if new.user_id is distinct from auth.uid() then raise exception 'Xabar faqat joriy foydalanuvchiga tegishli bo‘lishi mumkin.' using errcode='42501'; end if;
+ new.created_at:=now(); return new;
+end; $;
+drop trigger if exists trg_rm_guard_speaking_message on public.speaking_tutor_messages;
+create trigger trg_rm_guard_speaking_message before insert on public.speaking_tutor_messages
+for each row execute function public.rm_guard_speaking_message();
+
+create or replace function public.rm_award_speaking_xp(p_session_id uuid)
+returns jsonb language plpgsql security definer set search_path=''
+as $
+declare
+ v_user uuid:=auth.uid(); v_session public.speaking_tutor_sessions%rowtype; v_turns integer:=0;
+ v_duration integer:=0; v_message_span integer:=0; v_session_xp integer:=0; v_task_xp integer:=0;
+ v_event_id uuid; v_task public.speaking_daily_tasks%rowtype; v_today date:=(now() at time zone 'Asia/Tashkent')::date;
+begin
+ if v_user is null then raise exception 'XP olish uchun tizimga kiring.' using errcode='42501'; end if;
+ select * into v_session from public.speaking_tutor_sessions where id=p_session_id and user_id=v_user for update;
+ if not found or v_session.status<>'completed' then raise exception 'Yakunlangan o‘zingizning suhbat sessiyangiz topilmadi.' using errcode='42501'; end if;
+ select count(*)::integer,greatest(0,extract(epoch from(coalesce(max(created_at),now())-coalesce(min(created_at),now())))::integer)
+ into v_turns,v_message_span from public.speaking_tutor_messages where session_id=p_session_id and user_id=v_user and role='user';
+ v_duration:=greatest(0,extract(epoch from(coalesce(v_session.ended_at,now())-v_session.started_at))::integer);
+ if v_duration<30 or v_turns<2 or v_message_span<15 then return jsonb_build_object('xp_awarded',0,'task_progress',null,'reason','Mukofot uchun kamida 30 soniya va vaqt oralig‘i bilan 2 ta javob kerak.'); end if;
+ v_session_xp:=least(20,8+v_turns);
+ insert into public.xp_transactions(user_id,event_key,event_type,source_id,xp_amount)
+ values(v_user,'speaking-session:'||p_session_id::text,'speaking_session_completed',p_session_id::text,v_session_xp)
+ on conflict(user_id,event_key) do nothing returning id into v_event_id;
+ if v_event_id is null then return jsonb_build_object('xp_awarded',0,'already_awarded',true); end if;
+ insert into public.user_xp(user_id,total_xp,updated_at) values(v_user,v_session_xp,now())
+ on conflict(user_id) do update set total_xp=public.user_xp.total_xp+excluded.total_xp,updated_at=now();
+ insert into public.speaking_daily_tasks(user_id,task_date,task_key,title_uz,description_uz,target_count,progress,xp_reward)
+ values(v_user,v_today,'speaking_5_turns','Bugungi suhbat','Kamida 5 marta rus tilida javob bering.',5,0,15)
+ on conflict(user_id,task_date,task_key) do nothing;
+ select * into v_task from public.speaking_daily_tasks where user_id=v_user and task_date=v_today and task_key='speaking_5_turns' for update;
+ if v_task.completed_at is null then
+  update public.speaking_daily_tasks set progress=least(target_count,progress+v_turns),
+   completed_at=case when least(target_count,progress+v_turns)>=target_count then now() else null end
+   where id=v_task.id returning * into v_task;
+  if v_task.completed_at is not null then
+   insert into public.xp_transactions(user_id,event_key,event_type,source_id,xp_amount)
+   values(v_user,'speaking-daily-task:'||v_today::text||':five-turns','speaking_daily_task_completed',v_task.id::text,v_task.xp_reward)
+   on conflict(user_id,event_key) do nothing returning id into v_event_id;
+   if v_event_id is not null then
+    v_task_xp:=v_task.xp_reward;
+    insert into public.user_xp(user_id,total_xp,updated_at) values(v_user,v_task_xp,now())
+    on conflict(user_id) do update set total_xp=public.user_xp.total_xp+excluded.total_xp,updated_at=now();
+   end if;
+  end if;
+ end if;
+ return jsonb_build_object('xp_awarded',v_session_xp+v_task_xp,'session_xp',v_session_xp,'task_xp',v_task_xp,
+  'task_progress',v_task.progress,'task_target',v_task.target_count,'task_completed',v_task.completed_at is not null);
+end; $;
+revoke all on function public.rm_award_speaking_xp(uuid) from public,anon;
+grant execute on function public.rm_award_speaking_xp(uuid) to authenticated;
 
 commit;
