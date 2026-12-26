@@ -3543,6 +3543,14 @@ function showContent(id, title) {
     </div>
 
     <div class="rz-conversation-scroll" id="rz-conversation-scroll">
+      <div class="rz-quick-actions" aria-label="Suhbat yordamchilari">
+        <button type="button" data-rz-help="slow">🐢 Sekinroq</button>
+        <button type="button" data-rz-help="understand">❓ Tushunmadim</button>
+        <button type="button" data-rz-help="advice">💡 Maslahat</button>
+        <button type="button" id="rz-history-btn">🕘 Tarix</button>
+      </div>
+      <div id="rz-history-panel" class="rz-history-panel" hidden></div>
+      <div id="rz-daily-task" class="rz-daily-task" aria-live="polite">Bugungi vazifa: 5 ta ruscha javob.</div>
       <div id="live-transcript" aria-live="polite" aria-relevant="additions text">
         <div class="rz-empty">Suhbat boshlangach, xabarlar shu yerda ko‘rinadi.</div>
       </div>
@@ -3551,14 +3559,6 @@ function showContent(id, title) {
       </div>
     </div>
 
-    <div class="rz-quick-actions" aria-label="Suhbat yordamchilari">
-      <button type="button" data-rz-help="slow">🐢 Sekinroq</button>
-      <button type="button" data-rz-help="understand">❓ Tushunmadim</button>
-      <button type="button" data-rz-help="advice">💡 Maslahat</button>
-      <button type="button" id="rz-history-btn">🕘 Tarix</button>
-    </div>
-    <div id="rz-history-panel" class="rz-history-panel" hidden></div>
-    <div id="rz-daily-task" class="rz-daily-task" aria-live="polite">Bugungi vazifa: 5 ta ruscha javob.</div>
     <div class="rz-composer" aria-label="Suhbat boshqaruvi">
       <input id="rz-text-input" type="text" inputmode="text" autocomplete="off" placeholder="Xabar yozing..." aria-label="Xabar yozish">
       <button id="rz-text-send" class="rz-composer-btn rz-send" type="button" aria-label="Xabarni yuborish" title="Yuborish" disabled>
