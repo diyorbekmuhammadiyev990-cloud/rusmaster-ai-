@@ -9781,5 +9781,40 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
  page.addEventListener('scroll',()=>{if(page.scrollTop>0)page.classList.add('rm-vocab-user-scrolled');else page.classList.remove('rm-vocab-user-scrolled');},{passive:true});
 })();
 </script>
+<style id="rm-vocab-desktop-scroll-fix-v1">
+@media (min-width:901px) and (pointer:fine) {
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab {
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  min-height:0!important;
+  max-height:100vh!important;
+  display:block!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  scrollbar-width:auto!important;
+  box-sizing:border-box!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab #vocab-category-view {
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:max-content!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab .vocab-section,
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab .vocab-card-grid {
+  overflow:visible!important;
+  height:auto!important;
+  max-height:none!important;
+ }
+}
+</style>
 </body>
 </html>
