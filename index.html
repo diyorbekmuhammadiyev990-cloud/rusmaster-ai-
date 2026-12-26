@@ -1047,8 +1047,9 @@ gap:3px;
     if(rzFeedbackTimer)clearTimeout(rzFeedbackTimer);
     rzFeedbackTimer=setTimeout(()=>{rzFeedbackTimer=0;if(!rzPaused&&microphoneStream)setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");else if(!microphoneStream)setRuszabonState("ready","Tayyor. Mikrofonni bosing.");},1000);
   }
-  function rzRms(analyser){if(!analyser)return 0;const d=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const v=(d[i]-128)/128;s+=v*v;}return Math.sqrt(s/d.length);}
-  let rzVisualScale=1;
+  const rzMicSamples=new Uint8Array(256),rzAssistantSamples=new Uint8Array(256);
+  function rzRms(analyser,samples){if(!analyser||!samples)return 0;analyser.getByteTimeDomainData(samples);let sum=0;for(let i=0;i<samples.length;i++){const v=(samples[i]-128)/128;sum+=v*v;}return Math.sqrt(sum/samples.length);}
+  let rzVisualScale=1,rzLastCanvasDrawAt=0,rzLastMeterReadAt=0,rzCachedMicRms=0,rzCachedAssistantRms=0;
   function drawRzOrbCanvas(paused){
     const canvas=getElement("rz-orb-canvas");if(!canvas)return;
     if(paused&&canvas.dataset.frozen==="1")return;canvas.dataset.frozen=paused?"1":"0";
@@ -1082,8 +1083,13 @@ gap:3px;
       if(!audioContext||audioContext.state==="closed"||!orb.isConnected)return;
       const paused=!rzMicEnabled||rzPaused||orb.dataset.state==="paused";
       const thinking=orb.dataset.state==="thinking";
-      const mic=paused?0:rzRms(microphoneAnalyser);
-      const voice=assistantSpeaking?rzRms(assistantAnalyser):0;
+      const now=performance.now();
+      if(now-rzLastMeterReadAt>=50){
+        rzLastMeterReadAt=now;
+        rzCachedMicRms=paused?0:rzRms(microphoneAnalyser,rzMicSamples);
+        rzCachedAssistantRms=assistantSpeaking?rzRms(assistantAnalyser,rzAssistantSamples):0;
+      }
+      const mic=rzCachedMicRms,voice=rzCachedAssistantRms;
       let target=1;
       if(!paused&&!thinking){
         if(assistantSpeaking&&voice>.006)target=1+Math.min(.18,Math.max(0,(voice-.004)*3.2));
@@ -1091,7 +1097,8 @@ gap:3px;
       }
       rzVisualScale+=(target-rzVisualScale)*.16;
       orb.style.setProperty("--rz-audio-scale",rzVisualScale.toFixed(3));
-      drawRzOrbCanvas(paused);
+      // Og‘ir canvas gradientlarini har frame emas, taxminan 12 FPS da chizamiz.
+      if(now-rzLastCanvasDrawAt>=80){drawRzOrbCanvas(paused);rzLastCanvasDrawAt=now;}
       rzAnimFrame=requestAnimationFrame(tick);
     };
     rzAnimFrame=requestAnimationFrame(tick);
@@ -1105,7 +1112,8 @@ gap:3px;
   }
   function scrollTranscriptToBottom(force=false){
     const area=getElement("rz-conversation-scroll");if(!area||(!force&&rzUserScrolledUp))return;
-    area.scrollTo({top:area.scrollHeight,behavior:"smooth"});
+    // Matn har 18 ms da yangilanadi: qayta-qayta smooth scroll boshlash mobil qurilmada qotish keltiradi.
+    area.scrollTop=area.scrollHeight;
   }
   function addTranscript(speaker,message,append=false,replace=false){
     const area=getElement("live-transcript");if(!area||(!message&&speaker!=="Ruszabon"))return null;
@@ -1413,9 +1421,16 @@ gap:3px;
     const output=s.outputTranscription?.text;
     if(output){
       if(rzLastUserBubble){rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;}
-      if(output.startsWith(rzTurnAssistantText))rzTurnAssistantText=output;
-      else if(!rzTurnAssistantText.startsWith(output))rzTurnAssistantText+=output;
-      queueRzAssistantText(output);
+      let delta="";
+      if(output.startsWith(rzTurnAssistantText)){
+        delta=output.slice(rzTurnAssistantText.length);
+        rzTurnAssistantText=output;
+      }else if(!rzTurnAssistantText.startsWith(output)){
+        // Ba'zi oqimlarda matn yig‘ilib keladi, boshqalarida esa alohida bo‘laklar keladi.
+        delta=output;
+        rzTurnAssistantText+=output;
+      }
+      if(delta)queueRzAssistantText(delta);
     }
     for(const p of (s.modelTurn?.parts||[])){
       if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm")){
@@ -1445,7 +1460,7 @@ gap:3px;
       onclose:e=>{console.warn("Ruszabon Live yopildi:",e);if(!manualRuszabonStop){liveSession=null;setRuszabonState("error","Internet uzildi. Aloqani tiklash uchun mikrofonni qayta bosing.");cleanupRuszabon({keepResume:true,skipClose:true});}}
     }});
     await liveSetupPromise;
-    if(!data.resumed)liveSession.sendClientContent({turns:[{role:"user",parts:[{text:"Начни разговор естественно и сразу по-русски: «Привет, ${name}! Как дела?» Не представляйся, не называй своё имя и не объясняй, кто ты. Задай только один короткий вопрос о самочувствии ученика и дождись ответа."}]}],turnComplete:true});
+    if(!data.resumed)liveSession.sendClientContent({turns:[{role:"user",parts:[{text:`Начни разговор естественно и сразу по-русски: «Привет, ${name}! Как дела?» Не представляйся, не называй своё имя и не объясняй, кто ты. Задай только один короткий вопрос о самочувствии ученика и дождись ответа.`}]}],turnComplete:true});
     else setLiveStatus("● Oldingi suhbat konteksti tiklandi.");
   }
   window.startRusMasterLive=async function(){
