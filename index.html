@@ -1022,14 +1022,14 @@ gap:3px;
     return googleGenAILoadPromise;
   }
   function setLiveStatus(message){const el=getElement("live-status");if(el)el.textContent=message;}
-  let rzLastAssistantBubble=null,rzLastUserBubble=null,rzPaused=false;
+  let rzLastAssistantBubble=null,rzLastUserBubble=null,rzLastCompletedUserBubble=null,rzPaused=false;
   function setRuszabonState(state,message){
     const status=getElement("live-status"),mascot=getElement("rz-mascot-stage")?.querySelector(".mascot"),start=getElement("live-start-btn");
     if(status&&message)status.textContent=message;
     if(mascot){mascot.classList.remove("rz-mascot-ready","rz-mascot-listening","rz-mascot-thinking","rz-mascot-speaking","rz-mascot-error");mascot.classList.add("rz-mascot-"+state);}
     if(start){start.style.background=state==="error"?"#b42318":state==="listening"?"#e17b19":state==="speaking"?"#0B63E0":"#0B63E0";}
   }
-  function addTranscript(speaker,message,append=false){
+  function addTranscript(speaker,message,append=false,replace=false){
     const area=getElement("live-transcript");if(!area||!message)return null;
     const isUser=speaker==="Sen"||speaker==="Siz",isAssistant=speaker==="Ruszabon";
     if(area.querySelector(".rz-empty"))area.innerHTML="";
@@ -1041,11 +1041,11 @@ gap:3px;
       if(isUser)rzLastUserBubble=bubble;else if(isAssistant)rzLastAssistantBubble=bubble;
     }
     const body=bubble.querySelector(".rz-message-body");
-    if(append)body.textContent+=message;else body.textContent=message;
+    if(append)body.textContent=replace?message:body.textContent+message;else body.textContent=message;
     area.scrollTop=area.scrollHeight;return bubble;
   }
   function decorateRuszabonErrors(errors){
-    const bubble=rzLastUserBubble,body=bubble?.querySelector(".rz-message-body");if(!body||!Array.isArray(errors))return;
+    const bubble=rzLastCompletedUserBubble||rzLastUserBubble,body=bubble?.querySelector(".rz-message-body");if(!body||!Array.isArray(errors))return;
     const original=body.textContent;if(!original)return;
     const matches=errors.filter(e=>e.spoken_fragment&&e.correction&&Number(e.confidence||0)>=.78).sort((a,b)=>String(b.spoken_fragment).length-String(a.spoken_fragment).length);
     let html="",cursor=0;
@@ -1189,8 +1189,8 @@ gap:3px;
     if(message?.sessionResumptionUpdate?.newHandle&&sayraReconnectHandleKey){try{sessionStorage.setItem(sayraReconnectHandleKey,message.sessionResumptionUpdate.newHandle);}catch(_){}}
     const s=message?.serverContent;if(!s)return;
     if(s.interrupted){stopRuszabonPlayback();setRuszabonState("listening","Tinglayapman. Gapiravering.");}
-    const input=s.inputTranscription?.text?.trim();if(input){latestTranscript=input;addTranscript("Siz",input,false);}
-    const output=s.outputTranscription?.text;if(output)addTranscript("Ruszabon",output,true);
+    const input=s.inputTranscription?.text?.trim();if(input){latestTranscript=input;addTranscript("Siz",input,Boolean(rzLastUserBubble),true);}
+    const output=s.outputTranscription?.text;if(output){if(rzLastUserBubble)rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;addTranscript("Ruszabon",output,true);}
     for(const p of (s.modelTurn?.parts||[])){if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm")){setRuszabonState("speaking","Ruszabon gapiryapti…");playAudio(p.inlineData.data,p.inlineData.mimeType);}}
     if(s.turnComplete){rzLastAssistantBubble=null;setRuszabonState("listening","Javobingizni kutyapman.");}
   }
@@ -1198,9 +1198,9 @@ gap:3px;
     const GoogleGenAI=await ensureGoogleGenAI(),ai=new GoogleGenAI({apiKey:data.token,apiVersion:data.apiVersion||"v1beta"});
     let ready=false;liveSetupPromise=new Promise((resolve,reject)=>{liveSetupResolve=resolve;liveSetupReject=reject;window.setTimeout(()=>{if(!ready)reject(new Error("Google AI 20 soniya ichida tayyor bo‘lmadi."));},20000);});
     liveSession=await ai.live.connect({model:data.model,config:data.config,callbacks:{
-      onopen:()=>setLiveStatus("● Ruszabon serveriga ulanish ochildi..."),
+      onopen:()=>setRuszabonState("thinking","Ruszabon serveriga ulanmoqda..."),
       onmessage:m=>{if(m?.setupComplete){ready=true;liveSetupResolve?.();return;}handleLiveMessage(m);},
-      onerror:e=>{console.error("Ruszabon Live:",e);if(!ready)liveSetupReject?.(new Error(e?.message||"Gemini Live xatosi"));setLiveStatus("● Ulanish xatosi: "+(e?.message||"qayta urinib ko‘ring"));},
+      onerror:e=>{console.error("Ruszabon Live:",e);if(!ready)liveSetupReject?.(new Error(e?.message||"Gemini Live xatosi"));setRuszabonState("error","Internet yoki AI serveriga ulanishda xato: "+(e?.message||"qayta urinib ko‘ring"));},
       onclose:e=>{console.warn("Ruszabon Live yopildi:",e);if(!manualRuszabonStop){liveSession=null;setLiveStatus("● Aloqa uzildi. Mikrofonni qayta bosib, suhbatni kontekst bilan davom ettiring.");cleanupRuszabon({keepResume:true,skipClose:true});}}
     }});
     await liveSetupPromise;
@@ -1246,7 +1246,7 @@ gap:3px;
         manualRuszabonStop=false;
         setLiveStatus("● Oldingi sessiya muddati tugagan. Yangi suhbat boshlandi.");
       }
-      await startMicrophone();setLiveStatus("● Ruszabon tayyor. Davom etishingiz mumkin.");
+      await startMicrophone();rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");pause.querySelector("span").textContent="Pauza";}setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");
     }catch(e){manualRuszabonStop=true;console.error("Ruszabon start:",e);const denied=e?.name==="NotAllowedError"||e?.name==="PermissionDeniedError";setRuszabonState("error",denied?"Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.":"Internet yoki server bilan aloqa uzildi: "+(e.message||"qayta urinib ko‘ring"));await cleanupRuszabon({keepResume:true});}
     finally{isLiveStarting=false;if(start&&!liveSession)start.disabled=false;}
   };
@@ -2818,7 +2818,7 @@ function showContent(id, title) {
 #page-speaking .rz-settings-toggle{justify-self:end;width:48px;height:48px;border:0;border-radius:15px;background:#e5efff;color:#0B63E0;display:grid;place-items:center;cursor:pointer}
 #page-speaking .rz-settings-toggle svg,#page-speaking .rz-back svg,#page-speaking .rz-actions svg,#page-speaking .rz-mic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #page-speaking .rz-left{grid-column:1;grid-row:2;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
-#page-speaking .sayra-settings{order:0;width:100%;margin:0;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;background:#fff;border:1px solid var(--rz-line);border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);transition:padding .2s,opacity .2s}
+#page-speaking .sayra-settings[hidden]{display:none!important}\n#page-speaking .sayra-settings{order:0;width:100%;margin:0;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;background:#fff;border:1px solid var(--rz-line);border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);transition:padding .2s,opacity .2s}
 #page-speaking .sayra-settings label{display:grid;gap:7px;min-width:0;color:#34445c;font-size:14px;font-weight:750}
 #page-speaking .sayra-settings select{width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1px solid #cbd7e6;border-radius:11px;background:#fff;color:#17263e;font:600 14px inherit}
 #page-speaking .sayra-settings .sayra-humor{min-height:46px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #cbd7e6;border-radius:11px;background:#fff;color:#34445c;font-size:13px}
