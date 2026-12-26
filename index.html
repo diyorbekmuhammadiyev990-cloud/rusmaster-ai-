@@ -1180,7 +1180,20 @@ gap:3px;
       sayraEvaluations=[];sayraSessionStartedAt=Date.now();latestTranscript="";captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
       if(start)start.style.display="none";if(stop)stop.style.display="inline-block";
       setLiveStatus(data.resumed?"● Oldingi suhbat tiklanmoqda...":"● Sayra bilan xavfsiz ulanish yaratilmoqda...");
-      await connectSayra(data);await startMicrophone();setLiveStatus(data.resumed?"● Suhbat tiklandi. Davom etamiz.":"● Sayra tayyor. U birinchi savolni berdi.");
+      try{
+        await connectSayra(data);
+      }catch(resumeError){
+        if(!data.resumed)throw resumeError;
+        console.warn("Sayra eski sessiyasini tiklay olmadi; yangi sessiya ochilmoqda:",resumeError);
+        try{if(liveSession)liveSession.close();}catch(_){}
+        liveSession=null;
+        try{sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
+        const fresh=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:cfg.level,mode:cfg.mode,humorEnabled:cfg.humor,resumeHandle:""}});
+        if(fresh.error||!fresh.data?.token)throw new Error("Oldingi sessiya muddati tugagan, yangi sessiya ham ochilmadi.");
+        await connectSayra(fresh.data);
+        setLiveStatus("● Oldingi sessiya muddati tugagan. Yangi suhbat boshlandi.");
+      }
+      await startMicrophone();setLiveStatus("● Sayra tayyor. Davom etishingiz mumkin.");
     }catch(e){console.error("Sayra start:",e);setLiveStatus("● Xatolik: "+(e.message||"Ulanib bo‘lmadi"));await cleanupSayra({keepResume:true});}
     finally{isLiveStarting=false;if(start&&!liveSession)start.disabled=false;}
   };
