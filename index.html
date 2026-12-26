@@ -4166,7 +4166,8 @@ function rmSyncTelegramBackButton(page) {
   const tgBack = window.Telegram?.WebApp?.BackButton;
   const inTelegram = rmIsTelegramMiniApp();
   document.body.classList.toggle('rm-telegram-runtime', inTelegram);
-  const isHomeOrAuth = page === 'home' || page === 'auth' || rmIsRegistrationVisible();
+  const modalIsOpen = typeof rmFindVisibleModal === 'function' && !!rmFindVisibleModal();
+  const isHomeOrAuth = page === 'auth' || rmIsRegistrationVisible() || (page === 'home' && !modalIsOpen);
   const webBack = document.getElementById('rm-fullscreen-home-return');
   if (webBack) {
     webBack.hidden = inTelegram || isHomeOrAuth;
@@ -4290,6 +4291,17 @@ if (rmBrowserBackButton && !window.__rmBrowserBackHandlerInstalled) {
   window.__rmBrowserBackHandlerInstalled = true;
 }
 rmSyncTelegramBackButton(window.rmAuthenticated ? (window.__rmCurrentRoute || 'home') : 'auth');
+
+// Modal ochilishi/yopilishi ham markaziy BackButton holatini yangilaydi.
+if (!window.__rmBackModalObserver && document.body) {
+  window.__rmBackModalObserver = new MutationObserver(() => {
+    rmSyncTelegramBackButton(window.rmAuthenticated ? (window.__rmCurrentRoute || 'home') : 'auth');
+  });
+  window.__rmBackModalObserver.observe(document.body, {
+    subtree: true, childList: true, attributes: true,
+    attributeFilter: ['class', 'style', 'hidden', 'aria-hidden']
+  });
+}
 
 function toast(s) {
 let x = document.getElementById('toast');
