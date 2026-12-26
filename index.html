@@ -1926,6 +1926,22 @@ html body.rm-marra-only-mode #main-app>.main>.section#page-marra{display:block!i
 html body.rm-marra-only-mode #rm-fullscreen-home-return{display:flex!important;visibility:visible!important;z-index:10020!important}
 </style>
 
+<style id="rm-telegram-back-button-v2">
+/* Telegram native BackButton yuqori panelda ko‘rinadi; web tugma ham Telegram safe-area ostida turadi. */
+html body #rm-fullscreen-home-return{
+  top:calc(max(env(safe-area-inset-top),var(--tg-content-safe-area-inset-top,0px)) + 8px)!important;
+  z-index:2147483647!important;
+}
+@media(max-width:900px), (pointer:coarse){
+  html body #rm-fullscreen-home-return{
+    top:calc(max(env(safe-area-inset-top),var(--tg-content-safe-area-inset-top,0px)) + 8px)!important;
+    left:10px!important;
+    min-height:42px!important;
+    padding:0 15px!important;
+  }
+}
+</style>
+
 <style id="rm-mobile-profile-and-back-v1">
 /* Mobil profil: o‘qilishi oson, bloklar ichida tartibli joylashuv */
 @media (max-width:760px){
@@ -4401,6 +4417,23 @@ function rmCloseSettingsPortal(){
   document.body.style.overflow=rmSettingsBodyOverflow;
   window.scrollTo(0,rmSettingsHomeScrollY);
 }
+function rmSyncTelegramBackButton(page) {
+  const tgBack = window.Telegram?.WebApp?.BackButton;
+  if (!tgBack) return;
+  if (!window.__rmTelegramBackHandlerInstalled) {
+    tgBack.onClick(() => {
+      if (document.body.classList.contains('rm-fullscreen-section')) switchSection('home');
+    });
+    window.__rmTelegramBackHandlerInstalled = true;
+  }
+  try {
+    if (page === 'home') tgBack.hide();
+    else tgBack.show();
+  } catch (error) {
+    console.debug('Telegram BackButton holatini yangilash imkoni bo‘lmadi:', error);
+  }
+}
+
 function switchSection(p) {
   const rmReturningFromSettings = p !== 'settings' && document.body.classList.contains('rm-settings-open');
   if(p==='settings') rmOpenSettingsPortal();
@@ -4419,6 +4452,7 @@ document.body.classList.toggle('rm-fullscreen-section', p !== 'home');
 document.body.classList.toggle('rm-marra-scroll-mode', p === 'marra');
 document.body.classList.toggle('rm-marra-only-mode', p === 'marra');
 document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
+rmSyncTelegramBackButton(p);
 let homeReturn = document.getElementById('rm-fullscreen-home-return');
 if (p !== 'home') {
   if (!homeReturn) {
@@ -9812,14 +9846,14 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
   document.addEventListener('touchstart',event=>{
     if(!isMobile() || !document.body.classList.contains('rm-fullscreen-section')) return;
     const page=document.querySelector('#main-app .section.active');
-    if(!page || page.id==='page-reels') return;
+    if(!page) return;
     const touch=event.touches && event.touches[0];
     if(!touch) return;
     const target=event.target;
-    if(target && target.closest('input,textarea,select,button,[contenteditable="true"]')) return;
+    if(target && target.closest('input,textarea,select,[contenteditable="true"],video')) return;
     startX=touch.clientX;
     startY=touch.clientY;
-    tracking=startX<=42;
+    tracking=startX<=64;
   },{passive:true});
   document.addEventListener('touchend',event=>{
     if(!tracking) return;
@@ -9828,9 +9862,8 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
     if(!touch) return;
     const dx=touch.clientX-startX;
     const dy=Math.abs(touch.clientY-startY);
-    if(dx>=95 && dy<=75 && document.body.classList.contains('rm-fullscreen-section')){
-      const page=document.querySelector('#main-app .section.active');
-      if(page && page.id!=='page-reels' && typeof window.go==='function') window.go('home');
+    if(dx>=75 && dy<=90 && document.body.classList.contains('rm-fullscreen-section')){
+      if(typeof window.go==='function') window.go('home');
     }
   },{passive:true});
   document.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
