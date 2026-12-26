@@ -1,0 +1,363 @@
+{
+  "title": "Sayra — 50-item speech evaluator benchmark",
+  "version": 1,
+  "instructions": "Record each phrase exactly as written. The evaluator must receive audio and a neutral transcript only; do not pass label, category, or expected_correction into the model. Score the 25 correct and 25 intentionally incorrect items separately. Detection target: at least 23/25 errors; false positives: at most 1/25 correct items. This dataset is not a measured result.",
+  "scoring": {
+    "correct_items": 25,
+    "incorrect_items": 25,
+    "min_detected_errors": 23,
+    "max_false_positives": 1
+  },
+  "items": [
+    {
+      "id": "C01",
+      "label": "correct",
+      "category": "cases",
+      "phrase": "Я живу в Ташкенте.",
+      "expected_correction": null
+    },
+    {
+      "id": "C02",
+      "label": "correct",
+      "category": "aspect",
+      "phrase": "Вчера я ходил в университет.",
+      "expected_correction": null
+    },
+    {
+      "id": "C03",
+      "label": "correct",
+      "category": "aspect",
+      "phrase": "Завтра я буду готовиться к экзамену.",
+      "expected_correction": null
+    },
+    {
+      "id": "C04",
+      "label": "correct",
+      "category": "lexical",
+      "phrase": "Я хочу стать прокурором, потому что хочу помогать людям.",
+      "expected_correction": null
+    },
+    {
+      "id": "C05",
+      "label": "correct",
+      "category": "agreement",
+      "phrase": "Моя сестра учится на втором курсе.",
+      "expected_correction": null
+    },
+    {
+      "id": "C06",
+      "label": "correct",
+      "category": "word_order",
+      "phrase": "После занятий я обычно читаю книги.",
+      "expected_correction": null
+    },
+    {
+      "id": "C07",
+      "label": "correct",
+      "category": "prepositions",
+      "phrase": "Мы договорились встретиться возле университета.",
+      "expected_correction": null
+    },
+    {
+      "id": "C08",
+      "label": "correct",
+      "category": "aspect",
+      "phrase": "Я уже посмотрел этот фильм.",
+      "expected_correction": null
+    },
+    {
+      "id": "C09",
+      "label": "correct",
+      "category": "past_habit",
+      "phrase": "Когда я был маленьким, я часто играл в футбол.",
+      "expected_correction": null
+    },
+    {
+      "id": "C10",
+      "label": "correct",
+      "category": "lexical",
+      "phrase": "Я интересуюсь историей и правом.",
+      "expected_correction": null
+    },
+    {
+      "id": "C11",
+      "label": "correct",
+      "category": "conditionals",
+      "phrase": "Если у меня будет время, я позвоню тебе.",
+      "expected_correction": null
+    },
+    {
+      "id": "C12",
+      "label": "correct",
+      "category": "cases",
+      "phrase": "Мне нравится изучать русский язык.",
+      "expected_correction": null
+    },
+    {
+      "id": "C13",
+      "label": "correct",
+      "category": "prepositions",
+      "phrase": "Я положил документы на стол.",
+      "expected_correction": null
+    },
+    {
+      "id": "C14",
+      "label": "correct",
+      "category": "motion_verbs",
+      "phrase": "Я пришёл домой поздно вечером.",
+      "expected_correction": null
+    },
+    {
+      "id": "C15",
+      "label": "correct",
+      "category": "prepositions",
+      "phrase": "Мы говорили о новой теме.",
+      "expected_correction": null
+    },
+    {
+      "id": "C16",
+      "label": "correct",
+      "category": "cases",
+      "phrase": "У меня нет свободного времени сегодня.",
+      "expected_correction": null
+    },
+    {
+      "id": "C17",
+      "label": "correct",
+      "category": "cases",
+      "phrase": "Я жду своего друга возле метро.",
+      "expected_correction": null
+    },
+    {
+      "id": "C18",
+      "label": "correct",
+      "category": "agreement",
+      "phrase": "Она хорошо говорит по-русски.",
+      "expected_correction": null
+    },
+    {
+      "id": "C19",
+      "label": "correct",
+      "category": "motion_verbs",
+      "phrase": "Я собираюсь поехать в Самарканд летом.",
+      "expected_correction": null
+    },
+    {
+      "id": "C20",
+      "label": "correct",
+      "category": "cases",
+      "phrase": "Преподаватель объяснил нам сложное правило.",
+      "expected_correction": null
+    },
+    {
+      "id": "C21",
+      "label": "correct",
+      "category": "aspect",
+      "phrase": "Я не успел закончить задание.",
+      "expected_correction": null
+    },
+    {
+      "id": "C22",
+      "label": "correct",
+      "category": "aspect",
+      "phrase": "Пока я готовил ужин, брат смотрел телевизор.",
+      "expected_correction": null
+    },
+    {
+      "id": "C23",
+      "label": "correct",
+      "category": "lexical",
+      "phrase": "Несмотря на усталость, он продолжал работать.",
+      "expected_correction": null
+    },
+    {
+      "id": "C24",
+      "label": "correct",
+      "category": "word_order",
+      "phrase": "Я бы хотел обсудить этот вопрос подробнее.",
+      "expected_correction": null
+    },
+    {
+      "id": "C25",
+      "label": "correct",
+      "category": "fluency",
+      "phrase": "Чем больше я практикуюсь, тем увереннее говорю.",
+      "expected_correction": null
+    },
+    {
+      "id": "E01",
+      "label": "incorrect",
+      "category": "cases",
+      "phrase": "Я вижу мой брат.",
+      "expected_correction": "Я вижу моего брата."
+    },
+    {
+      "id": "E02",
+      "label": "incorrect",
+      "category": "cases",
+      "phrase": "Я интересуюсь русский язык.",
+      "expected_correction": "Я интересуюсь русским языком."
+    },
+    {
+      "id": "E03",
+      "label": "incorrect",
+      "category": "cases",
+      "phrase": "У меня нет свободное время.",
+      "expected_correction": "У меня нет свободного времени."
+    },
+    {
+      "id": "E04",
+      "label": "incorrect",
+      "category": "cases",
+      "phrase": "Я дал книга другу.",
+      "expected_correction": "Я дал книгу другу."
+    },
+    {
+      "id": "E05",
+      "label": "incorrect",
+      "category": "cases",
+      "phrase": "Мы гордимся наш университет.",
+      "expected_correction": "Мы гордимся нашим университетом."
+    },
+    {
+      "id": "E06",
+      "label": "incorrect",
+      "category": "prepositions",
+      "phrase": "Я живу в Ташкент.",
+      "expected_correction": "Я живу в Ташкенте."
+    },
+    {
+      "id": "E07",
+      "label": "incorrect",
+      "category": "prepositions",
+      "phrase": "Я скучаю за тебя.",
+      "expected_correction": "Я скучаю по тебе."
+    },
+    {
+      "id": "E08",
+      "label": "incorrect",
+      "category": "prepositions",
+      "phrase": "Я думаю о это.",
+      "expected_correction": "Я думаю об этом."
+    },
+    {
+      "id": "E09",
+      "label": "incorrect",
+      "category": "verb_form",
+      "phrase": "Я хочу, чтобы он приходит сегодня.",
+      "expected_correction": "Я хочу, чтобы он пришёл сегодня."
+    },
+    {
+      "id": "E10",
+      "label": "incorrect",
+      "category": "aspect",
+      "phrase": "Вчера я буду смотреть фильм.",
+      "expected_correction": "Вчера я посмотрел фильм."
+    },
+    {
+      "id": "E11",
+      "label": "incorrect",
+      "category": "aspect",
+      "phrase": "Я уже делал домашнее задание. (Я его закончил.)",
+      "expected_correction": "Я уже сделал домашнее задание."
+    },
+    {
+      "id": "E12",
+      "label": "incorrect",
+      "category": "aspect",
+      "phrase": "Каждый день я прочитал книгу.",
+      "expected_correction": "Каждый день я читаю книгу."
+    },
+    {
+      "id": "E13",
+      "label": "incorrect",
+      "category": "motion_verbs",
+      "phrase": "Я вчера иду в университет.",
+      "expected_correction": "Вчера я ходил в университет."
+    },
+    {
+      "id": "E14",
+      "label": "incorrect",
+      "category": "motion_verbs",
+      "phrase": "Я еду пешком домой.",
+      "expected_correction": "Я иду пешком домой."
+    },
+    {
+      "id": "E15",
+      "label": "incorrect",
+      "category": "motion_verbs",
+      "phrase": "Завтра я ходил к врачу.",
+      "expected_correction": "Завтра я пойду к врачу."
+    },
+    {
+      "id": "E16",
+      "label": "incorrect",
+      "category": "agreement",
+      "phrase": "Моя брат работает в банке.",
+      "expected_correction": "Мой брат работает в банке."
+    },
+    {
+      "id": "E17",
+      "label": "incorrect",
+      "category": "agreement",
+      "phrase": "Эти студент хорошо учится.",
+      "expected_correction": "Этот студент хорошо учится."
+    },
+    {
+      "id": "E18",
+      "label": "incorrect",
+      "category": "agreement",
+      "phrase": "Красивый девушка говорит по-русски.",
+      "expected_correction": "Красивая девушка говорит по-русски."
+    },
+    {
+      "id": "E19",
+      "label": "incorrect",
+      "category": "agreement",
+      "phrase": "Два книга лежат на столе.",
+      "expected_correction": "Две книги лежат на столе."
+    },
+    {
+      "id": "E20",
+      "label": "incorrect",
+      "category": "agreement",
+      "phrase": "Я купил новая телефон.",
+      "expected_correction": "Я купил новый телефон."
+    },
+    {
+      "id": "E21",
+      "label": "incorrect",
+      "category": "lexical",
+      "phrase": "Я всегда стараюсь говорить по-русский.",
+      "expected_correction": "Я всегда стараюсь говорить по-русски."
+    },
+    {
+      "id": "E22",
+      "label": "incorrect",
+      "category": "lexical",
+      "phrase": "Он сделал решение.",
+      "expected_correction": "Он принял решение."
+    },
+    {
+      "id": "E23",
+      "label": "incorrect",
+      "category": "prepositions",
+      "phrase": "Я принял участие на конкурсе.",
+      "expected_correction": "Я принял участие в конкурсе."
+    },
+    {
+      "id": "E24",
+      "label": "incorrect",
+      "category": "aspect",
+      "phrase": "Мой друг сказал, что он придёт вчера.",
+      "expected_correction": "Мой друг сказал, что он пришёл вчера."
+    },
+    {
+      "id": "E25",
+      "label": "incorrect",
+      "category": "verb_form",
+      "phrase": "Я учу русский, чтобы могу свободно говорить.",
+      "expected_correction": "Я учу русский, чтобы мочь свободно говорить."
+    }
+  ]
+}
