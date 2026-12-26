@@ -1026,6 +1026,7 @@ gap:3px;
   function setLiveStatus(message){const el=getElement("live-status");if(el)el.textContent=message;}
   let rzLastAssistantBubble=null,rzLastUserBubble=null,rzLastCompletedUserBubble=null,rzPaused=false;
   let rzMicEnabled=false,rzUserScrolledUp=false,rzTypingQueue=[],rzTypingRaf=0,rzTypingLastAt=0,rzAssistantTurnComplete=false,rzOrbCanvasFrame=0;
+  let rzTurnAssistantText="",rzMemoryTurnSaved=false;
   function setRuszabonState(state,message){
     const status=getElement("live-status"),orb=getElement("rz-emoji-orb"),mic=getElement("live-start-btn");
     if(status&&message)status.textContent=message;
@@ -1172,6 +1173,7 @@ gap:3px;
     const btn=getElement("rz-pause-btn");if(btn){btn.setAttribute("aria-pressed",String(rzPaused));btn.querySelector("span").textContent=rzPaused?"Davom etish":"Pauza";btn.querySelector("svg").innerHTML=rzPaused?'<path d="m8 5 12 7-12 7z"/>':'<path d="M8 5v14M16 5v14"/>';}
     setRuszabonState(rzPaused?"paused":"listening",rzPaused?"Pauza. Davom etishga tayyorman.":"Tinglayapman. Ruscha javob bering.");
   };
+  getElement("sayra-level")?.addEventListener("change",event=>{event.currentTarget.dataset.userChanged="1";});
   document.getElementById("rz-settings-toggle")?.addEventListener("click",()=>{
     const panel=getElement("rz-settings-panel"),btn=getElement("rz-settings-toggle"),hidden=panel?.hasAttribute("hidden");
     if(!panel)return;if(hidden){panel.removeAttribute("hidden");btn?.setAttribute("aria-expanded","true");}else{panel.setAttribute("hidden","");btn?.setAttribute("aria-expanded","false");}
@@ -1232,7 +1234,8 @@ gap:3px;
     const src=audioContext.createBufferSource();src.buffer=buf;if(!assistantAnalyser){assistantAnalyser=audioContext.createAnalyser();assistantAnalyser.fftSize=256;assistantAnalyser.smoothingTimeConstant=.72;assistantAnalyser.connect(audioContext.destination);}src.connect(assistantAnalyser);audioSources.add(src);startRzAnimation();
     src.onended=()=>{audioSources.delete(src);try{src.disconnect();}catch(_){}if(!audioSources.size&&audioContext&&playbackTime<=audioContext.currentTime+.08){assistantSpeaking=false;if(!rzPaused&&liveSession&&!rzTypingQueue.length&&!rzTypingRaf)setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");}};
     // 100 ms zaxira tarmoqdagi kichik jitter paytida audio uzilishini kamaytiradi.
-    playbackTime=Math.max(playbackTime,audioContext.currentTime+.10);assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
+    const nextStart=playbackTime>audioContext.currentTime?playbackTime:audioContext.currentTime+.025;
+    playbackTime=nextStart;assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
   }
   function playRzMicTone(enabled){
     if(!audioContext||audioContext.state==="closed")return;
@@ -1357,6 +1360,26 @@ gap:3px;
     }
     microphoneSource.connect(captureNode);captureNode.connect(silentGain);silentGain.connect(audioContext.destination);
   }
+  async function saveRuszabonStudentMemory(userText,assistantText){
+    try{
+      const {data:auth}=await window.rmSupabase.auth.getUser(),user=auth?.user;if(!user)return;
+      const {data:old,error:readError}=await window.rmSupabase.from("speaking_student_memory")
+        .select("total_turns,recent_turns,current_level,difficulty_step,successful_streak")
+        .eq("user_id",user.id).maybeSingle();
+      if(readError)throw readError;
+      const recent=Array.isArray(old?.recent_turns)?old.recent_turns:[];
+      recent.push({user:String(userText).slice(0,1200),assistant:String(assistantText).slice(0,1200),at:new Date().toISOString()});
+      const row={
+        user_id:user.id,current_level:sayraSessionLevel||old?.current_level||"A1",
+        total_turns:Number(old?.total_turns||0)+1,recent_turns:recent.slice(-12),
+        difficulty_step:Number(old?.difficulty_step||1),successful_streak:Number(old?.successful_streak||0),
+        last_question:String(assistantText).slice(0,1200),last_answer:String(userText).slice(0,1200),
+        updated_at:new Date().toISOString()
+      };
+      const {error}=await window.rmSupabase.from("speaking_student_memory").upsert(row,{onConflict:"user_id"});
+      if(error)throw error;
+    }catch(error){console.warn("Ruszabon xotirasi saqlanmadi:",error?.message||error);}
+  }
   function handleLiveMessage(message){
     if(message?.sessionResumptionUpdate?.newHandle&&sayraReconnectHandleKey){try{sessionStorage.setItem(sayraReconnectHandleKey,message.sessionResumptionUpdate.newHandle);}catch(_){}}
     const s=message?.serverContent;if(!s)return;
@@ -1365,10 +1388,16 @@ gap:3px;
       setRuszabonState(rzMicEnabled?"listening":"paused",rzMicEnabled?"Gapingizni eshityapman.":"Mikrofon o‘chiq.");
     }
     const input=s.inputTranscription?.text?.trim();
-    if(input){latestTranscript=input;addTranscript("Siz",input,Boolean(rzLastUserBubble),true);}
+    if(input){
+      latestTranscript=input.startsWith(latestTranscript)?input:(latestTranscript.startsWith(input)?latestTranscript:[latestTranscript,input].filter(Boolean).join(" "));
+      rzMemoryTurnSaved=false;
+      addTranscript("Siz",input,Boolean(rzLastUserBubble),true);
+    }
     const output=s.outputTranscription?.text;
     if(output){
       if(rzLastUserBubble){rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;}
+      if(output.startsWith(rzTurnAssistantText))rzTurnAssistantText=output;
+      else if(!rzTurnAssistantText.startsWith(output))rzTurnAssistantText+=output;
       queueRzAssistantText(output);
     }
     for(const p of (s.modelTurn?.parts||[])){
@@ -1377,6 +1406,11 @@ gap:3px;
       }
     }
     if(s.turnComplete){
+      if(!rzMemoryTurnSaved&&latestTranscript.trim()&&rzTurnAssistantText.trim()){
+        rzMemoryTurnSaved=true;
+        saveRuszabonStudentMemory(latestTranscript,rzTurnAssistantText);
+        rzTurnAssistantText="";
+      }
       rzAssistantTurnComplete=true;
       if(!rzTypingQueue.length&&!assistantSpeaking){
         rzLastAssistantBubble=null;rzAssistantTurnComplete=false;
@@ -1408,8 +1442,14 @@ gap:3px;
       // AudioContext aynan foydalanuvchi bosgan zahoti ishga tushadi: iOS Safari autoplay chekloviga mos.
       audioContext=new (window.AudioContext||window.webkitAudioContext)();
       await audioContext.resume();
-      const cfg=settings();sayraSessionLevel=cfg.level;sayraSessionMode=cfg.mode;sayraSessionHumor=cfg.humor;
+      let cfg=settings();
       const auth=await window.rmSupabase.auth.getUser(),user=auth.data?.user;if(!user)throw new Error("Avval akkauntingizga kiring.");
+      const levelSelect=getElement("sayra-level");
+      if(levelSelect&&levelSelect.dataset.userChanged!=="1"){
+        const {data:memory}=await window.rmSupabase.from("speaking_student_memory").select("current_level").eq("user_id",user.id).maybeSingle();
+        if(memory?.current_level)levelSelect.value=memory.current_level;
+      }
+      cfg=settings();sayraSessionLevel=cfg.level;sayraSessionMode=cfg.mode;sayraSessionHumor=cfg.humor;
       let name=user.user_metadata?.full_name||user.user_metadata?.name||"do‘stim";
       const {data:profile}=await window.rmSupabase.from("profiles").select("display_name").eq("id",user.id).maybeSingle();if(profile?.display_name?.trim())name=profile.display_name.trim();
       name=String(name).trim().split(/\s+/)[0]||"do‘stim";sayraReconnectHandleKey="sayra-live-resume-"+user.id;
@@ -1422,7 +1462,7 @@ gap:3px;
         throw new Error("Ruszabon serveri: "+detail);
       }
       if(!data?.token||!data?.config)throw new Error(data?.error||"Ruszabon uchun vaqtinchalik token olinmadi.");
-      sayraEvaluations=[];sayraTtfaSamples=[];sayraSpeechEndAt=0;sayraSessionStartedAt=Date.now();latestTranscript="";captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
+      sayraEvaluations=[];sayraTtfaSamples=[];sayraSpeechEndAt=0;sayraSessionStartedAt=Date.now();latestTranscript="";rzTurnAssistantText="";rzMemoryTurnSaved=false;captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
       if(start){start.style.display="inline-flex";start.disabled=true;}
       if(stop)stop.style.display="inline-flex";
       if(send)send.disabled=false;
@@ -1470,7 +1510,7 @@ gap:3px;
     if(sayraWorkletUrl){try{URL.revokeObjectURL(sayraWorkletUrl);}catch(_){}sayraWorkletUrl=null;}
     if(rzAnimFrame){cancelAnimationFrame(rzAnimFrame);rzAnimFrame=0;}if(rzFeedbackTimer){clearTimeout(rzFeedbackTimer);rzFeedbackTimer=0;}stopRzTyping();rzMicEnabled=false;audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;microphoneAnalyser=null;assistantAnalyser=null;playbackTime=0;assistantSpeaking=false;rzSpeechFrames=0;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");const label=pause.querySelector("span");if(label)label.textContent="Pauza";}
     const start=getElement("live-start-btn"),stop=getElement("live-stop-btn"),send=getElement("rz-text-send");if(start){start.style.display="inline-flex";start.disabled=false;start.setAttribute("aria-pressed","false");start.title="Mikrofonni yoqish";}if(stop)stop.style.display="none";if(send)send.disabled=true;
-    getElement("live-speaking-studio")?.classList.remove("session-active");getElement("rz-settings-panel")?.removeAttribute("hidden");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","true");
+    getElement("live-speaking-studio")?.classList.remove("session-active");getElement("rz-settings-panel")?.setAttribute("hidden","");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","false");
   }
   async function saveRuszabonReport(){
     if(!sayraSessionStartedAt)return;
@@ -8769,6 +8809,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pageshow',sync);
   window.addEventListener('resize',sync,{passive:true});
+  window.addEventListener('orientationchange',()=>window.setTimeout(sync,120),{passive:true});
 })();
 </script>
 <!-- Ruszabon Premium oynasi -->
@@ -9907,10 +9948,12 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
   window.__rmMobileNavVisibilityV3=true;
   const sync=()=>{
     const appVisible=!app.hidden && getComputedStyle(app).display!=='none';
+    const mobileView=window.matchMedia('(max-width:900px), (pointer:coarse)').matches;
     if(appVisible){
       nav.hidden=false;
-      nav.style.removeProperty('display');
       nav.removeAttribute('aria-hidden');
+      if(mobileView) nav.style.setProperty('display','grid','important');
+      else nav.style.removeProperty('display');
     }else{
       nav.setAttribute('aria-hidden','true');
       nav.style.setProperty('display','none','important');
