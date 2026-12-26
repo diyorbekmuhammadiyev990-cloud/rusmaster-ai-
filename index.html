@@ -966,7 +966,7 @@ margin:0;
   let sayraReconnectHandleKey="", sayraSessionStartedAt=0, sayraSessionLevel="A1";
   let sayraSessionMode="gentle", sayraSessionHumor=false, sayraEvaluations=[];
   let sayraPlacementMode=false,sayraPlacementCount=0,sayraSessionId=null,sayraSessionType="conversation",sayraScenario="",sayraToneSoftened=false;
-  let captureBuffer=[], captureActive=false, captureSamples=0, silenceSamples=0, latestTranscript="";
+  let captureBuffer=[], captureActive=false, captureSamples=0, silenceSamples=0, latestTranscript="",sayraCurrentQuestion="";
   let sayraSpeechEndAt=0, sayraTtfaSamples=[];
   const getElement=id=>document.getElementById(id);
   async function ensureGoogleGenAI(){
@@ -1309,12 +1309,26 @@ margin:0;
     if(!liveSession){setRuszabonState("ready","Avval mikrofonni bosing va suhbatni boshlang.");return;}
     rmMaybeSoftenTone(text);
     try{
+      sayraCurrentQuestion=getLastTutorQuestion();
       liveSession.sendRealtimeInput({text});
       addTranscript("Siz",text,false);latestTranscript=text;rzTurnAssistantText="";rzMemoryTurnSaved=false;rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;
       input.value="";if(button)button.disabled=true;
       setRuszabonState(rzMicEnabled?"thinking":"paused",rzMicEnabled?"Ruszabon javob tayyorlamoqda...":"Xabar yuborildi. Mikrofon o‘chiq.");
     }catch(error){console.error("Matn yuborilmadi:",error);setRuszabonState("error","Xabar yuborilmadi. Qayta urinib ko‘ring.");}
   };
+  function getLastTutorQuestion(){
+    const items=[...document.querySelectorAll("#live-transcript .rz-message.assistant .rz-message-body")];
+    return String(items.at(-1)?.textContent||"").trim().slice(0,1200);
+  }
+  function getPriorDialogueContext(){
+    const rows=[...document.querySelectorAll("#live-transcript .rz-message")].map(node=>({
+      role:node.classList.contains("user")?"Ученик":"Преподаватель",
+      text:String(node.querySelector(".rz-message-body")?.textContent||"").trim()
+    })).filter(row=>row.text);
+    const lastUser=rows.map(x=>x.role).lastIndexOf("Ученик");
+    if(lastUser>=0)rows.splice(lastUser,1);
+    return rows.slice(-8).map(row=>row.role+": "+row.text).join("\\n").slice(0,5000);
+  }
   function settings(){const mode=getElement("sayra-mode")?.value||"gentle";return{level:getElement("sayra-level")?.value||"A1",mode,humor:mode==="funny",sessionType:getElement("sayra-session-type")?.value||"conversation",scenario:getElement("sayra-scenario")?.value||""};}
   function average(key){const a=sayraEvaluations.filter(x=>x?.[key]!==null&&x?.[key]!==undefined).map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;}
   function renderReport(r,saved){
@@ -1346,12 +1360,65 @@ margin:0;
       },{onConflict:"user_id,error_key"});if(error)console.warn("Xato tarixi saqlanmadi:",error.message);
     }catch(e){console.warn("Xato tarixi:",e);}
   }
-  async function evaluateTurn(chunks,transcript){
+  function renderTurnAnalysis(ev,question){
+    const area=getElement("live-transcript");if(!area)return;
+    const card=document.createElement("section");card.className="rz-analysis-card";
+    const title=document.createElement("h4");title.textContent="Javobingiz tahlili";card.appendChild(title);
+    if(ev.assessment_status!=="assessed"){
+      const warning=document.createElement("p");warning.className="rz-analysis-warning";
+      warning.textContent=ev.assessment_status==="no_speech"?"Ovoz aniqlanmadi. Mikrofonni yaqinroq tutib, javobni qayta ayting.":"Audio aniq eshitilmadi. Ishonchli baho berilmadi — javobni yana bir marta ayting.";
+      card.appendChild(warning);
+    }
+    const grid=document.createElement("div");grid.className="rz-analysis-grid";
+    const metrics=[
+      ["Grammatika","grammar_score"],
+      ["Savolga javob","question_coverage_score"],
+      ["Mantiqiy moslik","logical_relevance_score"],
+      ["Intonatsiya","intonation_score"]
+    ];
+    for(const [label,key] of metrics){
+      const cell=document.createElement("div");cell.className="rz-analysis-metric";
+      const value=document.createElement("b");const score=ev[key];
+      value.textContent=ev.assessment_status!=="assessed"||score===null||score===undefined?"—":Math.round(Number(score))+"/100";
+      const caption=document.createElement("small");caption.textContent=label;cell.append(value,caption);grid.appendChild(cell);
+    }
+    card.appendChild(grid);
+    const coverage=document.createElement("p");coverage.className="rz-analysis-note";
+    const coverageLabels={full:"To‘liq javob",partial:"Qisman javob",none:"Savolga javob berilmadi",unclear:"Javobni aniqlab bo‘lmadi"};
+    coverage.textContent="Savol qamrovi: "+(coverageLabels[ev.question_coverage_status]||"Aniqlanmadi")+". "+(ev.question_coverage_note_uz||"");
+    card.appendChild(coverage);
+    const logic=document.createElement("p");logic.className="rz-analysis-note";logic.textContent="Mantiqiy moslik: "+(ev.logical_notes_uz||"Izoh mavjud emas.");card.appendChild(logic);
+    const intonation=document.createElement("p");intonation.className="rz-analysis-muted";
+    intonation.textContent=ev.intonation_notes_uz||"Ruscha intonatsiya hozircha alohida baholanmaydi.";
+    card.appendChild(intonation);
+    const errTitle=document.createElement("h5");errTitle.textContent="Eng muhim xatolar";card.appendChild(errTitle);
+    const errors=document.createElement("ol");
+    (ev.errors||[]).filter(x=>x.type==="grammar"||x.type==="lexical").slice(0,3).forEach(item=>{
+      const li=document.createElement("li");li.textContent=(item.spoken_fragment||"")+" → "+(item.correction||"")+" — "+(item.explanation_uz||"");errors.appendChild(li);
+    });
+    if(!errors.children.length){const li=document.createElement("li");li.textContent=ev.assessment_status==="assessed"?"Ishonchli aniqlangan muhim xato yo‘q.":"Audio qayta yuborilgach xatolar tekshiriladi.";errors.appendChild(li);}
+    card.appendChild(errors);
+    const sampleTitle=document.createElement("h5");sampleTitle.textContent="Namunaviy javob";card.appendChild(sampleTitle);
+    const sample=document.createElement("p");sample.className="rz-analysis-sample";sample.textContent=ev.sample_answer||"Audio aniq eshitilgach namunaviy javob ko‘rsatiladi.";card.appendChild(sample);
+    const retry=document.createElement("button");retry.type="button";retry.className="rz-analysis-retry";retry.textContent="↻ Qayta urinish";
+    retry.addEventListener("click",()=>{
+      if(!liveSession){setLiveStatus("Qayta urinish uchun avval suhbatni boshlang.");return;}
+      const prompt=String(ev.retry_prompt||question||"Последний вопрос").trim();
+      sayraCurrentQuestion=question||sayraCurrentQuestion;
+      try{
+        liveSession.sendClientContent({turns:[{role:"user",parts:[{text:"Повтори ученику этот же вопрос более простыми словами, учитывая уровень "+sayraSessionLevel+": "+prompt+". Не отвечай за ученика. После вопроса замолчи и жди его устного ответа."}]}],turnComplete:true});
+        setLiveStatus("Savol qayta berilmoqda. Javobingizni rus tilida ayting.");
+      }catch(error){console.warn("Qayta urinish yuborilmadi:",error);setLiveStatus("Qayta urinishni boshlash imkoni bo‘lmadi.");}
+    });
+    card.appendChild(retry);area.appendChild(card);area.scrollTop=area.scrollHeight;
+  }
+  async function evaluateTurn(chunks,transcript,question,context){
     if(!chunks.length||chunks.reduce((n,c)=>n+c.length,0)<3200)return;
     try{
       const audioBase64=await encodeAudioInWorker(chunks);
-      const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-speaking-evaluate",{body:{audioBase64,transcript:transcript||"",level:sayraSessionLevel,placementMode:sayraPlacementMode}});
-      if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);
+      const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-speaking-evaluate",{body:{audioBase64,transcript:transcript||"",questionText:question||"",dialogueContext:context||"",level:sayraSessionLevel,placementMode:sayraPlacementMode}});
+      if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);renderTurnAnalysis(ev,question||"");
+      if(sayraSessionId){const {data:auth}=await window.rmSupabase.auth.getUser();if(auth?.user)await window.rmSupabase.from("speaking_tutor_messages").update({analysis:ev}).eq("session_id",sayraSessionId).eq("user_id",auth.user.id).eq("role","user").eq("content",String(transcript||"").slice(0,2500));}
       if(sayraPlacementMode)await updateRuszabonPlacement(ev);else updateRuszabonDifficulty(ev);
       for(const e of (ev.errors||[])){if(Number(e.confidence||0)>=.78)persistError(e);}
       decorateRuszabonErrors(ev.errors||[]);
@@ -1362,9 +1429,9 @@ margin:0;
   }
   function finishCapture(){
     if(!captureBuffer.length){captureActive=false;captureSamples=0;silenceSamples=0;return;}
-    const chunks=captureBuffer.slice(),transcript=latestTranscript;captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;sayraSpeechEndAt=performance.now();
+    const chunks=captureBuffer.slice(),transcript=latestTranscript,question=sayraCurrentQuestion||getLastTutorQuestion(),context=getPriorDialogueContext();captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;sayraSpeechEndAt=performance.now();
     // Tekshiruvchi alohida ishlaydi; Live javobini kutib turmaydi.
-    const task=new Promise(resolve=>window.setTimeout(resolve,900)).then(()=>evaluateTurn(chunks,transcript));
+    const task=new Promise(resolve=>window.setTimeout(resolve,900)).then(()=>evaluateTurn(chunks,transcript,question,context));
     pendingEvaluations.push(task);task.finally(()=>{pendingEvaluations=pendingEvaluations.filter(x=>x!==task);});
   }
   function processFrame(raw){
@@ -1488,6 +1555,7 @@ margin:0;
     }
     const input=s.inputTranscription?.text?.trim();
     if(input){
+      if(!latestTranscript.trim())sayraCurrentQuestion=getLastTutorQuestion();
       if(rzMemoryTurnSaved){latestTranscript=input;rzTurnAssistantText="";rzMemoryTurnSaved=false;}
       else latestTranscript=input.startsWith(latestTranscript)?input:(latestTranscript.startsWith(input)?latestTranscript:[latestTranscript,input].filter(Boolean).join(" "));
       addTranscript("Siz",input,Boolean(rzLastUserBubble),true);
@@ -1642,7 +1710,7 @@ margin:0;
     const errors=sayraEvaluations.flatMap(x=>x.errors||[]).filter(x=>Number(x.confidence||0)>=.78).sort((a,b)=>Number(b.severity||0)-Number(a.severity||0));
     const unique=[],seen=new Set();for(const e of errors){const k=e.error_key||e.correction;if(!seen.has(k)){seen.add(k);unique.push(e);}if(unique.length===3)break;}
     const latency=[...sayraTtfaSamples].sort((a,b)=>a-b),median=latency.length?latency[Math.floor((latency.length-1)/2)]:null,p95=latency.length?latency[Math.min(latency.length-1,Math.ceil(latency.length*.95)-1)]:null;
-    const report={grammar_score:average("grammar_score"),vocabulary_score:average("vocabulary_score"),pronunciation_score:average("pronunciation_score"),intonation_score:average("intonation_score"),fluency_score:average("fluency_score"),errors:unique,drills:[...unique.map(x=>x.correction||x.rule||"To‘g‘ri gapni qayta ayting."),"Savolga to‘liq gap bilan javob bering.","Bir mavzu haqida 30 soniya ruscha gapiring.","Yangi qoidaga oid 5 ta gap tuzing."].slice(0,3),evaluation_count:sayraEvaluations.length,ttfa_median_ms:median,ttfa_p95_ms:p95};
+    const report={grammar_score:average("grammar_score"),vocabulary_score:average("vocabulary_score"),question_coverage_score:average("question_coverage_score"),logical_relevance_score:average("logical_relevance_score"),pronunciation_score:average("pronunciation_score"),intonation_score:null,intonation_status:"not_available_for_ru",fluency_score:average("fluency_score"),errors:unique,drills:[...unique.map(x=>x.correction||x.rule||"To‘g‘ri gapni qayta ayting."),"Savolga to‘liq gap bilan javob bering.","Bir mavzu haqida 30 soniya ruscha gapiring.","Yangi qoidaga oid 5 ta gap tuzing."].slice(0,3),evaluation_count:sayraEvaluations.length,ttfa_median_ms:median,ttfa_p95_ms:p95};
     const {error}=await window.rmSupabase.from("speaking_session_reports").insert({user_id:id,level:sayraSessionLevel,coaching_mode:sayraSessionMode,humor_enabled:sayraSessionHumor,vocabulary_score:report.vocabulary_score,started_at:new Date(sayraSessionStartedAt).toISOString(),ended_at:new Date().toISOString(),duration_seconds:Math.max(0,Math.round((Date.now()-sayraSessionStartedAt)/1000)),grammar_score:report.grammar_score,pronunciation_score:report.pronunciation_score,intonation_score:report.intonation_score,fluency_score:report.fluency_score,report});
     renderReport(report,!error);if(error)console.warn("Hisobot saqlanmadi:",error.message);
     if(sayraSessionId){
@@ -2131,6 +2199,23 @@ html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
 }
 </style>
 
+<style>
+#page-speaking .rz-analysis-card{margin:12px 0 16px;padding:14px;border:1px solid #cbdcf0;border-radius:16px;background:#f8fbff;color:#152b48;box-shadow:0 5px 18px rgba(20,50,90,.07)}
+#page-speaking .rz-analysis-card h4{margin:0 0 10px;font-size:16px;font-weight:850}
+#page-speaking .rz-analysis-card h5{margin:13px 0 6px;font-size:13px;font-weight:850}
+#page-speaking .rz-analysis-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#page-speaking .rz-analysis-metric{min-width:0;padding:10px 6px;border:1px solid #dce7f5;border-radius:11px;background:#fff;text-align:center}
+#page-speaking .rz-analysis-metric b{display:block;font-size:18px;color:#0756a8}
+#page-speaking .rz-analysis-metric small{display:block;margin-top:3px;font-size:11px;line-height:1.25;color:#526782}
+#page-speaking .rz-analysis-note,#page-speaking .rz-analysis-muted,#page-speaking .rz-analysis-warning{margin:9px 0 0;font-size:13px;line-height:1.5}
+#page-speaking .rz-analysis-muted{color:#7b5a13}
+#page-speaking .rz-analysis-warning{padding:9px 11px;border-radius:10px;background:#fff4dc;color:#704b00;font-weight:700}
+#page-speaking .rz-analysis-card ol{margin:6px 0 0;padding-left:20px}
+#page-speaking .rz-analysis-card li{margin:5px 0;font-size:13px;line-height:1.45}
+#page-speaking .rz-analysis-sample{margin:0;padding:10px 12px;border-left:3px solid #1682d8;border-radius:8px;background:#fff;font-size:14px;line-height:1.55}
+#page-speaking .rz-analysis-retry{margin-top:12px;min-height:40px;padding:9px 16px;border:0;border-radius:11px;background:#075bb4;color:#fff;font-weight:800;cursor:pointer}
+@media(max-width:560px){#page-speaking .rz-analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <button id="rm-fullscreen-home-return" type="button" aria-label="Ortga" hidden>← <span>Ortga</span></button>
