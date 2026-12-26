@@ -1482,6 +1482,16 @@ gap:3px;
         }
       });
 
+      // Gemini Live avval server setupComplete xabarini yuboradi.
+      // Birinchi prompt faqat server to'liq tayyor bo'lgandan keyin yuboriladi.
+      let resolveLiveSetup;
+      let rejectLiveSetup;
+      let liveSetupCompleted = false;
+      const liveSetupPromise = new Promise((resolve, reject) => {
+        resolveLiveSetup = resolve;
+        rejectLiveSetup = reject;
+      });
+
       liveSession = await ai.live.connect({
         model: data.model,
 
@@ -1504,32 +1514,61 @@ gap:3px;
        
 callbacks: {
   onopen: () => {
-    setLiveStatus("● Qattiqqo‘l ustoz bilan dars boshlandi!");
-    if (startButton) startButton.style.display = "none";
-    if (stopButton) stopButton.style.display = "inline-block";
+    setLiveStatus("● Ulanish ochildi. AI serveri tayyorlanmoqda...");
   },
 
   onmessage: (message) => {
+    if (message?.setupComplete) {
+      liveSetupCompleted = true;
+      resolveLiveSetup();
+      return;
+    }
     handleLiveMessage(message);
   },
 
   onerror: (event) => {
     console.error("Gemini Live xatosi:", event);
-    setLiveStatus("● Suhbatda xatolik yuz berdi.");
+    const detail = event?.message || event?.error?.message || "Noma’lum ulanish xatosi.";
+    if (!liveSetupCompleted) rejectLiveSetup(new Error(detail));
+    setLiveStatus("● Xatolik: " + detail);
   },
 
-  onclose: () => {
+  onclose: (event) => {
+    if (!liveSetupCompleted) {
+      rejectLiveSetup(new Error("Google serveri tayyorlik xabarini bermasdan ulanishni yopdi."));
+    }
+    console.warn("Gemini Live yopildi:", event);
     setLiveStatus("● Suhbat yopildi.");
   }
 }
 });
 
-liveSession.sendClientContent({
-  turns: [{ role: "user", parts: [{ text: "Begin the lesson now. Follow your OPENING instructions exactly. Speak first, address the student by their known name, and ask the first Russian speaking question." }] }],
-  turnComplete: true
-});
+      if (startButton) startButton.style.display = "none";
+      if (stopButton) stopButton.style.display = "inline-block";
+      setLiveStatus("● Google AI serverining tayyorligi kutilmoqda...");
 
-startMicrophone();
+      let setupTimeoutId;
+      try {
+        await Promise.race([
+          liveSetupPromise,
+          new Promise((_, reject) => {
+            setupTimeoutId = window.setTimeout(
+              () => reject(new Error("Google AI serveri 15 soniya ichida tayyor bo‘lmadi.")),
+              15000
+            );
+          })
+        ]);
+      } finally {
+        window.clearTimeout(setupTimeoutId);
+      }
+
+      setLiveStatus("● AI tayyor. Birinchi savol yuborilmoqda...");
+      liveSession.sendClientContent({
+        turns: [{ role: "user", parts: [{ text: "Begin the lesson now. Follow your OPENING instructions exactly. Speak first, address the student by their known name, and ask the first Russian speaking question." }] }],
+        turnComplete: true
+      });
+
+      startMicrophone();
 
     } catch (error) {
       console.error("Live Speaking xatosi:", error);
