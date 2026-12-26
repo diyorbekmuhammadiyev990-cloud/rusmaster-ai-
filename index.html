@@ -4170,8 +4170,10 @@ function rmSyncTelegramBackButton(page) {
   const isHomeOrAuth = page === 'auth' || rmIsRegistrationVisible() || (page === 'home' && !modalIsOpen);
   const webBack = document.getElementById('rm-fullscreen-home-return');
   if (webBack) {
-    webBack.hidden = inTelegram || isHomeOrAuth;
-    webBack.setAttribute('aria-hidden', String(inTelegram || isHomeOrAuth));
+    const shouldHideWebBack = inTelegram || isHomeOrAuth;
+    if (webBack.hidden !== shouldHideWebBack) webBack.hidden = shouldHideWebBack;
+    const ariaHidden = String(shouldHideWebBack);
+    if (webBack.getAttribute('aria-hidden') !== ariaHidden) webBack.setAttribute('aria-hidden', ariaHidden);
   }
   if (!tgBack) return;
   if (!window.__rmTelegramBackHandlerInstalled) {
