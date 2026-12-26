@@ -20,6 +20,7 @@ alter table public.speaking_session_reports add constraint speaking_session_repo
 alter table public.speaking_session_reports add column if not exists vocabulary_score smallint;
 alter table public.speaking_session_reports drop constraint if exists speaking_session_reports_vocabulary_score_check;
 alter table public.speaking_session_reports add constraint speaking_session_reports_vocabulary_score_check check(vocabulary_score is null or vocabulary_score between 0 and 100);
+alter table public.speaking_session_reports alter column coaching_mode set default 'gentle', alter column humor_enabled set default false;
 
 create table if not exists public.speaking_tutor_sessions (
  id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
