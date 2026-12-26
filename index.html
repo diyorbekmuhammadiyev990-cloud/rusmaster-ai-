@@ -1398,21 +1398,68 @@ margin:0;
   async function saveRuszabonStudentMemory(userText,assistantText){
     try{
       const {data:auth}=await window.rmSupabase.auth.getUser(),user=auth?.user;if(!user)return;
+      const userMessage=String(userText||"").trim().slice(0,2500),assistantMessage=String(assistantText||"").trim().slice(0,2500);
+      if(sayraSessionId){
+        const {error:messageError}=await window.rmSupabase.from("speaking_tutor_messages").insert([
+          {session_id:sayraSessionId,user_id:user.id,role:"user",content:userMessage,message_kind:"conversation"},
+          {session_id:sayraSessionId,user_id:user.id,role:"assistant",content:assistantMessage,message_kind:"conversation"}
+        ]);
+        if(messageError)console.warn("Suhbat xabarlari saqlanmadi:",messageError.message);
+        const questionParts=assistantMessage.match(/[^?？]*[?？]/g)||[];
+        const question=String(questionParts[questionParts.length-1]||"").trim();
+        if(question.length>=5&&question.length<=500){
+          const normalized=question.toLocaleLowerCase("ru-RU").replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
+          if(normalized){
+            const {error:questionError}=await window.rmSupabase.from("speaking_question_history").insert({
+              user_id:user.id,session_id:sayraSessionId,question_text:question,normalized_question:normalized,
+              topic:sayraScenario||"general",level:sayraSessionLevel,
+              question_type:sayraPlacementMode?"placement":sayraScenario?"roleplay":"conversation"
+            });
+            if(questionError&&questionError.code!=="23505")console.warn("Savol tarixi saqlanmadi:",questionError.message);
+          }
+        }
+      }
       const {data:old,error:readError}=await window.rmSupabase.from("speaking_student_memory")
-        .select("total_turns,recent_turns,current_level,difficulty_step,successful_streak")
+        .select("total_turns,recent_turns,recent_topics,current_level,difficulty_step,successful_streak,memory_summary,placement_completed,placement_attempts")
         .eq("user_id",user.id).maybeSingle();
       if(readError)throw readError;
       const recent=Array.isArray(old?.recent_turns)?old.recent_turns:[];
-      recent.push({user:String(userText).slice(0,1200),assistant:String(assistantText).slice(0,1200),at:new Date().toISOString()});
+      recent.push({user:userMessage.slice(0,1200),assistant:assistantMessage.slice(0,1200),at:new Date().toISOString()});
       const row={
         user_id:user.id,current_level:sayraSessionLevel||old?.current_level||"A1",
         total_turns:Number(old?.total_turns||0)+1,recent_turns:recent.slice(-12),
-        last_question:String(assistantText).slice(0,1200),last_answer:String(userText).slice(0,1200),
+        recent_topics:old?.recent_topics||[],memory_summary:old?.memory_summary||"",
+        difficulty_step:Number(old?.difficulty_step||1),successful_streak:Number(old?.successful_streak||0),
+        character_mode:sayraSessionMode,tone_softened:sayraToneSoftened,
+        placement_completed:old?.placement_completed||!sayraPlacementMode,
+        placement_attempts:Number(old?.placement_attempts||sayraPlacementCount),
+        last_question:assistantMessage.slice(0,1200),last_answer:userMessage.slice(0,1200),
         updated_at:new Date().toISOString()
       };
       const {error}=await window.rmSupabase.from("speaking_student_memory").upsert(row,{onConflict:"user_id"});
       if(error)throw error;
     }catch(error){console.warn("Ruszabon xotirasi saqlanmadi:",error?.message||error);}
+  }
+  async function updateRuszabonPlacement(evaluation){
+    if(!sayraPlacementMode||evaluation?.assessment_status!=="assessed")return;
+    sayraPlacementCount++;
+    const candidates=sayraEvaluations.filter(x=>x?.assessment_status==="assessed"&&Number(x?.placement_confidence||0)>=.45&&["A1","A2","B1","B2","C1"].includes(x?.estimated_level));
+    const {data:auth}=await window.rmSupabase.auth.getUser(),user=auth?.user;if(!user)return;
+    const shouldFinish=(sayraPlacementCount>=4&&candidates.length>=3)||sayraPlacementCount>=6;
+    if(!shouldFinish){
+      await window.rmSupabase.from("speaking_student_memory").upsert({user_id:user.id,current_level:"A1",placement_completed:false,placement_attempts:sayraPlacementCount,character_mode:sayraSessionMode,tone_softened:sayraToneSoftened,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+      setLiveStatus("Darajangiz aniqlanmoqda… "+sayraPlacementCount+"/6 javob");
+      return;
+    }
+    const rank={A1:1,A2:2,B1:3,B2:4,C1:5};
+    const ranked=candidates.map(x=>x.estimated_level).sort((a,b)=>rank[a]-rank[b]);
+    const detected=ranked.length?ranked[Math.floor((ranked.length-1)/2)]:"A1";
+    sayraSessionLevel=detected;sayraPlacementMode=false;
+    const levelSelect=getElement("sayra-level");if(levelSelect)levelSelect.value=detected;
+    await window.rmSupabase.from("speaking_student_memory").upsert({user_id:user.id,current_level:detected,placement_completed:true,placement_attempts:sayraPlacementCount,character_mode:sayraSessionMode,tone_softened:sayraToneSoftened,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+    addTranscript("Daraja","Sizning taxminiy darajangiz: "+detected+". Endi mashqlar shu darajaga moslashtiriladi.",false);
+    setLiveStatus("Darajangiz aniqlandi: "+detected+". Endi ruscha suhbatni davom ettiramiz.");
+    try{liveSession?.sendClientContent({turns:[{role:"user",parts:[{text:"Определение уровня завершено. Предварительный уровень ученика "+detected+". Теперь прекрати тестирование и продолжай обычную разговорную практику на этом уровне. Задай один естественный вопрос по контексту."}]}],turnComplete:true});}catch(error){console.warn("Placement yakunlandi, Live ko‘rsatmasi yuborilmadi:",error);}
   }
   function handleLiveMessage(message){
     if(message?.sessionResumptionUpdate?.newHandle&&sayraReconnectHandleKey){try{sessionStorage.setItem(sayraReconnectHandleKey,message.sessionResumptionUpdate.newHandle);}catch(_){}}
@@ -1426,6 +1473,7 @@ margin:0;
       if(rzMemoryTurnSaved){latestTranscript=input;rzTurnAssistantText="";rzMemoryTurnSaved=false;}
       else latestTranscript=input.startsWith(latestTranscript)?input:(latestTranscript.startsWith(input)?latestTranscript:[latestTranscript,input].filter(Boolean).join(" "));
       addTranscript("Siz",input,Boolean(rzLastUserBubble),true);
+      rmMaybeSoftenTone(input);
     }
     const output=s.outputTranscription?.text;
     if(output){
