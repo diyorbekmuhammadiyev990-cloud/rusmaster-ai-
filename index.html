@@ -1192,7 +1192,7 @@ gap:3px;
     const input=s.inputTranscription?.text?.trim();if(input){latestTranscript=input;addTranscript("Siz",input,false);}
     const output=s.outputTranscription?.text;if(output)addTranscript("Ruszabon",output,true);
     for(const p of (s.modelTurn?.parts||[])){if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm")){setRuszabonState("speaking","Ruszabon gapiryapti…");playAudio(p.inlineData.data,p.inlineData.mimeType);}}
-    if(s.turnComplete){rzLastAssistantBubble=null;rzLastUserBubble=null;setRuszabonState("listening","Javobingizni kutyapman.");}
+    if(s.turnComplete){rzLastAssistantBubble=null;setRuszabonState("listening","Javobingizni kutyapman.");}
   }
   async function connectRuszabon(data){
     const GoogleGenAI=await ensureGoogleGenAI(),ai=new GoogleGenAI({apiKey:data.token,apiVersion:data.apiVersion||"v1beta"});
@@ -1210,7 +1210,7 @@ gap:3px;
   window.startRusMasterLive=async function(){
     if(isLiveStarting||liveSession)return;isLiveStarting=true;manualRuszabonStop=false;
     const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start)start.disabled=true;
-    setLiveStatus("● Ruszabon va mikrofon tayyorlanmoqda...");
+    setRuszabonState("thinking","Ruszabon va mikrofon tayyorlanmoqda...");
     try{
       if(!navigator.mediaDevices?.getUserMedia)throw new Error("Mikrofon uchun HTTPS ulanishi va ruxsat kerak.");
       const cfg=settings();sayraSessionLevel=cfg.level;sayraSessionMode=cfg.mode;sayraSessionHumor=cfg.humor;
@@ -1229,7 +1229,8 @@ gap:3px;
       }
       if(!data?.token||!data?.config)throw new Error(data?.error||"Ruszabon uchun vaqtinchalik token olinmadi.");
       sayraEvaluations=[];sayraTtfaSamples=[];sayraSpeechEndAt=0;sayraSessionStartedAt=Date.now();latestTranscript="";captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
-      if(start)start.style.display="none";if(stop)stop.style.display="inline-block";
+      if(start)start.style.display="none";if(stop)stop.style.display="inline-flex";
+      getElement("live-speaking-studio")?.classList.add("session-active");getElement("rz-settings-panel")?.setAttribute("hidden","");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","false");
       setLiveStatus(data.resumed?"● Oldingi suhbat tiklanmoqda...":"● Ruszabon bilan xavfsiz ulanish yaratilmoqda...");
       try{
         await connectRuszabon(data);
@@ -1246,7 +1247,7 @@ gap:3px;
         setLiveStatus("● Oldingi sessiya muddati tugagan. Yangi suhbat boshlandi.");
       }
       await startMicrophone();setLiveStatus("● Ruszabon tayyor. Davom etishingiz mumkin.");
-    }catch(e){manualRuszabonStop=true;console.error("Ruszabon start:",e);setLiveStatus("● Xatolik: "+(e.message||"Ulanib bo‘lmadi"));await cleanupRuszabon({keepResume:true});}
+    }catch(e){manualRuszabonStop=true;console.error("Ruszabon start:",e);const denied=e?.name==="NotAllowedError"||e?.name==="PermissionDeniedError";setRuszabonState("error",denied?"Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.":"Internet yoki server bilan aloqa uzildi: "+(e.message||"qayta urinib ko‘ring"));await cleanupRuszabon({keepResume:true});}
     finally{isLiveStarting=false;if(start&&!liveSession)start.disabled=false;}
   };
   async function cleanupRuszabon(options={}){
@@ -1260,7 +1261,8 @@ gap:3px;
     }catch(e){console.warn("Ruszabon cleanup:",e);}
     if(sayraWorkletUrl){try{URL.revokeObjectURL(sayraWorkletUrl);}catch(_){}sayraWorkletUrl=null;}
     audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;playbackTime=0;assistantSpeaking=false;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;
-    const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start){start.style.display="inline-block";start.disabled=false;}if(stop)stop.style.display="none";
+    const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start){start.style.display="inline-flex";start.disabled=false;}if(stop)stop.style.display="none";
+    getElement("live-speaking-studio")?.classList.remove("session-active");getElement("rz-settings-panel")?.removeAttribute("hidden");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","true");
   }
   async function saveRuszabonReport(){
     if(!sayraSessionStartedAt)return;
@@ -1273,10 +1275,10 @@ gap:3px;
     renderReport(report,!error);if(error)console.warn("Hisobot saqlanmadi:",error.message);
   }
   window.stopRusMasterLive=async function(){
-    manualRuszabonStop=true;setLiveStatus("● Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
+    manualRuszabonStop=true;setRuszabonState("thinking","Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
     await Promise.race([Promise.allSettled(pendingEvaluations),new Promise(r=>setTimeout(r,8000))]);
     await saveRuszabonReport();await cleanupRuszabon();try{if(sayraReconnectHandleKey)sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
-    sayraSessionStartedAt=0;setLiveStatus("● Mashg‘ulot tugadi. Hisobotni pastda ko‘rishingiz mumkin.");
+    sayraSessionStartedAt=0;setRuszabonState("ready","Mashg‘ulot tugadi. Hisobot quyida.");
   };
 
 </script>
@@ -2844,13 +2846,13 @@ function showContent(id, title) {
 #page-speaking .rz-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #page-speaking .rz-chat-head h3{margin:0;color:#172b49;font-size:18px;font-weight:850}
 #page-speaking .rz-chat-head span{color:#52627a;font-size:14px}
-#page-speaking #live-transcript{display:flex;flex-direction:column;gap:12px;width:100%;min-height:420px;max-height:min(66vh,760px);overflow-y:auto;overscroll-behavior:contain;padding:16px;background:#fff;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);scrollbar-gutter:stable}
+#page-speaking #live-transcript{display:flex;flex-direction:column;gap:12px;width:100%;min-height:420px;max-height:none;overflow:visible;padding:16px;background:#fff;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);scrollbar-gutter:stable}
 #page-speaking .rz-message{max-width:88%;padding:12px 15px;border-radius:16px;color:#17263e;font-size:16px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
 #page-speaking .rz-message.assistant{align-self:flex-start;background:#eef4fc;border:1px solid #dbe6f5;border-bottom-left-radius:5px}
 #page-speaking .rz-message.user{align-self:flex-end;background:#e5efff;border:1px solid #c6dcff;border-bottom-right-radius:5px}
 #page-speaking .rz-message .rz-speaker{display:block;margin-bottom:4px;color:#405572;font-size:12px;font-weight:850}
 #page-speaking .rz-message.assistant .rz-speaker{color:#0B63E0}
-#page-speaking .rz-error-word{padding:0;border:0;border-bottom:2px wavy #e17b19;background:transparent;color:#a44e00;font:inherit;font-weight:800;cursor:pointer}
+#page-speaking .rz-error-word{padding:0;border:0;border-bottom:2px dashed #e17b19;background:transparent;color:#a44e00;font:inherit;font-weight:800;cursor:pointer}
 #page-speaking .rz-error-detail{display:block;margin-top:8px;padding:9px 10px;border-radius:10px;background:#fff3e5;color:#693b0d;font-size:14px}
 #page-speaking .rz-empty{margin:auto;color:#52627a;text-align:center;font-size:16px}
 #page-speaking #sayra-report{grid-column:1/-1;grid-row:3;width:100%;max-width:none;margin:0;padding:18px;background:#fff;border:1px solid #dce5f0;border-radius:18px;color:#17263e;text-align:left;box-shadow:0 6px 18px rgba(20,45,80,.05)}
