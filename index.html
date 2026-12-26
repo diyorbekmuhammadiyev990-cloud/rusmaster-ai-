@@ -8309,7 +8309,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     client.rpc('rm_public_xp_leaderboard'),
     client.from('user_xp').select('total_xp').eq('user_id',user.id).maybeSingle(),
     client.from('user_vocabulary_progress').select('word_id').eq('user_id',user.id),
-    client.from('course_lesson_progress').select('lesson_key,completed').eq('user_id',user.id),
+    client.from('course_lesson_progress').select('lesson_key,level,score,completed,updated_at').eq('user_id',user.id),
     client.from('user_achievements').select('achievement_key').eq('user_id',user.id),
     client.from('xp_transactions').select('xp_amount,created_at').eq('user_id',user.id).gte('created_at',from),
     client.from('lessons').select('id,level').eq('is_published',true),
