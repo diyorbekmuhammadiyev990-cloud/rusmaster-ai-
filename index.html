@@ -1108,7 +1108,7 @@ gap:3px;
     if(!captureBuffer.length){captureActive=false;captureSamples=0;silenceSamples=0;return;}
     const chunks=captureBuffer.slice(),transcript=latestTranscript;captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;
     // Tekshiruvchi alohida ishlaydi; Live javobini kutib turmaydi.
-    const task=new Promise(resolve=>window.setTimeout(resolve,900)).then(()=>evaluateTurn(chunks,latestTranscript||transcript));
+    const task=new Promise(resolve=>window.setTimeout(resolve,900)).then(()=>evaluateTurn(chunks,transcript));
     pendingEvaluations.push(task);task.finally(()=>{pendingEvaluations=pendingEvaluations.filter(x=>x!==task);});
   }
   function processFrame(raw){
