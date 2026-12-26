@@ -1575,6 +1575,7 @@ body.rm-fullscreen-section #main-app{display:block!important;width:100vw!importa
 body.rm-fullscreen-section #main-app>.main{display:block!important;width:100vw!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important}
 body.rm-fullscreen-section #main-app>.main>.section.active{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:28px clamp(18px,3vw,48px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;border-radius:0!important;box-sizing:border-box!important;background:linear-gradient(145deg,#f5f9ff,#edf5ff 55%,#fff)!important}
 #rm-fullscreen-home-return{position:fixed!important;z-index:10020!important;top:14px!important;left:16px!important;display:flex!important;align-items:center!important;gap:7px!important;min-height:42px!important;padding:0 15px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:14px!important;background:linear-gradient(120deg,#0755c9,#087ee8)!important;color:#fff!important;font:800 12px Manrope,sans-serif!important;box-shadow:0 8px 24px #063b8c40!important;cursor:pointer!important}
+#rm-fullscreen-home-return[hidden]{display:none!important}
 #page-reels{background:radial-gradient(ellipse at 50% 0%,#0c3972,#020b1b 70%)!important;padding:0!important;overflow:hidden!important}
 #page-reels .rm-reels-heading,#page-reels .rm-reels-feed-head{display:none!important}
 #page-reels .rm-reels-admin-bar{position:relative;z-index:2;margin:10px auto 8px;max-width:540px}
@@ -1947,6 +1948,7 @@ html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
 
 </head>
 <body>
+<button id="rm-fullscreen-home-return" type="button" onclick="go('home')" aria-label="Bosh sahifaga qaytish">← <span>Ortga</span></button>
 <section id="auth-screen" aria-label="Ruszabon ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
   <div style="width:min(100%,520px);">
     <div style="text-align:center;margin-bottom:22px">
@@ -4188,9 +4190,9 @@ document.body.classList.toggle('rm-marra-scroll-mode', p === 'marra');
 document.body.classList.toggle('rm-marra-only-mode', p === 'marra');
 document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
 rmSyncTelegramBackButton(p);
-// Eski sahifa ustidagi floating “← Ortga” tugmasi olib tashlangan.
-// Ortga qaytish Telegram native BackButton va chapdan-o‘ngga swipe orqali bajariladi.
-document.getElementById('rm-fullscreen-home-return')?.remove();
+// Web ortga tugmasi ichki bo‘limlarda ko‘rinadi, bosh sahifada yashiriladi.
+const rmHomeReturnButton = document.getElementById('rm-fullscreen-home-return');
+if (rmHomeReturnButton) rmHomeReturnButton.hidden = p === 'home';
 if (p === 'vocab' && !window.rmVocabCategoriesLoaded) {
   window.rmVocabCategoriesLoaded = true;
   window.rmLoadVocabularyCategories?.();
