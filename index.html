@@ -962,7 +962,7 @@ margin:0;
   const rzReducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
   let playbackTime=0, assistantSpeaking=false, isLiveStarting=false, manualRuszabonStop=false;
   let liveSetupPromise=null, liveSetupResolve=null, liveSetupReject=null;
-  let sayraWorkletUrl=null, workletRemainder=new Float32Array(0), audioSources=new Set(), pendingEvaluations=[];
+  let sayraWorkletUrl=null, workletRemainder=new Float32Array(0), audioSources=new Set(), pendingEvaluations=[],pendingMemorySaves=[];
   let sayraReconnectHandleKey="", sayraSessionStartedAt=0, sayraSessionLevel="A1";
   let sayraSessionMode="gentle", sayraSessionHumor=false, sayraEvaluations=[];
   let sayraPlacementMode=false,sayraPlacementCount=0,sayraSessionId=null,sayraSessionType="conversation",sayraScenario="",sayraToneSoftened=false;
@@ -1307,6 +1307,7 @@ margin:0;
     const input=getElement("rz-text-input"),button=getElement("rz-text-send");
     const text=input?.value?.trim();if(!text)return;
     if(!liveSession){setRuszabonState("ready","Avval mikrofonni bosing va suhbatni boshlang.");return;}
+    rmMaybeSoftenTone(text);
     try{
       liveSession.sendRealtimeInput({text});
       addTranscript("Siz",text,false);latestTranscript=text;rzTurnAssistantText="";rzMemoryTurnSaved=false;rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;
@@ -1514,7 +1515,7 @@ margin:0;
     if(s.turnComplete){
       if(!rzMemoryTurnSaved&&latestTranscript.trim()&&rzTurnAssistantText.trim()){
         rzMemoryTurnSaved=true;
-        saveRuszabonStudentMemory(latestTranscript,rzTurnAssistantText);
+        const memoryTask=saveRuszabonStudentMemory(latestTranscript,rzTurnAssistantText);pendingMemorySaves.push(memoryTask);memoryTask.finally(()=>{pendingMemorySaves=pendingMemorySaves.filter(x=>x!==memoryTask);});
         rzTurnAssistantText="";
       }
       rzAssistantTurnComplete=true;
@@ -1554,7 +1555,8 @@ margin:0;
         .select("current_level,character_mode,placement_completed,placement_attempts,tone_softened")
         .eq("user_id",user.id).maybeSingle();
       sayraPlacementMode=!memory?.placement_completed;
-      sayraPlacementCount=Number(memory?.placement_attempts||0);
+      sayraPlacementCount=0;
+      if(sayraPlacementMode)await window.rmSupabase.from("speaking_student_memory").upsert({user_id:user.id,current_level:"A1",placement_completed:false,placement_attempts:0,character_mode:memory?.character_mode||"gentle",tone_softened:Boolean(memory?.tone_softened),updated_at:new Date().toISOString()},{onConflict:"user_id"});
       sayraToneSoftened=Boolean(memory?.tone_softened);
       const levelSelect=getElement("sayra-level");
       if(levelSelect&&levelSelect.dataset.userChanged!=="1"&&memory?.current_level)levelSelect.value=memory.current_level;
@@ -1674,6 +1676,8 @@ margin:0;
     }
     const scenario=getElement("sayra-scenario");
     if(scenario&&!scenario.dataset.rzBound){scenario.addEventListener("change",event=>{if(event.currentTarget.value&&getElement("sayra-session-type"))getElement("sayra-session-type").value="roleplay";});scenario.dataset.rzBound="1";}
+    const sessionType=getElement("sayra-session-type");
+    if(sessionType&&!sessionType.dataset.rzBound){sessionType.addEventListener("change",event=>{if(event.currentTarget.value==="roleplay"&&scenario&&!scenario.value)scenario.value="taxi";});sessionType.dataset.rzBound="1";}
     const settingsButton=getElement("rz-settings-toggle");
     if(settingsButton&&!settingsButton.dataset.rzBound){
       settingsButton.addEventListener("click",()=>{
@@ -1700,6 +1704,7 @@ margin:0;
   window.stopRusMasterLive=async function(){
     manualRuszabonStop=true;stopRuszabonPlayback();setRuszabonState("thinking","Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
     await Promise.race([Promise.allSettled(pendingEvaluations),new Promise(r=>setTimeout(r,8000))]);
+    await Promise.race([Promise.allSettled(pendingMemorySaves),new Promise(r=>setTimeout(r,5000))]);
     await saveRuszabonReport();await cleanupRuszabon();try{if(sayraReconnectHandleKey)sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
     sayraSessionStartedAt=0;sayraSessionId=null;setRuszabonState("ready","Mashg‘ulot tugadi. Hisobot quyida.");
   };
