@@ -964,7 +964,8 @@ margin:0;
   let liveSetupPromise=null, liveSetupResolve=null, liveSetupReject=null;
   let sayraWorkletUrl=null, workletRemainder=new Float32Array(0), audioSources=new Set(), pendingEvaluations=[];
   let sayraReconnectHandleKey="", sayraSessionStartedAt=0, sayraSessionLevel="A1";
-  let sayraSessionMode="strict", sayraSessionHumor=true, sayraEvaluations=[];
+  let sayraSessionMode="gentle", sayraSessionHumor=false, sayraEvaluations=[];
+  let sayraPlacementMode=false,sayraPlacementCount=0,sayraSessionId=null,sayraSessionType="conversation",sayraScenario="",sayraToneSoftened=false;
   let captureBuffer=[], captureActive=false, captureSamples=0, silenceSamples=0, latestTranscript="";
   let sayraSpeechEndAt=0, sayraTtfaSamples=[];
   const getElement=id=>document.getElementById(id);
@@ -1240,13 +1241,13 @@ margin:0;
       setRuszabonState(rzMicEnabled?"thinking":"paused",rzMicEnabled?"Ruszabon javob tayyorlamoqda...":"Xabar yuborildi. Mikrofon o‘chiq.");
     }catch(error){console.error("Matn yuborilmadi:",error);setRuszabonState("error","Xabar yuborilmadi. Qayta urinib ko‘ring.");}
   };
-  function settings(){return{level:getElement("sayra-level")?.value||"A1",mode:getElement("sayra-mode")?.value==="soft"?"soft":"strict",humor:Boolean(getElement("sayra-humor")?.checked)};}
-  function average(key){const a=sayraEvaluations.map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;}
+  function settings(){const mode=getElement("sayra-mode")?.value||"gentle";return{level:getElement("sayra-level")?.value||"A1",mode,humor:mode==="funny",sessionType:getElement("sayra-session-type")?.value||"conversation",scenario:getElement("sayra-scenario")?.value||""};}
+  function average(key){const a=sayraEvaluations.filter(x=>x?.[key]!==null&&x?.[key]!==undefined).map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;}
   function renderReport(r,saved){
     const panel=getElement("sayra-report");if(!panel)return;panel.hidden=false;panel.innerHTML="";
     const h=document.createElement("h3");h.textContent="Ruszabon — mashg‘ulot hisoboti";panel.appendChild(h);
     const grid=document.createElement("div");grid.className="sayra-score-grid";
-    for(const [label,key] of [["Grammatika","grammar_score"],["Talaffuz","pronunciation_score"],["Intonatsiya","intonation_score"],["Ravonlik","fluency_score"]]){
+    for(const [label,key] of [["Grammatika","grammar_score"],["Lug‘at boyligi","vocabulary_score"],["Ravonlik","fluency_score"],["Talaffuz","pronunciation_score"]]){
       const c=document.createElement("div");c.className="sayra-score";const b=document.createElement("b");b.textContent=r[key]==null?"—":r[key]+"/100";
       const s=document.createElement("small");s.textContent=label;c.append(b,s);grid.appendChild(c);
     }panel.appendChild(grid);
@@ -3128,7 +3129,7 @@ function showContent(id, title) {
 #page-speaking .rz-settings-toggle svg,#page-speaking .rz-back svg,#page-speaking .rz-actions svg,#page-speaking .rz-mic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #page-speaking .rz-left{grid-column:1;grid-row:2;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 #page-speaking .sayra-settings[hidden]{display:none!important}
-#page-speaking .sayra-settings{order:0;width:100%;margin:0;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;background:#fff;border:1px solid var(--rz-line);border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);transition:padding .2s,opacity .2s}
+#page-speaking .sayra-settings{order:0;width:100%;margin:0;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;background:#fff;border:1px solid var(--rz-line);border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);transition:padding .2s,opacity .2s}
 #page-speaking .sayra-settings label{display:grid;gap:7px;min-width:0;color:#34445c;font-size:14px;font-weight:750}
 #page-speaking .sayra-settings select{width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1px solid #cbd7e6;border-radius:11px;background:#fff;color:#17263e;font:600 14px inherit}
 #page-speaking .sayra-settings .sayra-humor{min-height:46px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #cbd7e6;border-radius:11px;background:#fff;color:#34445c;font-size:13px}
@@ -3152,6 +3153,11 @@ function showContent(id, title) {
 #page-speaking #live-stop-btn{background:#fff4e9;border-color:#f4c28f;color:#9a4d0b}
 #page-speaking .rz-pause-btn[aria-pressed="true"]{background:#fff3e4;border-color:#f3c18a;color:#9a4d0b}
 #page-speaking .live-hint{order:4;width:100%;margin:0;padding:10px 12px;border-radius:12px;background:#fff;color:#52627a;border:1px solid #e0e7f0;font-size:14px;line-height:1.5;text-align:center}
+#page-speaking .rz-quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#page-speaking .rz-quick-actions button{min-height:38px;padding:7px 12px;border:1px solid #cbd9eb;border-radius:12px;background:#fff;color:#164a91;font-size:13px;font-weight:750;cursor:pointer}
+#page-speaking .rz-history-panel{display:grid;gap:7px;margin:0 0 12px;padding:10px;border:1px solid #dce5f0;border-radius:14px;background:#fff;max-height:260px;overflow:auto}
+#page-speaking .rz-history-item{width:100%;padding:9px 11px;border:1px solid #dce5f0;border-radius:10px;background:#f4f8ff;color:#173456;text-align:left;font-size:13px;cursor:pointer}
+#page-speaking .rz-history-message{margin:0;padding:8px 10px;border-radius:10px;background:#f3f6fb;color:#17263e;font-size:13px;white-space:pre-wrap}
 #page-speaking .rz-right{grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column;gap:14px}
 #page-speaking .rz-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #page-speaking .rz-chat-head h3{margin:0;color:#172b49;font-size:18px;font-weight:850}
@@ -3228,10 +3234,15 @@ function showContent(id, title) {
       <label>Daraja
         <select id="sayra-level"><option value="A1">A1 — Boshlang‘ich</option><option value="A2">A2 — Elementar</option><option value="B1">B1 — O‘rta</option><option value="B2">B2 — O‘rtadan yuqori</option><option value="C1">C1 — Ilg‘or</option></select>
       </label>
-      <label>Uslub
-        <select id="sayra-mode"><option value="strict">Qat’iy</option><option value="soft">Yumshoq</option></select>
+      <label>Xarakter
+        <select id="sayra-mode"><option value="gentle">Mehribon</option><option value="funny">Hazilkash</option><option value="strict">Qattiqqo‘l</option></select>
       </label>
-      <label class="sayra-humor"><input id="sayra-humor" type="checkbox" checked> Yengil hazil</label>
+      <label>Mashg‘ulot
+        <select id="sayra-session-type"><option value="conversation">Erkin suhbat</option><option value="roleplay">Rolli o‘yin</option></select>
+      </label>
+      <label>Vaziyat
+        <select id="sayra-scenario"><option value="">Mavzu tanlanadi</option><option value="taxi">Taksi</option><option value="cafe">Kafe</option><option value="job_interview">Ishga kirish</option><option value="doctor">Shifokor</option><option value="market">Bozor</option><option value="hotel">Mehmonxona</option></select>
+      </label>
     </div>
 
     <div class="rz-hero">
@@ -3253,6 +3264,13 @@ function showContent(id, title) {
       </div>
     </div>
 
+    <div class="rz-quick-actions" aria-label="Suhbat yordamchilari">
+      <button type="button" data-rz-help="slow">🐢 Sekinroq</button>
+      <button type="button" data-rz-help="understand">❓ Tushunmadim</button>
+      <button type="button" data-rz-help="advice">💡 Maslahat</button>
+      <button type="button" id="rz-history-btn">🕘 Tarix</button>
+    </div>
+    <div id="rz-history-panel" class="rz-history-panel" hidden></div>
     <div class="rz-composer" aria-label="Suhbat boshqaruvi">
       <input id="rz-text-input" type="text" inputmode="text" autocomplete="off" placeholder="Xabar yozing..." aria-label="Xabar yozish">
       <button id="rz-text-send" class="rz-composer-btn rz-send" type="button" aria-label="Xabarni yuborish" title="Yuborish" disabled>
