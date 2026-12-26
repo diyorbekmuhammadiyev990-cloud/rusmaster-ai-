@@ -1408,7 +1408,7 @@ margin:0;
         const questionParts=assistantMessage.match(/[^?？]*[?？]/g)||[];
         const question=String(questionParts[questionParts.length-1]||"").trim();
         if(question.length>=5&&question.length<=500){
-          const normalized=question.toLocaleLowerCase("ru-RU").replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
+          const normalized=question.toLocaleLowerCase("ru-RU").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
           if(normalized){
             const {error:questionError}=await window.rmSupabase.from("speaking_question_history").insert({
               user_id:user.id,session_id:sayraSessionId,question_text:question,normalized_question:normalized,
@@ -1627,6 +1627,47 @@ margin:0;
     renderReport(report,!error);if(error)console.warn("Hisobot saqlanmadi:",error.message);
     if(sayraSessionId)await window.rmSupabase.from("speaking_tutor_sessions").update({status:"completed",ended_at:new Date().toISOString(),scores:report,summary_uz:"Mashg‘ulot yakunlandi."}).eq("id",sayraSessionId).eq("user_id",id);
   }
+  function initRzTutorControls(){
+    const level=getElement("sayra-level");
+    if(level&&!level.dataset.rzBound){level.addEventListener("change",event=>{event.currentTarget.dataset.userChanged="1";});level.dataset.rzBound="1";}
+    const mode=getElement("sayra-mode");
+    if(mode&&!mode.dataset.rzBound){
+      mode.dataset.previous=mode.value||"gentle";
+      mode.addEventListener("change",async event=>{
+        const select=event.currentTarget,next=select.value,previous=select.dataset.previous||"gentle";
+        if(next==="strict"&&previous!=="strict"){
+          const accepted=window.confirm("QATTIQQO‘L rejimi haqida ogohlantirish\\n\\nAI javobingizdagi xatolarni keskin, dramatik va achchiq kinoya bilan tanqid qiladi. Tanqid faqat ruscha javobingizga qaratiladi. So‘kinish yoki shaxsiy, milliy, diniy va oilaviy kamsitish bo‘lmaydi. Istalgan payt Mehribon rejimiga qaytishingiz mumkin.\\n\\nDavom etasizmi?");
+          if(!accepted){select.value=previous;return;}
+        }
+        select.dataset.previous=next;select.dataset.userChanged="1";sayraToneSoftened=false;sayraSessionMode=next;sayraSessionHumor=next==="funny";
+        try{const {data}=await window.rmSupabase.auth.getUser();if(data?.user)await window.rmSupabase.from("speaking_student_memory").update({character_mode:next,tone_softened:false,updated_at:new Date().toISOString()}).eq("user_id",data.user.id);}catch(error){console.warn("Xarakter saqlanmadi:",error);}
+        if(liveSession){const labels={gentle:"Mehribon",funny:"Hazilkash",strict:"Qattiqqo‘l"};try{liveSession.sendClientContent({turns:[{role:"user",parts:[{text:"Настройка характера изменилась. Теперь используй стиль: "+labels[next]+". Соблюдай безопасные границы и продолжай текущий разговор одним логичным вопросом."}]}],turnComplete:true});}catch(error){console.warn("Xarakter o‘zgarishi yuborilmadi:",error);}}
+      });
+      mode.dataset.rzBound="1";
+    }
+    const scenario=getElement("sayra-scenario");
+    if(scenario&&!scenario.dataset.rzBound){scenario.addEventListener("change",event=>{if(event.currentTarget.value&&getElement("sayra-session-type"))getElement("sayra-session-type").value="roleplay";});scenario.dataset.rzBound="1";}
+    const settingsButton=getElement("rz-settings-toggle");
+    if(settingsButton&&!settingsButton.dataset.rzBound){
+      settingsButton.addEventListener("click",()=>{
+        const panel=getElement("rz-settings-panel"),hidden=panel?.hasAttribute("hidden");
+        if(!panel)return;
+        if(hidden){panel.removeAttribute("hidden");settingsButton.setAttribute("aria-expanded","true");}
+        else{panel.setAttribute("hidden","");settingsButton.setAttribute("aria-expanded","false");}
+      });
+      settingsButton.dataset.rzBound="1";
+    }
+    const historyButton=getElement("rz-history-btn");
+    if(historyButton&&!historyButton.dataset.rzBound){historyButton.addEventListener("click",window.rmLoadSpeakingHistory);historyButton.dataset.rzBound="1";}
+    document.querySelectorAll("[data-rz-help]").forEach(button=>{
+      if(button.dataset.rzBound)return;
+      button.addEventListener("click",()=>window.rzTutorQuickAction(button.dataset.rzHelp));
+      button.dataset.rzBound="1";
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initRzTutorControls,{once:true});
+  else initRzTutorControls();
+
   setRuszabonState("ready","Tayyor. Suhbatni boshlash uchun mikrofonni bosing.");
   window.stopRusMasterLive=async function(){
     manualRuszabonStop=true;stopRuszabonPlayback();setRuszabonState("thinking","Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
