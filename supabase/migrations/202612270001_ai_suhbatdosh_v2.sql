@@ -104,6 +104,7 @@ grant select,insert,update on public.speaking_tutor_sessions to authenticated;
 grant select,insert on public.speaking_tutor_messages to authenticated;
 grant select,insert on public.speaking_question_history to authenticated;
 grant select on public.speaking_question_bank to authenticated;
+revoke update on public.speaking_daily_tasks from authenticated;
 grant select on public.speaking_daily_tasks to authenticated;
 
 insert into public.speaking_question_bank(question_key,topic,level,question_type,scenario_key,question_ru,learning_goal_uz) values
