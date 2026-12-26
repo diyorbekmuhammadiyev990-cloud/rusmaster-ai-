@@ -1042,7 +1042,7 @@ gap:3px;
     }
     const body=bubble.querySelector(".rz-message-body");
     if(append)body.textContent=replace?message:body.textContent+message;else body.textContent=message;
-    area.scrollTop=area.scrollHeight;return bubble;
+    bubble.scrollIntoView({block:"nearest",behavior:"smooth"});return bubble;
   }
   function decorateRuszabonErrors(errors){
     const bubble=rzLastCompletedUserBubble||rzLastUserBubble,body=bubble?.querySelector(".rz-message-body");if(!body||!Array.isArray(errors))return;
@@ -1229,7 +1229,7 @@ gap:3px;
       }
       if(!data?.token||!data?.config)throw new Error(data?.error||"Ruszabon uchun vaqtinchalik token olinmadi.");
       sayraEvaluations=[];sayraTtfaSamples=[];sayraSpeechEndAt=0;sayraSessionStartedAt=Date.now();latestTranscript="";captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
-      if(start)start.style.display="none";if(stop)stop.style.display="inline-flex";
+      if(start){start.style.display="inline-flex";start.disabled=true;}if(stop)stop.style.display="inline-flex";
       getElement("live-speaking-studio")?.classList.add("session-active");getElement("rz-settings-panel")?.setAttribute("hidden","");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","false");
       setLiveStatus(data.resumed?"● Oldingi suhbat tiklanmoqda...":"● Ruszabon bilan xavfsiz ulanish yaratilmoqda...");
       try{
