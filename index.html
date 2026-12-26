@@ -1168,6 +1168,23 @@ margin:0;
     try{addTranscript("Siz","["+labels[action]+"]",false);liveSession.sendClientContent({turns:[{role:"user",parts:[{text:prompts[action]||prompts.advice}]}],turnComplete:true});}
     catch(error){console.warn("Yordam buyrug‘i yuborilmadi:",error);setLiveStatus("Buyruq yuborilmadi. Qayta urinib ko‘ring.");}
   };
+  window.rmLoadSpeakingDailyTask=async function(){
+    const box=getElement("rz-daily-task");if(!box)return;
+    try{
+      const {data,error}=await window.rmSupabase.rpc("rm_get_speaking_daily_task");
+      if(error)throw error;
+      const task=Array.isArray(data)?data[0]:data;
+      if(!task){box.textContent="Bugungi vazifa yuklanmadi.";return;}
+      const progress=Math.min(Number(task.progress||0),Number(task.target_count||5));
+      const percent=Math.round(progress/Math.max(1,Number(task.target_count||5))*100);
+      box.innerHTML="";
+      const title=document.createElement("b");title.textContent="🎯 "+task.title_uz;box.appendChild(title);
+      const detail=document.createElement("span");detail.textContent=task.description_uz+" · "+progress+"/"+task.target_count;box.appendChild(detail);
+      const track=document.createElement("span");track.className="rz-daily-track";
+      const fill=document.createElement("i");fill.style.width=percent+"%";track.appendChild(fill);box.appendChild(track);
+      const reward=document.createElement("small");reward.textContent=task.completed_at?"Bajarildi! +"+task.xp_reward+" XP":"Mukofot: "+task.xp_reward+" XP";box.appendChild(reward);
+    }catch(error){box.textContent="Bugungi vazifa: 5 ta ruscha javob. "+(error.message||"");}
+  };
   window.rmLoadSpeakingHistory=async function(){
     const panel=getElement("rz-history-panel");if(!panel)return;
     panel.hidden=false;panel.textContent="Suhbatlar yuklanmoqda…";
@@ -1546,6 +1563,7 @@ margin:0;
       if(modeSelect)modeSelect.dataset.previous=modeSelect.value;
       cfg=settings();sayraSessionLevel=sayraPlacementMode?"A1":cfg.level;sayraSessionMode=sayraToneSoftened?"gentle":cfg.mode;sayraSessionHumor=cfg.humor;
       sayraSessionType=sayraPlacementMode?"placement":cfg.sessionType;
+      window.rmLoadSpeakingDailyTask?.();
       sayraScenario=sayraSessionType==="roleplay"?cfg.scenario:"";
       sayraEvaluations=[];sayraSessionId=null;
       const {data:sessionRow,error:sessionError}=await window.rmSupabase.from("speaking_tutor_sessions").insert({
@@ -1625,7 +1643,16 @@ margin:0;
     const report={grammar_score:average("grammar_score"),vocabulary_score:average("vocabulary_score"),pronunciation_score:average("pronunciation_score"),intonation_score:average("intonation_score"),fluency_score:average("fluency_score"),errors:unique,drills:[...unique.map(x=>x.correction||x.rule||"To‘g‘ri gapni qayta ayting."),"Savolga to‘liq gap bilan javob bering.","Bir mavzu haqida 30 soniya ruscha gapiring.","Yangi qoidaga oid 5 ta gap tuzing."].slice(0,3),evaluation_count:sayraEvaluations.length,ttfa_median_ms:median,ttfa_p95_ms:p95};
     const {error}=await window.rmSupabase.from("speaking_session_reports").insert({user_id:id,level:sayraSessionLevel,coaching_mode:sayraSessionMode,humor_enabled:sayraSessionHumor,vocabulary_score:report.vocabulary_score,started_at:new Date(sayraSessionStartedAt).toISOString(),ended_at:new Date().toISOString(),duration_seconds:Math.max(0,Math.round((Date.now()-sayraSessionStartedAt)/1000)),grammar_score:report.grammar_score,pronunciation_score:report.pronunciation_score,intonation_score:report.intonation_score,fluency_score:report.fluency_score,report});
     renderReport(report,!error);if(error)console.warn("Hisobot saqlanmadi:",error.message);
-    if(sayraSessionId)await window.rmSupabase.from("speaking_tutor_sessions").update({status:"completed",ended_at:new Date().toISOString(),scores:report,summary_uz:"Mashg‘ulot yakunlandi."}).eq("id",sayraSessionId).eq("user_id",id);
+    if(sayraSessionId){
+      await window.rmSupabase.from("speaking_tutor_sessions").update({status:"completed",ended_at:new Date().toISOString(),scores:report,summary_uz:"Mashg‘ulot yakunlandi."}).eq("id",sayraSessionId).eq("user_id",id);
+      try{
+        const {data:reward,error:rewardError}=await window.rmSupabase.rpc("rm_award_speaking_xp",{p_session_id:sayraSessionId});
+        if(rewardError)console.warn("Suhbat XP mukofoti berilmadi:",rewardError.message);
+        else if(Number(reward?.xp_awarded||0)>0)setLiveStatus("Mashg‘ulot yakunlandi! +"+reward.xp_awarded+" XP");
+      }catch(rewardError){console.warn("XP mukofoti:",rewardError?.message||rewardError);}
+      window.rmLoadSpeakingDailyTask?.();
+      window.rmLoadUserXP?.();
+    }
   }
   function initRzTutorControls(){
     const level=getElement("sayra-level");
@@ -1657,6 +1684,7 @@ margin:0;
       });
       settingsButton.dataset.rzBound="1";
     }
+    window.rmLoadSpeakingDailyTask?.();
     const historyButton=getElement("rz-history-btn");
     if(historyButton&&!historyButton.dataset.rzBound){historyButton.addEventListener("click",window.rmLoadSpeakingHistory);historyButton.dataset.rzBound="1";}
     document.querySelectorAll("[data-rz-help]").forEach(button=>{
@@ -3320,6 +3348,13 @@ function showContent(id, title) {
 #page-speaking .rz-history-panel{display:grid;gap:7px;margin:0 0 12px;padding:10px;border:1px solid #dce5f0;border-radius:14px;background:#fff;max-height:260px;overflow:auto}
 #page-speaking .rz-history-item{width:100%;padding:9px 11px;border:1px solid #dce5f0;border-radius:10px;background:#f4f8ff;color:#173456;text-align:left;font-size:13px;cursor:pointer}
 #page-speaking .rz-history-message{margin:0;padding:8px 10px;border-radius:10px;background:#f3f6fb;color:#17263e;font-size:13px;white-space:pre-wrap}
+#page-speaking .rz-daily-task{display:grid;gap:5px;margin:0 0 12px;padding:11px 13px;border:1px solid #b8d7f8;border-radius:13px;background:#edf6ff;color:#173b68;font-size:13px}
+#page-speaking .rz-daily-task b{font-size:14px}
+#page-speaking .rz-daily-task span{line-height:1.4}
+#page-speaking .rz-daily-task small{color:#315783;font-weight:700}
+#page-speaking .rz-daily-track{display:block;height:7px;border-radius:8px;background:#d0e1f4;overflow:hidden}
+#page-speaking .rz-daily-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#08b8ed,#0875ff);transition:width .3s}
+
 #page-speaking .rz-right{grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column;gap:14px}
 #page-speaking .rz-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #page-speaking .rz-chat-head h3{margin:0;color:#172b49;font-size:18px;font-weight:850}
@@ -3433,6 +3468,7 @@ function showContent(id, title) {
       <button type="button" id="rz-history-btn">🕘 Tarix</button>
     </div>
     <div id="rz-history-panel" class="rz-history-panel" hidden></div>
+    <div id="rz-daily-task" class="rz-daily-task" aria-live="polite">Bugungi vazifa: 5 ta ruscha javob.</div>
     <div class="rz-composer" aria-label="Suhbat boshqaruvi">
       <input id="rz-text-input" type="text" inputmode="text" autocomplete="off" placeholder="Xabar yozing..." aria-label="Xabar yozish">
       <button id="rz-text-send" class="rz-composer-btn rz-send" type="button" aria-label="Xabarni yuborish" title="Yuborish" disabled>
