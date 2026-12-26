@@ -4254,9 +4254,7 @@ document.body.classList.toggle('rm-marra-scroll-mode', p === 'marra');
 document.body.classList.toggle('rm-marra-only-mode', p === 'marra');
 document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
 rmSyncTelegramBackButton(p);
-// Web ortga tugmasi ichki bo‘limlarda ko‘rinadi, bosh sahifada yashiriladi.
-const rmHomeReturnButton = document.getElementById('rm-fullscreen-home-return');
-if (rmHomeReturnButton) rmHomeReturnButton.hidden = p === 'home';
+// BackButton ko‘rinishi faqat rmSyncTelegramBackButton() orqali boshqariladi.
 if (p === 'vocab' && !window.rmVocabCategoriesLoaded) {
   window.rmVocabCategoriesLoaded = true;
   window.rmLoadVocabularyCategories?.();
