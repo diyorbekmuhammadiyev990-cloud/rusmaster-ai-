@@ -2195,20 +2195,23 @@ html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
       <h2>Tezkor amallar</h2>
     </div>
 
-    <div class="quick-grid">
-      <button class="quick" onclick="go('vocab')">
-        <span class="qicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg></span>
-        <b>Lug‘at</b>
-        <small>(49 997 ta so‘z)</small>
-      </button>
-
-      <button class="quick" onclick="go('games')">
-        <span class="qicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.8 5.2l-1.2 4A2.5 2.5 0 0 1 16 18l-2-2h-4l-2 2a2.5 2.5 0 0 1-4.6-.8l-1.2-4A4 4 0 0 1 6 8z"/><path d="M8 11v4m-2-2h4m6-1h.01M18 14h.01"/></svg></span>
-        <b>O‘yinlar</b>
-        <small>(Bilimingizni sinab ko‘ring)</small>
-      </button>
-
-      
+    <div class="quick-games-card" role="link" tabindex="0" aria-label="O‘yinlar sahifasini ochish" onclick="go('games')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('games')}">
+      <div class="quick-games-copy">
+        <span class="quick-games-eyebrow">RUS TILINI QIZIQARLI O‘RGANING</span>
+        <h3>O‘yinlar</h3>
+        <p>O‘ynab o‘rganing va rus tili so‘zlarini mustahkamlang</p>
+        <button class="quick-games-cta" type="button" onclick="event.stopPropagation();go('games')">O‘ynash <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="quick-games-art" aria-hidden="true">
+        <svg viewBox="0 0 160 140" role="presentation">
+          <path class="quick-games-orbit" d="M22 76c0-34 25-61 58-61s58 27 58 61-25 49-58 49S22 110 22 76Z"/>
+          <path class="quick-games-pad" d="M43 48h74a19 19 0 0 1 18 24l-8 28a13 13 0 0 1-22 6L91 91H69l-14 15a13 13 0 0 1-22-6l-8-28a19 19 0 0 1 18-24Z"/>
+          <path class="quick-games-controls" d="M54 64v20m-10-10h20"/>
+          <circle class="quick-games-dot" cx="105" cy="68" r="5"/>
+          <circle class="quick-games-dot" cx="119" cy="81" r="5"/>
+          <path class="quick-games-spark" d="m28 28 4-9 4 9 9 4-9 4-4 9-4-9-9-4 9-4Zm105 12 3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+        </svg>
+      </div>
     </div>
   </div>
 
@@ -9814,6 +9817,65 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
   height:auto!important;
   max-height:none!important;
  }
+}
+</style>
+
+<style id="rm-home-quick-games-card-v1">
+/* Bosh sahifa: Tezkor amallar ichida yagona, keng O‘yinlar kartasi */
+#page-home .quick-games-card{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;
+  gap:clamp(14px,4vw,42px);width:100%;min-width:0;min-height:220px;padding:clamp(20px,4vw,34px);
+  overflow:hidden;border:1px solid rgba(92,190,255,.72);border-radius:24px;
+  background:radial-gradient(circle at 82% 42%,rgba(42,184,255,.30),transparent 30%),
+    linear-gradient(115deg,#0754c5 0%,#06439e 48%,#082b69 100%);
+  box-shadow:0 16px 36px rgba(0,20,65,.28),inset 0 1px 0 rgba(255,255,255,.13);
+  color:#fff;text-align:left;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#page-home .quick-games-card:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,rgba(32,216,244,.10),transparent 52%,rgba(77,177,255,.12));
+}
+#page-home .quick-games-card:focus-visible{outline:3px solid #ffd15b;outline-offset:3px}
+#page-home .quick-games-card:active{transform:scale(.985);box-shadow:0 7px 18px rgba(0,20,65,.24)}
+#page-home .quick-games-copy{position:relative;z-index:1;flex:1 1 300px;min-width:0;max-width:560px}
+#page-home .quick-games-eyebrow{display:block;margin-bottom:9px;color:#aeeaff;font-size:10px;font-weight:800;letter-spacing:1.5px;line-height:1.4;overflow-wrap:anywhere}
+#page-home .quick-games-copy h3{margin:0;color:#fff;font:800 clamp(27px,4vw,38px)/1.12 Manrope,sans-serif;letter-spacing:-.8px;overflow-wrap:anywhere}
+#page-home .quick-games-copy p{max-width:440px;margin:10px 0 19px;color:#e0f0ff;font-size:clamp(13px,1.8vw,16px);font-weight:500;line-height:1.55;overflow-wrap:anywhere;word-break:normal}
+#page-home .quick-games-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;min-width:142px;
+  padding:12px 20px;border:0;border-radius:15px;background:linear-gradient(100deg,#ffe16a,#ffad25);
+  box-shadow:0 7px 18px rgba(255,171,31,.25),inset 0 1px 0 rgba(255,255,255,.55);
+  color:#302000;font-size:15px;font-weight:800;cursor:pointer;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+#page-home .quick-games-cta span{font-size:20px;line-height:1}
+#page-home .quick-games-cta:active{transform:scale(.95);filter:brightness(.97);box-shadow:0 3px 9px rgba(255,171,31,.22)}
+#page-home .quick-games-art{flex:0 0 clamp(104px,23%,190px);width:clamp(104px,23%,190px);max-width:190px;display:grid;place-items:center;pointer-events:none}
+#page-home .quick-games-art svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 18px rgba(0,12,45,.28))}
+#page-home .quick-games-orbit{fill:rgba(82,205,255,.11);stroke:rgba(153,226,255,.35);stroke-width:1.5;stroke-dasharray:4 6}
+#page-home .quick-games-pad{fill:url(#quickGamesPadGradient);stroke:#bceaff;stroke-width:2.5;stroke-linejoin:round}
+#page-home .quick-games-art svg{--pad-top:#f4fbff;--pad-bottom:#8bc9ff}
+#page-home .quick-games-controls{fill:none;stroke:#1455a5;stroke-width:5;stroke-linecap:round}
+#page-home .quick-games-dot{fill:#ffbd37;stroke:#fff1bd;stroke-width:1.5}
+#page-home .quick-games-spark{fill:#ffe17b;opacity:.95}
+@media(max-width:760px){
+  #page-home .quick-games-card{min-height:190px;padding:20px 17px;gap:8px;border-radius:21px}
+  #page-home .quick-games-copy{flex-basis:0}
+  #page-home .quick-games-eyebrow{font-size:9px;letter-spacing:1px}
+  #page-home .quick-games-copy h3{font-size:clamp(25px,7vw,32px)}
+  #page-home .quick-games-copy p{font-size:13px;line-height:1.5;margin:8px 0 14px}
+  #page-home .quick-games-cta{min-height:45px;min-width:126px;padding:11px 16px;font-size:14px;border-radius:13px}
+  #page-home .quick-games-art{flex-basis:clamp(92px,30%,128px);width:clamp(92px,30%,128px)}
+}
+@media(max-width:360px){
+  #page-home .quick-games-card{min-height:180px;padding:17px 13px;gap:5px}
+  #page-home .quick-games-copy h3{font-size:25px}
+  #page-home .quick-games-copy p{font-size:12px;line-height:1.45}
+  #page-home .quick-games-art{flex-basis:88px;width:88px}
+  #page-home .quick-games-cta{min-width:116px;padding:10px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .quick-games-card,#page-home .quick-games-cta{transition:none}
 }
 </style>
 </body>
