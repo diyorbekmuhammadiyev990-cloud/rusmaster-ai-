@@ -4453,23 +4453,9 @@ document.body.classList.toggle('rm-marra-scroll-mode', p === 'marra');
 document.body.classList.toggle('rm-marra-only-mode', p === 'marra');
 document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
 rmSyncTelegramBackButton(p);
-let homeReturn = document.getElementById('rm-fullscreen-home-return');
-if (p !== 'home') {
-  if (!homeReturn) {
-    homeReturn = document.createElement('button');
-    homeReturn.id = 'rm-fullscreen-home-return';
-    homeReturn.type = 'button';
-    homeReturn.textContent = '← Ortga';
-    homeReturn.setAttribute('aria-label', 'Bosh sahifaga qaytish');
-    homeReturn.addEventListener('click', () => switchSection('home'));
-    document.getElementById('main-app')?.appendChild(homeReturn);
-  }
-  // Ortga tugmasi barcha sahifalardan mustaqil bo‘lishi uchun body ichida turadi.
-  // Shunda fixed element ichki section stacking/overflow qatlamida qolib ketmaydi.
-  document.body.appendChild(homeReturn);
-} else if (homeReturn) {
-  homeReturn.remove();
-}
+// Eski sahifa ustidagi floating “← Ortga” tugmasi olib tashlangan.
+// Ortga qaytish Telegram native BackButton va chapdan-o‘ngga swipe orqali bajariladi.
+document.getElementById('rm-fullscreen-home-return')?.remove();
 if (p === 'vocab' && !window.rmVocabCategoriesLoaded) {
   window.rmVocabCategoriesLoaded = true;
   window.rmLoadVocabularyCategories?.();
