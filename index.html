@@ -1009,7 +1009,7 @@ gap:3px;
   let microphoneSource=null, captureNode=null, audioProcessor=null, silentGain=null;
   let playbackTime=0, assistantSpeaking=false, isLiveStarting=false, manualSayraStop=false;
   let liveSetupPromise=null, liveSetupResolve=null, liveSetupReject=null;
-  let sayraWorkletUrl=null, workletRemainder=new Float32Array(0), audioSources=new Set();
+  let sayraWorkletUrl=null, workletRemainder=new Float32Array(0), audioSources=new Set(), pendingEvaluations=[];
   let sayraReconnectHandleKey="", sayraSessionStartedAt=0, sayraSessionLevel="A1";
   let sayraSessionMode="strict", sayraSessionHumor=true, sayraEvaluations=[];
   let captureBuffer=[], captureActive=false, captureSamples=0, silenceSamples=0, latestTranscript="";
@@ -1108,24 +1108,35 @@ gap:3px;
     if(!captureBuffer.length){captureActive=false;captureSamples=0;silenceSamples=0;return;}
     const chunks=captureBuffer.slice(),transcript=latestTranscript;captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;
     // Tekshiruvchi alohida ishlaydi; Live javobini kutib turmaydi.
-    window.setTimeout(()=>evaluateTurn(chunks,latestTranscript||transcript),1100);
+    const task=new Promise(resolve=>window.setTimeout(resolve,900)).then(()=>evaluateTurn(chunks,latestTranscript||transcript));
+    pendingEvaluations.push(task);task.finally(()=>{pendingEvaluations=pendingEvaluations.filter(x=>x!==task);});
   }
   function processFrame(raw){
     if(!liveSession||!audioContext)return;const frame=downsample(raw,audioContext.sampleRate,16000);if(!frame.length)return;
     try{liveSession.sendRealtimeInput({audio:{data:toBase64(floatToPCM16(frame)),mimeType:"audio/pcm;rate=16000"}});}catch(e){console.warn("Audio yuborilmadi:",e);}
     let power=0;for(let i=0;i<frame.length;i++)power+=frame[i]*frame[i];const speech=Math.sqrt(power/frame.length)>.010;
-    if(speech){if(!captureActive){captureActive=true;captureBuffer=[];captureSamples=0;}captureBuffer.push(frame);captureSamples+=frame.length;silenceSamples=0;}
+    if(speech){if(!captureActive){captureActive=true;captureBuffer=[];captureSamples=0;latestTranscript="";}captureBuffer.push(frame);captureSamples+=frame.length;silenceSamples=0;}
     else if(captureActive){captureBuffer.push(frame);captureSamples+=frame.length;silenceSamples+=frame.length;if(silenceSamples>=8000)finishCapture();}
     if(captureSamples>16000*25)finishCapture();
   }
   async function startMicrophone(){
     microphoneSource=audioContext.createMediaStreamSource(microphoneStream);silentGain=audioContext.createGain();silentGain.gain.value=0;
+    const frameSize=Math.max(256,Math.round(audioContext.sampleRate*.032));
+    let workletReady=false;
     if(audioContext.audioWorklet?.addModule){
-      const source='class SayraMicProcessor extends AudioWorkletProcessor{process(inputs){const a=inputs[0]&&inputs[0][0];if(a)this.port.postMessage(new Float32Array(a));return true;}}registerProcessor("sayra-mic-processor",SayraMicProcessor);';
-      sayraWorkletUrl=URL.createObjectURL(new Blob([source],{type:"application/javascript"}));await audioContext.audioWorklet.addModule(sayraWorkletUrl);
-      captureNode=new AudioWorkletNode(audioContext,"sayra-mic-processor",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
-      captureNode.port.onmessage=e=>{const a=e.data instanceof Float32Array?e.data:new Float32Array(e.data),all=new Float32Array(workletRemainder.length+a.length);all.set(workletRemainder);all.set(a,workletRemainder.length);let i=0;while(all.length-i>=512){processFrame(all.slice(i,i+512));i+=512;}workletRemainder=all.slice(i);};
-    }else{audioProcessor=audioContext.createScriptProcessor(512,1,1);audioProcessor.onaudioprocess=e=>processFrame(e.inputBuffer.getChannelData(0));captureNode=audioProcessor;}
+      try{
+        const source='class SayraMicProcessor extends AudioWorkletProcessor{process(inputs){const a=inputs[0]&&inputs[0][0];if(a)this.port.postMessage(new Float32Array(a));return true;}}registerProcessor("sayra-mic-processor",SayraMicProcessor);';
+        sayraWorkletUrl=URL.createObjectURL(new Blob([source],{type:"application/javascript"}));await audioContext.audioWorklet.addModule(sayraWorkletUrl);
+        captureNode=new AudioWorkletNode(audioContext,"sayra-mic-processor",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+        captureNode.port.onmessage=e=>{const a=e.data instanceof Float32Array?e.data:new Float32Array(e.data),all=new Float32Array(workletRemainder.length+a.length);all.set(workletRemainder);all.set(a,workletRemainder.length);let i=0;while(all.length-i>=frameSize){processFrame(all.slice(i,i+frameSize));i+=frameSize;}workletRemainder=all.slice(i);};
+        workletReady=true;
+      }catch(e){console.warn("AudioWorklet ishlamadi, ScriptProcessor fallback:",e);if(sayraWorkletUrl){URL.revokeObjectURL(sayraWorkletUrl);sayraWorkletUrl=null;}}
+    }
+    if(!workletReady){
+      const size=Math.min(16384,Math.pow(2,Math.ceil(Math.log2(frameSize))));
+      audioProcessor=audioContext.createScriptProcessor(size,1,1);
+      audioProcessor.onaudioprocess=e=>processFrame(e.inputBuffer.getChannelData(0));captureNode=audioProcessor;
+    }
     microphoneSource.connect(captureNode);captureNode.connect(silentGain);silentGain.connect(audioContext.destination);
   }
   function handleLiveMessage(message){
@@ -1197,6 +1208,7 @@ gap:3px;
   }
   window.stopRusMasterLive=async function(){
     manualSayraStop=true;setLiveStatus("● Sayra mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
+    await Promise.race([Promise.allSettled(pendingEvaluations),new Promise(r=>setTimeout(r,8000))]);
     await saveSayraReport();await cleanupSayra();try{if(sayraReconnectHandleKey)sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
     sayraSessionStartedAt=0;setLiveStatus("● Mashg‘ulot tugadi. Hisobotni pastda ko‘rishingiz mumkin.");
   };
