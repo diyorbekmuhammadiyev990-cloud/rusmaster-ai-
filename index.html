@@ -1141,7 +1141,7 @@ margin:0;
       if(!accepted){select.value=previous;return;}
     }
     select.dataset.previous=next;select.dataset.userChanged="1";sayraToneSoftened=false;sayraSessionMode=next;sayraSessionHumor=next==="funny";
-    try{const {data}=await window.rmSupabase.auth.getUser();if(data?.user)await window.rmSupabase.from("speaking_student_memory").update({character_mode:next,tone_softened:false,updated_at:new Date().toISOString()}).eq("user_id",data.user.id);}catch(error){console.warn("Xarakter saqlanmadi:",error);}
+    try{const {data}=await window.rmSupabase.auth.getUser();if(data?.user)await window.rmSupabase.from("speaking_student_memory").upsert({user_id:data.user.id,current_level:sayraSessionLevel||"A1",character_mode:next,tone_softened:false,updated_at:new Date().toISOString()},{onConflict:"user_id"});}catch(error){console.warn("Xarakter saqlanmadi:",error);}
     if(liveSession){
       const labels={gentle:"Mehribon",funny:"Hazilkash",strict:"Qattiqqo‘l"};
       try{liveSession.sendClientContent({turns:[{role:"user",parts:[{text:"Настройка характера изменилась. Теперь используй стиль: "+labels[next]+". Соблюдай безопасные границы и продолжай текущий разговор одним логичным вопросом."}]}],turnComplete:true});}catch(error){console.warn("Xarakter o‘zgarishi yuborilmadi:",error);}
@@ -1155,7 +1155,8 @@ margin:0;
     if(!upset)return;
     sayraToneSoftened=true;sayraSessionMode="gentle";sayraSessionHumor=false;
     const modeSelect=getElement("sayra-mode");if(modeSelect){modeSelect.value="gentle";modeSelect.dataset.previous="gentle";}
-    window.rmSupabase.auth.getUser().then(({data})=>{if(data?.user)return window.rmSupabase.from("speaking_student_memory").update({character_mode:"gentle",tone_softened:true,updated_at:new Date().toISOString()}).eq("user_id",data.user.id);}).catch(error=>console.warn("Ohangni yumshatish saqlanmadi:",error));
+    window.rmSupabase.auth.getUser().then(async({data})=>{if(data?.user){await window.rmSupabase.from("speaking_student_memory").upsert({user_id:data.user.id,current_level:sayraSessionLevel,character_mode:"gentle",tone_softened:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(sayraSessionId)await window.rmSupabase.from("speaking_tutor_sessions").update({character_mode:"gentle"}).eq("id",sayraSessionId).eq("user_id",data.user.id);}}).catch(error=>console.warn("Ohangni yumshatish saqlanmadi:",error));
+    try{liveSession?.sendClientContent({turns:[{role:"user",parts:[{text:"Ученик выразил дискомфорт. Сразу извинись, прекрати сарказм и продолжай только мягко и поддерживающе. Не обсуждай внутренние настройки; задай один бережный вопрос."}]}],turnComplete:true});}catch(error){console.warn("Yumshoq ohang buyrug‘i yuborilmadi:",error);}
   }
   window.rzTutorQuickAction=function(action){
     if(!liveSession){setLiveStatus("Avval mikrofonni bosib suhbatni boshlang.");return;}
@@ -1542,6 +1543,7 @@ margin:0;
     sayraSessionLevel=detected;sayraPlacementMode=false;
     const levelSelect=getElement("sayra-level");if(levelSelect)levelSelect.value=detected;
     await window.rmSupabase.from("speaking_student_memory").upsert({user_id:user.id,current_level:detected,placement_completed:true,placement_attempts:sayraPlacementCount,character_mode:sayraSessionMode,tone_softened:sayraToneSoftened,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+    if(sayraSessionId)await window.rmSupabase.from("speaking_tutor_sessions").update({level:detected}).eq("id",sayraSessionId).eq("user_id",user.id);
     addTranscript("Daraja","Sizning taxminiy darajangiz: "+detected+". Endi mashqlar shu darajaga moslashtiriladi.",false);
     setLiveStatus("Darajangiz aniqlandi: "+detected+". Endi ruscha suhbatni davom ettiramiz.");
     try{liveSession?.sendClientContent({turns:[{role:"user",parts:[{text:"Определение уровня завершено. Предварительный уровень ученика "+detected+". Теперь прекрати тестирование и продолжай обычную разговорную практику на этом уровне. Задай один естественный вопрос по контексту."}]}],turnComplete:true});}catch(error){console.warn("Placement yakunlandi, Live ko‘rsatmasi yuborilmadi:",error);}
@@ -1688,6 +1690,7 @@ margin:0;
       const denied=e?.name==="NotAllowedError"||e?.name==="PermissionDeniedError";
       setRuszabonState("error",denied?"Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.":"Internet yoki server bilan aloqa uzildi: "+(e.message||"qayta urinib ko‘ring"));
       await cleanupRuszabon({keepResume:true});
+      if(sayraSessionId){await window.rmSupabase.from("speaking_tutor_sessions").update({status:"abandoned",ended_at:new Date().toISOString()}).eq("id",sayraSessionId).eq("user_id",user.id);sayraSessionId=null;}
     }finally{isLiveStarting=false;if(start)start.disabled=false;}
   };
   async function cleanupRuszabon(options={}){
