@@ -3560,6 +3560,26 @@ window.sendSpeakingMessage = async function() {
   const link=document.getElementById("rm-telegram-link-url");
   if(!button||button.dataset.bound==="1")return;
   button.dataset.bound="1";
+  const loadStatus=async()=>{
+    if(!window.rmSupabase)return;
+    try{
+      const {data,error}=await window.rmSupabase.functions.invoke("rusling-telegram-bot",{body:{action:"get_link_status"}});
+      if(error)throw error;
+      if(data?.linked){
+        status.textContent=data.notificationsEnabled
+          ?"Telegram bog‘langan. Motivatsion xabarlar yoqilgan."
+          :"Telegram bog‘langan, ammo motivatsion xabarlar o‘chirilgan. Qayta yoqish uchun bog‘lashni takrorlang.";
+        button.textContent=data.notificationsEnabled?"✈️ Qayta bog‘lash":"✈️ Xabarlarni qayta yoqish";
+      }else{
+        status.textContent="Telegram hali bog‘lanmagan.";
+        button.textContent="✈️ Telegramni bog‘lash";
+      }
+    }catch(error){
+      console.warn("Telegram link status unavailable:",error);
+      status.textContent="Telegram holatini hozircha aniqlab bo‘lmadi.";
+    }
+  };
+  document.querySelector('#page-settings [data-settings-target="rm-settings-telegram"]')?.addEventListener("click",loadStatus);
   button.addEventListener("click",async()=>{
     if(!window.rmSupabase){status.textContent="Ilova serveriga ulanish tayyor emas. Sahifani yangilang.";return;}
     button.disabled=true;
