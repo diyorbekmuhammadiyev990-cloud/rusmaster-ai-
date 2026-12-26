@@ -1127,7 +1127,7 @@ gap:3px;
     const dv=new DataView(bytes.buffer),buf=audioContext.createBuffer(1,count,rate),ch=buf.getChannelData(0);
     for(let i=0;i<count;i++)ch[i]=dv.getInt16(i*2,true)/32768;
     const src=audioContext.createBufferSource();src.buffer=buf;if(!assistantAnalyser){assistantAnalyser=audioContext.createAnalyser();assistantAnalyser.fftSize=256;assistantAnalyser.smoothingTimeConstant=.72;assistantAnalyser.connect(audioContext.destination);}src.connect(assistantAnalyser);audioSources.add(src);startRzAnimation();
-    src.onended=()=>{audioSources.delete(src);try{src.disconnect();}catch(_){}if(!audioSources.size&&audioContext&&playbackTime<=audioContext.currentTime+.08)assistantSpeaking=false;};
+    src.onended=()=>{audioSources.delete(src);try{src.disconnect();}catch(_){}if(!audioSources.size&&audioContext&&playbackTime<=audioContext.currentTime+.08){assistantSpeaking=false;if(!rzPaused&&liveSession)setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");}};
     playbackTime=Math.max(playbackTime,audioContext.currentTime+.015);assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
   }
   function settings(){return{level:getElement("sayra-level")?.value||"A1",mode:getElement("sayra-mode")?.value==="soft"?"soft":"strict",humor:Boolean(getElement("sayra-humor")?.checked)};}
@@ -1168,8 +1168,8 @@ gap:3px;
       if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);
       for(const e of (ev.errors||[])){if(Number(e.confidence||0)>=.78)persistError(e);}
       decorateRuszabonErrors(ev.errors||[]);
-      if(first)showRzFeedback(false);else if((ev.errors||[]).length===0)showRzFeedback(true);
       const first=(ev.errors||[]).find(e=>Number(e.confidence||0)>=.78);
+      if(first)showRzFeedback(false);else if((ev.errors||[]).length===0)showRzFeedback(true);
       if(first)addTranscript("Tahlil",(first.spoken_fragment||"")+" → "+(first.correction||"")+(first.explanation_uz?" | "+first.explanation_uz:""));
     }catch(e){console.warn("Mustaqil audio tahlili bajarilmadi:",e);}
   }
@@ -1189,7 +1189,7 @@ gap:3px;
     if(captureSamples>16000*25)finishCapture();
   }
   async function startMicrophone(){
-    microphoneSource=audioContext.createMediaStreamSource(microphoneStream);microphoneAnalyser=audioContext.createAnalyser();microphoneAnalyser.fftSize=256;microphoneAnalyser.smoothingTimeConstant=.72;microphoneSource.connect(microphoneAnalyser);silentGain=audioContext.createGain();silentGain.gain.value=0;startRzAnimation();
+    microphoneSource=audioContext.createMediaStreamSource(microphoneStream);microphoneAnalyser=audioContext.createAnalyser();microphoneAnalyser.fftSize=256;microphoneAnalyser.smoothingTimeConstant=.72;microphoneSource.connect(microphoneAnalyser);silentGain=audioContext.createGain();silentGain.gain.value=0;microphoneAnalyser.connect(silentGain);startRzAnimation();
     const frameSize=Math.max(256,Math.round(audioContext.sampleRate*.032));
     let workletReady=false;
     if(audioContext.audioWorklet?.addModule){
