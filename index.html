@@ -9734,5 +9734,52 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
  }
 }
 </style>
+<style id="rm-vocab-category-scroll-force-v2">
+@media(max-width:900px), (pointer:coarse) {
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab {
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  display:block!important;overflow-x:hidden!important;overflow-y:scroll!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+  overscroll-behavior-y:auto!important;box-sizing:border-box!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab #vocab-category-view {
+  display:block!important;position:relative!important;width:100%!important;
+  height:auto!important;min-height:max-content!important;max-height:none!important;
+  overflow:visible!important;touch-action:pan-y!important;
+ }
+}
+</style>
+<script id="rm-vocab-category-touch-fallback-v2">
+(()=>{
+ const page=document.getElementById('page-vocab');
+ const words=document.getElementById('vocab-words-view');
+ if(!page||page.dataset.rmTouchScrollFallback==='1')return;
+ page.dataset.rmTouchScrollFallback='1';
+ let startY=0,startScroll=0,tracking=false,moved=false;
+ const active=()=>page.classList.contains('active')&&(!words||words.hidden)&&document.body.classList.contains('rm-fullscreen-section');
+ page.addEventListener('touchstart',event=>{
+  if(!active()||event.touches.length!==1)return;
+  const target=event.target;
+  if(target&&target.closest('input,textarea,select,button,a,[contenteditable="true"]'))return;
+  startY=event.touches[0].clientY;
+  startScroll=page.scrollTop;
+  tracking=true;moved=false;
+ },{passive:true});
+ page.addEventListener('touchmove',event=>{
+  if(!tracking||!active()||event.touches.length!==1)return;
+  const currentY=event.touches[0].clientY;
+  const delta=startY-currentY;
+  if(Math.abs(delta)<3)return;
+  moved=true;
+  if(event.cancelable)event.preventDefault();
+  page.scrollTop=startScroll+delta;
+ },{passive:false});
+ const stop=()=>{tracking=false;};
+ page.addEventListener('touchend',stop,{passive:true});
+ page.addEventListener('touchcancel',stop,{passive:true});
+ page.addEventListener('scroll',()=>{if(page.scrollTop>0)page.classList.add('rm-vocab-user-scrolled');else page.classList.remove('rm-vocab-user-scrolled');},{passive:true});
+})();
+</script>
 </body>
 </html>
