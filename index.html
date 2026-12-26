@@ -5860,7 +5860,7 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
     window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
     window.rmLoadUserXP?.();
     window.rmRenderProfileDashboard?.(user, profile);
-    window.rmLoadPublicMemberCounts?.();
+    if(Date.now()-lastPublicCountsRefresh>300000){lastPublicCountsRefresh=Date.now();window.rmLoadPublicMemberCounts?.();}
     window.rmStartPresence?.();
     window.rmSyncCourseProgress?.(user.id);
     const adminNav = byId('admin-nav');
@@ -8510,7 +8510,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
    $('rm-stats-my-rank-total').textContent='Reytingga qo‘shilish uchun XP to‘plang';
   }
  }
- let loading=false;
+ let loading=false,lastPublicCountsRefresh=0;
  window.rmLoadStatistics=async function(){
   const client=window.rmSupabase;if(!client||loading)return;
   loading=true;
@@ -10215,7 +10215,7 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
       });
       channel.subscribe();
       if(pollTimer)clearInterval(pollTimer);
-      pollTimer=setInterval(()=>{if(pageActive()&&document.visibilityState==='visible')window.rmLoadStatistics?.();},30000);
+      pollTimer=setInterval(()=>{if(pageActive()&&document.visibilityState==='visible')window.rmLoadStatistics?.();},60000);
     }catch(error){console.warn('Jonli statistika kanali ulanmagan, yangilash taymeri ishlaydi:',error?.message||error);}
     finally{starting=false;}
   };
