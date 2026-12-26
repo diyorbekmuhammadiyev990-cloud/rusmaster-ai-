@@ -4092,9 +4092,8 @@ document.getElementById("rz-conversation-scroll")?.addEventListener("scroll",()=
     <svg class="rm-bottom-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/></svg>
     <span class="rm-bottom-nav-label">Darslar</span>
   </button>
-  <button type="button" class="rm-bottom-nav-item rm-bottom-nav-mic" data-page="speaking" aria-label="Mikrofon — AI suhbatdosh">
+  <button type="button" class="rm-bottom-nav-item rm-bottom-nav-mic" data-page="speaking" aria-label="Mikrofon">
     <span class="rm-bottom-nav-mic-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></span>
-    <span class="rm-bottom-nav-label">Mikrofon</span>
   </button>
   <button type="button" class="rm-bottom-nav-item" data-page="vocab" aria-label="Lug‘at">
     <svg class="rm-bottom-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg>
@@ -8747,6 +8746,9 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 
 <style id="rm-bottom-nav-redesign-v1">
 @media (max-width:900px) {
+  /* Mobil qurilmada eski desktop sidebar menyusi ikkinchi navigatsiya sifatida chiqmasin. */
+  html body.rm-app-ready #main-app {display:block!important;grid-template-columns:minmax(0,1fr)!important}
+  html body.rm-app-ready #main-app>.sidebar {display:none!important;visibility:hidden!important;pointer-events:none!important}
   html body.rm-app-ready #main-app:not([hidden]) + #main-mobile-nav.rm-bottom-nav {
     position:fixed!important;left:12px!important;right:12px!important;
     bottom:calc(16px + max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px)))!important;
@@ -8793,9 +8795,6 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
   html body #main-mobile-nav.rm-bottom-nav .rm-bottom-nav-mic-disc svg {
     display:block!important;width:27px!important;height:27px!important;fill:none!important;stroke:#102B50!important;
     stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
-  }
-  html body #main-mobile-nav.rm-bottom-nav .rm-bottom-nav-mic .rm-bottom-nav-label {
-    position:absolute!important;left:50%!important;bottom:9px!important;transform:translateX(-50%)!important;
   }
   html body #main-mobile-nav.rm-bottom-nav .rm-bottom-nav-more-menu {
     position:absolute!important;right:0!important;bottom:calc(100% + 12px)!important;z-index:2!important;
@@ -9600,10 +9599,10 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
     bottom:auto!important;z-index:10080!important;min-height:38px!important;padding:0 12px!important;border-radius:12px!important;
   }
   html body.vw-lock #rm-fullscreen-home-return {display:none!important}
-  html body.rm-fullscreen-section #main-app>.main>.section.active {padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+  html body.rm-fullscreen-section #main-app>.main>.section.active {padding-bottom:calc(108px + max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px)))!important}
   html body.vw-lock>*:not(#vocab-words-view):not(#main-mobile-nav) {display:none!important}
-  html body.vw-lock #vocab-words-view.vw-page {padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
-  html body.vw-lock #vocab-words-view .vw-inner {padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+  html body.vw-lock #vocab-words-view.vw-page {padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+  html body.vw-lock #vocab-words-view .vw-inner {padding-bottom:calc(108px + max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px)))!important}
   html body.vw-lock #vocab-words-view .vw-ru {font-size:22px!important;line-height:1.2!important}
   html body.vw-lock #vocab-words-view .vw-uz {font-size:18px!important;line-height:1.35!important;font-weight:800!important;color:#3d5d86!important}
   html body.vw-lock #vocab-words-view .vw-card {padding:13px 14px!important;gap:9px 11px!important}
