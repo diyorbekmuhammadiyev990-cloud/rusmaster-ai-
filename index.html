@@ -1146,7 +1146,7 @@ gap:3px;
     for(let i=0;i<count;i++)ch[i]=dv.getInt16(i*2,true)/32768;
     const src=audioContext.createBufferSource();src.buffer=buf;if(!assistantAnalyser){assistantAnalyser=audioContext.createAnalyser();assistantAnalyser.fftSize=256;assistantAnalyser.smoothingTimeConstant=.72;assistantAnalyser.connect(audioContext.destination);}src.connect(assistantAnalyser);audioSources.add(src);startRzAnimation();
     src.onended=()=>{audioSources.delete(src);try{src.disconnect();}catch(_){}if(!audioSources.size&&audioContext&&playbackTime<=audioContext.currentTime+.08){assistantSpeaking=false;if(!rzPaused&&liveSession)setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");}};
-    playbackTime=Math.max(playbackTime,audioContext.currentTime+.015);assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
+    // 100 ms zaxira tarmoqdagi kichik jitter paytida audio uzilishini kamaytiradi.\n    playbackTime=Math.max(playbackTime,audioContext.currentTime+.10);assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
   }
   function settings(){return{level:getElement("sayra-level")?.value||"A1",mode:getElement("sayra-mode")?.value==="soft"?"soft":"strict",humor:Boolean(getElement("sayra-humor")?.checked)};}
   function average(key){const a=sayraEvaluations.map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;}
@@ -1212,10 +1212,10 @@ gap:3px;
     let workletReady=false;
     if(audioContext.audioWorklet?.addModule){
       try{
-        const source='class RuszabonMicProcessor extends AudioWorkletProcessor{process(inputs){const a=inputs[0]&&inputs[0][0];if(a)this.port.postMessage(new Float32Array(a));return true;}}registerProcessor("sayra-mic-processor",RuszabonMicProcessor);';
+        const source='class RuszabonMicProcessor extends AudioWorkletProcessor{constructor(options){super();this.frameSize=options.processorOptions.frameSize||128;this.frame=new Float32Array(this.frameSize);this.offset=0;}process(inputs){const a=inputs[0]&&inputs[0][0];if(a){let i=0;while(i<a.length){const count=Math.min(a.length-i,this.frameSize-this.offset);this.frame.set(a.subarray(i,i+count),this.offset);i+=count;this.offset+=count;if(this.offset===this.frameSize){const ready=this.frame;this.frame=new Float32Array(this.frameSize);this.offset=0;this.port.postMessage(ready,[ready.buffer]);}}}return true;}}registerProcessor("sayra-mic-processor",RuszabonMicProcessor);';
         sayraWorkletUrl=URL.createObjectURL(new Blob([source],{type:"application/javascript"}));await audioContext.audioWorklet.addModule(sayraWorkletUrl);
-        captureNode=new AudioWorkletNode(audioContext,"sayra-mic-processor",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
-        captureNode.port.onmessage=e=>{const a=e.data instanceof Float32Array?e.data:new Float32Array(e.data),all=new Float32Array(workletRemainder.length+a.length);all.set(workletRemainder);all.set(a,workletRemainder.length);let i=0;while(all.length-i>=frameSize){processFrame(all.slice(i,i+frameSize));i+=frameSize;}workletRemainder=all.slice(i);};
+        captureNode=new AudioWorkletNode(audioContext,"sayra-mic-processor",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],processorOptions:{frameSize}});
+        captureNode.port.onmessage=e=>processFrame(e.data instanceof Float32Array?e.data:new Float32Array(e.data));
         workletReady=true;
       }catch(e){console.warn("AudioWorklet ishlamadi, ScriptProcessor fallback:",e);if(sayraWorkletUrl){URL.revokeObjectURL(sayraWorkletUrl);sayraWorkletUrl=null;}}
     }
