@@ -1789,6 +1789,11 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
 })();
 </script>
 
+<style id="rm-back-navigation-runtime-v3">
+html body #rm-fullscreen-home-return[hidden]{display:none!important}
+html body.rm-telegram-runtime #rm-fullscreen-home-return{display:none!important}
+</style>
+
 <style id="rm-marra-exclusive-view-v1">
 /* Marra yagona bo‘lim sifatida ko‘rinsin. */
 html body.rm-marra-only-mode #main-app>.sidebar,
@@ -1932,7 +1937,7 @@ html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
 
 </head>
 <body>
-<button id="rm-fullscreen-home-return" type="button" onclick="go('home')" aria-label="Bosh sahifaga qaytish">← <span>Ortga</span></button>
+<button id="rm-fullscreen-home-return" type="button" aria-label="Ortga" hidden>← <span>Ortga</span></button>
 <section id="auth-screen" aria-label="Ruszabon ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
   <div style="width:min(100%,520px);">
     <div style="text-align:center;margin-bottom:22px">
@@ -4141,24 +4146,84 @@ function rmCloseSettingsPortal(){
   document.body.style.overflow=rmSettingsBodyOverflow;
   window.scrollTo(0,rmSettingsHomeScrollY);
 }
+/* Yagona navigatsiya holati: ichki sahifalar, Telegram va oddiy brauzer. */
+window.__rmRouteStack = window.__rmRouteStack || [];
+window.__rmCurrentRoute = window.__rmCurrentRoute || 'home';
+window.__rmBackNavigationBusy = false;
+
+function rmIsTelegramMiniApp() {
+  const tg = window.Telegram?.WebApp;
+  return !!(tg?.BackButton && tg.platform && tg.platform !== 'unknown');
+}
+
+function rmIsRegistrationVisible() {
+  const auth = document.getElementById('auth-screen');
+  const app = document.getElementById('main-app');
+  return !window.rmAuthenticated || (!!auth && getComputedStyle(auth).display !== 'none' && (!app || app.hidden || getComputedStyle(app).display === 'none'));
+}
+
 function rmSyncTelegramBackButton(page) {
   const tgBack = window.Telegram?.WebApp?.BackButton;
+  const inTelegram = rmIsTelegramMiniApp();
+  document.body.classList.toggle('rm-telegram-runtime', inTelegram);
+  const isHomeOrAuth = page === 'home' || page === 'auth' || rmIsRegistrationVisible();
+  const webBack = document.getElementById('rm-fullscreen-home-return');
+  if (webBack) {
+    webBack.hidden = inTelegram || isHomeOrAuth;
+    webBack.setAttribute('aria-hidden', String(inTelegram || isHomeOrAuth));
+  }
   if (!tgBack) return;
   if (!window.__rmTelegramBackHandlerInstalled) {
-    tgBack.onClick(() => {
-      if (document.body.classList.contains('rm-fullscreen-section')) switchSection('home');
-    });
+    tgBack.onClick(rmHandleBackNavigation);
     window.__rmTelegramBackHandlerInstalled = true;
   }
   try {
-    if (page === 'home') tgBack.hide();
+    if (isHomeOrAuth) tgBack.hide();
     else tgBack.show();
   } catch (error) {
     console.debug('Telegram BackButton holatini yangilash imkoni bo‘lmadi:', error);
   }
 }
 
-function switchSection(p) {
+function rmFindVisibleModal() {
+  const candidates = Array.from(document.querySelectorAll('[role="dialog"],[aria-modal="true"],.modal,[class*="modal"],[class*="overlay"]'));
+  for (let i = candidates.length - 1; i >= 0; i--) {
+    const el = candidates[i];
+    if (el.id === 'auth-screen' || el.closest('#auth-screen')) continue;
+    const css = getComputedStyle(el), rect = el.getBoundingClientRect();
+    if (!el.hidden && css.display !== 'none' && css.visibility !== 'hidden' &&
+        Number(css.opacity || 1) > 0 && rect.width > 0 && rect.height > 0) return el;
+  }
+  return null;
+}
+
+function rmHandleBackNavigation() {
+  if (window.__rmBackNavigationBusy || rmIsRegistrationVisible()) return;
+  window.__rmBackNavigationBusy = true;
+  try {
+    const modal = rmFindVisibleModal();
+    if (modal) {
+      const state = history.state || {};
+      const hasModalHistory = !!(state.rmVocabOverlay || state.rmXpRankRoad || state.rmPremiumModal || state.rmPremiumPage);
+      if (hasModalHistory) { history.back(); return; }
+      const close = modal.querySelector('button[aria-label*="yop" i],button[aria-label*="close" i],button[aria-label*="закры" i],button[data-close],button[data-dismiss],.modal-close,.close,button');
+      if (close) { close.click(); return; }
+    }
+    const stack = window.__rmRouteStack;
+    let previous = null;
+    while (stack.length && !previous) {
+      const candidate = stack.pop();
+      if (candidate && candidate !== 'auth' && candidate !== 'registration' &&
+          candidate !== window.__rmCurrentRoute && document.getElementById('page-' + candidate)) previous = candidate;
+    }
+    if (!previous) previous = 'home';
+    if (window.__rmCurrentRoute !== 'home' || previous !== 'home') switchSection(previous, { fromBack: true });
+  } finally {
+    window.setTimeout(() => { window.__rmBackNavigationBusy = false; }, 80);
+  }
+}
+
+function switchSection(p, options = {}) {
   const rmReturningFromSettings = p !== 'settings' && document.body.classList.contains('rm-settings-open');
   if(p==='settings') rmOpenSettingsPortal();
   else if(document.body.classList.contains('rm-settings-open')) rmCloseSettingsPortal();
@@ -4167,8 +4232,15 @@ function switchSection(p) {
   if (!window.rmAuthenticated && p !== 'profile') {
     const screen = document.getElementById('auth-screen');
     if (screen) screen.style.display = 'flex';
+    rmSyncTelegramBackButton('auth');
     return;
   }
+  const previousRoute = window.__rmCurrentRoute;
+  if (!options.fromBack && previousRoute && previousRoute !== p && previousRoute !== 'auth') {
+    window.__rmRouteStack.push(previousRoute);
+    if (window.__rmRouteStack.length > 40) window.__rmRouteStack.shift();
+  }
+  window.__rmCurrentRoute = p;
 document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
 document.getElementById('page-' + p)?.classList.add('active');
 // Har bir ichki bo‘lim mustaqil to‘liq ekran rejimida ochiladi.
@@ -4210,6 +4282,14 @@ function go(p) { return switchSection(p); }
 document.querySelectorAll('[data-page]').forEach(x => {
 x.addEventListener('click', () => go(x.dataset.page));
 });
+
+// Oddiy brauzerdagi yagona ortga tugmasi; Telegram ichida yashiriladi.
+const rmBrowserBackButton = document.getElementById('rm-fullscreen-home-return');
+if (rmBrowserBackButton && !window.__rmBrowserBackHandlerInstalled) {
+  rmBrowserBackButton.addEventListener('click', rmHandleBackNavigation);
+  window.__rmBrowserBackHandlerInstalled = true;
+}
+rmSyncTelegramBackButton(window.rmAuthenticated ? (window.__rmCurrentRoute || 'home') : 'auth');
 
 function toast(s) {
 let x = document.getElementById('toast');
