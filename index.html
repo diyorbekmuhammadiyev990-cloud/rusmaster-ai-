@@ -4209,8 +4209,10 @@ function rmHandleBackNavigation() {
       const state = history.state || {};
       const hasModalHistory = !!(state.rmVocabOverlay || state.rmXpRankRoad || state.rmPremiumModal || state.rmPremiumPage);
       if (hasModalHistory) { history.back(); return; }
-      const close = modal.querySelector('button[aria-label*="yop" i],button[aria-label*="close" i],button[aria-label*="закры" i],button[data-close],button[data-dismiss],.modal-close,.close,button');
+      const close = modal.querySelector('button[aria-label*="yop" i],button[aria-label*="close" i],button[aria-label*="закры" i],button[data-close],button[data-dismiss],.modal-close,.close');
       if (close) { close.click(); return; }
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); 
+      return;
     }
     const stack = window.__rmRouteStack;
     let previous = null;
