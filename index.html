@@ -1260,7 +1260,7 @@ gap:3px;
       if(audioContext&&audioContext.state!=="closed")await audioContext.close();
     }catch(e){console.warn("Ruszabon cleanup:",e);}
     if(sayraWorkletUrl){try{URL.revokeObjectURL(sayraWorkletUrl);}catch(_){}sayraWorkletUrl=null;}
-    audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;playbackTime=0;assistantSpeaking=false;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;
+    audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;playbackTime=0;assistantSpeaking=false;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");const label=pause.querySelector("span");if(label)label.textContent="Pauza";}
     const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start){start.style.display="inline-flex";start.disabled=false;}if(stop)stop.style.display="none";
     getElement("live-speaking-studio")?.classList.remove("session-active");getElement("rz-settings-panel")?.removeAttribute("hidden");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","true");
   }
@@ -1274,6 +1274,7 @@ gap:3px;
     const {error}=await window.rmSupabase.from("speaking_session_reports").insert({user_id:id,level:sayraSessionLevel,coaching_mode:sayraSessionMode,humor_enabled:sayraSessionHumor,started_at:new Date(sayraSessionStartedAt).toISOString(),ended_at:new Date().toISOString(),duration_seconds:Math.max(0,Math.round((Date.now()-sayraSessionStartedAt)/1000)),grammar_score:report.grammar_score,pronunciation_score:report.pronunciation_score,intonation_score:report.intonation_score,fluency_score:report.fluency_score,report});
     renderReport(report,!error);if(error)console.warn("Hisobot saqlanmadi:",error.message);
   }
+  setRuszabonState("ready","Tayyor. Suhbatni boshlash uchun mikrofonni bosing.");
   window.stopRusMasterLive=async function(){
     manualRuszabonStop=true;setRuszabonState("thinking","Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
     await Promise.race([Promise.allSettled(pendingEvaluations),new Promise(r=>setTimeout(r,8000))]);
