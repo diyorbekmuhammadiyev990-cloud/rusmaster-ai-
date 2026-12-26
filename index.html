@@ -1673,6 +1673,19 @@ html body #main-app #page-reels #rm-reels-feed>.rm-reels-card>.rm-reels-video-wr
   }
 })();
 </script>
+
+<style id="rm-marra-exclusive-view-v1">
+/* Marra yagona bo‘lim sifatida ko‘rinsin. */
+html body.rm-marra-only-mode #main-app>.sidebar,
+html body.rm-marra-only-mode #main-app>.rm-sidebar,
+html body.rm-marra-only-mode #main-app>.main>.rm-top,
+html body.rm-marra-only-mode #main-mobile-nav,
+html body.rm-marra-only-mode #main-app .rm-sidebar-bottom{display:none!important}
+html body.rm-marra-only-mode #main-app>.main{margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
+html body.rm-marra-only-mode #main-app>.main>.section:not(#page-marra){display:none!important;visibility:hidden!important}
+html body.rm-marra-only-mode #main-app>.main>.section#page-marra{display:block!important;visibility:visible!important}
+html body.rm-marra-only-mode #rm-fullscreen-home-return{display:flex!important;visibility:visible!important;z-index:10020!important}
+</style>
 </head>
 <body>
 <section id="auth-screen" aria-label="Ruszabon ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -4000,7 +4013,7 @@ function rmCloseSettingsPortal(){
   document.body.style.overflow=rmSettingsBodyOverflow;
   window.scrollTo(0,rmSettingsHomeScrollY);
 }
-function go(p) {
+function switchSection(p) {
   const rmReturningFromSettings = p !== 'settings' && document.body.classList.contains('rm-settings-open');
   if(p==='settings') rmOpenSettingsPortal();
   else if(document.body.classList.contains('rm-settings-open')) rmCloseSettingsPortal();
@@ -4016,6 +4029,7 @@ document.getElementById('page-' + p)?.classList.add('active');
 // Har bir ichki bo‘lim mustaqil to‘liq ekran rejimida ochiladi.
 document.body.classList.toggle('rm-fullscreen-section', p !== 'home');
 document.body.classList.toggle('rm-marra-scroll-mode', p === 'marra');
+document.body.classList.toggle('rm-marra-only-mode', p === 'marra');
 document.body.classList.toggle('rm-home-nav-visible', p === 'home' && !!window.rmAuthenticated);
 let homeReturn = document.getElementById('rm-fullscreen-home-return');
 if (p !== 'home') {
@@ -4025,7 +4039,7 @@ if (p !== 'home') {
     homeReturn.type = 'button';
     homeReturn.textContent = '← Ortga';
     homeReturn.setAttribute('aria-label', 'Bosh sahifaga qaytish');
-    homeReturn.addEventListener('click', () => go('home'));
+    homeReturn.addEventListener('click', () => switchSection('home'));
     document.getElementById('main-app')?.appendChild(homeReturn);
   }
   if(p==='settings'){
@@ -4055,6 +4069,9 @@ x.classList.toggle('active', x.dataset.page === p);
 
 if(!rmReturningFromSettings) window.scrollTo({top:0,behavior:'smooth'});
 }
+
+// Moslik: mavjud HTML onclick va eski modullar go(...) dan foydalanishda davom etadi.
+function go(p) { return switchSection(p); }
 
 document.querySelectorAll('[data-page]').forEach(x => {
 x.addEventListener('click', () => go(x.dataset.page));
