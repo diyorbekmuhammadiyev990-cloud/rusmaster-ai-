@@ -1517,7 +1517,7 @@ margin:0;
       onclose:e=>{console.warn("Ruszabon Live yopildi:",e);if(!manualRuszabonStop){liveSession=null;setRuszabonState("error","Internet uzildi. Aloqani tiklash uchun mikrofonni qayta bosing.");cleanupRuszabon({keepResume:true,skipClose:true});}}
     }});
     await liveSetupPromise;
-    if(!data.resumed)liveSession.sendClientContent({turns:[{role:"user",parts:[{text:`Начни разговор естественно и сразу по-русски: «Привет, ${name}! Как дела?» Не представляйся, не называй своё имя и не объясняй, кто ты. Задай только один короткий вопрос о самочувствии ученика и дождись ответа.`}]}],turnComplete:true});
+    if(!data.resumed)liveSession.sendClientContent({turns:[{role:"user",parts:[{text:"Начни первый ход строго по системной инструкции. Задай один вопрос и дождись ответа. Не представляйся."}]}],turnComplete:true});
     else setLiveStatus("● Oldingi suhbat konteksti tiklandi.");
   }
   window.startRusMasterLive=async function(){
@@ -1533,18 +1533,33 @@ margin:0;
       await audioContext.resume();
       let cfg=settings();
       const auth=await window.rmSupabase.auth.getUser(),user=auth.data?.user;if(!user)throw new Error("Avval akkauntingizga kiring.");
+      const {data:memory}=await window.rmSupabase.from("speaking_student_memory")
+        .select("current_level,character_mode,placement_completed,placement_attempts,tone_softened")
+        .eq("user_id",user.id).maybeSingle();
+      sayraPlacementMode=!memory?.placement_completed;
+      sayraPlacementCount=Number(memory?.placement_attempts||0);
+      sayraToneSoftened=Boolean(memory?.tone_softened);
       const levelSelect=getElement("sayra-level");
-      if(levelSelect&&levelSelect.dataset.userChanged!=="1"){
-        const {data:memory}=await window.rmSupabase.from("speaking_student_memory").select("current_level").eq("user_id",user.id).maybeSingle();
-        if(memory?.current_level)levelSelect.value=memory.current_level;
-      }
-      cfg=settings();sayraSessionLevel=cfg.level;sayraSessionMode=cfg.mode;sayraSessionHumor=cfg.humor;
+      if(levelSelect&&levelSelect.dataset.userChanged!=="1"&&memory?.current_level)levelSelect.value=memory.current_level;
+      const modeSelect=getElement("sayra-mode");
+      if(modeSelect&&modeSelect.dataset.userChanged!=="1")modeSelect.value=sayraToneSoftened?"gentle":(memory?.character_mode||"gentle");
+      if(modeSelect)modeSelect.dataset.previous=modeSelect.value;
+      cfg=settings();sayraSessionLevel=sayraPlacementMode?"A1":cfg.level;sayraSessionMode=sayraToneSoftened?"gentle":cfg.mode;sayraSessionHumor=cfg.humor;
+      sayraSessionType=sayraPlacementMode?"placement":cfg.sessionType;
+      sayraScenario=sayraSessionType==="roleplay"?cfg.scenario:"";
+      sayraEvaluations=[];sayraSessionId=null;
+      const {data:sessionRow,error:sessionError}=await window.rmSupabase.from("speaking_tutor_sessions").insert({
+        user_id:user.id,character_mode:sayraSessionMode,level:sayraSessionLevel,
+        session_type:sayraSessionType,scenario_key:sayraScenario||null,status:"active"
+      }).select("id").single();
+      if(sessionError)console.warn("Suhbat sessiyasi saqlanmadi:",sessionError.message);
+      else sayraSessionId=sessionRow?.id||null;
       let name=user.user_metadata?.full_name||user.user_metadata?.name||"do‘stim";
       const {data:profile}=await window.rmSupabase.from("profiles").select("display_name").eq("id",user.id).maybeSingle();if(profile?.display_name?.trim())name=profile.display_name.trim();
       name=String(name).trim().split(/\s+/)[0]||"do‘stim";sayraReconnectHandleKey="sayra-live-resume-"+user.id;
       let resumeHandle="";try{resumeHandle=sessionStorage.getItem(sayraReconnectHandleKey)||"";}catch(_){}
       microphoneStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-      const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:cfg.level,mode:cfg.mode,humorEnabled:cfg.humor,resumeHandle}});
+      const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:sayraSessionLevel,mode:sayraSessionMode,characterMode:sayraSessionMode,toneSoftened:sayraToneSoftened,scenario:sayraScenario,placementMode:sayraPlacementMode,humorEnabled:sayraSessionHumor,resumeHandle}});
       if(error){
         let detail=error.message||"Server tokenni qaytarmadi.";
         try{const response=error.context;if(response?.clone){const payload=await response.clone().json();detail=payload.details||payload.error||detail;}}catch(_){}
@@ -1567,7 +1582,7 @@ margin:0;
         manualRuszabonStop=true;try{if(liveSession)liveSession.close();}catch(_){}
         liveSession=null;
         try{sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
-        const fresh=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:cfg.level,mode:cfg.mode,humorEnabled:cfg.humor,resumeHandle:""}});
+        const fresh=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:sayraSessionLevel,mode:sayraSessionMode,characterMode:sayraSessionMode,toneSoftened:sayraToneSoftened,scenario:sayraScenario,placementMode:sayraPlacementMode,humorEnabled:sayraSessionHumor,resumeHandle:""}});
         if(fresh.error||!fresh.data?.token)throw new Error("Oldingi sessiya muddati tugagan, yangi sessiya ham ochilmadi.");
         await connectRuszabon(fresh.data);
         manualRuszabonStop=false;
