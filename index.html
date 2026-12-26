@@ -1690,7 +1690,7 @@ margin:0;
       const denied=e?.name==="NotAllowedError"||e?.name==="PermissionDeniedError";
       setRuszabonState("error",denied?"Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.":"Internet yoki server bilan aloqa uzildi: "+(e.message||"qayta urinib ko‘ring"));
       await cleanupRuszabon({keepResume:true});
-      if(sayraSessionId){await window.rmSupabase.from("speaking_tutor_sessions").update({status:"abandoned",ended_at:new Date().toISOString()}).eq("id",sayraSessionId).eq("user_id",user.id);sayraSessionId=null;}
+      if(sayraSessionId){await window.rmSupabase.from("speaking_tutor_sessions").update({status:"abandoned",ended_at:new Date().toISOString()}).eq("id",sayraSessionId);sayraSessionId=null;}
     }finally{isLiveStarting=false;if(start)start.disabled=false;}
   };
   async function cleanupRuszabon(options={}){
