@@ -8007,7 +8007,9 @@ body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:
  window.rmApplyUiPreferences=()=>{prefs=read();applyLanguage();applyTheme();applyReading();applyMotion()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.rmApplyUiPreferences,{once:true});else window.rmApplyUiPreferences();
 })();
-</script>\n\n<script id="rm-learning-settings-controller">
+</script>
+
+<script id="rm-learning-settings-controller">
 (()=>{
  const KEY='rm-learning-preferences-v1';
  const defaults={dailyGoal:10,reminderTime:'19:00',reminderEnabled:false};
