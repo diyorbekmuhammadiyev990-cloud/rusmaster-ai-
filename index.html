@@ -1134,6 +1134,62 @@ margin:0;
     setRuszabonState(rzPaused?"paused":"listening",rzPaused?"Pauza. Davom etishga tayyorman.":"Tinglayapman. Ruscha javob bering.");
   };
   getElement("sayra-level")?.addEventListener("change",event=>{event.currentTarget.dataset.userChanged="1";});
+  getElement("sayra-mode")?.addEventListener("change",async event=>{
+    const select=event.currentTarget,next=select.value,previous=select.dataset.previous||"gentle";
+    if(next==="strict"&&previous!=="strict"){
+      const accepted=window.confirm("QATTIQQO‘L rejimi haqida ogohlantirish\\n\\nAI javobingizdagi xatolarni keskin, dramatik va achchiq kinoya bilan tanqid qiladi. Tanqid faqat ruscha javobingizga qaratiladi. So‘kinish yoki shaxsiy, milliy, diniy va oilaviy kamsitish bo‘lmaydi. Istalgan payt Mehribon rejimiga qaytishingiz mumkin.\\n\\nDavom etasizmi?");
+      if(!accepted){select.value=previous;return;}
+    }
+    select.dataset.previous=next;select.dataset.userChanged="1";sayraToneSoftened=false;sayraSessionMode=next;sayraSessionHumor=next==="funny";
+    try{const {data}=await window.rmSupabase.auth.getUser();if(data?.user)await window.rmSupabase.from("speaking_student_memory").update({character_mode:next,tone_softened:false,updated_at:new Date().toISOString()}).eq("user_id",data.user.id);}catch(error){console.warn("Xarakter saqlanmadi:",error);}
+    if(liveSession){
+      const labels={gentle:"Mehribon",funny:"Hazilkash",strict:"Qattiqqo‘l"};
+      try{liveSession.sendClientContent({turns:[{role:"user",parts:[{text:"Настройка характера изменилась. Теперь используй стиль: "+labels[next]+". Соблюдай безопасные границы и продолжай текущий разговор одним логичным вопросом."}]}],turnComplete:true});}catch(error){console.warn("Xarakter o‘zgarishi yuborilmadi:",error);}
+    }
+  });
+  getElement("sayra-scenario")?.addEventListener("change",event=>{if(event.currentTarget.value&&getElement("sayra-session-type"))getElement("sayra-session-type").value="roleplay";});
+  function rmMaybeSoftenTone(text){
+    if(sayraSessionMode!=="strict"||sayraToneSoftened)return;
+    const value=String(text||"").toLocaleLowerCase();
+    const upset=/(xafa bo['’]?ldim|ranjidim|ko['’]?nglimga tegdi|yoqmadi|to['’]?xtat|bunaqa gapirma|meni kamsit|мне неприятно|мне обидно|я расстроен|я расстроена|мне больно|прекрати|не шути так)/i.test(value);
+    if(!upset)return;
+    sayraToneSoftened=true;sayraSessionMode="gentle";sayraSessionHumor=false;
+    const modeSelect=getElement("sayra-mode");if(modeSelect){modeSelect.value="gentle";modeSelect.dataset.previous="gentle";}
+    window.rmSupabase.auth.getUser().then(({data})=>{if(data?.user)return window.rmSupabase.from("speaking_student_memory").update({character_mode:"gentle",tone_softened:true,updated_at:new Date().toISOString()}).eq("user_id",data.user.id);}).catch(error=>console.warn("Ohangni yumshatish saqlanmadi:",error));
+  }
+  window.rzTutorQuickAction=function(action){
+    if(!liveSession){setLiveStatus("Avval mikrofonni bosib suhbatni boshlang.");return;}
+    const prompts={
+      slow:"Пожалуйста, говори заметно медленнее, короткими предложениями и делай паузы. Продолжай текущую тему.",
+      understand:"Я не понял. Объясни последнюю мысль коротко на узбекском, затем повтори её простым русским и задай один лёгкий вопрос.",
+      advice:"Дай одну короткую подсказку на узбекском, которая поможет ответить на последний вопрос по-русски. Не говори весь ответ за меня."
+    };
+    const labels={slow:"Sekinroq",understand:"Tushunmadim",advice:"Maslahat"};
+    try{addTranscript("Siz","["+labels[action]+"]",false);liveSession.sendClientContent({turns:[{role:"user",parts:[{text:prompts[action]||prompts.advice}]}],turnComplete:true});}
+    catch(error){console.warn("Yordam buyrug‘i yuborilmadi:",error);setLiveStatus("Buyruq yuborilmadi. Qayta urinib ko‘ring.");}
+  };
+  window.rmLoadSpeakingHistory=async function(){
+    const panel=getElement("rz-history-panel");if(!panel)return;
+    panel.hidden=false;panel.textContent="Suhbatlar yuklanmoqda…";
+    try{
+      const {data:auth}=await window.rmSupabase.auth.getUser();if(!auth?.user)throw new Error("Avval tizimga kiring.");
+      const {data:rows,error}=await window.rmSupabase.from("speaking_tutor_sessions").select("id,started_at,level,character_mode,session_type,status").eq("user_id",auth.user.id).order("started_at",{ascending:false}).limit(12);
+      if(error)throw error;panel.innerHTML="";
+      if(!rows?.length){panel.textContent="Hozircha saqlangan suhbatlar yo‘q.";return;}
+      rows.forEach(row=>{
+        const btn=document.createElement("button");btn.type="button";btn.className="rz-history-item";
+        btn.textContent=new Date(row.started_at).toLocaleString("uz-UZ")+" · "+row.level+" · "+({gentle:"Mehribon",funny:"Hazilkash",strict:"Qattiqqo‘l"}[row.character_mode]||"Mehribon")+" · "+(row.session_type==="roleplay"?"Rolli o‘yin":row.session_type==="placement"?"Daraja aniqlash":"Suhbat");
+        btn.addEventListener("click",async()=>{
+          const {data:messages,error:messageError}=await window.rmSupabase.from("speaking_tutor_messages").select("role,content,created_at").eq("session_id",row.id).eq("user_id",auth.user.id).order("created_at",{ascending:true}).limit(100);
+          if(messageError){panel.textContent="Tarixni ochib bo‘lmadi: "+messageError.message;return;}
+          panel.innerHTML="";const back=document.createElement("button");back.type="button";back.className="rz-history-item";back.textContent="← Suhbatlar ro‘yxati";back.addEventListener("click",window.rmLoadSpeakingHistory);panel.appendChild(back);
+          (messages||[]).forEach(message=>{const item=document.createElement("p");item.className="rz-history-message";item.textContent=(message.role==="user"?"Siz: ":"Ruszabon: ")+message.content;panel.appendChild(item);});
+        });panel.appendChild(btn);
+      });
+    }catch(error){panel.textContent="Tarixni yuklab bo‘lmadi: "+(error.message||String(error));}
+  };
+  getElement("rz-history-btn")?.addEventListener("click",window.rmLoadSpeakingHistory);
+  document.querySelectorAll("[data-rz-help]").forEach(button=>button.addEventListener("click",()=>window.rzTutorQuickAction(button.dataset.rzHelp)));
   document.getElementById("rz-settings-toggle")?.addEventListener("click",()=>{
     const panel=getElement("rz-settings-panel"),btn=getElement("rz-settings-toggle"),hidden=panel?.hasAttribute("hidden");
     if(!panel)return;if(hidden){panel.removeAttribute("hidden");btn?.setAttribute("aria-expanded","true");}else{panel.setAttribute("hidden","");btn?.setAttribute("aria-expanded","false");}
@@ -1276,8 +1332,9 @@ margin:0;
     if(!chunks.length||chunks.reduce((n,c)=>n+c.length,0)<3200)return;
     try{
       const audioBase64=await encodeAudioInWorker(chunks);
-      const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-speaking-evaluate",{body:{audioBase64,transcript:transcript||"",level:sayraSessionLevel}});
-      if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);updateRuszabonDifficulty(ev);
+      const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-speaking-evaluate",{body:{audioBase64,transcript:transcript||"",level:sayraSessionLevel,placementMode:sayraPlacementMode}});
+      if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);
+      if(sayraPlacementMode)await updateRuszabonPlacement(ev);else updateRuszabonDifficulty(ev);
       for(const e of (ev.errors||[])){if(Number(e.confidence||0)>=.78)persistError(e);}
       decorateRuszabonErrors(ev.errors||[]);
       const first=(ev.errors||[]).find(e=>Number(e.confidence||0)>=.78);
@@ -1322,19 +1379,19 @@ margin:0;
   }
   async function updateRuszabonDifficulty(evaluation){
     try{
-      const scoreKeys=["grammar_score","pronunciation_score","intonation_score","fluency_score"];
-      const scores=scoreKeys.map(key=>Number(evaluation?.[key])).filter(value=>Number.isFinite(value)&&value>=0&&value<=100);
+      if(sayraPlacementMode)return;
+      const scoreKeys=["grammar_score","vocabulary_score","pronunciation_score","fluency_score"];
+      const scores=scoreKeys.filter(key=>evaluation?.[key]!==null&&evaluation?.[key]!==undefined).map(key=>Number(evaluation[key])).filter(value=>Number.isFinite(value)&&value>=0&&value<=100);
       if(!scores.length)return;
       const averageScore=scores.reduce((sum,value)=>sum+value,0)/scores.length;
       const seriousErrors=(evaluation?.errors||[]).filter(error=>Number(error.confidence||0)>=.78).length;
       const successful=averageScore>=78&&seriousErrors<=2;
       const {data:auth}=await window.rmSupabase.auth.getUser(),user=auth?.user;if(!user)return;
-      const {data:memory}=await window.rmSupabase.from("speaking_student_memory").select("difficulty_step,successful_streak").eq("user_id",user.id).maybeSingle();
-      if(!memory)return;
-      let streak=successful?Number(memory.successful_streak||0)+1:0;
-      let step=Number(memory.difficulty_step||1);
-      if(streak>=3){step=Math.min(5,step+1);streak=0;}
-      const {error}=await window.rmSupabase.from("speaking_student_memory").update({difficulty_step:step,successful_streak:streak,updated_at:new Date().toISOString()}).eq("user_id",user.id);
+      const {data:memory}=await window.rmSupabase.from("speaking_student_memory").select("difficulty_step,successful_streak,current_level,total_turns,recent_turns,recent_topics,memory_summary").eq("user_id",user.id).maybeSingle();
+      let streak=successful?Number(memory?.successful_streak||0)+1:0;
+      let step=Number(memory?.difficulty_step||1);
+      if(streak>=3){step=Math.min(5,step+1);streak=0;}else if(!successful&&seriousErrors>=3){step=Math.max(1,step-1);}
+      const {error}=await window.rmSupabase.from("speaking_student_memory").upsert({user_id:user.id,current_level:memory?.current_level||sayraSessionLevel,total_turns:Number(memory?.total_turns||0),recent_turns:memory?.recent_turns||[],recent_topics:memory?.recent_topics||[],memory_summary:memory?.memory_summary||"",difficulty_step:step,successful_streak:streak,character_mode:sayraSessionMode,tone_softened:sayraToneSoftened,updated_at:new Date().toISOString()},{onConflict:"user_id"});
       if(error)console.warn("Moslashuvchan daraja saqlanmadi:",error.message);
     }catch(error){console.warn("Moslashuvchan daraja:",error?.message||error);}
   }
