@@ -1156,7 +1156,6 @@ margin:0;
     sayraToneSoftened=true;sayraSessionMode="gentle";sayraSessionHumor=false;
     const modeSelect=getElement("sayra-mode");if(modeSelect){modeSelect.value="gentle";modeSelect.dataset.previous="gentle";}
     window.rmSupabase.auth.getUser().then(async({data})=>{if(data?.user){await window.rmSupabase.from("speaking_student_memory").upsert({user_id:data.user.id,current_level:sayraSessionLevel,character_mode:"gentle",tone_softened:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(sayraSessionId)await window.rmSupabase.from("speaking_tutor_sessions").update({character_mode:"gentle"}).eq("id",sayraSessionId).eq("user_id",data.user.id);}}).catch(error=>console.warn("Ohangni yumshatish saqlanmadi:",error));
-    try{liveSession?.sendClientContent({turns:[{role:"user",parts:[{text:"Ученик выразил дискомфорт. Сразу извинись, прекрати сарказм и продолжай только мягко и поддерживающе. Не обсуждай внутренние настройки; задай один бережный вопрос."}]}],turnComplete:true});}catch(error){console.warn("Yumshoq ohang buyrug‘i yuborilmadi:",error);}
   }
   window.rzTutorQuickAction=function(action){
     if(!liveSession){setLiveStatus("Avval mikrofonni bosib suhbatni boshlang.");return;}
