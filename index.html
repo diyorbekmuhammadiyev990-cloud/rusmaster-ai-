@@ -1276,7 +1276,7 @@ gap:3px;
     if(!liveSession){setRuszabonState("ready","Avval mikrofonni bosing va suhbatni boshlang.");return;}
     try{
       liveSession.sendRealtimeInput({text});
-      addTranscript("Siz",text,false);latestTranscript=text;rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;
+      addTranscript("Siz",text,false);latestTranscript=text;rzTurnAssistantText="";rzMemoryTurnSaved=false;rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;
       input.value="";if(button)button.disabled=true;
       setRuszabonState(rzMicEnabled?"thinking":"paused",rzMicEnabled?"Ruszabon javob tayyorlamoqda...":"Xabar yuborildi. Mikrofon o‘chiq.");
     }catch(error){console.error("Matn yuborilmadi:",error);setRuszabonState("error","Xabar yuborilmadi. Qayta urinib ko‘ring.");}
@@ -1401,13 +1401,13 @@ gap:3px;
     if(message?.sessionResumptionUpdate?.newHandle&&sayraReconnectHandleKey){try{sessionStorage.setItem(sayraReconnectHandleKey,message.sessionResumptionUpdate.newHandle);}catch(_){}}
     const s=message?.serverContent;if(!s)return;
     if(s.interrupted){
-      stopRuszabonPlayback();
+      stopRuszabonPlayback();rzTurnAssistantText="";rzMemoryTurnSaved=true;
       setRuszabonState(rzMicEnabled?"listening":"paused",rzMicEnabled?"Gapingizni eshityapman.":"Mikrofon o‘chiq.");
     }
     const input=s.inputTranscription?.text?.trim();
     if(input){
-      latestTranscript=input.startsWith(latestTranscript)?input:(latestTranscript.startsWith(input)?latestTranscript:[latestTranscript,input].filter(Boolean).join(" "));
-      rzMemoryTurnSaved=false;
+      if(rzMemoryTurnSaved){latestTranscript=input;rzTurnAssistantText="";rzMemoryTurnSaved=false;}
+      else latestTranscript=input.startsWith(latestTranscript)?input:(latestTranscript.startsWith(input)?latestTranscript:[latestTranscript,input].filter(Boolean).join(" "));
       addTranscript("Siz",input,Boolean(rzLastUserBubble),true);
     }
     const output=s.outputTranscription?.text;
