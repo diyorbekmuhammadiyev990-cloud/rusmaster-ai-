@@ -79,7 +79,7 @@ Deno.serve(async (req: Request) => {
       .select("error_type,correction,explanation_uz,occurrence_count").eq("user_id",userData.user.id)
       .order("occurrence_count",{ascending:false}).limit(8);
     const { data: priorQuestions } = await supabase.from("speaking_question_history")
-      .select("question_text,topic").eq("user_id",userData.user.id).order("asked_at",{ascending:false}).limit(500);
+      .select("question_text,topic").eq("user_id",userData.user.id).order("asked_at",{ascending:false}).limit(200);
     const { data: bankQuestions } = await supabase.from("speaking_question_bank")
       .select("topic,question_ru,question_type,scenario_key").eq("is_active",true).limit(20);
     const recurring = (priorErrors||[]).map((item:any)=>"- ["+item.error_type+"] "+item.correction+"; объяснение: "+item.explanation_uz+"; повторений: "+item.occurrence_count).join("\\n");
