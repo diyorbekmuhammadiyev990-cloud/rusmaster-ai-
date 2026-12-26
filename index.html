@@ -1910,6 +1910,119 @@ html body.rm-marra-only-mode #main-app>.main>.section:not(#page-marra){display:n
 html body.rm-marra-only-mode #main-app>.main>.section#page-marra{display:block!important;visibility:visible!important}
 html body.rm-marra-only-mode #rm-fullscreen-home-return{display:flex!important;visibility:visible!important;z-index:10020!important}
 </style>
+
+<style id="rm-mobile-profile-and-back-v1">
+/* Mobil profil: o‘qilishi oson, bloklar ichida tartibli joylashuv */
+@media (max-width:760px){
+  body.rm-fullscreen-section #main-app>.main>.section#page-profile{
+    padding:calc(66px + env(safe-area-inset-top)) 14px calc(94px + env(safe-area-inset-bottom))!important;
+    background:linear-gradient(155deg,#f3f8ff 0%,#eaf2ff 55%,#f8fbff 100%)!important;
+  }
+  #page-profile #rm-profile-dashboard{
+    width:100%!important;max-width:620px!important;margin:0 auto!important;
+    display:flex!important;flex-direction:column!important;gap:13px!important;
+    color:#142b49!important;overflow:visible!important;
+  }
+  #page-profile .rm-game-profile-hero{
+    position:relative!important;display:flex!important;flex-direction:column!important;gap:15px!important;
+    min-width:0!important;padding:17px!important;border:1px solid #2a83e8!important;border-radius:22px!important;
+    background:radial-gradient(circle at 100% 0%,rgba(48,207,255,.28),transparent 38%),linear-gradient(135deg,#073b83,#075bc5 62%,#063574)!important;
+    color:#fff!important;box-shadow:0 12px 28px rgba(12,62,130,.18)!important;
+  }
+  #page-profile .rm-game-profile-topline{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+    flex-wrap:wrap!important;color:#bdeaff!important;font-size:10px!important;font-weight:900!important;letter-spacing:.08em!important;
+  }
+  #page-profile .rm-game-online{font-size:10px!important;letter-spacing:0!important}
+  #page-profile .rm-game-profile-identity{
+    display:grid!important;grid-template-columns:58px minmax(0,1fr) 58px!important;
+    align-items:center!important;gap:11px!important;min-width:0!important;
+  }
+  #page-profile .rm-game-avatar{
+    width:56px!important;height:56px!important;min-width:56px!important;border-radius:18px!important;
+    display:grid!important;place-items:center!important;background:linear-gradient(145deg,#32d9f4,#1680ff)!important;
+    border:2px solid rgba(255,255,255,.55)!important;color:#062b5a!important;font-size:25px!important;font-weight:900!important;
+  }
+  #page-profile .rm-game-profile-name{min-width:0!important}
+  #page-profile .rm-game-profile-name>span{font-size:9px!important;letter-spacing:.12em!important;color:#a9dfff!important;font-weight:900!important}
+  #page-profile .rm-game-profile-name h1{
+    margin:4px 0!important;color:#fff!important;font-size:clamp(17px,5vw,22px)!important;
+    line-height:1.18!important;letter-spacing:-.03em!important;overflow-wrap:anywhere!important;
+  }
+  #page-profile .rm-game-profile-name p{margin:3px 0 0!important;color:#d2e8ff!important;font-size:12px!important;line-height:1.35!important}
+  #page-profile .rm-game-level{
+    width:58px!important;min-width:58px!important;padding:8px 4px!important;border-radius:14px!important;
+    border:1px solid rgba(255,220,110,.6)!important;background:rgba(3,24,60,.42)!important;text-align:center!important;
+  }
+  #page-profile .rm-game-level small{display:block!important;font-size:7px!important;line-height:1.2!important;color:#ffe6a0!important;font-weight:900!important}
+  #page-profile .rm-game-level strong{display:block!important;margin-top:4px!important;color:#fff!important;font-size:20px!important}
+  #page-profile .rm-game-profile-motto{
+    display:flex!important;align-items:flex-start!important;gap:10px!important;padding:11px 12px!important;
+    border:1px solid rgba(153,220,255,.3)!important;border-radius:14px!important;background:rgba(1,26,67,.34)!important;
+  }
+  #page-profile .rm-game-profile-motto>span{font-size:21px!important;flex:0 0 auto!important}
+  #page-profile .rm-game-profile-motto b{display:block!important;color:#fff!important;font-size:13px!important;line-height:1.3!important}
+  #page-profile .rm-game-profile-motto small{display:block!important;margin-top:4px!important;color:#d4e9ff!important;font-size:11px!important;line-height:1.45!important}
+  #page-profile .rm-game-metrics{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0!important;
+  }
+  #page-profile .rm-game-metrics article{
+    display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+    align-items:center!important;column-gap:9px!important;row-gap:2px!important;min-width:0!important;min-height:76px!important;
+    padding:12px!important;border:1px solid #d6e5f7!important;border-radius:16px!important;
+    background:linear-gradient(145deg,#fff,#f4f8ff)!important;box-shadow:0 5px 14px rgba(23,68,120,.06)!important;
+  }
+  #page-profile .rm-game-metrics article>span{grid-column:1;grid-row:1/3;font-size:25px!important}
+  #page-profile .rm-game-metrics article strong{grid-column:2;grid-row:1;font-size:22px!important;line-height:1.1!important;color:#123e79!important;overflow-wrap:anywhere!important}
+  #page-profile .rm-game-metrics article small{grid-column:2;grid-row:2;font-size:9px!important;line-height:1.25!important;letter-spacing:.035em!important;color:#60748f!important;font-weight:900!important}
+  #page-profile .rm-game-section-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:4px 2px 0!important}
+  #page-profile .rm-game-section-heading>div>span{font-size:9px!important;letter-spacing:.13em!important;color:#2879ca!important;font-weight:900!important}
+  #page-profile .rm-game-section-heading h2{margin:3px 0 0!important;color:#142f53!important;font-size:20px!important;line-height:1.2!important}
+  #page-profile .rm-profile-analytics{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #page-profile .rm-game-card,#page-profile .rm-profile-panel,#page-profile .rm-profile-chart-card{
+    min-width:0!important;padding:14px!important;border:1px solid #d8e5f5!important;border-radius:17px!important;
+    background:#fff!important;color:#183252!important;box-shadow:0 6px 18px rgba(25,65,112,.06)!important;
+  }
+  #page-profile .rm-profile-chart-title h3,#page-profile .rm-profile-panel h3{
+    margin:4px 0!important;color:#18385f!important;font-size:16px!important;line-height:1.25!important;overflow-wrap:anywhere!important;
+  }
+  #page-profile .rm-profile-chart-title p,#page-profile .rm-profile-panel-head p,#page-profile .rm-game-panel-title p{
+    margin:4px 0 0!important;color:#657991!important;font-size:11px!important;line-height:1.4!important;
+  }
+  #page-profile .rm-profile-eyebrow{font-size:9px!important;letter-spacing:.1em!important;color:#2777c8!important;font-weight:900!important}
+  #page-profile .rm-profile-ring-wrap{margin:12px auto!important}
+  #page-profile .rm-profile-ring-center strong{color:#164b89!important}
+  #page-profile .rm-profile-chart-foot,#page-profile .rm-profile-chart-legend{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+    flex-wrap:wrap!important;font-size:11px!important;color:#5c718c!important;
+  }
+  #page-profile .rm-profile-progress{height:11px!important;border-radius:20px!important;background:#e5edf7!important;overflow:hidden!important}
+  #page-profile .rm-profile-progress-foot{display:flex!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important;color:#62758d!important;font-size:10px!important;line-height:1.4!important}
+  #page-profile .rm-profile-columns{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #page-profile .rm-profile-info{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:10px!important;padding:10px 0!important;border-bottom:1px solid #e8eef6!important;font-size:11px!important;line-height:1.4!important}
+  #page-profile .rm-profile-info:last-child{border-bottom:0!important}
+  #page-profile .rm-profile-info span{color:#647891!important;flex:1 1 auto!important;min-width:0!important}
+  #page-profile .rm-profile-info b{max-width:58%!important;text-align:right!important;color:#18385f!important;overflow-wrap:anywhere!important}
+  #page-profile .rm-profile-feed{min-width:0!important;overflow-wrap:anywhere!important;font-size:12px!important;line-height:1.5!important}
+  #page-profile #google-logout-btn{display:block!important;width:100%!important;max-width:620px!important;min-height:46px!important;margin:14px auto 0!important;border:1px solid #f0c9c9!important;border-radius:13px!important;background:#fff1f1!important;color:#a52b36!important;font-weight:850!important}
+}
+/* Ortga tugmasi: section ichida qolmaydi, har doim eng yuqori qatlamda */
+html body #rm-fullscreen-home-return{
+  position:fixed!important;top:calc(9px + env(safe-area-inset-top))!important;left:10px!important;right:auto!important;bottom:auto!important;
+  z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  min-width:82px!important;min-height:42px!important;padding:0 14px!important;
+  border:1px solid rgba(255,255,255,.45)!important;border-radius:14px!important;
+  background:linear-gradient(120deg,#0755c9,#087ee8)!important;color:#fff!important;
+  font:800 13px Manrope,sans-serif!important;box-shadow:0 6px 20px rgba(4,49,112,.28)!important;
+  -webkit-tap-highlight-color:transparent!important;touch-action:manipulation!important;
+}
+html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
+@media(max-width:760px){
+  html body #rm-fullscreen-home-return{top:calc(8px + env(safe-area-inset-top))!important;left:9px!important;min-height:40px!important}
+}
+</style>
+
 </head>
 <body>
 <section id="auth-screen" aria-label="Ruszabon ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
@@ -4300,12 +4413,9 @@ if (p !== 'home') {
     homeReturn.addEventListener('click', () => switchSection('home'));
     document.getElementById('main-app')?.appendChild(homeReturn);
   }
-  if(p==='settings'){
-    const settingsBar=document.querySelector('#page-settings .rm-settings-back-slot');
-    if(settingsBar) settingsBar.appendChild(homeReturn);
-  } else {
-    document.getElementById('main-app')?.appendChild(homeReturn);
-  }
+  // Ortga tugmasi barcha sahifalardan mustaqil bo‘lishi uchun body ichida turadi.
+  // Shunda fixed element ichki section stacking/overflow qatlamida qolib ketmaydi.
+  document.body.appendChild(homeReturn);
 } else if (homeReturn) {
   homeReturn.remove();
 }
