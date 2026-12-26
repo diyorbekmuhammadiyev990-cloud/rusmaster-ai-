@@ -9673,5 +9673,35 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
   window.addEventListener('focus',()=>{if(pageActive())scheduleRefresh()},{passive:true});
 })();
 </script>
+
+<style id="rm-vocab-mobile-scroll-unlock-v1">
+/* Lug‘at so‘zlari oynasida haqiqiy vertikal scroll konteyneri */
+@media (max-width:900px), (pointer:coarse) {
+  html body.vw-lock #vocab-words-view.vw-page {
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+    padding-bottom:calc(108px + max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px)))!important;
+  }
+  html body.vw-lock #vocab-words-view.vw-page>.vw-inner {
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:100%!important;
+    max-height:none!important;
+    overflow:visible!important;
+    touch-action:pan-y!important;
+  }
+}
+</style>
 </body>
 </html>
