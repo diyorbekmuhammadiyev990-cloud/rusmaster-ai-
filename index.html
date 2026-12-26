@@ -1399,7 +1399,7 @@ margin:0;
     if(!errors.children.length){const li=document.createElement("li");li.textContent=ev.assessment_status==="assessed"?"Ishonchli aniqlangan muhim xato yo‘q.":"Audio qayta yuborilgach xatolar tekshiriladi.";errors.appendChild(li);}
     card.appendChild(errors);
     const sampleTitle=document.createElement("h5");sampleTitle.textContent="Namunaviy javob";card.appendChild(sampleTitle);
-    const sample=document.createElement("p");sample.className="rz-analysis-sample";sample.textContent=ev.sample_answer||"Audio aniq eshitilgach namunaviy javob ko‘rsatiladi.";card.appendChild(sample);
+    const sample=document.createElement("p");sample.className="rz-analysis-sample";sample.textContent=ev.assessment_status==="assessed"?(ev.sample_answer||"Namunaviy javob mavjud emas."):"Audio qayta yuborilgach namunaviy javob ko‘rsatiladi.";card.appendChild(sample);
     const retry=document.createElement("button");retry.type="button";retry.className="rz-analysis-retry";retry.textContent="↻ Qayta urinish";
     retry.addEventListener("click",()=>{
       if(!liveSession){setLiveStatus("Qayta urinish uchun avval suhbatni boshlang.");return;}
@@ -1486,7 +1486,7 @@ margin:0;
       const userMessage=String(userText||"").trim().slice(0,2500),assistantMessage=String(assistantText||"").trim().slice(0,2500);
       if(sayraSessionId){
         const {error:messageError}=await window.rmSupabase.from("speaking_tutor_messages").insert([
-          {session_id:sayraSessionId,user_id:user.id,role:"user",content:userMessage,message_kind:"conversation"},
+          {session_id:sayraSessionId,user_id:user.id,role:"user",content:userMessage,message_kind:"conversation",analysis:sayraEvaluations.at(-1)||{}},
           {session_id:sayraSessionId,user_id:user.id,role:"assistant",content:assistantMessage,message_kind:"conversation"}
         ]);
         if(messageError)console.warn("Suhbat xabarlari saqlanmadi:",messageError.message);
