@@ -2007,7 +2007,8 @@ html body.rm-marra-only-mode #rm-fullscreen-home-return{display:flex!important;v
   #page-profile #google-logout-btn{display:block!important;width:100%!important;max-width:620px!important;min-height:46px!important;margin:14px auto 0!important;border:1px solid #f0c9c9!important;border-radius:13px!important;background:#fff1f1!important;color:#a52b36!important;font-weight:850!important}
 }
 /* Ortga tugmasi: section ichida qolmaydi, har doim eng yuqori qatlamda */
-html body #rm-fullscreen-home-return{
+html body #rm-fullscreen-home-return,
+html body.rm-fullscreen-section #rm-fullscreen-home-return{
   position:fixed!important;top:calc(9px + env(safe-area-inset-top))!important;left:10px!important;right:auto!important;bottom:auto!important;
   z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
   align-items:center!important;justify-content:center!important;gap:7px!important;
@@ -2019,7 +2020,7 @@ html body #rm-fullscreen-home-return{
 }
 html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
 @media(max-width:760px){
-  html body #rm-fullscreen-home-return{top:calc(8px + env(safe-area-inset-top))!important;left:9px!important;min-height:40px!important}
+  html body #rm-fullscreen-home-return,html body.rm-fullscreen-section #rm-fullscreen-home-return{top:calc(8px + env(safe-area-inset-top))!important;left:9px!important;min-height:40px!important}
 }
 </style>
 
