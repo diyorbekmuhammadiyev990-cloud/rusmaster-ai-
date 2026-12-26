@@ -3129,23 +3129,7 @@ window.sendSpeakingMessage = async function() {
     if (error) throw error;
     if (!data?.answer) throw new Error(data?.error || 'AI javobi olinmadi');
 
-    loadin<style id="rz-emoji-voice-styles">
-#page-speaking #rz-mascot-stage.mascot-area{height:220px;min-height:220px;background:transparent;border:0;overflow:visible;display:grid;place-items:center}
-#page-speaking #rz-mascot-stage.mascot-area:before{display:none}
-#page-speaking .rz-emoji-orb{--rz-audio-scale:1;width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:#0B63E0;color:white;box-shadow:0 16px 36px rgba(11,99,224,.25);transform:scale(var(--rz-audio-scale));transform-origin:center;will-change:transform;transition:transform .08s ease-out,background .2s ease;contain:layout paint}
-#page-speaking .rz-state-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:88px;line-height:1;user-select:none}
-#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:rz-orb-pulse 1.8s ease-in-out infinite}
-#page-speaking .rz-emoji-orb.rz-orb-paused{background:#64748b;transform:scale(1)!important;animation:none!important}
-#page-speaking .rz-emoji-orb.rz-orb-error{background:#b42318}
-#page-speaking .rz-emoji-orb.rz-orb-correct{background:#0B63E0}
-#page-speaking .rz-emoji-orb.rz-orb-wrong{background:#b45309}
-@keyframes rz-orb-pulse{0%,100%{transform:scale(.97)}50%{transform:scale(1.035)}}
-#page-speaking .live-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
-#page-speaking #live-start-btn{width:64px;height:64px;min-width:64px;min-height:64px}
-#page-speaking #rz-pause-btn,#page-speaking #live-stop-btn{min-height:52px}
-@media(max-width:700px){#page-speaking #rz-mascot-stage.mascot-area{height:198px;min-height:198px}#page-speaking .rz-emoji-orb{width:180px;height:180px}#page-speaking .rz-state-emoji{font-size:76px}}
-@media(prefers-reduced-motion:reduce){#page-speaking .rz-emoji-orb,#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:none!important;transition:none!important;transform:none!important;will-change:auto}}
-</style>g.querySelector('p').textContent = data.answer;
+    loading.querySelector('p').textContent = data.answer;
     speakingHistory.push(
       { role: 'user', content: message },
       { role: 'assistant', content: data.answer }
@@ -8799,6 +8783,23 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
 })();
 </script>
 
+<style id="rz-emoji-voice-styles">
+#page-speaking #rz-mascot-stage.mascot-area{height:220px;min-height:220px;background:transparent;border:0;overflow:visible;display:grid;place-items:center}
+#page-speaking #rz-mascot-stage.mascot-area:before{display:none}
+#page-speaking .rz-emoji-orb{--rz-audio-scale:1;width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:#0B63E0;color:white;box-shadow:0 16px 36px rgba(11,99,224,.25);transform:scale(var(--rz-audio-scale));transform-origin:center;will-change:transform;transition:transform .08s ease-out,background .2s ease;contain:layout paint}
+#page-speaking .rz-state-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:88px;line-height:1;user-select:none}
+#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:rz-orb-pulse 1.8s ease-in-out infinite}
+#page-speaking .rz-emoji-orb.rz-orb-paused{background:#64748b;transform:scale(1)!important;animation:none!important}
+#page-speaking .rz-emoji-orb.rz-orb-error{background:#b42318}
+#page-speaking .rz-emoji-orb.rz-orb-correct{background:#0B63E0}
+#page-speaking .rz-emoji-orb.rz-orb-wrong{background:#b45309}
+@keyframes rz-orb-pulse{0%,100%{transform:scale(.97)}50%{transform:scale(1.035)}}
+#page-speaking .live-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+#page-speaking #live-start-btn{width:64px;height:64px;min-width:64px;min-height:64px}
+#page-speaking #rz-pause-btn,#page-speaking #live-stop-btn{min-height:52px}
+@media(max-width:700px){#page-speaking #rz-mascot-stage.mascot-area{height:198px;min-height:198px}#page-speaking .rz-emoji-orb{width:180px;height:180px}#page-speaking .rz-state-emoji{font-size:76px}}
+@media(prefers-reduced-motion:reduce){#page-speaking .rz-emoji-orb,#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:none!important;transition:none!important;transform:none!important;will-change:auto}}
+</style>
 </body>
 </html>
 
