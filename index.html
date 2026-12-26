@@ -1007,7 +1007,7 @@ gap:3px;
   // SAYRA — real-time Russian speaking tutor
   let googleGenAILoadPromise=null, liveSession=null, audioContext=null, microphoneStream=null;
   let microphoneSource=null, captureNode=null, audioProcessor=null, silentGain=null;
-  let playbackTime=0, assistantSpeaking=false, isLiveStarting=false, manualSayraStop=false;
+  let playbackTime=0, assistantSpeaking=false, isLiveStarting=false, manualRuszabonStop=false;
   let liveSetupPromise=null, liveSetupResolve=null, liveSetupReject=null;
   let sayraWorkletUrl=null, workletRemainder=new Float32Array(0), audioSources=new Set(), pendingEvaluations=[];
   let sayraReconnectHandleKey="", sayraSessionStartedAt=0, sayraSessionLevel="A1";
@@ -1022,12 +1022,54 @@ gap:3px;
     return googleGenAILoadPromise;
   }
   function setLiveStatus(message){const el=getElement("live-status");if(el)el.textContent=message;}
-  function addTranscript(speaker,message){
-    const area=getElement("live-transcript");if(!area||!message)return;
-    const p=document.createElement("p");p.style.cssText="margin:10px 0;padding:10px;border-radius:10px;background:rgba(32,216,244,.08)";
-    const b=document.createElement("b");b.textContent=speaker+": ";
-    const span=document.createElement("span");span.textContent=message;p.append(b,span);area.appendChild(p);area.scrollTop=area.scrollHeight;
+  let rzLastAssistantBubble=null,rzLastUserBubble=null,rzPaused=false;
+  function setRuszabonState(state,message){
+    const status=getElement("live-status"),mascot=getElement("rz-mascot-stage")?.querySelector(".mascot"),start=getElement("live-start-btn");
+    if(status&&message)status.textContent=message;
+    if(mascot){mascot.classList.remove("rz-mascot-ready","rz-mascot-listening","rz-mascot-thinking","rz-mascot-speaking","rz-mascot-error");mascot.classList.add("rz-mascot-"+state);}
+    if(start){start.style.background=state==="error"?"#b42318":state==="listening"?"#e17b19":state==="speaking"?"#0B63E0":"#0B63E0";}
   }
+  function addTranscript(speaker,message,append=false){
+    const area=getElement("live-transcript");if(!area||!message)return null;
+    const isUser=speaker==="Sen"||speaker==="Siz",isAssistant=speaker==="Ruszabon";
+    if(area.querySelector(".rz-empty"))area.innerHTML="";
+    let bubble=append?(isUser?rzLastUserBubble:isAssistant?rzLastAssistantBubble:null):null;
+    if(!bubble){
+      bubble=document.createElement("article");bubble.className="rz-message "+(isUser?"user":"assistant");
+      const name=document.createElement("span");name.className="rz-speaker";name.textContent=isUser?"Siz":speaker;bubble.appendChild(name);
+      const body=document.createElement("span");body.className="rz-message-body";bubble.appendChild(body);area.appendChild(bubble);
+      if(isUser)rzLastUserBubble=bubble;else if(isAssistant)rzLastAssistantBubble=bubble;
+    }
+    const body=bubble.querySelector(".rz-message-body");
+    if(append)body.textContent+=message;else body.textContent=message;
+    area.scrollTop=area.scrollHeight;return bubble;
+  }
+  function decorateRuszabonErrors(errors){
+    const bubble=rzLastUserBubble,body=bubble?.querySelector(".rz-message-body");if(!body||!Array.isArray(errors))return;
+    const original=body.textContent;if(!original)return;
+    const matches=errors.filter(e=>e.spoken_fragment&&e.correction&&Number(e.confidence||0)>=.78).sort((a,b)=>String(b.spoken_fragment).length-String(a.spoken_fragment).length);
+    let html="",cursor=0;
+    for(const e of matches){const word=String(e.spoken_fragment),at=original.toLowerCase().indexOf(word.toLowerCase(),cursor);if(at<0)continue;
+      html+=escapeRzHtml(original.slice(cursor,at))+'<button type="button" class="rz-error-word" data-correction="'+escapeRzAttr(e.correction)+'" data-explanation="'+escapeRzAttr(e.explanation_uz||"")+'">'+escapeRzHtml(original.slice(at,at+word.length))+'</button>';cursor=at+word.length;
+    }
+    if(!cursor)return;html+=escapeRzHtml(original.slice(cursor));body.innerHTML=html;
+    body.querySelectorAll(".rz-error-word").forEach(btn=>btn.addEventListener("click",()=>{
+      let detail=btn.nextElementSibling;if(detail?.classList.contains("rz-error-detail")){detail.remove();return;}
+      detail=document.createElement("span");detail.className="rz-error-detail";detail.textContent="To‘g‘risi: "+btn.dataset.correction+(btn.dataset.explanation?" — "+btn.dataset.explanation:"");btn.insertAdjacentElement("afterend",detail);
+    }));
+  }
+  function escapeRzHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+  function escapeRzAttr(value){return escapeRzHtml(value).replace(/\`/g,"&#96;");}
+  window.toggleRuszabonPause=function(){
+    if(!microphoneStream){setLiveStatus("Avval suhbatni boshlang.");return;}
+    rzPaused=!rzPaused;microphoneStream.getAudioTracks().forEach(track=>track.enabled=!rzPaused);
+    const btn=getElement("rz-pause-btn");if(btn){btn.setAttribute("aria-pressed",String(rzPaused));btn.querySelector("span").textContent=rzPaused?"Davom etish":"Pauza";btn.querySelector("svg").innerHTML=rzPaused?'<path d="m8 5 12 7-12 7z"/>':'<path d="M8 5v14M16 5v14"/>';}
+    setRuszabonState(rzPaused?"ready":"listening",rzPaused?"Pauza. Davom etishga tayyorman.":"Tinglayapman. Ruscha javob bering.");
+  };
+  document.getElementById("rz-settings-toggle")?.addEventListener("click",()=>{
+    const panel=getElement("rz-settings-panel"),btn=getElement("rz-settings-toggle"),hidden=panel?.hasAttribute("hidden");
+    if(!panel)return;if(hidden){panel.removeAttribute("hidden");btn?.setAttribute("aria-expanded","true");}else{panel.setAttribute("hidden","");btn?.setAttribute("aria-expanded","false");}
+  });
   function floatToPCM16(samples){
     const out=new ArrayBuffer(samples.length*2),v=new DataView(out);
     for(let i=0;i<samples.length;i++){const n=Math.max(-1,Math.min(1,samples[i]));v.setInt16(i*2,n<0?n*32768:n*32767,true);}
@@ -1050,7 +1092,7 @@ gap:3px;
     v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,pcm.length,true);new Uint8Array(wav,44).set(pcm);
     return toBase64(new Uint8Array(wav));
   }
-  function stopSayraPlayback(){
+  function stopRuszabonPlayback(){
     for(const src of audioSources){try{src.stop(0);}catch(_){}try{src.disconnect();}catch(_){}}
     audioSources.clear();playbackTime=audioContext?audioContext.currentTime:0;assistantSpeaking=false;
   }
@@ -1070,7 +1112,7 @@ gap:3px;
   function average(key){const a=sayraEvaluations.map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;}
   function renderReport(r,saved){
     const panel=getElement("sayra-report");if(!panel)return;panel.innerHTML="";
-    const h=document.createElement("h3");h.textContent="Sayra — mashg‘ulot hisoboti";panel.appendChild(h);
+    const h=document.createElement("h3");h.textContent="Ruszabon — mashg‘ulot hisoboti";panel.appendChild(h);
     const grid=document.createElement("div");grid.className="sayra-score-grid";
     for(const [label,key] of [["Grammatika","grammar_score"],["Talaffuz","pronunciation_score"],["Intonatsiya","intonation_score"],["Ravonlik","fluency_score"]]){
       const c=document.createElement("div");c.className="sayra-score";const b=document.createElement("b");b.textContent=r[key]==null?"—":r[key]+"/100";
@@ -1103,8 +1145,9 @@ gap:3px;
       const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-speaking-evaluate",{body:{audioBase64:pcmToWavBase64(chunks),transcript:transcript||"",level:sayraSessionLevel}});
       if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);
       for(const e of (ev.errors||[])){if(Number(e.confidence||0)>=.78)persistError(e);}
+      decorateRuszabonErrors(ev.errors||[]);
       const first=(ev.errors||[]).find(e=>Number(e.confidence||0)>=.78);
-      if(first)addTranscript("Mustaqil tahlil",(first.spoken_fragment||"")+" → "+(first.correction||"")+(first.explanation_uz?" | "+first.explanation_uz:""));
+      if(first)addTranscript("Tahlil",(first.spoken_fragment||"")+" → "+(first.correction||"")+(first.explanation_uz?" | "+first.explanation_uz:""));
     }catch(e){console.warn("Mustaqil audio tahlili bajarilmadi:",e);}
   }
   function finishCapture(){
@@ -1128,7 +1171,7 @@ gap:3px;
     let workletReady=false;
     if(audioContext.audioWorklet?.addModule){
       try{
-        const source='class SayraMicProcessor extends AudioWorkletProcessor{process(inputs){const a=inputs[0]&&inputs[0][0];if(a)this.port.postMessage(new Float32Array(a));return true;}}registerProcessor("sayra-mic-processor",SayraMicProcessor);';
+        const source='class RuszabonMicProcessor extends AudioWorkletProcessor{process(inputs){const a=inputs[0]&&inputs[0][0];if(a)this.port.postMessage(new Float32Array(a));return true;}}registerProcessor("sayra-mic-processor",RuszabonMicProcessor);';
         sayraWorkletUrl=URL.createObjectURL(new Blob([source],{type:"application/javascript"}));await audioContext.audioWorklet.addModule(sayraWorkletUrl);
         captureNode=new AudioWorkletNode(audioContext,"sayra-mic-processor",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
         captureNode.port.onmessage=e=>{const a=e.data instanceof Float32Array?e.data:new Float32Array(e.data),all=new Float32Array(workletRemainder.length+a.length);all.set(workletRemainder);all.set(a,workletRemainder.length);let i=0;while(all.length-i>=frameSize){processFrame(all.slice(i,i+frameSize));i+=frameSize;}workletRemainder=all.slice(i);};
@@ -1145,29 +1188,29 @@ gap:3px;
   function handleLiveMessage(message){
     if(message?.sessionResumptionUpdate?.newHandle&&sayraReconnectHandleKey){try{sessionStorage.setItem(sayraReconnectHandleKey,message.sessionResumptionUpdate.newHandle);}catch(_){}}
     const s=message?.serverContent;if(!s)return;
-    if(s.interrupted){stopSayraPlayback();setLiveStatus("● Sayra tinglayapti. Gapiravering.");}
-    const input=s.inputTranscription?.text?.trim();if(input){latestTranscript=input;addTranscript("Sen",input);}
-    const output=s.outputTranscription?.text?.trim();if(output)addTranscript("Sayra",output);
-    for(const p of (s.modelTurn?.parts||[])){if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm"))playAudio(p.inlineData.data,p.inlineData.mimeType);}
-    if(s.turnComplete)setLiveStatus("● Sayra javob berdi. Endi sizning navbatingiz.");
+    if(s.interrupted){stopRuszabonPlayback();setRuszabonState("listening","Tinglayapman. Gapiravering.");}
+    const input=s.inputTranscription?.text?.trim();if(input){latestTranscript=input;addTranscript("Siz",input,false);}
+    const output=s.outputTranscription?.text;if(output)addTranscript("Ruszabon",output,true);
+    for(const p of (s.modelTurn?.parts||[])){if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm")){setRuszabonState("speaking","Ruszabon gapiryapti…");playAudio(p.inlineData.data,p.inlineData.mimeType);}}
+    if(s.turnComplete){rzLastAssistantBubble=null;rzLastUserBubble=null;setRuszabonState("listening","Javobingizni kutyapman.");}
   }
-  async function connectSayra(data){
+  async function connectRuszabon(data){
     const GoogleGenAI=await ensureGoogleGenAI(),ai=new GoogleGenAI({apiKey:data.token,apiVersion:data.apiVersion||"v1beta"});
     let ready=false;liveSetupPromise=new Promise((resolve,reject)=>{liveSetupResolve=resolve;liveSetupReject=reject;window.setTimeout(()=>{if(!ready)reject(new Error("Google AI 20 soniya ichida tayyor bo‘lmadi."));},20000);});
     liveSession=await ai.live.connect({model:data.model,config:data.config,callbacks:{
-      onopen:()=>setLiveStatus("● Sayra serveriga ulanish ochildi..."),
+      onopen:()=>setLiveStatus("● Ruszabon serveriga ulanish ochildi..."),
       onmessage:m=>{if(m?.setupComplete){ready=true;liveSetupResolve?.();return;}handleLiveMessage(m);},
-      onerror:e=>{console.error("Sayra Live:",e);if(!ready)liveSetupReject?.(new Error(e?.message||"Gemini Live xatosi"));setLiveStatus("● Ulanish xatosi: "+(e?.message||"qayta urinib ko‘ring"));},
-      onclose:e=>{console.warn("Sayra Live yopildi:",e);if(!manualSayraStop){liveSession=null;setLiveStatus("● Aloqa uzildi. Mikrofonni qayta bosib, suhbatni kontekst bilan davom ettiring.");cleanupSayra({keepResume:true,skipClose:true});}}
+      onerror:e=>{console.error("Ruszabon Live:",e);if(!ready)liveSetupReject?.(new Error(e?.message||"Gemini Live xatosi"));setLiveStatus("● Ulanish xatosi: "+(e?.message||"qayta urinib ko‘ring"));},
+      onclose:e=>{console.warn("Ruszabon Live yopildi:",e);if(!manualRuszabonStop){liveSession=null;setLiveStatus("● Aloqa uzildi. Mikrofonni qayta bosib, suhbatni kontekst bilan davom ettiring.");cleanupRuszabon({keepResume:true,skipClose:true});}}
     }});
     await liveSetupPromise;
     if(!data.resumed)liveSession.sendClientContent({turns:[{role:"user",parts:[{text:"Начни занятие сейчас. Поздоровайся с учеником по имени и задай первый короткий вопрос на русском языке."}]}],turnComplete:true});
     else setLiveStatus("● Oldingi suhbat konteksti tiklandi.");
   }
   window.startRusMasterLive=async function(){
-    if(isLiveStarting||liveSession)return;isLiveStarting=true;manualSayraStop=false;
+    if(isLiveStarting||liveSession)return;isLiveStarting=true;manualRuszabonStop=false;
     const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start)start.disabled=true;
-    setLiveStatus("● Sayra va mikrofon tayyorlanmoqda...");
+    setLiveStatus("● Ruszabon va mikrofon tayyorlanmoqda...");
     try{
       if(!navigator.mediaDevices?.getUserMedia)throw new Error("Mikrofon uchun HTTPS ulanishi va ruxsat kerak.");
       const cfg=settings();sayraSessionLevel=cfg.level;sayraSessionMode=cfg.mode;sayraSessionHumor=cfg.humor;
@@ -1182,44 +1225,44 @@ gap:3px;
       if(error){
         let detail=error.message||"Server tokenni qaytarmadi.";
         try{const response=error.context;if(response?.clone){const payload=await response.clone().json();detail=payload.details||payload.error||detail;}}catch(_){}
-        throw new Error("Sayra serveri: "+detail);
+        throw new Error("Ruszabon serveri: "+detail);
       }
-      if(!data?.token||!data?.config)throw new Error(data?.error||"Sayra uchun vaqtinchalik token olinmadi.");
+      if(!data?.token||!data?.config)throw new Error(data?.error||"Ruszabon uchun vaqtinchalik token olinmadi.");
       sayraEvaluations=[];sayraTtfaSamples=[];sayraSpeechEndAt=0;sayraSessionStartedAt=Date.now();latestTranscript="";captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
       if(start)start.style.display="none";if(stop)stop.style.display="inline-block";
-      setLiveStatus(data.resumed?"● Oldingi suhbat tiklanmoqda...":"● Sayra bilan xavfsiz ulanish yaratilmoqda...");
+      setLiveStatus(data.resumed?"● Oldingi suhbat tiklanmoqda...":"● Ruszabon bilan xavfsiz ulanish yaratilmoqda...");
       try{
-        await connectSayra(data);
+        await connectRuszabon(data);
       }catch(resumeError){
         if(!data.resumed)throw resumeError;
-        console.warn("Sayra eski sessiyasini tiklay olmadi; yangi sessiya ochilmoqda:",resumeError);
-        manualSayraStop=true;try{if(liveSession)liveSession.close();}catch(_){}
+        console.warn("Ruszabon eski sessiyasini tiklay olmadi; yangi sessiya ochilmoqda:",resumeError);
+        manualRuszabonStop=true;try{if(liveSession)liveSession.close();}catch(_){}
         liveSession=null;
         try{sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
         const fresh=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:cfg.level,mode:cfg.mode,humorEnabled:cfg.humor,resumeHandle:""}});
         if(fresh.error||!fresh.data?.token)throw new Error("Oldingi sessiya muddati tugagan, yangi sessiya ham ochilmadi.");
-        await connectSayra(fresh.data);
-        manualSayraStop=false;
+        await connectRuszabon(fresh.data);
+        manualRuszabonStop=false;
         setLiveStatus("● Oldingi sessiya muddati tugagan. Yangi suhbat boshlandi.");
       }
-      await startMicrophone();setLiveStatus("● Sayra tayyor. Davom etishingiz mumkin.");
-    }catch(e){manualSayraStop=true;console.error("Sayra start:",e);setLiveStatus("● Xatolik: "+(e.message||"Ulanib bo‘lmadi"));await cleanupSayra({keepResume:true});}
+      await startMicrophone();setLiveStatus("● Ruszabon tayyor. Davom etishingiz mumkin.");
+    }catch(e){manualRuszabonStop=true;console.error("Ruszabon start:",e);setLiveStatus("● Xatolik: "+(e.message||"Ulanib bo‘lmadi"));await cleanupRuszabon({keepResume:true});}
     finally{isLiveStarting=false;if(start&&!liveSession)start.disabled=false;}
   };
-  async function cleanupSayra(options={}){
+  async function cleanupRuszabon(options={}){
     const old=liveSession;liveSession=null;
     try{
       if(captureNode){if(captureNode.port)captureNode.port.onmessage=null;captureNode.disconnect();}
       if(audioProcessor){audioProcessor.disconnect();audioProcessor.onaudioprocess=null;}
-      if(microphoneSource)microphoneSource.disconnect();if(silentGain)silentGain.disconnect();stopSayraPlayback();
+      if(microphoneSource)microphoneSource.disconnect();if(silentGain)silentGain.disconnect();stopRuszabonPlayback();
       if(microphoneStream)microphoneStream.getTracks().forEach(t=>t.stop());if(old&&!options.skipClose){try{old.close();}catch(_){}}
       if(audioContext&&audioContext.state!=="closed")await audioContext.close();
-    }catch(e){console.warn("Sayra cleanup:",e);}
+    }catch(e){console.warn("Ruszabon cleanup:",e);}
     if(sayraWorkletUrl){try{URL.revokeObjectURL(sayraWorkletUrl);}catch(_){}sayraWorkletUrl=null;}
     audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;playbackTime=0;assistantSpeaking=false;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;
     const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start){start.style.display="inline-block";start.disabled=false;}if(stop)stop.style.display="none";
   }
-  async function saveSayraReport(){
+  async function saveRuszabonReport(){
     if(!sayraSessionStartedAt)return;
     const {data:user}=await window.rmSupabase.auth.getUser(),id=user?.user?.id;if(!id)return;
     const errors=sayraEvaluations.flatMap(x=>x.errors||[]).filter(x=>Number(x.confidence||0)>=.78).sort((a,b)=>Number(b.severity||0)-Number(a.severity||0));
@@ -1230,9 +1273,9 @@ gap:3px;
     renderReport(report,!error);if(error)console.warn("Hisobot saqlanmadi:",error.message);
   }
   window.stopRusMasterLive=async function(){
-    manualSayraStop=true;setLiveStatus("● Sayra mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
+    manualRuszabonStop=true;setLiveStatus("● Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
     await Promise.race([Promise.allSettled(pendingEvaluations),new Promise(r=>setTimeout(r,8000))]);
-    await saveSayraReport();await cleanupSayra();try{if(sayraReconnectHandleKey)sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
+    await saveRuszabonReport();await cleanupRuszabon();try{if(sayraReconnectHandleKey)sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
     sayraSessionStartedAt=0;setLiveStatus("● Mashg‘ulot tugadi. Hisobotni pastda ko‘rishingiz mumkin.");
   };
 
@@ -2764,82 +2807,122 @@ function showContent(id, title) {
 
 
 <style id="sayra-speaking-styles">
-#page-speaking .sayra-settings{width:min(100%,720px);margin:0 auto 18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:12px;padding:13px 16px;border:1px solid rgba(32,216,244,.35);border-radius:17px;background:rgba(4,20,48,.72)}
-#page-speaking .sayra-settings label{display:grid;gap:6px;color:#cce9ff;font-size:12px;font-weight:800}
-#page-speaking .sayra-settings select{min-width:150px;border:1px solid #287db8;border-radius:10px;background:#071b3b;color:#fff;padding:9px 11px;font:600 13px inherit}
-#page-speaking .sayra-settings .sayra-humor{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #287db8;border-radius:10px;background:#071b3b}
-#page-speaking .sayra-settings input{accent-color:#20d8f4;width:17px;height:17px}
-#page-speaking .sayra-report{width:min(100%,720px);margin:18px auto 0;padding:16px;border:1px solid rgba(32,216,244,.28);border-radius:17px;background:rgba(4,18,42,.82);color:#eaf7ff;text-align:left}
-#page-speaking .sayra-report h3{margin:0 0 12px;color:#48e4ff}#page-speaking .sayra-report h4{margin:15px 0 7px;color:#ffd36b}
-#page-speaking .sayra-report ol{padding-left:22px;line-height:1.6}#page-speaking .sayra-score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#page-speaking .sayra-score{padding:11px 7px;border-radius:11px;background:#0a2b55;border:1px solid #1b6093;text-align:center}
-#page-speaking .sayra-score b{display:block;font-size:20px;color:#5beaff}#page-speaking .sayra-score small{display:block;margin-top:3px;color:#b9d3ed;font-size:11px}
-#page-speaking .sayra-report-empty{color:#aac7e5;font-size:13px}#page-speaking .sayra-saved{display:block;margin-top:12px;color:#61eab1}
-@media(max-width:520px){#page-speaking .sayra-settings{display:grid;grid-template-columns:1fr 1fr}#page-speaking .sayra-settings select{min-width:0;width:100%}#page-speaking .sayra-settings .sayra-humor{grid-column:1/-1}#page-speaking .sayra-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Sayra: stable responsive layout, no mascot overlap */
-#page-speaking{width:100%;min-width:0}
-#page-speaking #live-speaking-studio{position:relative;isolation:isolate;width:min(100%,1500px);min-height:0;margin:0 auto;padding:26px clamp(16px,3vw,42px) 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(340px,auto) auto auto auto auto auto;column-gap:clamp(20px,4vw,64px);row-gap:18px;align-items:center;overflow:hidden;border:1px solid rgba(65,157,236,.28);border-radius:24px;background:radial-gradient(circle at 23% 37%,rgba(17,102,210,.25),transparent 32%),linear-gradient(145deg,#0b2851,#071a38 72%,#06152e);box-shadow:0 24px 70px rgba(0,0,0,.28)}
-#page-speaking .live-top{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#page-speaking .live-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid rgba(84,177,255,.35);border-radius:999px;background:rgba(22,77,137,.42);color:#dff5ff;font-size:11px;font-weight:900;letter-spacing:.07em}
-#page-speaking .sayra-settings{grid-column:1/-1;grid-row:4;width:min(100%,850px);margin:0 auto;justify-content:center}
-#page-speaking .mascot-area{grid-column:1;grid-row:2;position:relative;isolation:isolate;width:100%;height:100%;min-height:340px;display:grid;place-items:center;overflow:visible}
-#page-speaking .mascot-area:before{content:"";position:absolute;width:min(75%,390px);aspect-ratio:1;border:1px solid rgba(60,196,255,.35);border-radius:50%;box-shadow:0 0 0 26px rgba(32,150,255,.035),0 0 60px rgba(28,180,255,.12);z-index:-1}
-#page-speaking .mascot{display:block;position:relative;width:min(100%,360px);height:auto;max-height:420px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.22));}
-#page-speaking .mascot-spark{position:absolute;color:#ffd76b;font-size:25px;z-index:1}
-#page-speaking .spark-one{top:4%;left:48%}#page-speaking .spark-two{top:14%;left:50%}#page-speaking .spark-three{top:23%;left:50%}
-#page-speaking .mascot-caption{grid-column:2;grid-row:2;align-self:center;min-width:0;text-align:left;padding:18px 0}
-#page-speaking .mascot-caption h2{margin:0 0 14px;color:#fff;font-size:clamp(28px,3vw,46px);line-height:1.08;letter-spacing:-.04em}
-#page-speaking #live-status{margin:0;color:#b9d7f7;font-size:15px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
-#page-speaking .live-controls{grid-column:2;grid-row:3;align-self:center;justify-self:start;margin:0;display:flex;gap:12px}
-#page-speaking .live-control-btn{width:78px;height:78px;border:1px solid rgba(255,255,255,.28);border-radius:22px;background:linear-gradient(145deg,#29d8f4,#0874e8);color:#fff;font-size:29px;box-shadow:0 12px 30px rgba(0,125,240,.25)}
-#page-speaking .live-control-btn:disabled{opacity:.6;cursor:wait}
-#page-speaking .live-hint{grid-column:1/-1;grid-row:5;margin:0;padding:14px 18px;border:1px solid rgba(74,158,226,.22);border-radius:14px;background:rgba(9,40,78,.72);color:#c1dcf6;font-size:13px;line-height:1.55;text-align:center}
-#page-speaking #live-speaking-studio>div[style*="width:min(100%,680px)"]{grid-column:1/-1;grid-row:6;width:100%!important;margin:0!important}
-#page-speaking #sayra-report{grid-column:1/-1;grid-row:7;width:100%;max-width:none}
-#page-speaking .sayra-settings{z-index:2}
-@media(max-width:760px){
- #page-speaking #live-speaking-studio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto auto;padding:18px 14px;row-gap:14px}
- #page-speaking .live-top{grid-column:1;grid-row:1}
- #page-speaking .mascot-area{grid-column:1;grid-row:2;min-height:260px;height:280px}
- #page-speaking .mascot{width:min(78vw,270px);max-height:280px}
- #page-speaking .mascot-caption{grid-column:1;grid-row:3;text-align:center;padding:0 8px}
- #page-speaking .mascot-caption h2{font-size:30px}
- #page-speaking .live-controls{grid-column:1;grid-row:4;justify-self:center;align-self:center;margin:0}
- #page-speaking .sayra-settings{grid-column:1;grid-row:5}
- #page-speaking .live-hint{grid-column:1;grid-row:6}
- #page-speaking #live-speaking-studio>div[style*="width:min(100%,680px)"]{grid-column:1;grid-row:7}
- #page-speaking #sayra-report{grid-column:1;grid-row:8}
+#page-speaking{--rz-blue:#0B63E0;--rz-ink:#14233b;--rz-muted:#52627a;--rz-line:#dce5f0;--rz-orange:#f28a22;color:var(--rz-ink);font-size:16px}
+#page-speaking *{box-sizing:border-box}
+#page-speaking #live-speaking-studio{width:min(100%,1500px);margin:16px auto 30px;padding:20px clamp(16px,2.4vw,36px) 28px;background:#f3f6fb;border:1px solid #e0e7f0;border-radius:24px;box-shadow:0 18px 48px rgba(18,44,82,.12);display:grid;grid-template-columns:minmax(300px,2fr) minmax(0,3fr);grid-template-rows:auto auto;gap:20px 28px;align-items:start;min-width:0;overflow:visible}
+#page-speaking .rz-topbar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:12px;min-height:56px}
+#page-speaking .rz-back{justify-self:start;min-height:48px;padding:0 18px;border:1px solid #d6e0ed;border-radius:14px;background:#fff;color:#173456;font-size:16px;font-weight:750;cursor:pointer}
+#page-speaking .rz-brand{justify-self:center;margin:0;color:#142d50;font-size:22px;font-weight:850;letter-spacing:-.03em}
+#page-speaking .rz-settings-toggle{justify-self:end;width:48px;height:48px;border:0;border-radius:15px;background:#e5efff;color:#0B63E0;display:grid;place-items:center;cursor:pointer}
+#page-speaking .rz-settings-toggle svg,#page-speaking .rz-back svg,#page-speaking .rz-actions svg,#page-speaking .rz-mic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page-speaking .rz-left{grid-column:1;grid-row:2;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+#page-speaking .sayra-settings{order:0;width:100%;margin:0;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;background:#fff;border:1px solid var(--rz-line);border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);transition:padding .2s,opacity .2s}
+#page-speaking .sayra-settings label{display:grid;gap:7px;min-width:0;color:#34445c;font-size:14px;font-weight:750}
+#page-speaking .sayra-settings select{width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1px solid #cbd7e6;border-radius:11px;background:#fff;color:#17263e;font:600 14px inherit}
+#page-speaking .sayra-settings .sayra-humor{min-height:46px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #cbd7e6;border-radius:11px;background:#fff;color:#34445c;font-size:13px}
+#page-speaking .sayra-settings input{width:18px;height:18px;accent-color:#0B63E0}
+#page-speaking #live-speaking-studio.session-active .sayra-settings{padding:8px 12px}
+#page-speaking #live-speaking-studio.session-active .sayra-settings label{font-size:12px;gap:3px}
+#page-speaking #live-speaking-studio.session-active .sayra-settings select,#page-speaking #live-speaking-studio.session-active .sayra-settings .sayra-humor{min-height:38px}
+#page-speaking .mascot-area{order:1;position:relative;width:100%;height:clamp(220px,25vw,340px);min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 50% 42%,#e3f0ff 0,#f1f6ff 58%,#fff 100%);border:1px solid #e3ebf5}
+#page-speaking .mascot-area:before{content:"";position:absolute;width:min(72%,270px);aspect-ratio:1;border:1px solid #bdd7fb;border-radius:50%;box-shadow:0 0 0 18px rgba(11,99,224,.035)}
+#page-speaking .mascot{position:relative;display:block;width:min(84%,270px);height:auto;max-height:100%;filter:drop-shadow(0 12px 16px rgba(31,80,145,.14));transition:transform .3s,filter .3s}
+#page-speaking .mascot-spark{display:none}
+#page-speaking .mascot-caption{order:2;width:100%;text-align:center;padding:0 4px}
+#page-speaking .mascot-caption h2{display:none}
+#page-speaking #live-status{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin:0;padding:9px 14px;border-radius:999px;background:#e7f0ff;color:#164a91;font-size:16px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+#page-speaking #speaking-status{display:none!important}
+#page-speaking .live-controls{order:3;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin:0}
+#page-speaking .live-control-btn{min-height:52px;min-width:52px;padding:0 16px;border:1px solid #d4deeb;border-radius:15px;background:#fff;color:#24364f;font-size:15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;box-shadow:0 5px 14px rgba(18,44,82,.07)}
+#page-speaking .live-control-btn:disabled{opacity:.55;cursor:wait}
+#page-speaking #live-start-btn{width:88px;height:88px;min-width:88px;min-height:88px;padding:0;border:0;border-radius:50%;background:#0B63E0;color:#fff;box-shadow:0 12px 28px rgba(11,99,224,.28)}
+#page-speaking #live-start-btn svg{width:34px;height:34px}
+#page-speaking #live-stop-btn{background:#fff4e9;border-color:#f4c28f;color:#9a4d0b}
+#page-speaking .rz-pause-btn[aria-pressed="true"]{background:#fff3e4;border-color:#f3c18a;color:#9a4d0b}
+#page-speaking .live-hint{order:4;width:100%;margin:0;padding:10px 12px;border-radius:12px;background:#fff;color:#52627a;border:1px solid #e0e7f0;font-size:14px;line-height:1.5;text-align:center}
+#page-speaking .rz-right{grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column;gap:14px}
+#page-speaking .rz-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#page-speaking .rz-chat-head h3{margin:0;color:#172b49;font-size:18px;font-weight:850}
+#page-speaking .rz-chat-head span{color:#52627a;font-size:14px}
+#page-speaking #live-transcript{display:flex;flex-direction:column;gap:12px;width:100%;min-height:420px;max-height:min(66vh,760px);overflow-y:auto;overscroll-behavior:contain;padding:16px;background:#fff;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 6px 18px rgba(20,45,80,.05);scrollbar-gutter:stable}
+#page-speaking .rz-message{max-width:88%;padding:12px 15px;border-radius:16px;color:#17263e;font-size:16px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+#page-speaking .rz-message.assistant{align-self:flex-start;background:#eef4fc;border:1px solid #dbe6f5;border-bottom-left-radius:5px}
+#page-speaking .rz-message.user{align-self:flex-end;background:#e5efff;border:1px solid #c6dcff;border-bottom-right-radius:5px}
+#page-speaking .rz-message .rz-speaker{display:block;margin-bottom:4px;color:#405572;font-size:12px;font-weight:850}
+#page-speaking .rz-message.assistant .rz-speaker{color:#0B63E0}
+#page-speaking .rz-error-word{padding:0;border:0;border-bottom:2px wavy #e17b19;background:transparent;color:#a44e00;font:inherit;font-weight:800;cursor:pointer}
+#page-speaking .rz-error-detail{display:block;margin-top:8px;padding:9px 10px;border-radius:10px;background:#fff3e5;color:#693b0d;font-size:14px}
+#page-speaking .rz-empty{margin:auto;color:#52627a;text-align:center;font-size:16px}
+#page-speaking #sayra-report{grid-column:1/-1;grid-row:3;width:100%;max-width:none;margin:0;padding:18px;background:#fff;border:1px solid #dce5f0;border-radius:18px;color:#17263e;text-align:left;box-shadow:0 6px 18px rgba(20,45,80,.05)}
+#page-speaking .sayra-report h3{margin:0 0 14px;color:#172b49;font-size:20px}
+#page-speaking .sayra-report h4{margin:16px 0 8px;color:#9a4d0b;font-size:16px}
+#page-speaking .sayra-report ol{padding-left:22px;line-height:1.65;font-size:15px}
+#page-speaking .sayra-score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-speaking .sayra-score{padding:14px 10px;border-radius:14px;background:#f2f6fc;border:1px solid #dce5f0;text-align:center}
+#page-speaking .sayra-score b{display:block;font-size:23px;color:#0B63E0}
+#page-speaking .sayra-score small{display:block;margin-top:5px;color:#52627a;font-size:14px}
+#page-speaking .sayra-report-empty{color:#52627a;font-size:15px}
+#page-speaking .sayra-saved{display:block;margin-top:12px;color:#176b46;font-size:14px}
+#page-speaking .rz-mascot-ready{animation:rz-float 3.5s ease-in-out infinite}
+#page-speaking .rz-mascot-listening{animation:rz-listen 1.4s ease-in-out infinite}
+#page-speaking .rz-mascot-thinking{animation:rz-think 1.1s ease-in-out infinite}
+#page-speaking .rz-mascot-speaking{animation:rz-speak .65s ease-in-out infinite alternate}
+#page-speaking .rz-mascot-error{filter:grayscale(.7) drop-shadow(0 8px 12px rgba(180,55,40,.18))}
+@keyframes rz-float{50%{transform:translateY(-7px)}}@keyframes rz-listen{50%{transform:scale(1.025)}}@keyframes rz-think{50%{transform:rotate(2deg) translateY(-3px)}}@keyframes rz-speak{to{transform:scale(1.025) translateY(-2px)}}
+@media(max-width:767px){
+ #page-speaking #live-speaking-studio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px;padding:12px 12px 110px;border-radius:18px}
+ #page-speaking .rz-topbar{grid-column:1;grid-row:1;grid-template-columns:1fr 1fr 1fr;min-height:48px}
+ #page-speaking .rz-brand{font-size:18px}
+ #page-speaking .rz-back{padding:0 12px;min-height:46px;font-size:15px}
+ #page-speaking .rz-left{grid-column:1;grid-row:2;gap:10px}
+ #page-speaking .sayra-settings{grid-template-columns:repeat(3,minmax(0,1fr));padding:9px;gap:7px}
+ #page-speaking .sayra-settings label{font-size:12px}
+ #page-speaking .sayra-settings select{font-size:13px;padding:7px 6px;min-height:42px}
+ #page-speaking .sayra-settings .sayra-humor{font-size:11px;padding:5px;min-height:42px}
+ #page-speaking .mascot-area{height:155px;min-height:155px}
+ #page-speaking .mascot{width:auto;height:145px;max-width:68%;object-fit:contain}
+ #page-speaking .mascot-caption{display:none}
+ #page-speaking .live-controls{position:fixed;z-index:1000;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dce5f0;box-shadow:0 -8px 24px rgba(18,44,82,.1)}
+ #page-speaking #live-start-btn{width:64px;height:64px;min-width:64px;min-height:64px}
+ #page-speaking .live-control-btn{min-height:52px}
+ #page-speaking .live-hint{font-size:13px}
+ #page-speaking .rz-right{grid-column:1;grid-row:3;gap:10px}
+ #page-speaking #live-transcript{min-height:240px;max-height:none;overflow:visible;padding:12px}
+ #page-speaking .rz-message{max-width:94%;font-size:15px}
+ #page-speaking #sayra-report{grid-column:1;grid-row:4}
+ #page-speaking .sayra-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
+@media(min-width:768px) and (max-width:1100px){
+ #page-speaking #live-speaking-studio{grid-template-columns:minmax(260px,2fr) minmax(0,3fr);gap:16px;padding:16px}
+ #page-speaking .sayra-settings{grid-template-columns:1fr 1fr}
+ #page-speaking .sayra-settings .sayra-humor{grid-column:1/-1}
+ #page-speaking .live-controls{gap:8px}
+ #page-speaking .live-control-btn{padding:0 11px;font-size:14px}
+ #page-speaking #live-transcript{min-height:360px}
+}
+@media(prefers-reduced-motion:reduce){#page-speaking .mascot{animation:none!important;transition:none!important}}
 </style>
 <section class="section" id="page-speaking">
-  
-
   <div class="live-world" id="live-speaking-studio">
-
-    <div class="live-top">
-      <span class="live-pill">🎙️ SAYRA AI SUHBATDOSHI</span>
-      <span class="live-pill">🇷🇺 RUS TILI A1–C1</span>
-    </div>
-    <div class="sayra-settings" aria-label="Sayra sozlamalari">
-      <label>Daraja
-        <select id="sayra-level">
-          <option value="A1">A1 — Boshlang‘ich</option><option value="A2">A2 — Elementar</option>
-          <option value="B1">B1 — O‘rta</option><option value="B2">B2 — O‘rtadan yuqori</option><option value="C1">C1 — Ilg‘or</option>
-        </select>
-      </label>
-      <label>Uslub
-        <select id="sayra-mode"><option value="strict">Qat’iy</option><option value="soft">Yumshoq</option></select>
-      </label>
-      <label class="sayra-humor"><input id="sayra-humor" type="checkbox" checked> Yengil hazil</label>
-    </div>
-
-    <div class="mascot-area">
-      <span class="mascot-spark spark-one">✦</span>
-      <span class="mascot-spark spark-two">✧</span>
-      <span class="mascot-spark spark-three">★</span>
-
-      <svg class="mascot" viewBox="0 0 360 420"
+    <header class="rz-topbar">
+      <button class="rz-back" type="button" onclick="go('home')" aria-label="Bosh sahifaga qaytish">← Ortga</button>
+      <h1 class="rz-brand">Ruszabon</h1>
+      <button class="rz-settings-toggle" id="rz-settings-toggle" type="button" aria-label="Sozlamalarni ko‘rsatish" aria-expanded="true" title="Sozlamalar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.4v-.2a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.7-1.7.06-.06A1.7 1.7 0 0 0 8.4 15a1.7 1.7 0 0 0-1.56-1.03H6v-2.4h.84A1.7 1.7 0 0 0 8.4 10a1.7 1.7 0 0 0-.34-1.88L8 8.06l1.7-1.7.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 12.67 5.2V5h2.4v.2a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.7 1.7-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03H21v2.4h-.2A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      </button>
+    </header>
+    <div class="rz-left">
+      <div class="sayra-settings" id="rz-settings-panel" aria-label="Ruszabon sozlamalari">
+        <label>Daraja
+          <select id="sayra-level"><option value="A1">A1 — Boshlang‘ich</option><option value="A2">A2 — Elementar</option><option value="B1">B1 — O‘rta</option><option value="B2">B2 — O‘rtadan yuqori</option><option value="C1">C1 — Ilg‘or</option></select>
+        </label>
+        <label>Uslub
+          <select id="sayra-mode"><option value="strict">Qat’iy</option><option value="soft">Yumshoq</option></select>
+        </label>
+        <label class="sayra-humor"><input id="sayra-humor" type="checkbox" checked> Yengil hazil</label>
+      </div>
+      <div class="mascot-area" id="rz-mascot-stage">
+        <svg class="mascot" viewBox="0 0 360 420"
            xmlns="http://www.w3.org/2000/svg">
 
         <defs>
@@ -2955,50 +3038,28 @@ function showContent(id, title) {
         <circle cx="38" cy="353" r="18" fill="#ffca9d"/>
         <circle cx="322" cy="353" r="18" fill="#ffca9d"/>
       </svg>
+      </div>
+      <div class="mascot-caption"><h2>Ruszabon — rus tili suhbatdoshi</h2><p id="live-status" role="status" aria-live="polite">Tayyor. Suhbatni boshlash uchun mikrofonni bosing.</p><span id="speaking-status" style="display:none"></span></div>
+      <div class="live-controls">
+        <button id="live-start-btn" class="live-control-btn rz-mic" type="button" onclick="startRusMasterLive()" title="Suhbatni boshlash" aria-label="Suhbatni boshlash">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+        </button>
+        <button id="rz-pause-btn" class="live-control-btn rz-pause-btn" type="button" aria-pressed="false" onclick="toggleRuszabonPause()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pauza</span>
+        </button>
+        <button id="live-stop-btn" class="live-control-btn" type="button" onclick="stopRusMasterLive()" title="Suhbatni yakunlash" aria-label="Suhbatni yakunlash" style="display:none">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Suhbatni yakunlash</span>
+        </button>
+      </div>
+      <p class="live-hint">Mikrofonni bosing va rus tilida javob bering. Istalgan payt pauza qilishingiz mumkin.</p>
     </div>
-
-    <div class="mascot-caption">
-      <h2>Sayra — rus tili suhbatdoshi</h2>
-      <p id="live-status">Men gapirishni boshlayman. Tayyorlan! 🎙️</p>
-      <span id="speaking-status" style="display:none">
-        ● Ulanishga tayyorlanmoqda
-      </span>
+    <div class="rz-right">
+      <div class="rz-chat-head"><h3>Suhbat</h3><span>Ruscha nutq amaliyoti</span></div>
+      <div id="live-transcript" aria-live="polite" aria-relevant="additions text"><div class="rz-empty">Suhbat boshlangach, xabarlar shu yerda ko‘rinadi.</div></div>
+      <div id="sayra-report" class="sayra-report" aria-live="polite"><div class="sayra-report-empty">Mashg‘ulot yakunlangach, tahlil shu yerda ko‘rinadi.</div></div>
     </div>
-
-    <div class="live-controls">
-      <button id="live-start-btn"
-        class="live-control-btn"
-        onclick="startRusMasterLive()"
-        title="Suhbatni boshlash">🎙️</button>
-
-      <button id="live-stop-btn"
-        class="live-control-btn"
-        onclick="stopRusMasterLive()"
-        title="Suhbatni tugatish"
-        style="display:none">☎️</button>
-    </div>
-
-    <p class="live-hint">
-      Mikrofonni bosing. Sayra suhbatni boshlaydi; gapirayotganida ham uni to‘xtatib, javob berishingiz mumkin.
-    </p>
-
-    <!-- Eski JavaScript bilan moslik uchun yashirin elementlar -->
-    <div style="width:min(100%,680px);margin:14px auto 0;text-align:left">
-      <p style="margin:0 0 7px;color:#20d8f4;font-size:11px;font-weight:800;letter-spacing:.12em">SUHBAT MATNI</p>
-      <div id="live-transcript" aria-live="polite" style="display:block;max-height:170px;overflow-y:auto;padding:10px 14px;background:rgba(7,20,44,.72);border:1px solid rgba(32,216,244,.22);border-radius:14px"></div>
-    </div>
-    <select id="speaking-level" style="display:none">
-      <option value="A1">A1</option>
-      <option value="A2">A2</option>
-      <option value="B1">B1</option>
-      <option value="B2">B2</option>
-      <option value="C1">C1</option>
-    </select>
-    <div id="speaking-chat" style="display:none"></div>
-    <div id="sayra-report" class="sayra-report" aria-live="polite"><div class="sayra-report-empty">Mashg‘ulot yakunlangach, tahlil shu yerda ko‘rinadi.</div></div>
-    <input id="speaking-input" type="hidden">
-    <button id="speaking-send" type="button" style="display:none"></button>
-
+    <select id="speaking-level" style="display:none"><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option></select>
+    <div id="speaking-chat" style="display:none"></div><input id="speaking-input" type="hidden"><button id="speaking-send" type="button" style="display:none"></button>
   </div>
 </section>
 
