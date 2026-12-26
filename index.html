@@ -1622,16 +1622,17 @@ margin:0;
     const errors=sayraEvaluations.flatMap(x=>x.errors||[]).filter(x=>Number(x.confidence||0)>=.78).sort((a,b)=>Number(b.severity||0)-Number(a.severity||0));
     const unique=[],seen=new Set();for(const e of errors){const k=e.error_key||e.correction;if(!seen.has(k)){seen.add(k);unique.push(e);}if(unique.length===3)break;}
     const latency=[...sayraTtfaSamples].sort((a,b)=>a-b),median=latency.length?latency[Math.floor((latency.length-1)/2)]:null,p95=latency.length?latency[Math.min(latency.length-1,Math.ceil(latency.length*.95)-1)]:null;
-    const report={grammar_score:average("grammar_score"),pronunciation_score:average("pronunciation_score"),intonation_score:average("intonation_score"),fluency_score:average("fluency_score"),errors:unique,drills:[...unique.map(x=>x.correction||x.rule||"To‘g‘ri gapni qayta ayting."),"Savolga to‘liq gap bilan javob bering.","Bir mavzu haqida 30 soniya ruscha gapiring.","Yangi qoidaga oid 5 ta gap tuzing."].slice(0,3),evaluation_count:sayraEvaluations.length,ttfa_median_ms:median,ttfa_p95_ms:p95};
-    const {error}=await window.rmSupabase.from("speaking_session_reports").insert({user_id:id,level:sayraSessionLevel,coaching_mode:sayraSessionMode,humor_enabled:sayraSessionHumor,started_at:new Date(sayraSessionStartedAt).toISOString(),ended_at:new Date().toISOString(),duration_seconds:Math.max(0,Math.round((Date.now()-sayraSessionStartedAt)/1000)),grammar_score:report.grammar_score,pronunciation_score:report.pronunciation_score,intonation_score:report.intonation_score,fluency_score:report.fluency_score,report});
+    const report={grammar_score:average("grammar_score"),vocabulary_score:average("vocabulary_score"),pronunciation_score:average("pronunciation_score"),intonation_score:average("intonation_score"),fluency_score:average("fluency_score"),errors:unique,drills:[...unique.map(x=>x.correction||x.rule||"To‘g‘ri gapni qayta ayting."),"Savolga to‘liq gap bilan javob bering.","Bir mavzu haqida 30 soniya ruscha gapiring.","Yangi qoidaga oid 5 ta gap tuzing."].slice(0,3),evaluation_count:sayraEvaluations.length,ttfa_median_ms:median,ttfa_p95_ms:p95};
+    const {error}=await window.rmSupabase.from("speaking_session_reports").insert({user_id:id,level:sayraSessionLevel,coaching_mode:sayraSessionMode,humor_enabled:sayraSessionHumor,vocabulary_score:report.vocabulary_score,started_at:new Date(sayraSessionStartedAt).toISOString(),ended_at:new Date().toISOString(),duration_seconds:Math.max(0,Math.round((Date.now()-sayraSessionStartedAt)/1000)),grammar_score:report.grammar_score,pronunciation_score:report.pronunciation_score,intonation_score:report.intonation_score,fluency_score:report.fluency_score,report});
     renderReport(report,!error);if(error)console.warn("Hisobot saqlanmadi:",error.message);
+    if(sayraSessionId)await window.rmSupabase.from("speaking_tutor_sessions").update({status:"completed",ended_at:new Date().toISOString(),scores:report,summary_uz:"Mashg‘ulot yakunlandi."}).eq("id",sayraSessionId).eq("user_id",id);
   }
   setRuszabonState("ready","Tayyor. Suhbatni boshlash uchun mikrofonni bosing.");
   window.stopRusMasterLive=async function(){
     manualRuszabonStop=true;stopRuszabonPlayback();setRuszabonState("thinking","Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
     await Promise.race([Promise.allSettled(pendingEvaluations),new Promise(r=>setTimeout(r,8000))]);
     await saveRuszabonReport();await cleanupRuszabon();try{if(sayraReconnectHandleKey)sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
-    sayraSessionStartedAt=0;setRuszabonState("ready","Mashg‘ulot tugadi. Hisobot quyida.");
+    sayraSessionStartedAt=0;sayraSessionId=null;setRuszabonState("ready","Mashg‘ulot tugadi. Hisobot quyida.");
   };
 
 </script>
