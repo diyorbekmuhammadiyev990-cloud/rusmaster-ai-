@@ -1007,6 +1007,8 @@ gap:3px;
   // SAYRA — real-time Russian speaking tutor
   let googleGenAILoadPromise=null, liveSession=null, audioContext=null, microphoneStream=null;
   let microphoneSource=null, captureNode=null, audioProcessor=null, silentGain=null;
+  let microphoneAnalyser=null,assistantAnalyser=null,rzAnimFrame=0,rzFeedbackTimer=0,rzSpeechFrames=0;
+  const rzReducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
   let playbackTime=0, assistantSpeaking=false, isLiveStarting=false, manualRuszabonStop=false;
   let liveSetupPromise=null, liveSetupResolve=null, liveSetupReject=null;
   let sayraWorkletUrl=null, workletRemainder=new Float32Array(0), audioSources=new Set(), pendingEvaluations=[];
@@ -1024,10 +1026,30 @@ gap:3px;
   function setLiveStatus(message){const el=getElement("live-status");if(el)el.textContent=message;}
   let rzLastAssistantBubble=null,rzLastUserBubble=null,rzLastCompletedUserBubble=null,rzPaused=false;
   function setRuszabonState(state,message){
-    const status=getElement("live-status"),mascot=getElement("rz-mascot-stage")?.querySelector(".mascot"),start=getElement("live-start-btn");
+    const status=getElement("live-status"),orb=getElement("rz-emoji-orb"),emoji=getElement("rz-state-emoji"),start=getElement("live-start-btn");
+    const faces={ready:"🙂",listening:"🙂",thinking:"🤔",speaking:"😄",paused:"😴",error:"🧐",correct:"🥳",wrong:"🧐"};
     if(status&&message)status.textContent=message;
-    if(mascot){mascot.classList.remove("rz-mascot-ready","rz-mascot-listening","rz-mascot-thinking","rz-mascot-speaking","rz-mascot-error");mascot.classList.add("rz-mascot-"+state);}
-    if(start){start.style.background=state==="error"?"#b42318":state==="listening"?"#e17b19":state==="speaking"?"#0B63E0":"#0B63E0";}
+    if(orb){orb.classList.remove("rz-orb-thinking","rz-orb-paused","rz-orb-error","rz-orb-correct","rz-orb-wrong");if(state==="thinking")orb.classList.add("rz-orb-thinking");if(state==="paused")orb.classList.add("rz-orb-paused");if(state==="error")orb.classList.add("rz-orb-error");if(state==="correct")orb.classList.add("rz-orb-correct");if(state==="wrong")orb.classList.add("rz-orb-wrong");orb.style.setProperty("--rz-audio-scale","1");}
+    if(emoji)emoji.textContent=faces[state]||"🙂";
+    if(start)start.style.background=state==="error"?"#b42318":state==="listening"?"#e17b19":"#0B63E0";
+    if(state!=="correct"&&state!=="wrong"&&rzFeedbackTimer){clearTimeout(rzFeedbackTimer);rzFeedbackTimer=0;}
+  }
+  function showRzFeedback(correct){
+    setRuszabonState(correct?"correct":"wrong",correct?"To‘g‘ri javob!":"Javobingizda xato topildi.");
+    if(rzFeedbackTimer)clearTimeout(rzFeedbackTimer);
+    rzFeedbackTimer=setTimeout(()=>{rzFeedbackTimer=0;if(!rzPaused&&microphoneStream)setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");else if(!microphoneStream)setRuszabonState("ready","Tayyor. Mikrofonni bosing.");},1000);
+  }
+  function rzRms(analyser){if(!analyser)return 0;const d=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const v=(d[i]-128)/128;s+=v*v;}return Math.sqrt(s/d.length);}
+  function startRzAnimation(){
+    if(rzReducedMotion||rzAnimFrame||!audioContext)return;
+    const orb=getElement("rz-emoji-orb"),emoji=getElement("rz-state-emoji");
+    const tick=()=>{rzAnimFrame=0;if(!audioContext||!orb)return;const mic=rzPaused?0:rzRms(microphoneAnalyser),voice=assistantSpeaking?rzRms(assistantAnalyser):0;
+      if(orb.classList.contains("rz-orb-paused"))orb.style.setProperty("--rz-audio-scale","1");
+      else if(orb.classList.contains("rz-orb-thinking")||orb.classList.contains("rz-orb-correct")||orb.classList.contains("rz-orb-wrong")||orb.classList.contains("rz-orb-error")){}
+      else if(assistantSpeaking&&voice>.008){orb.style.setProperty("--rz-audio-scale",String(1+Math.min(.10,voice*1.5)));if(emoji)emoji.textContent=voice>.035?"😮":"😄";}
+      else if(microphoneStream&&!rzPaused){orb.style.setProperty("--rz-audio-scale",String(1+Math.min(.12,mic*1.7)));if(emoji&&emoji.textContent!=="🙂")emoji.textContent="🙂";}
+      else{orb.style.setProperty("--rz-audio-scale","1");if(emoji&&emoji.textContent==="😮")emoji.textContent="😄";}
+      rzAnimFrame=requestAnimationFrame(tick);};rzAnimFrame=requestAnimationFrame(tick);
   }
   function addTranscript(speaker,message,append=false,replace=false){
     const area=getElement("live-transcript");if(!area||!message)return null;
@@ -1064,7 +1086,7 @@ gap:3px;
     if(!microphoneStream){setLiveStatus("Avval suhbatni boshlang.");return;}
     rzPaused=!rzPaused;microphoneStream.getAudioTracks().forEach(track=>track.enabled=!rzPaused);
     const btn=getElement("rz-pause-btn");if(btn){btn.setAttribute("aria-pressed",String(rzPaused));btn.querySelector("span").textContent=rzPaused?"Davom etish":"Pauza";btn.querySelector("svg").innerHTML=rzPaused?'<path d="m8 5 12 7-12 7z"/>':'<path d="M8 5v14M16 5v14"/>';}
-    setRuszabonState(rzPaused?"ready":"listening",rzPaused?"Pauza. Davom etishga tayyorman.":"Tinglayapman. Ruscha javob bering.");
+    setRuszabonState(rzPaused?"paused":"listening",rzPaused?"Pauza. Davom etishga tayyorman.":"Tinglayapman. Ruscha javob bering.");
   };
   document.getElementById("rz-settings-toggle")?.addEventListener("click",()=>{
     const panel=getElement("rz-settings-panel"),btn=getElement("rz-settings-toggle"),hidden=panel?.hasAttribute("hidden");
@@ -1104,7 +1126,7 @@ gap:3px;
     const match=String(mime||"").match(/rate=(\d+)/i),rate=match?Number(match[1]):24000;
     const dv=new DataView(bytes.buffer),buf=audioContext.createBuffer(1,count,rate),ch=buf.getChannelData(0);
     for(let i=0;i<count;i++)ch[i]=dv.getInt16(i*2,true)/32768;
-    const src=audioContext.createBufferSource();src.buffer=buf;src.connect(audioContext.destination);audioSources.add(src);
+    const src=audioContext.createBufferSource();src.buffer=buf;if(!assistantAnalyser){assistantAnalyser=audioContext.createAnalyser();assistantAnalyser.fftSize=256;assistantAnalyser.smoothingTimeConstant=.72;assistantAnalyser.connect(audioContext.destination);}src.connect(assistantAnalyser);audioSources.add(src);startRzAnimation();
     src.onended=()=>{audioSources.delete(src);try{src.disconnect();}catch(_){}if(!audioSources.size&&audioContext&&playbackTime<=audioContext.currentTime+.08)assistantSpeaking=false;};
     playbackTime=Math.max(playbackTime,audioContext.currentTime+.015);assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
   }
@@ -1146,6 +1168,7 @@ gap:3px;
       if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);
       for(const e of (ev.errors||[])){if(Number(e.confidence||0)>=.78)persistError(e);}
       decorateRuszabonErrors(ev.errors||[]);
+      if(first)showRzFeedback(false);else if((ev.errors||[]).length===0)showRzFeedback(true);
       const first=(ev.errors||[]).find(e=>Number(e.confidence||0)>=.78);
       if(first)addTranscript("Tahlil",(first.spoken_fragment||"")+" → "+(first.correction||"")+(first.explanation_uz?" | "+first.explanation_uz:""));
     }catch(e){console.warn("Mustaqil audio tahlili bajarilmadi:",e);}
@@ -1160,13 +1183,13 @@ gap:3px;
   function processFrame(raw){
     if(!liveSession||!audioContext)return;const frame=downsample(raw,audioContext.sampleRate,16000);if(!frame.length)return;
     try{liveSession.sendRealtimeInput({audio:{data:toBase64(floatToPCM16(frame)),mimeType:"audio/pcm;rate=16000"}});}catch(e){console.warn("Audio yuborilmadi:",e);}
-    let power=0;for(let i=0;i<frame.length;i++)power+=frame[i]*frame[i];const speech=Math.sqrt(power/frame.length)>.010;
+    let power=0;for(let i=0;i<frame.length;i++)power+=frame[i]*frame[i];const rms=Math.sqrt(power/frame.length),speech=rms>.010;if(assistantSpeaking&&rms>.038){rzSpeechFrames++;if(rzSpeechFrames>=2){stopRuszabonPlayback();setRuszabonState("listening","Gapingizni eshityapman.");}}else rzSpeechFrames=0;
     if(speech){if(!captureActive){captureActive=true;captureBuffer=[];captureSamples=0;latestTranscript="";}captureBuffer.push(frame);captureSamples+=frame.length;silenceSamples=0;}
     else if(captureActive){captureBuffer.push(frame);captureSamples+=frame.length;silenceSamples+=frame.length;if(silenceSamples>=8000)finishCapture();}
     if(captureSamples>16000*25)finishCapture();
   }
   async function startMicrophone(){
-    microphoneSource=audioContext.createMediaStreamSource(microphoneStream);silentGain=audioContext.createGain();silentGain.gain.value=0;
+    microphoneSource=audioContext.createMediaStreamSource(microphoneStream);microphoneAnalyser=audioContext.createAnalyser();microphoneAnalyser.fftSize=256;microphoneAnalyser.smoothingTimeConstant=.72;microphoneSource.connect(microphoneAnalyser);silentGain=audioContext.createGain();silentGain.gain.value=0;startRzAnimation();
     const frameSize=Math.max(256,Math.round(audioContext.sampleRate*.032));
     let workletReady=false;
     if(audioContext.audioWorklet?.addModule){
@@ -1188,7 +1211,7 @@ gap:3px;
   function handleLiveMessage(message){
     if(message?.sessionResumptionUpdate?.newHandle&&sayraReconnectHandleKey){try{sessionStorage.setItem(sayraReconnectHandleKey,message.sessionResumptionUpdate.newHandle);}catch(_){}}
     const s=message?.serverContent;if(!s)return;
-    if(s.interrupted){stopRuszabonPlayback();setRuszabonState("listening","Tinglayapman. Gapiravering.");}
+    if(s.interrupted){stopRuszabonPlayback();setRuszabonState("listening","Gapingizni eshityapman.");}
     const input=s.inputTranscription?.text?.trim();if(input){latestTranscript=input;addTranscript("Siz",input,Boolean(rzLastUserBubble),true);}
     const output=s.outputTranscription?.text;if(output){if(rzLastUserBubble)rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;addTranscript("Ruszabon",output,true);}
     for(const p of (s.modelTurn?.parts||[])){if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm")){setRuszabonState("speaking","Ruszabon gapiryapti…");playAudio(p.inlineData.data,p.inlineData.mimeType);}}
@@ -1260,7 +1283,7 @@ gap:3px;
       if(audioContext&&audioContext.state!=="closed")await audioContext.close();
     }catch(e){console.warn("Ruszabon cleanup:",e);}
     if(sayraWorkletUrl){try{URL.revokeObjectURL(sayraWorkletUrl);}catch(_){}sayraWorkletUrl=null;}
-    audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;playbackTime=0;assistantSpeaking=false;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");const label=pause.querySelector("span");if(label)label.textContent="Pauza";}
+    if(rzAnimFrame){cancelAnimationFrame(rzAnimFrame);rzAnimFrame=0;}if(rzFeedbackTimer){clearTimeout(rzFeedbackTimer);rzFeedbackTimer=0;}audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;microphoneAnalyser=null;assistantAnalyser=null;playbackTime=0;assistantSpeaking=false;rzSpeechFrames=0;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");const label=pause.querySelector("span");if(label)label.textContent="Pauza";}
     const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start){start.style.display="inline-flex";start.disabled=false;}if(stop)stop.style.display="none";
     getElement("live-speaking-studio")?.classList.remove("session-active");getElement("rz-settings-panel")?.removeAttribute("hidden");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","true");
   }
@@ -2925,124 +2948,7 @@ function showContent(id, title) {
         </label>
         <label class="sayra-humor"><input id="sayra-humor" type="checkbox" checked> Yengil hazil</label>
       </div>
-      <div class="mascot-area" id="rz-mascot-stage">
-        <svg class="mascot" viewBox="0 0 360 420"
-           xmlns="http://www.w3.org/2000/svg">
-
-        <defs>
-          <linearGradient id="mascotHair" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#37eaff"/>
-            <stop offset=".5" stop-color="#176bff"/>
-            <stop offset="1" stop-color="#4927c9"/>
-          </linearGradient>
-          <linearGradient id="mascotBody" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#20e5ff"/>
-            <stop offset=".5" stop-color="#176bff"/>
-            <stop offset="1" stop-color="#1835a6"/>
-          </linearGradient>
-          <linearGradient id="mascotFace" x1="0" y1="0" x2="0" y2="1">
-            <stop stop-color="#ffe5bd"/>
-            <stop offset="1" stop-color="#ffb88e"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Headphones -->
-        <rect x="48" y="112" width="42" height="112" rx="19"
-              fill="#122b67" stroke="#20d8f4" stroke-width="7"/>
-        <rect x="270" y="112" width="42" height="112" rx="19"
-              fill="#122b67" stroke="#20d8f4" stroke-width="7"/>
-        <circle cx="69" cy="167" r="12" fill="#20d8f4"/>
-        <circle cx="291" cy="167" r="12" fill="#20d8f4"/>
-
-        <!-- Body -->
-        <path d="M85 330 Q90 270 140 263 L220 263 Q270 270 275 330
-                 L290 420 L70 420 Z"
-              fill="url(#mascotBody)" stroke="#63eaff" stroke-width="5"/>
-
-        <path d="M135 275 L180 315 L225 275 L245 420 L115 420 Z"
-              fill="#eafaff"/>
-
-        <path d="M145 312 L180 330 L215 312 L205 390 L155 390 Z"
-              fill="#123c9a"/>
-
-        <text x="180" y="370" text-anchor="middle"
-              font-size="38" font-weight="bold" fill="#20d8f4">R</text>
-
-        <!-- Neck -->
-        <rect x="150" y="235" width="60" height="48" rx="20"
-              fill="#f5b38d"/>
-
-        <!-- Ears -->
-        <circle cx="91" cy="177" r="22" fill="#ffbf9b"/>
-        <circle cx="269" cy="177" r="22" fill="#ffbf9b"/>
-
-        <!-- Face -->
-        <path d="M94 110 Q100 48 180 52 Q260 48 266 110
-                 L257 215 Q250 263 180 272
-                 Q110 263 103 215 Z"
-              fill="url(#mascotFace)"/>
-
-        <!-- Hair -->
-        <path d="M91 145 Q52 89 105 65
-                 Q93 12 154 39
-                 Q178 -3 207 36
-                 Q265 14 270 78
-                 Q314 97 272 151
-                 L255 105 Q220 126 190 83
-                 Q155 127 120 105 Z"
-              fill="url(#mascotHair)" stroke="#48dfff" stroke-width="4"/>
-
-        <path d="M112 91 Q137 30 171 69 Q184 25 213 61
-                 Q235 36 257 81 Q218 72 201 104
-                 Q163 78 142 111 Z"
-              fill="#55cfff"/>
-
-        <!-- Eyebrows -->
-        <path d="M119 142 Q142 128 160 143"
-              stroke="#553b49" stroke-width="9" fill="none"
-              stroke-linecap="round"/>
-        <path d="M200 143 Q220 128 241 142"
-              stroke="#553b49" stroke-width="9" fill="none"
-              stroke-linecap="round"/>
-
-        <!-- Eyes -->
-        <g class="mascot-eye">
-          <ellipse cx="140" cy="169" rx="23" ry="29" fill="white"/>
-          <ellipse cx="220" cy="169" rx="23" ry="29" fill="white"/>
-          <ellipse cx="144" cy="172" rx="14" ry="20" fill="#1265db"/>
-          <ellipse cx="216" cy="172" rx="14" ry="20" fill="#1265db"/>
-          <circle cx="149" cy="164" r="7" fill="white"/>
-          <circle cx="221" cy="164" r="7" fill="white"/>
-        </g>
-
-        <!-- Nose -->
-        <ellipse cx="180" cy="199" rx="8" ry="6" fill="#f39b82"/>
-
-        <!-- Smile -->
-        <g class="mascot-mouth">
-          <path d="M147 216 Q180 250 213 216 Q207 256 180 255
-                   Q153 255 147 216"
-                fill="#a52d48"/>
-          <path d="M154 220 Q180 238 206 220"
-                stroke="white" stroke-width="8" fill="none"
-                stroke-linecap="round"/>
-        </g>
-
-        <!-- Cheeks -->
-        <ellipse cx="117" cy="208" rx="14" ry="8" fill="#ff8294" opacity=".55"/>
-        <ellipse cx="243" cy="208" rx="14" ry="8" fill="#ff8294" opacity=".55"/>
-
-        <!-- Arms -->
-        <path d="M92 310 Q45 300 38 350"
-              stroke="#1677ef" stroke-width="28" fill="none"
-              stroke-linecap="round"/>
-        <path d="M268 310 Q315 300 322 350"
-              stroke="#1677ef" stroke-width="28" fill="none"
-              stroke-linecap="round"/>
-        <circle cx="38" cy="353" r="18" fill="#ffca9d"/>
-        <circle cx="322" cy="353" r="18" fill="#ffca9d"/>
-      </svg>
-      </div>
+      <div class="mascot-area" id="rz-mascot-stage" aria-live="off"><div class="rz-emoji-orb" id="rz-emoji-orb" role="img" aria-label="Ruszabon holati"><span class="rz-state-emoji" id="rz-state-emoji">🙂</span></div></div>
       <div class="mascot-caption"><h2>Ruszabon — rus tili suhbatdoshi</h2><p id="live-status" role="status" aria-live="polite">Tayyor. Suhbatni boshlash uchun mikrofonni bosing.</p><span id="speaking-status" style="display:none"></span></div>
       <div class="live-controls">
         <button id="live-start-btn" class="live-control-btn rz-mic" type="button" onclick="startRusMasterLive()" title="Suhbatni boshlash" aria-label="Suhbatni boshlash">
@@ -3223,7 +3129,23 @@ window.sendSpeakingMessage = async function() {
     if (error) throw error;
     if (!data?.answer) throw new Error(data?.error || 'AI javobi olinmadi');
 
-    loading.querySelector('p').textContent = data.answer;
+    loadin<style id="rz-emoji-voice-styles">
+#page-speaking #rz-mascot-stage.mascot-area{height:220px;min-height:220px;background:transparent;border:0;overflow:visible;display:grid;place-items:center}
+#page-speaking #rz-mascot-stage.mascot-area:before{display:none}
+#page-speaking .rz-emoji-orb{--rz-audio-scale:1;width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:#0B63E0;color:white;box-shadow:0 16px 36px rgba(11,99,224,.25);transform:scale(var(--rz-audio-scale));transform-origin:center;will-change:transform;transition:transform .08s ease-out,background .2s ease;contain:layout paint}
+#page-speaking .rz-state-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:88px;line-height:1;user-select:none}
+#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:rz-orb-pulse 1.8s ease-in-out infinite}
+#page-speaking .rz-emoji-orb.rz-orb-paused{background:#64748b;transform:scale(1)!important;animation:none!important}
+#page-speaking .rz-emoji-orb.rz-orb-error{background:#b42318}
+#page-speaking .rz-emoji-orb.rz-orb-correct{background:#0B63E0}
+#page-speaking .rz-emoji-orb.rz-orb-wrong{background:#b45309}
+@keyframes rz-orb-pulse{0%,100%{transform:scale(.97)}50%{transform:scale(1.035)}}
+#page-speaking .live-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+#page-speaking #live-start-btn{width:64px;height:64px;min-width:64px;min-height:64px}
+#page-speaking #rz-pause-btn,#page-speaking #live-stop-btn{min-height:52px}
+@media(max-width:700px){#page-speaking #rz-mascot-stage.mascot-area{height:198px;min-height:198px}#page-speaking .rz-emoji-orb{width:160px;height:160px}#page-speaking .rz-state-emoji{font-size:76px}}
+@media(prefers-reduced-motion:reduce){#page-speaking .rz-emoji-orb,#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:none!important;transition:none!important;transform:none!important;will-change:auto}}
+</style>g.querySelector('p').textContent = data.answer;
     speakingHistory.push(
       { role: 'user', content: message },
       { role: 'assistant', content: data.answer }
