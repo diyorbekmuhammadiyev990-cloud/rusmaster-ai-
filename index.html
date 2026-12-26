@@ -1317,7 +1317,7 @@ gap:3px;
     try{
       const audioBase64=await encodeAudioInWorker(chunks);
       const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-speaking-evaluate",{body:{audioBase64,transcript:transcript||"",level:sayraSessionLevel}});
-      if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);
+      if(error)throw error;const ev=data?.evaluation;if(!ev)return;sayraEvaluations.push(ev);updateRuszabonDifficulty(ev);
       for(const e of (ev.errors||[])){if(Number(e.confidence||0)>=.78)persistError(e);}
       decorateRuszabonErrors(ev.errors||[]);
       const first=(ev.errors||[]).find(e=>Number(e.confidence||0)>=.78);
@@ -1360,6 +1360,24 @@ gap:3px;
     }
     microphoneSource.connect(captureNode);captureNode.connect(silentGain);silentGain.connect(audioContext.destination);
   }
+  async function updateRuszabonDifficulty(evaluation){
+    try{
+      const scoreKeys=["grammar_score","pronunciation_score","intonation_score","fluency_score"];
+      const scores=scoreKeys.map(key=>Number(evaluation?.[key])).filter(value=>Number.isFinite(value)&&value>=0&&value<=100);
+      if(!scores.length)return;
+      const averageScore=scores.reduce((sum,value)=>sum+value,0)/scores.length;
+      const seriousErrors=(evaluation?.errors||[]).filter(error=>Number(error.confidence||0)>=.78).length;
+      const successful=averageScore>=78&&seriousErrors<=2;
+      const {data:auth}=await window.rmSupabase.auth.getUser(),user=auth?.user;if(!user)return;
+      const {data:memory}=await window.rmSupabase.from("speaking_student_memory").select("difficulty_step,successful_streak").eq("user_id",user.id).maybeSingle();
+      if(!memory)return;
+      let streak=successful?Number(memory.successful_streak||0)+1:0;
+      let step=Number(memory.difficulty_step||1);
+      if(streak>=3){step=Math.min(5,step+1);streak=0;}
+      const {error}=await window.rmSupabase.from("speaking_student_memory").update({difficulty_step:step,successful_streak:streak,updated_at:new Date().toISOString()}).eq("user_id",user.id);
+      if(error)console.warn("Moslashuvchan daraja saqlanmadi:",error.message);
+    }catch(error){console.warn("Moslashuvchan daraja:",error?.message||error);}
+  }
   async function saveRuszabonStudentMemory(userText,assistantText){
     try{
       const {data:auth}=await window.rmSupabase.auth.getUser(),user=auth?.user;if(!user)return;
@@ -1372,7 +1390,6 @@ gap:3px;
       const row={
         user_id:user.id,current_level:sayraSessionLevel||old?.current_level||"A1",
         total_turns:Number(old?.total_turns||0)+1,recent_turns:recent.slice(-12),
-        difficulty_step:Number(old?.difficulty_step||1),successful_streak:Number(old?.successful_streak||0),
         last_question:String(assistantText).slice(0,1200),last_answer:String(userText).slice(0,1200),
         updated_at:new Date().toISOString()
       };
