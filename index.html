@@ -8748,7 +8748,7 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     margin:0!important;padding:0 3px max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;overflow:visible!important;
     border:0!important;border-radius:0!important;background:#fff!important;
     box-shadow:0 10px 32px rgba(16,37,69,.18),0 2px 8px rgba(16,37,69,.08)!important;
-    visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+    visibility:visible!important;opacity:1!important;pointer-events:auto!important;isolation:isolate!important;
   }
   html body #main-app[hidden] + #main-mobile-nav.rm-bottom-nav,
   html body.rm-app-ready #main-app:not([hidden]) + #main-mobile-nav.rm-bottom-nav.rm-nav-hidden {
@@ -8779,7 +8779,8 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     position:absolute!important;top:-24px!important;left:50%!important;display:grid!important;place-items:center!important;
     width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;
     margin:0!important;padding:0!important;box-sizing:border-box!important;border:5px solid #fff!important;border-radius:50%!important;
-    background:#FFAB2E!important;color:#102B50!important;box-shadow:0 7px 17px rgba(16,43,80,.18)!important;transform:translateX(-50%)!important;
+    background:#FFAB2E!important;opacity:1!important;isolation:isolate!important;z-index:30!important;
+    color:#102B50!important;box-shadow:0 7px 17px rgba(16,43,80,.18)!important;transform:translateX(-50%) translateZ(0)!important;
   }
   html body #main-mobile-nav.rm-bottom-nav .rm-bottom-nav-mic-disc svg {
     display:block!important;width:27px!important;height:27px!important;fill:none!important;stroke:#102B50!important;
