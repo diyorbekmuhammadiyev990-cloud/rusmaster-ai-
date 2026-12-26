@@ -7911,12 +7911,13 @@ body.rm-reduce-motion .rm-rank-dialog *,body.rm-reduce-motion .rm-rank-dialog *:
   const isMobile=window.matchMedia('(max-width:760px)').matches;
   const isCategoryList=page.classList.contains('active')&&(!words||words.hidden);
   const scroller=document.querySelector('.main');
-  const y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0,scroller?.scrollTop||0);
+  const y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0,scroller?.scrollTop||0,(isCategoryList?page.scrollTop:0)||0);
   page.classList.toggle('rm-vocab-scrolled',!!(isMobile&&isCategoryList&&y>65));
   ticking=false;
  };
  const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
  window.addEventListener('scroll',onScroll,{passive:true});
+ page.addEventListener('scroll',onScroll,{passive:true});
  window.addEventListener('resize',update,{passive:true});
  document.addEventListener('click',e=>{
   if(e.target.closest('#vocab-back')){page.classList.remove('rm-vocab-scrolled');setTimeout(update,80)}
@@ -9701,6 +9702,36 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
     overflow:visible!important;
     touch-action:pan-y!important;
   }
+}
+</style>
+
+<style id="rm-vocab-category-list-scroll-fix">
+/* Faqat lug‘at kategoriyalari ro‘yxatining o‘zini aylantirish */
+@media(max-width:900px), (pointer:coarse) {
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab {
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;
+  padding:12px 12px calc(108px + max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px)))!important;
+  box-sizing:border-box!important;
+ }
+ html body.rm-fullscreen-section #main-app>.main>.section.active#page-vocab #vocab-category-view {
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  touch-action:pan-y!important;
+ }
 }
 </style>
 </body>
