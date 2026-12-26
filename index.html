@@ -1025,13 +1025,20 @@ gap:3px;
   }
   function setLiveStatus(message){const el=getElement("live-status");if(el)el.textContent=message;}
   let rzLastAssistantBubble=null,rzLastUserBubble=null,rzLastCompletedUserBubble=null,rzPaused=false;
+  let rzMicEnabled=false,rzUserScrolledUp=false,rzTypingQueue=[],rzTypingRaf=0,rzTypingLastAt=0,rzAssistantTurnComplete=false,rzOrbCanvasFrame=0;
   function setRuszabonState(state,message){
-    const status=getElement("live-status"),orb=getElement("rz-emoji-orb"),emoji=getElement("rz-state-emoji"),start=getElement("live-start-btn");
-    const faces={ready:"🙂",listening:"🙂",thinking:"🤔",speaking:"😄",paused:"😴",error:"🧐",correct:"🥳",wrong:"🧐"};
+    const status=getElement("live-status"),orb=getElement("rz-emoji-orb"),mic=getElement("live-start-btn");
     if(status&&message)status.textContent=message;
-    if(orb){orb.dataset.state=state;orb.classList.remove("rz-orb-thinking","rz-orb-paused","rz-orb-error","rz-orb-correct","rz-orb-wrong");if(state==="thinking")orb.classList.add("rz-orb-thinking");if(state==="paused")orb.classList.add("rz-orb-paused");if(state==="error")orb.classList.add("rz-orb-error");if(state==="correct")orb.classList.add("rz-orb-correct");if(state==="wrong")orb.classList.add("rz-orb-wrong");if(state!=="speaking"&&state!=="listening")orb.style.setProperty("--rz-audio-scale","1");if(audioContext&&!rzReducedMotion)startRzAnimation();}
-    if(emoji)emoji.textContent=faces[state]||"🙂";
-    if(start)start.style.background=state==="error"?"#b42318":state==="listening"?"#e17b19":"#0B63E0";
+    if(orb){
+      orb.dataset.state=state;
+      orb.classList.remove("rz-orb-thinking","rz-orb-paused","rz-orb-error");
+      if(state==="thinking")orb.classList.add("rz-orb-thinking");
+      if(state==="paused")orb.classList.add("rz-orb-paused");
+      if(state==="error")orb.classList.add("rz-orb-error");
+      if(state!=="speaking"&&state!=="listening")orb.style.setProperty("--rz-audio-scale","1");
+      if(audioContext&&!rzReducedMotion)startRzAnimation();
+    }
+    if(mic)mic.setAttribute("aria-pressed",String(rzMicEnabled));
     if(state!=="correct"&&state!=="wrong"&&rzFeedbackTimer){clearTimeout(rzFeedbackTimer);rzFeedbackTimer=0;}
   }
   function showRzFeedback(correct){
@@ -1041,36 +1048,65 @@ gap:3px;
   }
   function rzRms(analyser){if(!analyser)return 0;const d=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const v=(d[i]-128)/128;s+=v*v;}return Math.sqrt(s/d.length);}
   let rzVisualScale=1;
+  function drawRzOrbCanvas(paused){
+    const canvas=getElement("rz-orb-canvas");if(!canvas)return;
+    const rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const ctx=canvas.getContext("2d");if(!ctx)return;
+    ctx.clearRect(0,0,w,h);
+    const t=paused?0:performance.now()*.00022;
+    const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#f8fcff");bg.addColorStop(.48,"#dceeff");bg.addColorStop(1,"#8dbfff");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation="screen";
+    const blobs=[
+      {x:.34+Math.sin(t)*.10,y:.38+Math.cos(t*.8)*.09,r:.46,c:"#ffffff"},
+      {x:.70+Math.cos(t*.7)*.10,y:.58+Math.sin(t*1.1)*.08,r:.40,c:"#8fc8ff"},
+      {x:.48+Math.sin(t*.55)*.12,y:.78+Math.cos(t*.9)*.06,r:.35,c:"#d5f1ff"}
+    ];
+    for(const b of blobs){
+      const x=b.x*w,y=b.y*h,r=b.r*Math.max(w,h);
+      const g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,b.c);g.addColorStop(.52,b.c);g.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    }
+    ctx.globalCompositeOperation="source-over";
+  }
   function startRzAnimation(){
     if(rzReducedMotion||rzAnimFrame||!audioContext)return;
-    const orb=getElement("rz-emoji-orb"),emoji=getElement("rz-state-emoji");
-    if(!orb)return;
+    const orb=getElement("rz-emoji-orb");if(!orb)return;
     const tick=()=>{
       rzAnimFrame=0;
       if(!audioContext||audioContext.state==="closed"||!orb.isConnected)return;
-      const paused=rzPaused||orb.dataset.state==="paused";
+      const paused=!rzMicEnabled||rzPaused||orb.dataset.state==="paused";
       const thinking=orb.dataset.state==="thinking";
-      const feedback=orb.dataset.state==="correct"||orb.dataset.state==="wrong"||orb.dataset.state==="error";
       const mic=paused?0:rzRms(microphoneAnalyser);
       const voice=assistantSpeaking?rzRms(assistantAnalyser):0;
       let target=1;
-      if(!paused&&!thinking&&!feedback){
-        if(assistantSpeaking&&voice>.006){
-          target=1+Math.min(.18,Math.max(0,(voice-.004)*3.2));
-          if(emoji)emoji.textContent=voice>.022?"😮":"😄";
-        }else if(microphoneStream&&!paused){
-          target=1+Math.min(.20,Math.max(0,(mic-.004)*3.5));
-          if(emoji&&emoji.textContent!=="🙂")emoji.textContent="🙂";
-        }else if(emoji&&emoji.textContent==="😮")emoji.textContent="😄";
-      }else if(paused){target=1;}
-      rzVisualScale+=(target-rzVisualScale)*.28;
+      if(!paused&&!thinking){
+        if(assistantSpeaking&&voice>.006)target=1+Math.min(.18,Math.max(0,(voice-.004)*3.2));
+        else if(microphoneStream)target=1+Math.min(.20,Math.max(0,(mic-.004)*3.5));
+      }
+      rzVisualScale+=(target-rzVisualScale)*.16;
       orb.style.setProperty("--rz-audio-scale",rzVisualScale.toFixed(3));
+      drawRzOrbCanvas(paused);
       rzAnimFrame=requestAnimationFrame(tick);
     };
     rzAnimFrame=requestAnimationFrame(tick);
   }
+  function updateRzLayout(){
+    const studio=getElement("live-speaking-studio"),area=getElement("live-transcript");
+    if(!studio||!area)return;
+    const count=area.querySelectorAll(".rz-message").length;
+    const long=area.scrollHeight>Math.max(220,window.innerHeight*.38);
+    studio.classList.toggle("rz-dense",count>3||long);
+  }
+  function scrollTranscriptToBottom(force=false){
+    const area=getElement("rz-conversation-scroll");if(!area||(!force&&rzUserScrolledUp))return;
+    area.scrollTo({top:area.scrollHeight,behavior:"smooth"});
+  }
   function addTranscript(speaker,message,append=false,replace=false){
-    const area=getElement("live-transcript");if(!area||!message)return null;
+    const area=getElement("live-transcript");if(!area||(!message&&speaker!=="Ruszabon"))return null;
     const isUser=speaker==="Sen"||speaker==="Siz",isAssistant=speaker==="Ruszabon";
     if(area.querySelector(".rz-empty"))area.innerHTML="";
     let bubble=append?(isUser?rzLastUserBubble:isAssistant?rzLastAssistantBubble:null):null;
@@ -1081,8 +1117,37 @@ gap:3px;
       if(isUser)rzLastUserBubble=bubble;else if(isAssistant)rzLastAssistantBubble=bubble;
     }
     const body=bubble.querySelector(".rz-message-body");
-    if(append)body.textContent=replace?message:body.textContent+message;else body.textContent=message;
-    bubble.scrollIntoView({block:"nearest",behavior:"smooth"});return bubble;
+    if(append)body.textContent=replace?message:body.textContent+message;else body.textContent=message||"";
+    updateRzLayout();scrollTranscriptToBottom();return bubble;
+  }
+  function queueRzAssistantText(text){
+    if(!text)return;
+    if(!rzLastAssistantBubble)addTranscript("Ruszabon","",false);
+    for(const char of Array.from(text))rzTypingQueue.push(char);
+    rzAssistantTurnComplete=false;
+    if(rzTypingRaf)return;
+    rzTypingLastAt=performance.now();
+    const tick=now=>{
+      rzTypingRaf=0;
+      const bubble=rzLastAssistantBubble,body=bubble?.querySelector(".rz-message-body");
+      if(!body){rzTypingQueue=[];return;}
+      const count=Math.max(1,Math.floor((now-rzTypingLastAt)/18));
+      if(count>0){
+        const part=rzTypingQueue.splice(0,count).join("");
+        if(part)body.textContent+=part;
+        rzTypingLastAt=now;scrollTranscriptToBottom();updateRzLayout();
+      }
+      if(rzTypingQueue.length){rzTypingRaf=requestAnimationFrame(tick);return;}
+      if(rzAssistantTurnComplete){
+        rzLastAssistantBubble=null;rzAssistantTurnComplete=false;
+        if(liveSession&&!assistantSpeaking)setRuszabonState(rzMicEnabled?"listening":"paused",rzMicEnabled?"Javobingizni kutyapman.":"Mikrofon o‘chiq.");
+      }
+    };
+    rzTypingRaf=requestAnimationFrame(tick);
+  }
+  function stopRzTyping(){
+    if(rzTypingRaf){cancelAnimationFrame(rzTypingRaf);rzTypingRaf=0;}
+    rzTypingQueue=[];rzAssistantTurnComplete=false;rzLastAssistantBubble=null;
   }
   function decorateRuszabonErrors(errors){
     const bubble=rzLastCompletedUserBubble||rzLastUserBubble,body=bubble?.querySelector(".rz-message-body");if(!body||!Array.isArray(errors))return;
@@ -1153,7 +1218,7 @@ gap:3px;
   }
   function stopRuszabonPlayback(){
     for(const src of audioSources){try{src.stop(0);}catch(_){}try{src.disconnect();}catch(_){}}
-    audioSources.clear();playbackTime=audioContext?audioContext.currentTime:0;assistantSpeaking=false;
+    audioSources.clear();playbackTime=audioContext?audioContext.currentTime:0;assistantSpeaking=false;stopRzTyping();
   }
   function playAudio(base64,mime){
     if(!audioContext)return;const bin=atob(base64),bytes=new Uint8Array(bin.length);
@@ -1168,10 +1233,54 @@ gap:3px;
     // 100 ms zaxira tarmoqdagi kichik jitter paytida audio uzilishini kamaytiradi.
     playbackTime=Math.max(playbackTime,audioContext.currentTime+.10);assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
   }
+  function playRzMicTone(enabled){
+    if(!audioContext||audioContext.state==="closed")return;
+    try{
+      const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
+      oscillator.type="sine";oscillator.frequency.setValueAtTime(enabled?740:430,audioContext.currentTime);
+      gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.045,audioContext.currentTime+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.095);
+      oscillator.connect(gain);gain.connect(audioContext.destination);
+      oscillator.start();oscillator.stop(audioContext.currentTime+.105);
+      oscillator.onended=()=>{try{oscillator.disconnect();gain.disconnect();}catch(_){}};
+    }catch(error){console.warn("Mikrofon signali yaratilmadi:",error);}
+  }
+  window.handleRuszabonMicButton=async function(){
+    if(!liveSession){await window.startRusMasterLive();return;}
+    if(!audioContext||!microphoneStream)return;
+    try{await audioContext.resume();}catch(_){}
+    const tracks=microphoneStream.getAudioTracks();
+    if(rzMicEnabled){
+      rzMicEnabled=false;rzPaused=true;tracks.forEach(track=>track.enabled=false);
+      playRzMicTone(false);setRuszabonState("paused","Mikrofon o‘chiq.");
+      const button=getElement("live-start-btn");if(button)button.title="Mikrofonni yoqish";
+    }else{
+      tracks.forEach(track=>track.enabled=false);
+      playRzMicTone(true);
+      window.setTimeout(()=>{
+        if(!liveSession||!microphoneStream)return;
+        rzMicEnabled=true;rzPaused=false;tracks.forEach(track=>track.enabled=true);
+        setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");
+        const button=getElement("live-start-btn");if(button)button.title="Mikrofonni o‘chirish";
+      },125);
+    }
+  };
+  window.sendRuszabonText=function(){
+    const input=getElement("rz-text-input"),button=getElement("rz-text-send");
+    const text=input?.value?.trim();if(!text)return;
+    if(!liveSession){setRuszabonState("ready","Avval mikrofonni bosing va suhbatni boshlang.");return;}
+    try{
+      liveSession.sendRealtimeInput({text});
+      addTranscript("Siz",text,false);latestTranscript=text;rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;
+      input.value="";if(button)button.disabled=true;
+      setRuszabonState(rzMicEnabled?"thinking":"paused",rzMicEnabled?"Ruszabon javob tayyorlamoqda...":"Xabar yuborildi. Mikrofon o‘chiq.");
+    }catch(error){console.error("Matn yuborilmadi:",error);setRuszabonState("error","Xabar yuborilmadi. Qayta urinib ko‘ring.");}
+  };
   function settings(){return{level:getElement("sayra-level")?.value||"A1",mode:getElement("sayra-mode")?.value==="soft"?"soft":"strict",humor:Boolean(getElement("sayra-humor")?.checked)};}
   function average(key){const a=sayraEvaluations.map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;}
   function renderReport(r,saved){
-    const panel=getElement("sayra-report");if(!panel)return;panel.innerHTML="";
+    const panel=getElement("sayra-report");if(!panel)return;panel.hidden=false;panel.innerHTML="";
     const h=document.createElement("h3");h.textContent="Ruszabon — mashg‘ulot hisoboti";panel.appendChild(h);
     const grid=document.createElement("div");grid.className="sayra-score-grid";
     for(const [label,key] of [["Grammatika","grammar_score"],["Talaffuz","pronunciation_score"],["Intonatsiya","intonation_score"],["Ravonlik","fluency_score"]]){
@@ -1220,7 +1329,7 @@ gap:3px;
     pendingEvaluations.push(task);task.finally(()=>{pendingEvaluations=pendingEvaluations.filter(x=>x!==task);});
   }
   function processFrame(raw){
-    if(!liveSession||!audioContext)return;const frame=downsample(raw,audioContext.sampleRate,16000);if(!frame.length)return;
+    if(!liveSession||!audioContext||!rzMicEnabled)return;const frame=downsample(raw,audioContext.sampleRate,16000);if(!frame.length)return;
     try{liveSession.sendRealtimeInput({audio:{data:toBase64(floatToPCM16(frame)),mimeType:"audio/pcm;rate=16000"}});}catch(e){console.warn("Audio yuborilmadi:",e);}
     let power=0;for(let i=0;i<frame.length;i++)power+=frame[i]*frame[i];const rms=Math.sqrt(power/frame.length),speech=rms>.010;if(assistantSpeaking&&rms>.038){rzSpeechFrames++;if(rzSpeechFrames>=2){stopRuszabonPlayback();setRuszabonState("listening","Gapingizni eshityapman.");}}else rzSpeechFrames=0;
     if(speech){if(!captureActive){captureActive=true;captureBuffer=[];captureSamples=0;latestTranscript="";}captureBuffer.push(frame);captureSamples+=frame.length;silenceSamples=0;}
@@ -1250,11 +1359,29 @@ gap:3px;
   function handleLiveMessage(message){
     if(message?.sessionResumptionUpdate?.newHandle&&sayraReconnectHandleKey){try{sessionStorage.setItem(sayraReconnectHandleKey,message.sessionResumptionUpdate.newHandle);}catch(_){}}
     const s=message?.serverContent;if(!s)return;
-    if(s.interrupted){stopRuszabonPlayback();setRuszabonState("listening","Gapingizni eshityapman.");}
-    const input=s.inputTranscription?.text?.trim();if(input){latestTranscript=input;addTranscript("Siz",input,Boolean(rzLastUserBubble),true);}
-    const output=s.outputTranscription?.text;if(output){if(rzLastUserBubble)rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;addTranscript("Ruszabon",output,true);}
-    for(const p of (s.modelTurn?.parts||[])){if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm")){setRuszabonState("speaking","Ruszabon gapiryapti…");playAudio(p.inlineData.data,p.inlineData.mimeType);}}
-    if(s.turnComplete){rzLastAssistantBubble=null;setRuszabonState("listening","Javobingizni kutyapman.");}
+    if(s.interrupted){
+      stopRuszabonPlayback();
+      setRuszabonState(rzMicEnabled?"listening":"paused",rzMicEnabled?"Gapingizni eshityapman.":"Mikrofon o‘chiq.");
+    }
+    const input=s.inputTranscription?.text?.trim();
+    if(input){latestTranscript=input;addTranscript("Siz",input,Boolean(rzLastUserBubble),true);}
+    const output=s.outputTranscription?.text;
+    if(output){
+      if(rzLastUserBubble){rzLastCompletedUserBubble=rzLastUserBubble;rzLastUserBubble=null;}
+      queueRzAssistantText(output);
+    }
+    for(const p of (s.modelTurn?.parts||[])){
+      if(p.inlineData?.data&&p.inlineData.mimeType?.startsWith("audio/pcm")){
+        setRuszabonState("speaking","Ruszabon gapiryapti…");playAudio(p.inlineData.data,p.inlineData.mimeType);
+      }
+    }
+    if(s.turnComplete){
+      rzAssistantTurnComplete=true;
+      if(!rzTypingQueue.length&&!assistantSpeaking){
+        rzLastAssistantBubble=null;rzAssistantTurnComplete=false;
+        setRuszabonState(rzMicEnabled?"listening":"paused",rzMicEnabled?"Javobingizni kutyapman.":"Mikrofon o‘chiq.");
+      }
+    }
   }
   async function connectRuszabon(data){
     const GoogleGenAI=await ensureGoogleGenAI(),ai=new GoogleGenAI({apiKey:data.token,apiVersion:data.apiVersion||"v1beta"});
@@ -1270,11 +1397,16 @@ gap:3px;
     else setLiveStatus("● Oldingi suhbat konteksti tiklandi.");
   }
   window.startRusMasterLive=async function(){
-    if(isLiveStarting||liveSession)return;isLiveStarting=true;manualRuszabonStop=false;
-    const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start)start.disabled=true;
+    if(isLiveStarting||liveSession)return;
+    isLiveStarting=true;manualRuszabonStop=false;
+    const start=getElement("live-start-btn"),stop=getElement("live-stop-btn"),send=getElement("rz-text-send");
+    if(start)start.disabled=true;
     setRuszabonState("thinking","Ruszabon va mikrofon tayyorlanmoqda...");
     try{
       if(!navigator.mediaDevices?.getUserMedia)throw new Error("Mikrofon uchun HTTPS ulanishi va ruxsat kerak.");
+      // AudioContext aynan foydalanuvchi bosgan zahoti ishga tushadi: iOS Safari autoplay chekloviga mos.
+      audioContext=new (window.AudioContext||window.webkitAudioContext)();
+      await audioContext.resume();
       const cfg=settings();sayraSessionLevel=cfg.level;sayraSessionMode=cfg.mode;sayraSessionHumor=cfg.humor;
       const auth=await window.rmSupabase.auth.getUser(),user=auth.data?.user;if(!user)throw new Error("Avval akkauntingizga kiring.");
       let name=user.user_metadata?.full_name||user.user_metadata?.name||"do‘stim";
@@ -1282,7 +1414,6 @@ gap:3px;
       name=String(name).trim().split(/\s+/)[0]||"do‘stim";sayraReconnectHandleKey="sayra-live-resume-"+user.id;
       let resumeHandle="";try{resumeHandle=sessionStorage.getItem(sayraReconnectHandleKey)||"";}catch(_){}
       microphoneStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-      audioContext=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});await audioContext.resume();
       const {data,error}=await window.rmSupabase.functions.invoke("rusmaster-live-token",{body:{studentName:name,level:cfg.level,mode:cfg.mode,humorEnabled:cfg.humor,resumeHandle}});
       if(error){
         let detail=error.message||"Server tokenni qaytarmadi.";
@@ -1291,8 +1422,12 @@ gap:3px;
       }
       if(!data?.token||!data?.config)throw new Error(data?.error||"Ruszabon uchun vaqtinchalik token olinmadi.");
       sayraEvaluations=[];sayraTtfaSamples=[];sayraSpeechEndAt=0;sayraSessionStartedAt=Date.now();latestTranscript="";captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;workletRemainder=new Float32Array(0);
-      if(start){start.style.display="inline-flex";start.disabled=true;}if(stop)stop.style.display="inline-flex";
-      getElement("live-speaking-studio")?.classList.add("session-active");getElement("rz-settings-panel")?.setAttribute("hidden","");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","false");
+      if(start){start.style.display="inline-flex";start.disabled=true;}
+      if(stop)stop.style.display="inline-flex";
+      if(send)send.disabled=false;
+      getElement("live-speaking-studio")?.classList.add("session-active");
+      getElement("rz-settings-panel")?.setAttribute("hidden","");
+      getElement("rz-settings-toggle")?.setAttribute("aria-expanded","false");
       setLiveStatus(data.resumed?"● Oldingi suhbat tiklanmoqda...":"● Ruszabon bilan xavfsiz ulanish yaratilmoqda...");
       try{
         await connectRuszabon(data);
@@ -1308,9 +1443,16 @@ gap:3px;
         manualRuszabonStop=false;
         setLiveStatus("● Oldingi sessiya muddati tugagan. Yangi suhbat boshlandi.");
       }
-      await startMicrophone();rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");pause.querySelector("span").textContent="Pauza";}setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");
-    }catch(e){manualRuszabonStop=true;console.error("Ruszabon start:",e);const denied=e?.name==="NotAllowedError"||e?.name==="PermissionDeniedError";setRuszabonState("error",denied?"Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.":"Internet yoki server bilan aloqa uzildi: "+(e.message||"qayta urinib ko‘ring"));await cleanupRuszabon({keepResume:true});}
-    finally{isLiveStarting=false;if(start&&!liveSession)start.disabled=false;}
+      await startMicrophone();rzPaused=false;rzMicEnabled=true;
+      if(start){start.disabled=false;start.setAttribute("aria-pressed","true");start.title="Mikrofonni o‘chirish";}
+      if(stop)stop.style.display="inline-flex";
+      setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");
+    }catch(e){
+      manualRuszabonStop=true;console.error("Ruszabon start:",e);
+      const denied=e?.name==="NotAllowedError"||e?.name==="PermissionDeniedError";
+      setRuszabonState("error",denied?"Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.":"Internet yoki server bilan aloqa uzildi: "+(e.message||"qayta urinib ko‘ring"));
+      await cleanupRuszabon({keepResume:true});
+    }finally{isLiveStarting=false;if(start)start.disabled=false;}
   };
   async function cleanupRuszabon(options={}){
     const old=liveSession;liveSession=null;
@@ -1322,8 +1464,8 @@ gap:3px;
       if(audioContext&&audioContext.state!=="closed")await audioContext.close();
     }catch(e){console.warn("Ruszabon cleanup:",e);}
     if(sayraWorkletUrl){try{URL.revokeObjectURL(sayraWorkletUrl);}catch(_){}sayraWorkletUrl=null;}
-    if(rzAnimFrame){cancelAnimationFrame(rzAnimFrame);rzAnimFrame=0;}if(rzFeedbackTimer){clearTimeout(rzFeedbackTimer);rzFeedbackTimer=0;}audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;microphoneAnalyser=null;assistantAnalyser=null;playbackTime=0;assistantSpeaking=false;rzSpeechFrames=0;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");const label=pause.querySelector("span");if(label)label.textContent="Pauza";}
-    const start=getElement("live-start-btn"),stop=getElement("live-stop-btn");if(start){start.style.display="inline-flex";start.disabled=false;}if(stop)stop.style.display="none";
+    if(rzAnimFrame){cancelAnimationFrame(rzAnimFrame);rzAnimFrame=0;}if(rzFeedbackTimer){clearTimeout(rzFeedbackTimer);rzFeedbackTimer=0;}stopRzTyping();rzMicEnabled=false;audioContext=null;microphoneStream=null;microphoneSource=null;captureNode=null;audioProcessor=null;silentGain=null;microphoneAnalyser=null;assistantAnalyser=null;playbackTime=0;assistantSpeaking=false;rzSpeechFrames=0;workletRemainder=new Float32Array(0);captureBuffer=[];captureActive=false;captureSamples=0;silenceSamples=0;rzPaused=false;const pause=getElement("rz-pause-btn");if(pause){pause.setAttribute("aria-pressed","false");const label=pause.querySelector("span");if(label)label.textContent="Pauza";}
+    const start=getElement("live-start-btn"),stop=getElement("live-stop-btn"),send=getElement("rz-text-send");if(start){start.style.display="inline-flex";start.disabled=false;start.setAttribute("aria-pressed","false");start.title="Mikrofonni yoqish";}if(stop)stop.style.display="none";if(send)send.disabled=true;
     getElement("live-speaking-studio")?.classList.remove("session-active");getElement("rz-settings-panel")?.removeAttribute("hidden");getElement("rz-settings-toggle")?.setAttribute("aria-expanded","true");
   }
   async function saveRuszabonReport(){
@@ -1338,7 +1480,7 @@ gap:3px;
   }
   setRuszabonState("ready","Tayyor. Suhbatni boshlash uchun mikrofonni bosing.");
   window.stopRusMasterLive=async function(){
-    manualRuszabonStop=true;setRuszabonState("thinking","Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
+    manualRuszabonStop=true;stopRuszabonPlayback();setRuszabonState("thinking","Ruszabon mashg‘ulotni yakunlayapti...");finishCapture();await new Promise(r=>setTimeout(r,1200));
     await Promise.race([Promise.allSettled(pendingEvaluations),new Promise(r=>setTimeout(r,8000))]);
     await saveRuszabonReport();await cleanupRuszabon();try{if(sayraReconnectHandleKey)sessionStorage.removeItem(sayraReconnectHandleKey);}catch(_){}
     sayraSessionStartedAt=0;setRuszabonState("ready","Mashg‘ulot tugadi. Hisobot quyida.");
@@ -2984,47 +3126,74 @@ function showContent(id, title) {
 <section class="section" id="page-speaking">
   <div class="live-world" id="live-speaking-studio">
     <header class="rz-topbar">
-      <button class="rz-back" type="button" onclick="go('home')" aria-label="Bosh sahifaga qaytish">← Ortga</button>
+      <button class="rz-back" type="button" onclick="go('home')" aria-label="Ortga">←</button>
       <h1 class="rz-brand">Ruszabon</h1>
-      <button class="rz-settings-toggle" id="rz-settings-toggle" type="button" aria-label="Sozlamalarni ko‘rsatish" aria-expanded="true" title="Sozlamalar">
+      <button class="rz-settings-toggle" id="rz-settings-toggle" type="button" aria-label="Sozlamalar" aria-expanded="false" title="Sozlamalar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.4v-.2a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.7-1.7.06-.06A1.7 1.7 0 0 0 8.4 15a1.7 1.7 0 0 0-1.56-1.03H6v-2.4h.84A1.7 1.7 0 0 0 8.4 10a1.7 1.7 0 0 0-.34-1.88L8 8.06l1.7-1.7.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 12.67 5.2V5h2.4v.2a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.7 1.7-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03H21v2.4h-.2A1.7 1.7 0 0 0 19.4 15Z"/></svg>
       </button>
     </header>
-    <div class="rz-left">
-      <div class="sayra-settings" id="rz-settings-panel" aria-label="Ruszabon sozlamalari">
-        <label>Daraja
-          <select id="sayra-level"><option value="A1">A1 — Boshlang‘ich</option><option value="A2">A2 — Elementar</option><option value="B1">B1 — O‘rta</option><option value="B2">B2 — O‘rtadan yuqori</option><option value="C1">C1 — Ilg‘or</option></select>
-        </label>
-        <label>Uslub
-          <select id="sayra-mode"><option value="strict">Qat’iy</option><option value="soft">Yumshoq</option></select>
-        </label>
-        <label class="sayra-humor"><input id="sayra-humor" type="checkbox" checked> Yengil hazil</label>
-      </div>
-      <div class="mascot-area" id="rz-mascot-stage" aria-live="off"><div class="rz-emoji-orb" id="rz-emoji-orb" role="img" aria-label="Ruszabon holati"><span class="rz-state-emoji" id="rz-state-emoji">🙂</span></div></div>
-      <div class="mascot-caption"><h2>Ruszabon — rus tili suhbatdoshi</h2><p id="live-status" role="status" aria-live="polite">Tayyor. Suhbatni boshlash uchun mikrofonni bosing.</p><span id="speaking-status" style="display:none"></span></div>
-      <div class="live-controls">
-        <button id="live-start-btn" class="live-control-btn rz-mic" type="button" onclick="startRusMasterLive()" title="Suhbatni boshlash" aria-label="Suhbatni boshlash">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
-        </button>
-        <button id="rz-pause-btn" class="live-control-btn rz-pause-btn" type="button" aria-pressed="false" onclick="toggleRuszabonPause()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pauza</span>
-        </button>
-        <button id="live-stop-btn" class="live-control-btn" type="button" onclick="stopRusMasterLive()" title="Suhbatni yakunlash" aria-label="Suhbatni yakunlash" style="display:none">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Suhbatni yakunlash</span>
-        </button>
-      </div>
-      <p class="live-hint">Mikrofonni bosing va rus tilida javob bering. Istalgan payt pauza qilishingiz mumkin.</p>
+
+    <div class="sayra-settings" id="rz-settings-panel" aria-label="Ruszabon sozlamalari" hidden>
+      <label>Daraja
+        <select id="sayra-level"><option value="A1">A1 — Boshlang‘ich</option><option value="A2">A2 — Elementar</option><option value="B1">B1 — O‘rta</option><option value="B2">B2 — O‘rtadan yuqori</option><option value="C1">C1 — Ilg‘or</option></select>
+      </label>
+      <label>Uslub
+        <select id="sayra-mode"><option value="strict">Qat’iy</option><option value="soft">Yumshoq</option></select>
+      </label>
+      <label class="sayra-humor"><input id="sayra-humor" type="checkbox" checked> Yengil hazil</label>
     </div>
-    <div class="rz-right">
-      <div class="rz-chat-head"><h3>Suhbat</h3><span>Ruscha nutq amaliyoti</span></div>
-      <div id="live-transcript" aria-live="polite" aria-relevant="additions text"><div class="rz-empty">Suhbat boshlangach, xabarlar shu yerda ko‘rinadi.</div></div>
-      <div id="sayra-report" class="sayra-report" aria-live="polite"><div class="sayra-report-empty">Mashg‘ulot yakunlangach, tahlil shu yerda ko‘rinadi.</div></div>
+
+    <div class="rz-hero">
+      <div class="mascot-area" id="rz-mascot-stage" aria-live="off">
+        <div class="rz-emoji-orb" id="rz-emoji-orb" role="img" aria-label="Ruszabon ovoz faolligi">
+          <canvas id="rz-orb-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <p id="live-status" role="status" aria-live="polite">Tayyor. Suhbatni boshlash uchun mikrofonni bosing.</p>
+      <span id="speaking-status" hidden></span>
     </div>
+
+    <div class="rz-conversation-scroll" id="rz-conversation-scroll">
+      <div id="live-transcript" aria-live="polite" aria-relevant="additions text">
+        <div class="rz-empty">Suhbat boshlangach, xabarlar shu yerda ko‘rinadi.</div>
+      </div>
+      <div id="sayra-report" class="sayra-report" aria-live="polite" hidden>
+        <div class="sayra-report-empty">Mashg‘ulot yakunlangach, tahlil shu yerda ko‘rinadi.</div>
+      </div>
+    </div>
+
+    <div class="rz-composer" aria-label="Suhbat boshqaruvi">
+      <input id="rz-text-input" type="text" inputmode="text" autocomplete="off" placeholder="Xabar yozing..." aria-label="Xabar yozish">
+      <button id="rz-text-send" class="rz-composer-btn rz-send" type="button" aria-label="Xabarni yuborish" title="Yuborish" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Z"/><path d="m12 13 8-9"/></svg>
+      </button>
+      <button id="live-start-btn" class="rz-composer-btn rz-mic" type="button" onclick="handleRuszabonMicButton()" title="Mikrofonni yoqish" aria-label="Mikrofonni yoqish" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+      </button>
+      <button id="live-stop-btn" class="rz-composer-btn rz-stop" type="button" onclick="stopRusMasterLive()" title="Suhbatni yakunlash" aria-label="Suhbatni yakunlash" style="display:none">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
     <select id="speaking-level" style="display:none"><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option></select>
-    <div id="speaking-chat" style="display:none"></div><input id="speaking-input" type="hidden"><button id="speaking-send" type="button" style="display:none"></button>
+    <div id="speaking-chat" style="display:none"></div>
+    <input id="speaking-input" type="hidden"><button id="speaking-send" type="button" style="display:none"></button>
   </div>
 </section>
 
+<script>
+document.getElementById("rz-text-send")?.addEventListener("click",sendRuszabonText);
+document.getElementById("rz-text-input")?.addEventListener("keydown",event=>{
+  if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendRuszabonText();}
+});
+document.getElementById("rz-text-input")?.addEventListener("input",event=>{
+  const button=getElement("rz-text-send");if(button)button.disabled=!event.target.value.trim()||!liveSession;
+});
+document.getElementById("rz-conversation-scroll")?.addEventListener("scroll",()=>{
+  const area=getElement("rz-conversation-scroll");if(!area)return;
+  rzUserScrolledUp=area.scrollHeight-area.scrollTop-area.clientHeight>72;
+});
+</script>
 
 <script>
 const speakingHistory = [];
@@ -9752,3 +9921,160 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
   window.addEventListener('resize',sync,{passive:true});
 })();
 </script>
+
+<style id="rz-live-fullscreen-redesign">
+#page-speaking{
+  position:fixed!important;inset:0!important;z-index:9999!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;background:#fff!important;color:#14233b!important;
+}
+#page-speaking #live-speaking-studio{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto minmax(0,1fr) auto!important;
+  align-items:stretch!important;gap:0!important;
+  width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  background:#fff!important;box-shadow:none!important;
+}
+#page-speaking .rz-topbar{
+  grid-column:1!important;grid-row:1!important;display:grid!important;
+  grid-template-columns:48px minmax(0,1fr) 48px!important;align-items:center!important;
+  min-height:58px!important;padding:5px 14px!important;gap:8px!important;
+  border-bottom:1px solid #edf1f7!important;background:#fff!important;
+}
+#page-speaking .rz-back{
+  display:grid!important;place-items:center!important;justify-self:start!important;
+  width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;
+  color:#172b49!important;font-size:30px!important;font-weight:400!important;line-height:1!important;
+}
+#page-speaking .rz-brand{justify-self:center!important;margin:0!important;color:#142d50!important;font-size:18px!important;font-weight:800!important;letter-spacing:-.02em!important}
+#page-speaking .rz-settings-toggle{
+  justify-self:end!important;width:42px!important;height:42px!important;
+  border:0!important;border-radius:50%!important;background:#f1f6fd!important;color:#145cc7!important;
+}
+#page-speaking .rz-settings-toggle svg{width:21px!important;height:21px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important}
+#page-speaking .sayra-settings[hidden]{display:none!important}
+#page-speaking .sayra-settings{
+  position:absolute!important;z-index:20!important;top:64px!important;right:12px!important;
+  width:min(340px,calc(100vw - 24px))!important;margin:0!important;padding:14px!important;
+  display:grid!important;grid-template-columns:1fr!important;gap:10px!important;
+  background:#fff!important;border:1px solid #dce5f0!important;border-radius:16px!important;
+  box-shadow:0 16px 44px rgba(16,42,82,.18)!important;
+}
+#page-speaking .sayra-settings label{display:grid!important;gap:6px!important;color:#24364f!important;font-size:13px!important;font-weight:750!important}
+#page-speaking .sayra-settings select{width:100%!important;min-height:42px!important;padding:8px 10px!important;border:1px solid #cbd7e6!important;border-radius:10px!important;background:#fff!important;color:#17263e!important;font-size:14px!important}
+#page-speaking .sayra-settings .sayra-humor{min-height:40px!important;display:flex!important;align-items:center!important;gap:9px!important;padding:7px 9px!important;border:1px solid #dce5f0!important;border-radius:10px!important;background:#fff!important;color:#24364f!important}
+#page-speaking .rz-hero{
+  grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;gap:2px!important;
+  min-height:0!important;padding:clamp(8px,2vh,20px) 14px 4px!important;background:#fff!important;
+}
+#page-speaking #rz-mascot-stage.mascot-area{
+  order:0!important;position:relative!important;display:grid!important;place-items:center!important;
+  width:100%!important;height:clamp(138px,25vh,250px)!important;min-height:138px!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+}
+#page-speaking #rz-mascot-stage:before{display:none!important}
+#page-speaking .rz-emoji-orb{
+  --rz-audio-scale:1;position:relative!important;display:block!important;
+  width:clamp(132px,22vh,206px)!important;height:clamp(132px,22vh,206px)!important;
+  overflow:hidden!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#f8fcff 0%,#c9e4ff 48%,#75b7ff 100%)!important;
+  box-shadow:0 12px 38px rgba(45,126,219,.22),inset 0 0 28px rgba(255,255,255,.7)!important;
+  transform:scale(var(--rz-audio-scale))!important;transform-origin:center!important;
+  transition:transform .12s ease-out!important;will-change:transform!important;contain:paint!important;
+}
+#page-speaking #rz-orb-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important}
+#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:rz-orb-pulse-new 2.2s ease-in-out infinite!important}
+#page-speaking .rz-emoji-orb.rz-orb-paused{animation:none!important;transform:scale(1)!important}
+#page-speaking .rz-emoji-orb.rz-orb-error{box-shadow:0 0 0 5px rgba(180,35,24,.12),0 12px 38px rgba(45,126,219,.16)!important}
+@keyframes rz-orb-pulse-new{0%,100%{filter:saturate(.92);transform:scale(.985)}50%{filter:saturate(1.08);transform:scale(1.025)}}
+#page-speaking #live-status{
+  display:block!important;max-width:min(92vw,620px)!important;min-height:26px!important;
+  margin:4px auto 0!important;padding:4px 8px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#33445f!important;font-size:14px!important;
+  font-weight:700!important;line-height:1.45!important;text-align:center!important;
+  overflow-wrap:anywhere!important;opacity:1!important;
+}
+#page-speaking .rz-conversation-scroll{
+  grid-column:1!important;grid-row:4!important;min-height:0!important;width:100%!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;
+  padding:8px 16px 18px!important;background:#fff!important;
+}
+#page-speaking #live-transcript{
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  width:min(100%,900px)!important;min-height:100%!important;height:auto!important;max-height:none!important;
+  margin:0 auto!important;padding:8px 0 18px!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#page-speaking .rz-message{
+  max-width:min(88%,760px)!important;padding:11px 14px!important;border-radius:17px!important;
+  color:#17263e!important;font-size:15px!important;line-height:1.58!important;
+  overflow-wrap:anywhere!important;white-space:pre-wrap!important;
+}
+#page-speaking .rz-message.assistant{align-self:flex-start!important;background:#f2f6fb!important;border:1px solid #e7edf5!important;border-bottom-left-radius:5px!important}
+#page-speaking .rz-message.user{align-self:flex-end!important;background:#e8f2ff!important;border:1px solid #d4e5ff!important;border-bottom-right-radius:5px!important}
+#page-speaking .rz-message .rz-speaker{display:block!important;margin-bottom:4px!important;color:#4a5c75!important;font-size:11px!important;font-weight:800!important}
+#page-speaking .rz-message.assistant .rz-speaker{color:#1265d8!important}
+#page-speaking .rz-empty{margin:24px auto!important;max-width:360px!important;color:#65758d!important;text-align:center!important;font-size:14px!important;line-height:1.5!important}
+#page-speaking #sayra-report{
+  width:min(100%,900px)!important;margin:16px auto 0!important;padding:16px!important;
+  border:1px solid #e3eaf3!important;border-radius:14px!important;background:#fff!important;
+  color:#17263e!important;box-shadow:none!important;text-align:left!important;
+}
+#page-speaking #sayra-report[hidden]{display:none!important}
+#page-speaking .rz-composer{
+  grid-column:1!important;grid-row:5!important;display:flex!important;align-items:center!important;
+  gap:8px!important;width:100%!important;min-height:68px!important;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom))!important;
+  border-top:1px solid #e7edf5!important;background:rgba(255,255,255,.98)!important;
+  box-shadow:0 -5px 22px rgba(20,45,80,.055)!important;
+}
+#page-speaking #rz-text-input{
+  flex:1 1 auto!important;min-width:0!important;width:0!important;height:46px!important;
+  padding:0 15px!important;border:1px solid #d8e1ed!important;border-radius:24px!important;
+  outline:none!important;background:#f7f9fc!important;color:#17263e!important;
+  font:500 15px/1.3 inherit!important;box-shadow:none!important;
+}
+#page-speaking #rz-text-input::placeholder{color:#7b899c!important;opacity:1!important}
+#page-speaking #rz-text-input:focus{border-color:#4a91ed!important;background:#fff!important;box-shadow:0 0 0 3px rgba(43,126,225,.1)!important}
+#page-speaking .rz-composer-btn{
+  flex:0 0 46px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+  display:grid!important;place-items:center!important;padding:0!important;
+  border:0!important;border-radius:50%!important;cursor:pointer!important;
+}
+#page-speaking .rz-composer-btn svg{width:21px!important;height:21px!important;stroke:currentColor!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#page-speaking .rz-send{background:#edf4ff!important;color:#1765cb!important}
+#page-speaking .rz-send:disabled{opacity:.42!important;cursor:not-allowed!important}
+#page-speaking .rz-mic{background:#0b63e0!important;color:#fff!important;box-shadow:0 5px 15px rgba(11,99,224,.2)!important}
+#page-speaking .rz-mic[aria-pressed="false"]{background:#eaf2ff!important;color:#145cc7!important;box-shadow:none!important}
+#page-speaking .rz-mic:disabled{opacity:.55!important}
+#page-speaking .rz-stop{background:#fff0f0!important;color:#bd3030!important;border:1px solid #f3d5d5!important}
+#page-speaking .rz-composer-btn:focus-visible,#page-speaking .rz-back:focus-visible,#page-speaking .rz-settings-toggle:focus-visible{outline:3px solid rgba(24,112,222,.32)!important;outline-offset:2px!important}
+#page-speaking .live-controls,#page-speaking .live-hint,#page-speaking .rz-left,#page-speaking .rz-right,#page-speaking .mascot-caption,#page-speaking .rz-chat-head{display:none!important}
+#page-speaking #live-speaking-studio.rz-dense #rz-mascot-stage.mascot-area{height:clamp(92px,15vh,132px)!important;min-height:92px!important;padding-top:0!important}
+#page-speaking #live-speaking-studio.rz-dense .rz-emoji-orb{width:clamp(88px,14vh,122px)!important;height:clamp(88px,14vh,122px)!important}
+@media(max-width:420px){
+  #page-speaking .rz-topbar{min-height:54px!important;padding-left:10px!important;padding-right:10px!important}
+  #page-speaking .rz-hero{padding-top:5px!important}
+  #page-speaking #rz-mascot-stage.mascot-area{height:clamp(118px,20vh,170px)!important;min-height:118px!important}
+  #page-speaking .rz-emoji-orb{width:clamp(116px,19vh,160px)!important;height:clamp(116px,19vh,160px)!important}
+  #page-speaking .rz-composer{gap:6px!important;padding-left:8px!important;padding-right:8px!important}
+  #page-speaking .rz-composer-btn{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+  #page-speaking #rz-text-input{height:43px!important;padding-left:12px!important;padding-right:10px!important;font-size:14px!important}
+  #page-speaking .rz-conversation-scroll{padding-left:12px!important;padding-right:12px!important}
+}
+@media(min-width:1200px){
+  #page-speaking .rz-hero{padding-top:12px!important}
+  #page-speaking #rz-mascot-stage.mascot-area{height:clamp(190px,27vh,260px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-speaking .rz-emoji-orb,#page-speaking .rz-emoji-orb.rz-orb-thinking{animation:none!important;transition:none!important}
+}
+</style>
