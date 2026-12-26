@@ -1050,6 +1050,7 @@ gap:3px;
   let rzVisualScale=1;
   function drawRzOrbCanvas(paused){
     const canvas=getElement("rz-orb-canvas");if(!canvas)return;
+    if(paused&&canvas.dataset.frozen==="1")return;canvas.dataset.frozen=paused?"1":"0";
     const rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
     const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -1229,7 +1230,7 @@ gap:3px;
     const dv=new DataView(bytes.buffer),buf=audioContext.createBuffer(1,count,rate),ch=buf.getChannelData(0);
     for(let i=0;i<count;i++)ch[i]=dv.getInt16(i*2,true)/32768;
     const src=audioContext.createBufferSource();src.buffer=buf;if(!assistantAnalyser){assistantAnalyser=audioContext.createAnalyser();assistantAnalyser.fftSize=256;assistantAnalyser.smoothingTimeConstant=.72;assistantAnalyser.connect(audioContext.destination);}src.connect(assistantAnalyser);audioSources.add(src);startRzAnimation();
-    src.onended=()=>{audioSources.delete(src);try{src.disconnect();}catch(_){}if(!audioSources.size&&audioContext&&playbackTime<=audioContext.currentTime+.08){assistantSpeaking=false;if(!rzPaused&&liveSession)setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");}};
+    src.onended=()=>{audioSources.delete(src);try{src.disconnect();}catch(_){}if(!audioSources.size&&audioContext&&playbackTime<=audioContext.currentTime+.08){assistantSpeaking=false;if(!rzPaused&&liveSession&&!rzTypingQueue.length&&!rzTypingRaf)setRuszabonState("listening","Tinglayapman. Ruscha javob bering.");}};
     // 100 ms zaxira tarmoqdagi kichik jitter paytida audio uzilishini kamaytiradi.
     playbackTime=Math.max(playbackTime,audioContext.currentTime+.10);assistantSpeaking=true;src.start(playbackTime);playbackTime+=buf.duration;
   }
@@ -9996,7 +9997,7 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
 #page-speaking .rz-emoji-orb.rz-orb-thinking{animation:rz-orb-pulse-new 2.2s ease-in-out infinite!important}
 #page-speaking .rz-emoji-orb.rz-orb-paused{animation:none!important;transform:scale(1)!important}
 #page-speaking .rz-emoji-orb.rz-orb-error{box-shadow:0 0 0 5px rgba(180,35,24,.12),0 12px 38px rgba(45,126,219,.16)!important}
-@keyframes rz-orb-pulse-new{0%,100%{filter:saturate(.92);transform:scale(.985)}50%{filter:saturate(1.08);transform:scale(1.025)}}
+@keyframes rz-orb-pulse-new{0%,100%{filter:saturate(.92);box-shadow:0 12px 34px rgba(45,126,219,.18),inset 0 0 24px rgba(255,255,255,.62)}50%{filter:saturate(1.12);box-shadow:0 14px 42px rgba(45,126,219,.30),inset 0 0 32px rgba(255,255,255,.82)}}
 #page-speaking #live-status{
   display:block!important;max-width:min(92vw,620px)!important;min-height:26px!important;
   margin:4px auto 0!important;padding:4px 8px!important;border:0!important;border-radius:0!important;
