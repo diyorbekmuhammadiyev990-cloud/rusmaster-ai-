@@ -29,7 +29,6 @@ async function rest(path: string, init: RequestInit = {}) {
     ...init,
     headers: {
       apikey: SUPABASE_SECRET_KEY,
-      authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
       "content-type": "application/json",
       ...(init.headers ?? {}),
     },
