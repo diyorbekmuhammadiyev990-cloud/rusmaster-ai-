@@ -2218,64 +2218,201 @@ html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
 #page-speaking .rz-analysis-retry{margin-top:12px;min-height:40px;padding:9px 16px;border:0;border-radius:11px;background:#075bb4;color:#fff;font-weight:800;cursor:pointer}
 @media(max-width:560px){#page-speaking .rz-analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="rm-auth-registration-v2">
+#auth-screen.rm-auth-screen{min-height:100svh;min-height:100dvh;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 18px) 12px calc(env(safe-area-inset-bottom,0px) + 24px);background:radial-gradient(ellipse at 50% 0%,rgba(16,112,224,.28),transparent 48%),linear-gradient(145deg,#020a19,#071b39 58%,#031126);color:#fff;scroll-padding-bottom:40px}
+.rm-auth-shell{width:min(100%,500px);margin:auto 0}
+.rm-auth-brand{text-align:center;margin:0 auto 18px}
+.rm-auth-logo{width:56px;height:56px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;font-size:29px;background:linear-gradient(145deg,#087cf0,#16c9de);box-shadow:0 10px 28px rgba(10,143,245,.22)}
+.rm-auth-eyebrow{font-size:10px;letter-spacing:2.5px;color:#65e2ef;font-weight:900}
+.rm-auth-brand h1{font-size:clamp(26px,7vw,34px);margin:6px 0;color:#fff;line-height:1.15}
+.rm-auth-brand h1 span{color:#ffd44f}
+.rm-auth-brand p{font-size:13px;color:#a9c3e8;margin:0}
+.rm-auth-card{padding:clamp(14px,4vw,22px);border:1px solid rgba(49,159,242,.28);border-radius:20px;background:linear-gradient(145deg,rgba(8,31,67,.97),rgba(5,19,42,.98));box-shadow:0 20px 55px rgba(0,0,0,.28)}
+.rm-auth-card-head{text-align:center;margin-bottom:14px}
+.rm-auth-card-head h2{font-size:20px;margin:0 0 4px;color:#fff}
+.rm-auth-card-head p{font-size:12px;color:#a9c3e8;margin:0}
+.rm-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px;border-radius:12px;background:#04142b;margin-bottom:17px}
+.rm-auth-tabs button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#a9c3e8;font-weight:800;font-size:13px}
+.rm-auth-tabs button.is-active{background:linear-gradient(90deg,#087cf0,#0879c9);color:#fff;box-shadow:0 4px 12px rgba(0,120,240,.18)}
+.rm-auth-form{display:grid;gap:9px;min-width:0}
+.rm-auth-progress{margin:0 0 7px}
+.rm-auth-progress-label{display:flex;justify-content:space-between;align-items:center;color:#a9c3e8;font-size:11px;margin-bottom:7px}
+.rm-auth-progress-label b{color:#ffdc70;font-size:12px}
+.rm-auth-progress-track{height:5px;border-radius:20px;background:#19385c;overflow:hidden}
+.rm-auth-progress-track i{display:block;width:33.333%;height:100%;border-radius:20px;background:linear-gradient(90deg,#087cf0,#ffcf45);transition:width .2s ease}
+.rm-auth-step[hidden]{display:none!important}
+.rm-auth-step-title{display:flex;align-items:center;gap:11px;margin:3px 0 10px}
+.rm-auth-step-title>span{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,207,69,.14);color:#ffd44f;font-weight:900;font-size:12px}
+.rm-auth-step-title h3{margin:0;color:#fff;font-size:16px}
+.rm-auth-step-title p{margin:3px 0 0;color:#9eb9dc;font-size:11px}
+.rm-auth-label{display:block;color:#d8eaff;font-size:12px;font-weight:800;margin:4px 0 0}
+.rm-auth-input{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:11px 12px;border-radius:11px;border:1px solid #28527d;background:#06152e;color:#fff;font:inherit;font-size:14px;outline:none}
+.rm-auth-input::placeholder{color:#7895b8}
+.rm-auth-input:focus{border-color:#27bde0;box-shadow:0 0 0 3px rgba(39,189,224,.13);scroll-margin-bottom:130px}
+.rm-auth-input option{background:#06152e;color:#fff}
+.rm-auth-contact-box{display:grid;gap:9px;padding:12px;border:1px solid rgba(255,211,78,.27);border-radius:13px;background:rgba(255,207,69,.07)}
+.rm-auth-contact-box b{display:block;color:#ffdf82;font-size:13px}
+.rm-auth-contact-box small{display:block;color:#a9c3e8;font-size:11px;line-height:1.4;margin-top:3px}
+.rm-auth-contact-box button{min-height:42px;border:1px solid #e8b933;border-radius:10px;background:linear-gradient(90deg,#ffd44f,#ffbd35);color:#17243a;font-weight:900}
+.rm-auth-time-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.rm-auth-time-options button{min-height:44px;padding:7px 4px;border:1px solid #28527d;border-radius:10px;background:#071a35;color:#b9cce4;font-size:12px;font-weight:800}
+.rm-auth-time-options button.is-selected{border-color:#ffd44f;background:rgba(255,207,69,.13);color:#ffe28b;box-shadow:inset 0 0 0 1px rgba(255,212,79,.2)}
+.rm-auth-actions{display:grid;gap:8px;margin-top:13px}
+.rm-auth-actions-split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.rm-auth-primary{width:100%;min-height:48px;padding:12px 14px;border:0;border-radius:12px;background:linear-gradient(95deg,#087cf0,#0a9fd4);color:#fff;font-size:14px;font-weight:900;box-shadow:0 8px 20px rgba(0,119,230,.2)}
+.rm-auth-primary span{color:#ffdf71;margin-left:5px}
+.rm-auth-primary:disabled{opacity:.6;cursor:wait}
+.rm-auth-back{min-height:42px;padding:8px 5px;border:0;background:transparent;color:#a9c3e8;font-size:12px;font-weight:800;text-align:left}
+.rm-auth-summary{padding:12px;border:1px solid rgba(50,159,238,.25);border-radius:12px;background:rgba(12,68,120,.2)}
+.rm-auth-summary b{color:#ffdc70;font-size:13px}
+.rm-auth-summary p{margin:5px 0 0;color:#b3c8e4;font-size:12px;line-height:1.5}
+.rm-auth-consent{display:flex;align-items:flex-start;gap:9px;margin:13px 0 3px;color:#d5e5f8;font-size:12px;line-height:1.5}
+.rm-auth-consent input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:#0b9ee2}
+.rm-auth-consent button{display:inline;padding:0;border:0;background:none;color:#ffd44f;text-decoration:underline;font:inherit;font-weight:900}
+.rm-auth-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:#7796bd;font-size:10px}
+.rm-auth-divider:before,.rm-auth-divider:after{content:"";height:1px;flex:1;background:#24466e}
+.rm-auth-google{width:100%;min-height:43px;border:1px solid #31577e;border-radius:11px;background:#102b50;color:#fff;font-weight:800}
+.rm-auth-existing{padding:11px;margin:0 0 13px;border:1px solid rgba(255,212,79,.35);border-radius:12px;background:rgba(255,212,79,.08)}
+.rm-auth-existing p{margin:0 0 8px;color:#ffdf82;font-size:12px}
+.rm-auth-existing button{width:100%;min-height:42px;border:0;border-radius:9px;background:#ffd44f;color:#17243a;font-weight:900}
+.rm-auth-message{min-height:18px;margin:9px 4px 0;color:#ffdf82;font-size:12px;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.rm-auth-footnote{text-align:center;color:#6484aa;font-size:10px;line-height:1.5;margin:10px 12px 0}
+@media(max-width:360px){.rm-auth-card{padding:13px;border-radius:16px}.rm-auth-step-title h3{font-size:15px}.rm-auth-input{min-height:44px;font-size:13px}.rm-auth-time-options button{font-size:11px}.rm-auth-actions-split{grid-template-columns:.7fr 1.3fr}.rm-auth-back{font-size:11px}}
+@media(max-height:650px){.rm-auth-brand{margin-bottom:10px}.rm-auth-logo{width:44px;height:44px;font-size:24px;margin-bottom:7px}.rm-auth-brand h1{font-size:26px}.rm-auth-brand p{font-size:11px}.rm-auth-card-head{margin-bottom:10px}}
+</style>
 </head>
 <body>
 <button id="rm-fullscreen-home-return" type="button" aria-label="Ortga" hidden>← <span>Ortga</span></button>
-<section id="auth-screen" aria-label="Ruszabon ro‘yxatdan o‘tish" style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,rgba(14,91,180,.35),transparent 52%),linear-gradient(145deg,#020a19,#061a38 58%,#031126);color:#fff">
-  <div style="width:min(100%,520px);">
-    <div style="text-align:center;margin-bottom:22px">
-      <div style="width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#087cf0,#13cde0);box-shadow:0 12px 36px rgba(10,143,245,.28)">🇷🇺</div>
-      <div style="font-size:12px;letter-spacing:3px;color:#43dff1;font-weight:800">O‘RGAN · SO‘ZLA · EGALLA</div>
-      <h1 style="font-size:clamp(27px,5vw,36px);margin:9px 0 6px">Ruszabon <span style="color:#28d8f1">AI</span></h1>
-      <p style="margin:0;color:#a9c3e8">Rus tilini o‘rganish sayohatingiz shu yerdan boshlanadi.</p>
+<section id="auth-screen" aria-label="Ruszabon ro‘yxatdan o‘tish" class="rm-auth-screen">
+  <div class="rm-auth-shell">
+    <header class="rm-auth-brand">
+      <div class="rm-auth-logo">🇷🇺</div>
+      <div class="rm-auth-eyebrow">O‘RGAN · SO‘ZLA · EGALLA</div>
+      <h1>Ruszabon <span>AI</span></h1>
+      <p>Rus tilini o‘rganish sayohatingiz shu yerdan boshlanadi.</p>
+    </header>
+
+    <div id="auth-logged-out" class="rm-auth-card">
+      <div class="rm-auth-card-head">
+        <h2>Hisobingizni yarating</h2>
+        <p>Bir necha qisqa qadamda boshlaymiz.</p>
+      </div>
+
+      <div class="rm-auth-tabs">
+        <button id="auth-show-signup" type="button" class="is-active">Ro‘yxatdan o‘tish</button>
+        <button id="auth-show-login" type="button">Kirish</button>
+      </div>
+
+      <div id="telegram-link-existing" class="rm-auth-existing" hidden>
+        <p>Bu qurilmada avvaldan Ruszabon hisobiga kirilgansiz.</p>
+        <button id="telegram-link-existing-button" type="button">Mavjud hisobim bilan davom etish</button>
+      </div>
+
+      <form id="auth-signup-form" class="rm-auth-form" novalidate>
+        <div class="rm-auth-progress" id="auth-step-indicator">
+          <div class="rm-auth-progress-label"><span>Ro‘yxatdan o‘tish</span><b id="auth-step-count">1 / 3</b></div>
+          <div class="rm-auth-progress-track"><i id="auth-step-progress"></i></div>
+        </div>
+
+        <section class="rm-auth-step" data-auth-step="1">
+          <div class="rm-auth-step-title"><span>01</span><div><h3>Sizni qanday chaqiramiz?</h3><p>Ismingizni kiriting yoki tekshirib oling.</p></div></div>
+          <label class="rm-auth-label" for="auth-signup-name">Ism va familiya</label>
+          <input class="rm-auth-input" id="auth-signup-name" type="text" autocomplete="name" maxlength="80" placeholder="Masalan: Diyorbek Muhammadiyev">
+
+          <div id="auth-browser-phone-wrap">
+            <label class="rm-auth-label" for="auth-signup-phone">Telefon raqam</label>
+            <input class="rm-auth-input" id="auth-signup-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67" maxlength="17">
+          </div>
+
+          <div id="auth-telegram-contact-wrap" hidden>
+            <div class="rm-auth-contact-box">
+              <div><b>Telefon raqamingiz</b><small>Faqat roziligingiz bilan Telegram orqali olinadi.</small></div>
+              <button id="auth-contact-button" type="button">Raqamni ulashish</button>
+              <small id="auth-contact-note" role="status">Telefon raqamini bermasdan ham davom etishingiz mumkin.</small>
+            </div>
+          </div>
+
+          <div id="auth-browser-credentials-wrap">
+            <label class="rm-auth-label" for="auth-signup-email">Elektron pochta</label>
+            <input class="rm-auth-input" id="auth-signup-email" type="email" autocomplete="email" maxlength="254" placeholder="example@gmail.com">
+            <label class="rm-auth-label" for="auth-signup-password">Parol</label>
+            <input class="rm-auth-input" id="auth-signup-password" type="password" autocomplete="new-password" minlength="8" placeholder="Kamida 8 ta belgi">
+            <label class="rm-auth-label" for="auth-signup-confirm">Parolni takrorlang</label>
+            <input class="rm-auth-input" id="auth-signup-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Parolni qayta kiriting">
+          </div>
+
+          <div class="rm-auth-actions">
+            <button id="auth-step-next-1" type="button" class="rm-auth-primary">Davom etish <span>→</span></button>
+          </div>
+        </section>
+
+        <section class="rm-auth-step" data-auth-step="2" hidden>
+          <div class="rm-auth-step-title"><span>02</span><div><h3>O‘rganish rejangiz</h3><p>Sizga mos darslarni tavsiya qilamiz.</p></div></div>
+          <label class="rm-auth-label" for="auth-learning-goal">Rus tilini nima uchun o‘rganmoqchisiz?</label>
+          <select class="rm-auth-input" id="auth-learning-goal">
+            <option value="">Maqsadni tanlang</option>
+            <option value="work">Ish uchun</option>
+            <option value="study">O‘qish uchun</option>
+            <option value="travel">Safar uchun</option>
+            <option value="communication">Kundalik muloqot uchun</option>
+          </select>
+
+          <label class="rm-auth-label" for="auth-current-level">Hozirgi darajangiz</label>
+          <select class="rm-auth-input" id="auth-current-level">
+            <option value="">Darajani tanlang</option>
+            <option value="unknown">Bilmayman, test qilaman</option>
+            <option value="A1">A1 — Boshlang‘ich</option>
+            <option value="A2">A2 — Elementar</option>
+            <option value="B1">B1 — O‘rta</option>
+            <option value="B2">B2 — O‘rtadan yuqori</option>
+            <option value="C1">C1 — Ilg‘or</option>
+          </select>
+
+          <label class="rm-auth-label" for="auth-daily-minutes">Kuniga qancha vaqt ajratasiz?</label>
+          <div class="rm-auth-time-options" role="group" aria-label="Kunlik o‘rganish vaqti">
+            <button type="button" data-auth-minutes="5">5 daqiqa</button>
+            <button type="button" data-auth-minutes="10" class="is-selected">10 daqiqa</button>
+            <button type="button" data-auth-minutes="15">15 daqiqa</button>
+          </div>
+          <input id="auth-daily-minutes" type="hidden" value="10">
+
+          <div class="rm-auth-actions rm-auth-actions-split">
+            <button type="button" class="rm-auth-back" id="auth-step-back-2">← Oldingi qadam</button>
+            <button type="button" class="rm-auth-primary" id="auth-step-next-2">Davom etish <span>→</span></button>
+          </div>
+        </section>
+
+        <section class="rm-auth-step" data-auth-step="3" hidden>
+          <div class="rm-auth-step-title"><span>03</span><div><h3>Deyarli tayyor!</h3><p>Ma’lumotlaringizni saqlashdan oldin roziligingiz kerak.</p></div></div>
+          <div class="rm-auth-summary">
+            <b>Shaxsiy o‘quv rejangiz</b>
+            <p>Tanlagan maqsadingiz, darajangiz va kunlik vaqtingiz asosida Ruszabon sizga moslashadi.</p>
+          </div>
+          <label class="rm-auth-consent">
+            <input id="auth-privacy-consent" type="checkbox">
+            <span>Men <button type="button" data-rm-premium-page="privacy">Maxfiylik siyosati</button> bilan tanishdim va shaxsiy ma’lumotlarim qayta ishlanishiga roziman.</span>
+          </label>
+          <div class="rm-auth-actions rm-auth-actions-split">
+            <button type="button" class="rm-auth-back" id="auth-step-back-3">← Oldingi qadam</button>
+            <button id="auth-signup-submit" type="submit" class="rm-auth-primary">Hisob yaratish <span>✓</span></button>
+          </div>
+        </section>
+      </form>
+
+      <form id="auth-login-form" class="rm-auth-form" style="display:none" novalidate>
+        <label class="rm-auth-label" for="auth-login-email">Elektron pochta</label>
+        <input class="rm-auth-input" id="auth-login-email" type="email" autocomplete="email" placeholder="example@gmail.com">
+        <label class="rm-auth-label" for="auth-login-password">Parol</label>
+        <input class="rm-auth-input" id="auth-login-password" type="password" autocomplete="current-password" placeholder="Parolingiz">
+        <button id="auth-login-submit" type="submit" class="rm-auth-primary">Akkauntga kirish <span>→</span></button>
+      </form>
+
+      <div class="rm-auth-divider"><span>YOKI</span></div>
+      <button id="google-login-btn" type="button" class="rm-auth-google">🌐 Google orqali kirish</button>
     </div>
-    <!-- RO‘YXATDAN O‘TISH VA TIZIMGA KIRISH -->
-  <div id="auth-logged-out" class="panel" style="padding:20px;border:1px solid rgba(32,216,244,.25);background:linear-gradient(145deg,#081f43,#06152e)">
-    <div style="text-align:center;margin-bottom:18px">
-      <div style="font-size:34px">🇷🇺</div>
-      <h2 style="margin:8px 0;color:#fff">Ruszabon hisobingiz</h2>
-      <p style="color:#a9c3e8;margin:0">Ro‘yxatdan o‘ting va rus tilini o‘rganishni boshlang.</p>
-    </div>
 
-    <div style="display:flex;gap:8px;margin-bottom:18px">
-      <button id="auth-show-signup" type="button" style="flex:1;background:#087cf0;color:white;border:0;border-radius:10px;padding:12px;font-weight:700">Ro‘yxatdan o‘tish</button>
-      <button id="auth-show-login" type="button" style="flex:1;background:#102b50;color:#c5dcf5;border:1px solid #24527e;border-radius:10px;padding:12px;font-weight:700">Kirish</button>
-    </div>
-
-    <form id="auth-signup-form" style="display:grid;gap:12px">
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Ism va familiya
-        <input id="auth-signup-name" type="text" autocomplete="name" maxlength="80" required placeholder="Masalan: Diyorbek Muhammadiyev" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Telefon raqam
-        <input id="auth-signup-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+998 90 123 45 67" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
-        <input id="auth-signup-email" type="email" autocomplete="email" maxlength="254" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Parol
-        <input id="auth-signup-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 ta belgi" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Parolni takrorlang
-        <input id="auth-signup-confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <button id="auth-signup-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Hisob yaratish →</button>
-    </form>
-
-    <form id="auth-login-form" style="display:none;gap:12px">
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Elektron pochta
-        <input id="auth-login-email" type="email" autocomplete="email" required placeholder="example@gmail.com" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <label style="display:grid;gap:6px;color:#d8eaff;font-size:14px">Parol
-        <input id="auth-login-password" type="password" autocomplete="current-password" required placeholder="Parolingiz" style="box-sizing:border-box;width:100%;padding:13px;border-radius:10px;border:1px solid #24527e;background:#06152e;color:#fff">
-      </label>
-      <button id="auth-login-submit" type="submit" style="width:100%;background:linear-gradient(90deg,#087cf0,#0bbbd5);color:white;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px">Akkauntga kirish →</button>
-    </form>
-
-    <div style="display:flex;align-items:center;gap:10px;margin:18px 0;color:#7796bd;font-size:12px"><span style="height:1px;background:#24466e;flex:1"></span>YOKI<span style="height:1px;background:#24466e;flex:1"></span></div>
-    <button id="google-login-btn" type="button" style="width:100%;background:#102b50;color:#fff;border:1px solid #31577e;border-radius:10px;padding:12px">🌐 Google orqali kirish</button>
-  </div>
-      <p id="auth-message" role="status"></p>
-    <p style="text-align:center;color:#6484aa;font-size:12px;margin:16px 0 0">Shaxsiy hisobingiz orqali barcha darslar va imkoniyatlardan foydalaning.</p>
+    <p id="auth-message" class="rm-auth-message" role="status" aria-live="polite"></p>
+    <p class="rm-auth-footnote">Ma’lumotlaringiz xavfsiz saqlanadi. Istalgan vaqtda o‘quv rejangizni o‘zgartirishingiz mumkin.</p>
   </div>
 </section>
 
@@ -5984,22 +6121,29 @@ window.rmLoadTelegramBotStats = async function () {
 };
 document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window.rmLoadTelegramBotStats());
 
-// Ruszabon — EMAIL/PASSWORD + GOOGLE AUTHENTICATION
+// Ruszabon — YAGONA AUTH + TELEGRAM MINI APP ONBOARDING
 (function initRusMasterAuth() {
   const client = window.rmSupabase;
-  const loggedOut = document.getElementById('auth-logged-out');
-  const loggedIn = document.getElementById('auth-logged-in');
-  const message = document.getElementById('auth-message');
-  const authScreen = document.getElementById('auth-screen');
-  const mainApp = document.getElementById('main-app');
-  const mobileNav = document.getElementById('main-mobile-nav');
+  const byId = id => document.getElementById(id);
+  const loggedOut = byId('auth-logged-out');
+  const loggedIn = byId('auth-logged-in');
+  const message = byId('auth-message');
+  const authScreen = byId('auth-screen');
+  const mainApp = byId('main-app');
+  const mobileNav = byId('main-mobile-nav');
+  const tg = window.Telegram?.WebApp || null;
+  const initData = typeof tg?.initData === 'string' ? tg.initData : '';
+  const telegramMode = !!(initData && tg?.platform && tg.platform !== 'unknown');
+  window.rmTelegramAuthMode = telegramMode;
+  window.rmTelegramContactShared = false;
+  let authInitDone = false;
+  let signupBusy = false;
+  let pendingTelegramSession = null;
+
   function showMainApplication(visible) {
-    // Ilova menyulari faqat autentifikatsiyadan keyin faollashadi.
     document.body.classList.toggle('rm-app-ready', !!visible);
     const currentPage = document.querySelector('#main-app .section.active');
     document.body.classList.toggle('rm-home-nav-visible', !!visible && (!currentPage || currentPage.id === 'page-home'));
-    // Mobil brauzerlarda CSS display qoidalari auth oynasini qayta ko‘rsatib yubormasligi uchun
-    // ko‘rinish holatini inline !important bilan boshqaramiz.
     if (authScreen) {
       authScreen.hidden = !!visible;
       authScreen.style.setProperty('display', visible ? 'none' : 'flex', 'important');
@@ -6015,15 +6159,12 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
       else mobileNav.style.setProperty('display', 'none', 'important');
     }
     if (visible && mainApp) {
-      // Animatsiya faqat ilovaga kirishda ishlaydi, sahifalar almashganda takrorlanmaydi.
       mainApp.classList.remove('rm-entry-animate');
       if (mobileNav) mobileNav.classList.remove('rm-entry-animate');
       void mainApp.offsetWidth;
       requestAnimationFrame(() => {
         mainApp.classList.add('rm-entry-animate');
-        if (mobileNav && window.matchMedia('(max-width: 760px)').matches) {
-          mobileNav.classList.add('rm-entry-animate');
-        }
+        if (mobileNav && window.matchMedia('(max-width: 760px)').matches) mobileNav.classList.add('rm-entry-animate');
         window.setTimeout(() => {
           mainApp.classList.remove('rm-entry-animate');
           if (mobileNav) mobileNav.classList.remove('rm-entry-animate');
@@ -6032,43 +6173,198 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
     }
     document.body.style.overflow = visible ? '' : 'auto';
   }
-  if (!client || !loggedOut || !loggedIn) {
+
+  if (!client || !loggedOut || !loggedIn || !byId('auth-signup-form')) {
     console.error('Ruszabon: Auth elementlari topilmadi.');
     return;
   }
 
-  const byId = id => document.getElementById(id);
-  const showMessage = text => { if (message) message.textContent = text; };
-  const setBusy = (id, busy, label) => {
-    const button = byId(id);
-    if (!button) return;
-    button.disabled = busy;
-    if (label) button.textContent = label;
-    button.style.opacity = busy ? '.65' : '1';
+  const showMessage = value => {
+    if (message) message.textContent = value || '';
   };
+  const setBusy = (button, busy, label) => {
+    if (!button) return;
+    button.disabled = !!busy;
+    if (label) button.textContent = label;
+  };
+  const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+
+  function normalizeUzPhone(value) {
+    let digits = String(value || '').replace(/\D/g, '');
+    if (digits.startsWith('998')) digits = digits.slice(3);
+    else if (digits.startsWith('0') && digits.length === 10) digits = digits.slice(1);
+    if (digits.length !== 9) throw new Error('Telefon raqamni +998 XX XXX XX XX formatida kiriting.');
+    return '+998' + digits;
+  }
+
+  function formatUzPhone(value) {
+    let digits = String(value || '').replace(/\D/g, '');
+    if (digits.startsWith('998')) digits = digits.slice(3);
+    else if (digits.startsWith('0') && digits.length === 10) digits = digits.slice(1);
+    digits = digits.slice(0, 9);
+    const parts = [];
+    if (digits.length) parts.push(digits.slice(0, 2));
+    if (digits.length > 2) parts.push(digits.slice(2, 5));
+    if (digits.length > 5) parts.push(digits.slice(5, 7));
+    if (digits.length > 7) parts.push(digits.slice(7, 9));
+    return '+998' + (parts.length ? ' ' + parts.join(' ') : '');
+  }
+
+  function setStep(step) {
+    document.querySelectorAll('#auth-signup-form [data-auth-step]').forEach(section => {
+      section.hidden = Number(section.dataset.authStep) !== step;
+    });
+    const count = byId('auth-step-count');
+    const progress = byId('auth-step-progress');
+    if (count) count.textContent = step + ' / 3';
+    if (progress) progress.style.width = (step * 100 / 3) + '%';
+    showMessage('');
+    const visible = document.querySelector('#auth-signup-form [data-auth-step="' + step + '"]');
+    visible?.querySelector('input:not([type=hidden]),select,button')?.focus({ preventScroll: true });
+    authScreen?.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function setAuthMode(mode) {
     const signup = mode === 'signup';
     byId('auth-signup-form').style.display = signup ? 'grid' : 'none';
     byId('auth-login-form').style.display = signup ? 'none' : 'grid';
-    byId('auth-show-signup').style.background = signup ? '#087cf0' : '#102b50';
-    byId('auth-show-login').style.background = signup ? '#102b50' : '#087cf0';
-    byId('auth-show-signup').style.color = signup ? '#fff' : '#c5dcf5';
-    byId('auth-show-login').style.color = '#fff';
+    byId('auth-show-signup').classList.toggle('is-active', signup);
+    byId('auth-show-login').classList.toggle('is-active', !signup);
+    byId('auth-step-indicator').hidden = !signup;
+    if (signup) setStep(1);
     showMessage('');
   }
+
+  function validateStepOne() {
+    const name = byId('auth-signup-name').value.trim().replace(/\s+/g, ' ');
+    if (name.length < 2) throw new Error('Ism va familiyangizni kiriting.');
+    if (name.length > 80) throw new Error('Ism 80 ta belgidan oshmasin.');
+    if (!telegramMode) {
+      normalizeUzPhone(byId('auth-signup-phone').value);
+      const email = byId('auth-signup-email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Elektron pochtani to‘g‘ri kiriting.');
+      const password = byId('auth-signup-password').value;
+      if (password.length < 8) throw new Error('Parol kamida 8 ta belgidan iborat bo‘lsin.');
+      if (password !== byId('auth-signup-confirm').value) throw new Error('Parollar bir-biriga mos emas.');
+    }
+  }
+
+  function validateStepTwo() {
+    if (!byId('auth-learning-goal').value) throw new Error('Rus tilini o‘rganish maqsadingizni tanlang.');
+    if (!byId('auth-current-level').value) throw new Error('Hozirgi darajangizni tanlang yoki test qilishni belgilang.');
+    if (![5, 10, 15].includes(Number(byId('auth-daily-minutes').value))) throw new Error('Kunlik vaqtni tanlang.');
+  }
+
+  function getPreferences() {
+    return {
+      name: byId('auth-signup-name').value.trim().replace(/\s+/g, ' '),
+      learning_goal: byId('auth-learning-goal').value,
+      current_level: byId('auth-current-level').value,
+      daily_minutes: Number(byId('auth-daily-minutes').value),
+      privacy_accepted: byId('auth-privacy-consent').checked,
+    };
+  }
+
+  function fillVerifiedTelegramName(user) {
+    if (!user) return;
+    const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
+    if (fullName && !byId('auth-signup-name').value.trim()) byId('auth-signup-name').value = fullName;
+  }
+
+  async function invokeTelegram(body) {
+    const result = await client.functions.invoke('ruszabon-telegram-auth', { body: { ...body, initData } });
+    if (result.error) {
+      let detail = null;
+      try { detail = await result.error.context?.clone?.().json(); } catch (_) {}
+      const error = new Error(detail?.message || detail?.error || result.error.message || 'Telegram server bilan bog‘lanib bo‘lmadi.');
+      error.status = result.error.context?.status || 0;
+      error.code = detail?.error || '';
+      throw error;
+    }
+    return result.data || {};
+  }
+
+  async function completeTelegramSignup(values) {
+    const payload = {
+      action: 'bootstrap',
+      ...values,
+      contact_shared: window.rmTelegramContactShared === true,
+    };
+    let result;
+    for (let attempt = 0; attempt < 10; attempt++) {
+      try {
+        result = await invokeTelegram(payload);
+        break;
+      } catch (error) {
+        if (error.status === 409 && error.code === 'CONTACT_PENDING' && payload.contact_shared && attempt < 9) {
+          await wait(500);
+          continue;
+        }
+        throw error;
+      }
+    }
+    if (!result?.token_hash) throw new Error('Xavfsiz kirish tokeni olinmadi. Qayta urinib ko‘ring.');
+    const verified = await client.auth.verifyOtp({ token_hash: result.token_hash, type: 'magiclink' });
+    if (verified.error) throw verified.error;
+    if (!verified.data?.user) throw new Error('Akkaunt sessiyasi ochilmadi. Qayta urinib ko‘ring.');
+    await renderProfile(verified.data.user);
+  }
+
+  function setContactStatus(shared) {
+    window.rmTelegramContactShared = !!shared;
+    const button = byId('auth-contact-button');
+    const note = byId('auth-contact-note');
+    if (button) {
+      button.textContent = shared ? 'Telefon raqami yuborildi ✓' : 'Raqamni qayta ulashish';
+      button.classList.toggle('is-shared', !!shared);
+    }
+    if (note) note.textContent = shared
+      ? 'Telegram raqamingizni yubordi. Davom etishingiz mumkin.'
+      : 'Telefon raqami ulashilmadi. Xohlasangiz, keyinroq urinib ko‘ring.';
+  }
+
+  byId('auth-contact-button')?.addEventListener('click', () => {
+    if (!telegramMode || typeof tg?.requestContact !== 'function') {
+      showMessage('Telegram kontakt so‘rovi bu versiyada qo‘llab-quvvatlanmaydi.');
+      return;
+    }
+    try {
+      tg.requestContact(shared => {
+        setContactStatus(shared === true);
+        if (shared === true) showMessage('Rahmat! Telegram raqamingizni botga yuboryapti.');
+        else showMessage('Telefon raqamini ulashish bekor qilindi. Ro‘yxatdan o‘tishni davom ettirishingiz mumkin.');
+      });
+    } catch (error) {
+      showMessage('Telefon raqamini so‘rashda xatolik. Keyinroq urinib ko‘ring.');
+    }
+  });
+
+  byId('auth-signup-phone')?.addEventListener('input', event => {
+    const input = event.target;
+    const next = formatUzPhone(input.value);
+    input.value = next;
+  });
+
+  document.querySelectorAll('[data-auth-minutes]').forEach(button => {
+    button.addEventListener('click', () => {
+      const minutes = Number(button.dataset.authMinutes);
+      byId('auth-daily-minutes').value = String(minutes);
+      document.querySelectorAll('[data-auth-minutes]').forEach(item => item.classList.toggle('is-selected', item === button));
+    });
+  });
+
+  byId('auth-step-next-1')?.addEventListener('click', () => {
+    try { validateStepOne(); setStep(2); }
+    catch (error) { showMessage(error.message); }
+  });
+  byId('auth-step-next-2')?.addEventListener('click', () => {
+    try { validateStepTwo(); setStep(3); }
+    catch (error) { showMessage(error.message); }
+  });
+  byId('auth-step-back-2')?.addEventListener('click', () => setStep(1));
+  byId('auth-step-back-3')?.addEventListener('click', () => setStep(2));
   byId('auth-show-signup')?.addEventListener('click', () => setAuthMode('signup'));
   byId('auth-show-login')?.addEventListener('click', () => setAuthMode('login'));
-
-  function normalizePhone(value) {
-    let digits = String(value || '').replace(/\D/g, '');
-    if (digits.startsWith('00')) digits = digits.slice(2);
-    if (digits.length === 9) digits = '998' + digits;
-    if (digits.length < 9 || digits.length > 15) {
-      throw new Error('Telefon raqamni xalqaro formatda kiriting. Masalan: +998901234567');
-    }
-    return '+' + digits;
-  }
 
   let authRenderSequence = 0;
   async function renderProfile(user) {
@@ -6092,43 +6388,32 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
       .select('display_name, role, phone, created_at, last_seen_at')
       .eq('id', user.id)
       .maybeSingle();
-    // Eski sessiya so‘rovi kechikib tugasa, yangi login/logout holatini bosib ketmasin.
     if (renderSequence !== authRenderSequence) return;
     if (error) console.error('Profilni olishda xatolik:', error);
 
-    // Faqat haqiqiy ismni ko‘rsatamiz; email yoki email-login ism sifatida ishlatilmaydi.
     const metadata = user.user_metadata || {};
     const emailLogin = String(user.email || '').split('@')[0].trim().toLowerCase();
     const metadataFullName = [metadata.given_name, metadata.family_name].filter(Boolean).join(' ').trim();
-    const nameCandidates = [
-      metadata.full_name,
-      metadata.name,
-      metadata.display_name,
-      metadataFullName,
-      profile?.display_name
-    ];
-    const name = nameCandidates
-      .map(value => String(value || '').trim())
+    const nameCandidates = [profile?.display_name, metadata.full_name, metadata.name, metadata.display_name, metadataFullName];
+    const name = nameCandidates.map(value => String(value || '').trim())
       .find(value => value && !value.includes('@') && value.toLowerCase() !== emailLogin)
       || 'Hurmatli foydalanuvchi';
+
     const role = profile?.role || 'learner';
-    const homeUserName = byId('home-user-name');
-    if (homeUserName) homeUserName.textContent = name;
-    const topUserName = byId('top-user-name');
-    if (topUserName) topUserName.textContent = name;
-    const topUserAvatar = byId('top-user-avatar');
-    if (topUserAvatar) topUserAvatar.textContent = Array.from(name)[0]?.toUpperCase() || 'R';
+    if (byId('home-user-name')) byId('home-user-name').textContent = name;
+    if (byId('top-user-name')) byId('top-user-name').textContent = name;
+    if (byId('top-user-avatar')) byId('top-user-avatar').textContent = Array.from(name)[0]?.toUpperCase() || 'R';
     if (byId('profile-name')) byId('profile-name').textContent = name;
     if (byId('profile-email')) byId('profile-email').textContent = user.email || '';
     if (byId('profile-role')) byId('profile-role').textContent =
-      (role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550')
-        ? 'Administrator' : 'Ruszabon o‘quvchisi';
-    if (byId('profile-avatar')) byId('profile-avatar').textContent =
-      Array.from(name)[0]?.toUpperCase() || 'R';
+      (role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550') ? 'Administrator' : 'Ruszabon o‘quvchisi';
+    if (byId('profile-avatar')) byId('profile-avatar').textContent = Array.from(name)[0]?.toUpperCase() || 'R';
     const phoneLabel = byId('profile-phone');
-    if (phoneLabel) { const phone = String(profile?.phone || ''); phoneLabel.textContent = phone ? phone.replace(/(\+?998\s*\d{2})\s*(\d{3})\s*(\d{2})\s*(\d{2})/, '$1 *** ** $4') : 'Telefon raqam kiritilmagan'; }
-    const securityLabel = byId('profile-security');
-    if (securityLabel) securityLabel.textContent = 'Email va parol bilan himoyalangan hisob';
+    if (phoneLabel) {
+      const phone = String(profile?.phone || '');
+      phoneLabel.textContent = phone ? phone.replace(/(\+?998\s*\d{2})\s*(\d{3})\s*(\d{2})\s*(\d{2})/, '$1 *** ** $4') : 'Telefon raqam kiritilmagan';
+    }
+    if (byId('profile-security')) byId('profile-security').textContent = 'Email, Google yoki Telegram orqali himoyalangan hisob';
 
     loggedOut.hidden = true;
     loggedIn.hidden = false;
@@ -6137,7 +6422,10 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
     window.rmIsAdmin = role === 'admin' && user.id === '0b0ebfcf-b336-4394-8591-8e108a5c0550';
     window.rmLoadUserXP?.();
     window.rmRenderProfileDashboard?.(user, profile);
-    if(Date.now()-lastPublicCountsRefresh>300000){lastPublicCountsRefresh=Date.now();window.rmLoadPublicMemberCounts?.();}
+    if (Date.now() - lastPublicCountsRefresh > 300000) {
+      lastPublicCountsRefresh = Date.now();
+      window.rmLoadPublicMemberCounts?.();
+    }
     window.rmStartPresence?.();
     window.rmSyncCourseProgress?.(user.id);
     const adminNav = byId('admin-nav');
@@ -6150,92 +6438,197 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
 
   byId('auth-signup-form')?.addEventListener('submit', async event => {
     event.preventDefault();
-    const button = 'auth-signup-submit';
+    if (signupBusy) return;
+    signupBusy = true;
+    const button = byId('auth-signup-submit');
+    const originalLabel = 'Hisob yaratish ✓';
     try {
-      const name = byId('auth-signup-name').value.trim().replace(/\s+/g, ' ');
-      const phone = normalizePhone(byId('auth-signup-phone').value);
-      const email = byId('auth-signup-email').value.trim().toLowerCase();
-      const password = byId('auth-signup-password').value;
-      const confirm = byId('auth-signup-confirm').value;
-      if (name.length < 2) throw new Error('Ism va familiyani to‘liq kiriting.');
-      if (password.length < 8) throw new Error('Akkaunt kodi kamida 8 ta belgidan iborat bo‘lsin.');
-      if (password !== confirm) throw new Error('Ikki marta kiritilgan akkaunt kodi mos emas.');
+      validateStepOne();
+      validateStepTwo();
+      if (!byId('auth-privacy-consent').checked) throw new Error('Davom etish uchun maxfiylik siyosatiga rozilik bering.');
+      const values = getPreferences();
       setBusy(button, true, 'Hisob yaratilmoqda...');
-      showMessage('Ma’lumotlar tekshirilmoqda va hisob yaratilmoqda...');
-      const { data, error } = await client.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: 'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/',
-          data: { full_name: name, phone }
-        }
-      });
-      if (error) throw error;
-      if (data.session?.user) {
-        showMessage('Hisob muvaffaqiyatli yaratildi. Xush kelibsiz, ' + name + '!');
-        await renderProfile(data.session.user);
+      showMessage('Ma’lumotlaringiz xavfsiz tekshirilmoqda...');
+
+      if (telegramMode) {
+        await completeTelegramSignup(values);
       } else {
-        showMessage('Hisob yaratildi. Email manzilingizga tasdiqlash xabari yuborildi. Pochtangizni tasdiqlagach, “Kirish” bo‘limidan akkauntingizga kiring.');
-        setAuthMode('login');
-        byId('auth-login-email').value = email;
+        const phone = normalizeUzPhone(byId('auth-signup-phone').value);
+        const email = byId('auth-signup-email').value.trim().toLowerCase();
+        const password = byId('auth-signup-password').value;
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: 'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/',
+            data: {
+              full_name: values.name,
+              phone,
+              learning_goal: values.learning_goal,
+              current_level: values.current_level,
+              daily_minutes: String(values.daily_minutes),
+              privacy_accepted: true,
+            },
+          },
+        });
+        if (error) {
+          if (/already registered|already exists/i.test(error.message || '')) {
+            throw new Error('Bu elektron pochta bilan hisob mavjud. “Kirish” bo‘limidan foydalaning.');
+          }
+          throw error;
+        }
+        if (data.session?.user) {
+          await renderProfile(data.session.user);
+        } else {
+          showMessage('Hisob yaratildi. Emailingizga yuborilgan tasdiqlash xabarini oching, so‘ng “Kirish” bo‘limidan kiring.');
+          setAuthMode('login');
+          byId('auth-login-email').value = email;
+        }
       }
     } catch (error) {
-      console.error('Ro‘yxatdan o‘tish xatosi:', error);
-      showMessage('Ro‘yxatdan o‘tishda xatolik: ' + (error.message || String(error)));
+      console.error('Ruszabon ro‘yxatdan o‘tish xatosi:', error);
+      showMessage(error.message || 'Ro‘yxatdan o‘tishda xatolik yuz berdi. Qayta urinib ko‘ring.');
     } finally {
-      setBusy(button, false, 'Hisob yaratish →');
+      signupBusy = false;
+      setBusy(button, false, originalLabel);
+    }
+  });
+
+  async function linkCurrentTelegramSession(user) {
+    const linked = await invokeTelegram({ action: 'link_session' });
+    if (!linked.linked) throw new Error('Telegram akkauntini mavjud hisobga bog‘lab bo‘lmadi.');
+    await renderProfile(user);
+  }
+
+  byId('telegram-link-existing-button')?.addEventListener('click', async () => {
+    const button = byId('telegram-link-existing-button');
+    if (!pendingTelegramSession) return;
+    setBusy(button, true, 'Hisob bog‘lanmoqda...');
+    try {
+      await linkCurrentTelegramSession(pendingTelegramSession);
+    } catch (error) {
+      showMessage(error.message || 'Hisobni bog‘lashda xatolik yuz berdi.');
+    } finally {
+      setBusy(button, false, 'Mavjud hisobim bilan davom etish');
     }
   });
 
   byId('auth-login-form')?.addEventListener('submit', async event => {
     event.preventDefault();
-    const button = 'auth-login-submit';
+    const button = byId('auth-login-submit');
+    if (button?.disabled) return;
     try {
       const email = byId('auth-login-email').value.trim().toLowerCase();
       const password = byId('auth-login-password').value;
+      if (!email || !password) throw new Error('Email va parolingizni kiriting.');
       setBusy(button, true, 'Kirilmoqda...');
-      showMessage('Akkaunt tekshirilmoqda...');
+      showMessage('Akkauntingiz tekshirilmoqda...');
       const { data, error } = await client.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      await renderProfile(data.user);
-      const greetingName = byId('home-user-name')?.textContent || 'Hurmatli foydalanuvchi';
-      showMessage('Xush kelibsiz, ' + greetingName + '!');
+      if (error) throw new Error('Email yoki parol noto‘g‘ri. Qayta tekshirib ko‘ring.');
+      if (telegramMode) await linkCurrentTelegramSession(data.user);
+      else await renderProfile(data.user);
     } catch (error) {
-      console.error('Kirish xatosi:', error);
-      showMessage('Kirishda xatolik: ' + (error.message || String(error)));
+      console.error('Ruszabon tizimga kirish xatosi:', error);
+      showMessage(error.message || 'Kirishda xatolik yuz berdi.');
     } finally {
       setBusy(button, false, 'Akkauntga kirish →');
     }
   });
 
-  const googleButton = byId('google-login-btn');
-  googleButton?.addEventListener('click', async () => {
+  byId('google-login-btn')?.addEventListener('click', async () => {
+    if (telegramMode && !initData) {
+      showMessage('Telegram Mini App’ni botning asosiy menyu tugmasi orqali oching.');
+      return;
+    }
     showMessage('Google orqali kirish oynasi ochilmoqda...');
     const { error } = await client.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: 'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/' }
+      options: { redirectTo: 'https://diyorbekmuhammadiyev990-cloud.github.io/rusmaster-ai-/' },
     });
-    if (error) showMessage('Google orqali kirishda xatolik: ' + error.message);
+    if (error) showMessage('Google orqali kirishda xatolik. Qayta urinib ko‘ring.');
   });
 
   byId('google-logout-btn')?.addEventListener('click', async () => {
     showMessage('Hisobdan chiqilmoqda...');
     const { error } = await client.auth.signOut();
-    if (error) { showMessage('Chiqishda xatolik: ' + error.message); return; }
+    if (error) { showMessage('Chiqishda xatolik yuz berdi.'); return; }
     await renderProfile(null);
     showMessage('Hisobdan muvaffaqiyatli chiqildi.');
   });
 
   client.auth.onAuthStateChange((_event, session) => {
-    window.setTimeout(() => renderProfile(session?.user || null), 0);
+    if (!authInitDone) return;
+    window.setTimeout(() => {
+      if (session?.user) renderProfile(session.user);
+      else renderProfile(null);
+    }, 0);
   });
-  client.auth.getSession().then(({ data, error }) => {
-    if (error) { showMessage('Sessiyani tekshirishda xatolik: ' + error.message); return; }
-    renderProfile(data.session?.user || null);
-  });
-  window.rmAuthInitialized = true;
-})();
 
+  async function initializeAuth() {
+    const { data, error } = await client.auth.getSession();
+    if (error) showMessage('Sessiyani tekshirishda xatolik. Sahifani yangilang.');
+    const existingSession = data?.session ?? null;
+
+    if (telegramMode) {
+      byId('auth-browser-phone-wrap').hidden = true;
+      byId('auth-browser-credentials-wrap').hidden = true;
+      byId('auth-telegram-contact-wrap').hidden = false;
+      const sessionResult = await invokeTelegram({ action: 'session' }).catch(error => {
+        showMessage(error.message || 'Telegram akkauntini tekshirib bo‘lmadi.');
+        return null;
+      });
+
+      if (sessionResult?.telegram_user) fillVerifiedTelegramName(sessionResult.telegram_user);
+      if (sessionResult?.linked && sessionResult.token_hash) {
+        const verified = await client.auth.verifyOtp({ token_hash: sessionResult.token_hash, type: 'magiclink' });
+        if (verified.error || !verified.data?.user) {
+          showMessage('Akkauntga avtomatik kirib bo‘lmadi. Qayta yuklab ko‘ring.');
+        } else {
+          await renderProfile(verified.data.user);
+        }
+      } else {
+        showMainApplication(false);
+        loggedOut.hidden = false;
+        loggedIn.hidden = true;
+        setAuthMode('signup');
+        if (existingSession?.user) {
+          pendingTelegramSession = existingSession.user;
+          byId('telegram-link-existing').hidden = false;
+        }
+      }
+    } else {
+      byId('auth-browser-phone-wrap').hidden = false;
+      byId('auth-browser-credentials-wrap').hidden = false;
+      byId('auth-telegram-contact-wrap').hidden = true;
+      if (existingSession?.user) await renderProfile(existingSession.user);
+      else {
+        showMainApplication(false);
+        setAuthMode('signup');
+      }
+    }
+
+    authInitDone = true;
+  }
+
+  byId('auth-signup-phone')?.setAttribute('aria-label', 'Telefon raqam +998 formatida');
+  byId('auth-signup-name')?.addEventListener('focus', event => {
+    window.setTimeout(() => event.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+  });
+  document.querySelectorAll('#auth-screen input,#auth-screen select').forEach(input => {
+    input.addEventListener('focus', () => {
+      window.setTimeout(() => input.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+    });
+  });
+
+  window.rmAuthInitialized = true;
+  setAuthMode('signup');
+  initializeAuth().catch(error => {
+    console.error('Ruszabon Auth initialization failed:', error);
+    showMainApplication(false);
+    showMessage('Ilovaga ulanishda xatolik yuz berdi. Internetni tekshirib, qayta urinib ko‘ring.');
+    authInitDone = true;
+  });
+})();
 /* Ruszabon — ADMIN VOCABULARY ENRICHMENT */
 (function initVocabularyEnrichmentAdmin() {
   const runButton = document.getElementById('rm-vocab-run-100');
@@ -8466,92 +8859,8 @@ body.vw-lock{overflow:hidden!important;overscroll-behavior:none!important}
 body.vw-lock>*:not(#vocab-words-view){display:none!important}
 
 </style>
-<!-- AUTH FALLBACK: asosiy skriptda xatolik bo‘lsa ham kirish tugmalari ishlaydi -->
-<script>
-(function () {
-  if (window.rmAuthInitialized) return;
-  const $ = id => document.getElementById(id);
-  const client = window.rmSupabase;
-  const screen = $('auth-screen'), app = $('main-app');
-  const message = $('auth-message');
-  const say = value => { if (message) message.textContent = value || ''; };
-  function mode(login) {
-    if ($('auth-signup-form')) $('auth-signup-form').style.display = login ? 'none' : 'grid';
-    if ($('auth-login-form')) $('auth-login-form').style.display = login ? 'grid' : 'none';
-    if ($('auth-show-signup')) $('auth-show-signup').style.background = login ? '#102b50' : '#087cf0';
-    if ($('auth-show-login')) $('auth-show-login').style.background = login ? '#087cf0' : '#102b50';
-    say('');
-  }
-  function enter(user) {
-    if ($('auth-logged-out')) $('auth-logged-out').hidden = true;
-    if ($('auth-logged-in')) $('auth-logged-in').hidden = false;
-    if (screen) { screen.hidden = true; screen.style.setProperty('display','none','important'); }
-    if (app) { app.hidden = false; app.style.removeProperty('display'); }
-    const meta = user?.user_metadata || {};
-    const name = meta.full_name || meta.name || meta.display_name || 'Hurmatli foydalanuvchi';
-    ['home-user-name','top-user-name','profile-name'].forEach(id => { if ($(id)) $(id).textContent = name; });
-    if ($('profile-email')) $('profile-email').textContent = user?.email || '';
-    if ($('top-user-avatar')) $('top-user-avatar').textContent = Array.from(name)[0] || 'R';
-    window.rmAuthenticated = true;
-    document.body.classList.add('rm-app-ready','rm-home-nav-visible');
-    say('Xush kelibsiz, ' + name + '!');
-  }
-  document.addEventListener('click', event => {
-    const id = event.target?.closest?.('button')?.id;
-    if (id === 'auth-show-login' || id === 'auth-show-signup') {
-      event.preventDefault(); event.stopImmediatePropagation();
-      mode(id === 'auth-show-login');
-    }
-    if (id === 'google-login-btn') {
-      event.preventDefault(); event.stopImmediatePropagation();
-      if (!client) return say('Ulanish xatosi: Supabase yuklanmagan. Sahifani yangilang.');
-      client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})
-        .then(({error}) => { if(error) say('Google orqali kirishda xatolik: '+error.message); })
-        .catch(error => say(error.message || String(error)));
-    }
-  }, true);
-  document.addEventListener('submit', async event => {
-    const form = event.target;
-    if (!['auth-login-form','auth-signup-form'].includes(form?.id)) return;
-    event.preventDefault(); event.stopImmediatePropagation();
-    const login = form.id === 'auth-login-form';
-    const button = $(login ? 'auth-login-submit' : 'auth-signup-submit');
-    if (!client) return say('Supabase ulanmagan. Internetni tekshirib sahifani yangilang.');
-    if (button) { button.disabled = true; button.textContent = login ? 'Kirilmoqda...' : 'Hisob yaratilmoqda...'; }
-    try {
-      const email = $(login ? 'auth-login-email' : 'auth-signup-email').value.trim().toLowerCase();
-      const password = $(login ? 'auth-login-password' : 'auth-signup-password').value;
-      let result;
-      if (login) {
-        result = await client.auth.signInWithPassword({email,password});
-      } else {
-        const name = $('auth-signup-name').value.trim().replace(/\s+/g,' ');
-        const digits = $('auth-signup-phone').value.replace(/\D/g,'');
-        const phone = '+' + (digits.startsWith('00') ? digits.slice(2) : digits.length === 9 ? '998'+digits : digits);
-        if (name.length < 2) throw new Error('Ism va familiyani kiriting.');
-        if (digits.length < 9 || digits.length > 15) throw new Error('Telefon raqamni to‘g‘ri kiriting.');
-        if (password.length < 8) throw new Error('Parol kamida 8 ta belgidan iborat bo‘lsin.');
-        if (password !== $('auth-signup-confirm').value) throw new Error('Parollar mos emas.');
-        result = await client.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0],data:{full_name:name,phone}}});
-      }
-      if (result.error) throw result.error;
-      if (result.data?.session?.user) enter(result.data.session.user);
-      else if (login && result.data?.user) enter(result.data.user);
-      else { say('Hisob yaratildi. Emailingizni tasdiqlang, keyin “Kirish” bo‘limidan kiring.'); mode(true); if ($('auth-login-email')) $('auth-login-email').value = email; }
-    } catch (error) {
-      console.error('RusMaster auth fallback:',error);
-      say((login ? 'Kirishda xatolik: ' : 'Ro‘yxatdan o‘tishda xatolik: ') + (error.message || String(error)));
-    } finally {
-      if (button) { button.disabled = false; button.textContent = login ? 'Akkauntga kirish →' : 'Hisob yaratish →'; }
-    }
-  }, true);
-  if (client) client.auth.getSession().then(({data}) => {
-    if (data?.session?.user) enter(data.session.user);
-    else { window.rmAuthenticated = false; if (screen) screen.style.display = 'flex'; }
-  }).catch(error => say('Sessiyani tekshirishda xatolik: '+error.message));
-  console.warn('RusMaster: auth fallback ishga tushdi.');
-})();
-</script>
+<!-- Legacy duplicate Auth fallback removed; the unified handler above owns registration. -->
+
 
 
 <style id="rm-games-page-scroll-fix">
