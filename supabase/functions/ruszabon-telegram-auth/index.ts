@@ -71,7 +71,7 @@ async function validateTelegramInitData(raw: string) {
 
   const authDate = Number(params.get("auth_date"));
   const now = Math.floor(Date.now() / 1000);
-  if (!Number.isFinite(authDate) || authDate <= 0 || authDate > now + 60 || now - authDate > 86400) {
+  if (!Number.isFinite(authDate) || authDate <= 0 || authDate > now + 60 || now - authDate > 3600) {
     throw new Error("INIT_DATA_EXPIRED");
   }
 
@@ -254,29 +254,46 @@ async function createOrFindTelegramUser(telegramUser: any, values: any, phone: s
   const email = "tg-" + telegramUser.id + "@accounts.ruszabon.app";
   const passwordBytes = crypto.getRandomValues(new Uint8Array(48));
   const password = Array.from(passwordBytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  const created = await request("admin/users", {
-    method: "POST",
-    body: JSON.stringify({
-      email,
-      password,
-      email_confirm: true,
-      user_metadata: {
-        full_name: values.name,
-        phone: phone ?? "",
-        signup_source: "telegram",
-        telegram_user_id: String(telegramUser.id),
-        learning_goal: values.goal,
-        current_level: values.level,
-        daily_minutes: String(values.minutes),
-        privacy_accepted: true,
-      },
-      app_metadata: {
-        provider: "telegram",
-        providers: ["telegram"],
-        telegram_user_id: String(telegramUser.id),
-      },
-    }),
-  }, "auth");
+  let created: any;
+  try {
+    created = await request("admin/users", {
+      method: "POST",
+      body: JSON.stringify({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
+          full_name: values.name,
+          phone: phone ?? "",
+          signup_source: "telegram",
+          telegram_user_id: String(telegramUser.id),
+          learning_goal: values.goal,
+          current_level: values.level,
+          daily_minutes: String(values.minutes),
+          privacy_accepted: true,
+        },
+        app_metadata: {
+          provider: "telegram",
+          providers: ["telegram"],
+          telegram_user_id: String(telegramUser.id),
+        },
+      }),
+    }, "auth");
+  } catch (createError) {
+    // A parallel request may have created this deterministic Telegram account first.
+    const racedUserId = await findTelegramAuthUser(telegramUser.id);
+    if (!racedUserId) throw createError;
+    await updateProfile(racedUserId, {
+      display_name: values.name,
+      ...(phone ? { phone } : {}),
+      learning_goal: values.goal,
+      current_level: values.level,
+      daily_minutes: values.minutes,
+      privacy_accepted_at: new Date().toISOString(),
+    });
+    await linkTelegramUser(telegramUser, racedUserId, phone);
+    return racedUserId;
+  }
 
   const createdUser = created?.user ?? created;
   if (!createdUser?.id) throw new Error("TELEGRAM_ACCOUNT_CREATE_FAILED");
