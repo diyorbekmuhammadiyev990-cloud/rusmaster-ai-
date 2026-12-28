@@ -2292,7 +2292,7 @@ html body #rm-fullscreen-home-return:active{transform:scale(.97)!important}
       <p>Rus tilini o‘rganish sayohatingiz shu yerdan boshlanadi.</p>
     </header>
 
-    <div id="auth-logged-out" class="rm-auth-card">
+    <div id="auth-logged-out" class="rm-auth-card" hidden>
       <div class="rm-auth-card-head">
         <h2>Hisobingizni yarating</h2>
         <p>Bir necha qisqa qadamda boshlaymiz.</p>
@@ -6227,6 +6227,7 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
 
   function setAuthMode(mode) {
     const signup = mode === 'signup';
+    loggedOut.hidden = false;
     byId('auth-signup-form').style.display = signup ? 'grid' : 'none';
     byId('auth-login-form').style.display = signup ? 'none' : 'grid';
     byId('auth-show-signup').classList.toggle('is-active', signup);
@@ -6654,10 +6655,12 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
   });
 
   window.rmAuthInitialized = true;
-  setAuthMode('signup');
+  showMessage('Hisobingiz tekshirilmoqda...');
   initializeAuth().catch(error => {
     console.error('Ruszabon Auth initialization failed:', error);
     showMainApplication(false);
+    loggedOut.hidden = false;
+    setAuthMode('signup');
     showMessage('Ilovaga ulanishda xatolik yuz berdi. Internetni tekshirib, qayta urinib ko‘ring.');
     authInitDone = true;
   });
