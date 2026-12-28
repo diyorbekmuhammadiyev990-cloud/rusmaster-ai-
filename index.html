@@ -6133,7 +6133,8 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
   const mobileNav = byId('main-mobile-nav');
   const tg = window.Telegram?.WebApp || null;
   const initData = typeof tg?.initData === 'string' ? tg.initData : '';
-  const telegramMode = !!(initData && tg?.platform && tg.platform !== 'unknown');
+  const telegramRuntime = !!(tg?.platform && tg.platform !== 'unknown');
+  const telegramMode = !!(telegramRuntime && initData);
   window.rmTelegramAuthMode = telegramMode;
   window.rmTelegramContactShared = false;
   let authInitDone = false;
@@ -6310,6 +6311,21 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
     await renderProfile(verified.data.user);
   }
 
+  async function tryAutoLoginExistingTelegramAccount() {
+    for (let attempt = 0; attempt < 10; attempt++) {
+      await wait(450);
+      const sessionResult = await invokeTelegram({ action: 'session' }).catch(() => null);
+      if (sessionResult?.linked && sessionResult.token_hash) {
+        const verified = await client.auth.verifyOtp({ token_hash: sessionResult.token_hash, type: 'magiclink' });
+        if (!verified.error && verified.data?.user) {
+          await renderProfile(verified.data.user);
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   function setContactStatus(shared) {
     window.rmTelegramContactShared = !!shared;
     const button = byId('auth-contact-button');
@@ -6319,8 +6335,14 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
       button.classList.toggle('is-shared', !!shared);
     }
     if (note) note.textContent = shared
-      ? 'Telegram raqamingizni yubordi. Davom etishingiz mumkin.'
+      ? 'Telegram raqamingizni yubordi. Mavjud hisobingiz bo‘lsa, uni topishga harakat qilamiz.'
       : 'Telefon raqami ulashilmadi. Xohlasangiz, keyinroq urinib ko‘ring.';
+    if (shared) {
+      showMessage('Telefon raqamingiz tekshirilmoqda...');
+      tryAutoLoginExistingTelegramAccount().then(entered => {
+        if (!entered && !window.rmAuthenticated) showMessage('Raqam qabul qilindi. Endi o‘rganish rejangizni to‘ldiring.');
+      });
+    }
   }
 
   byId('auth-contact-button')?.addEventListener('click', () => {
@@ -6568,6 +6590,17 @@ document.getElementById('rm-tg-refresh')?.addEventListener('click', () => window
     const { data, error } = await client.auth.getSession();
     if (error) showMessage('Sessiyani tekshirishda xatolik. Sahifani yangilang.');
     const existingSession = data?.session ?? null;
+
+    if (telegramRuntime && !initData) {
+      showMainApplication(false);
+      byId('auth-signup-form').style.display = 'none';
+      byId('auth-show-signup').hidden = true;
+      byId('google-login-btn').hidden = true;
+      setAuthMode('login');
+      showMessage('Telegram tasdiqlash ma’lumoti kelmadi. Ilovani botning asosiy menyu tugmasi orqali qayta oching.');
+      authInitDone = true;
+      return;
+    }
 
     if (telegramMode) {
       byId('auth-browser-phone-wrap').hidden = true;
