@@ -99,7 +99,6 @@ async function request(path: string, init: RequestInit = {}, auth = "rest") {
     ...init,
     headers: {
       apikey: SUPABASE_SECRET_KEY,
-      authorization: "Bearer " + SUPABASE_SECRET_KEY,
       "content-type": "application/json",
       ...(init.headers ?? {}),
     },
