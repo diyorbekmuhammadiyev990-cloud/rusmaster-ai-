@@ -4610,7 +4610,9 @@ function rmIsRegistrationVisible() {
 }
 
 function rmSyncTelegramBackButton(page) {
-  const tgBack = window.Telegram?.WebApp?.BackButton;
+  const tgWebApp = window.Telegram?.WebApp;
+  const tgBack = tgWebApp?.BackButton;
+  const tgClose = tgWebApp?.CloseButton;
   const inTelegram = rmIsTelegramMiniApp();
   document.body.classList.toggle('rm-telegram-runtime', inTelegram);
   const modalIsOpen = typeof rmFindVisibleModal === 'function' && !!rmFindVisibleModal();
@@ -4622,16 +4624,24 @@ function rmSyncTelegramBackButton(page) {
     const ariaHidden = String(shouldHideWebBack);
     if (webBack.getAttribute('aria-hidden') !== ariaHidden) webBack.setAttribute('aria-hidden', ariaHidden);
   }
-  if (!tgBack) return;
-  if (!window.__rmTelegramBackHandlerInstalled) {
+
+  // Ichki sahifalarda Telegram'ning X/Закрыть tug‘masi o‘rniga BackButton ko‘rsatiladi.
+  // Bosh sahifa yoki ro‘yxatdan o‘tish ekranida odatiy CloseButton qayta ko‘rsatiladi.
+  if (tgBack && !window.__rmTelegramBackHandlerInstalled) {
     tgBack.onClick(rmHandleBackNavigation);
     window.__rmTelegramBackHandlerInstalled = true;
   }
   try {
-    if (isHomeOrAuth) tgBack.hide();
-    else tgBack.show();
+    if (tgBack) {
+      if (isHomeOrAuth) tgBack.hide();
+      else tgBack.show();
+    }
+    if (tgClose) {
+      if (isHomeOrAuth) tgClose.show();
+      else tgClose.hide();
+    }
   } catch (error) {
-    console.debug('Telegram BackButton holatini yangilash imkoni bo‘lmadi:', error);
+    console.debug('Telegram yuqori panel tugmalari holatini yangilash imkoni bo‘lmadi:', error);
   }
 }
 
