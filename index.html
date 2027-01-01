@@ -4618,8 +4618,11 @@ function rmSyncTelegramBackButton(page) {
   const modalIsOpen = typeof rmFindVisibleModal === 'function' && !!rmFindVisibleModal();
   const isHomeOrAuth = page === 'auth' || rmIsRegistrationVisible() || (page === 'home' && !modalIsOpen);
   const webBack = document.getElementById('rm-fullscreen-home-return');
+  const mobileLayout = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   if (webBack) {
-    const shouldHideWebBack = inTelegram || isHomeOrAuth;
+    // Telefonda Telegram native BackButton ko‘rinmay qolsa ham, ilova ichidagi
+    // aniq bosiladigan Ortga tugmasi doim mavjud bo‘lsin.
+    const shouldHideWebBack = isHomeOrAuth || (inTelegram && !mobileLayout);
     if (webBack.hidden !== shouldHideWebBack) webBack.hidden = shouldHideWebBack;
     const ariaHidden = String(shouldHideWebBack);
     if (webBack.getAttribute('aria-hidden') !== ariaHidden) webBack.setAttribute('aria-hidden', ariaHidden);
@@ -4731,7 +4734,8 @@ x.classList.toggle('active', x.dataset.page === p);
 const mobileMoreButton = document.getElementById('rm-mobile-more');
 if (mobileMoreButton) mobileMoreButton.classList.toggle('active', ['reels','cinema','profile'].includes(p));
 const mobileBottomNav = document.getElementById('main-mobile-nav');
-if (mobileBottomNav) mobileBottomNav.classList.toggle('rm-nav-hidden', p === 'speaking' || p === 'reels');
+// Mobil pastki navigatsiya barcha bo‘limlarda ko‘rinib, ishlashda davom etadi.
+if (mobileBottomNav) mobileBottomNav.classList.remove('rm-nav-hidden');
 
 if(!rmReturningFromSettings) window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -9588,6 +9592,17 @@ html body.rm-fullscreen-section #main-app>.main>.section.active#page-games .rm-g
     menu.hidden=true;
     trigger.setAttribute('aria-expanded','false');
   };
+  // Telegram/WebView ichida ayrim bo‘limlar ustma-ust qatlam hosil qiladi.
+  // Capture bosqichidagi delegatsiya pastki menyu tugmalarini ishonchli ishlatadi.
+  nav.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-page]');
+    if(!button || !nav.contains(button)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeMenu();
+    if(typeof window.go==='function') window.go(button.dataset.page);
+  },true);
+  nav.querySelector('.rm-bottom-nav-mic .rm-bottom-nav-label')?.remove();
   trigger.addEventListener('click',event=>{
     event.preventDefault();
     event.stopPropagation();
@@ -10624,3 +10639,29 @@ html body.rm-marra-scroll-mode #page-marra>.rm-marra-shell{
 </style>
 </body>
 </html>
+
+ 
+<style id="rm-mobile-navigation-reliability-v1">
+@media (max-width:900px), (pointer:coarse) {
+  html body.rm-fullscreen-section #rm-fullscreen-home-return,
+  html body.rm-telegram-runtime.rm-fullscreen-section #rm-fullscreen-home-return {
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    pointer-events:auto!important;position:fixed!important;
+    top:calc(10px + max(env(safe-area-inset-top),var(--tg-content-safe-area-inset-top,0px)))!important;
+    left:12px!important;right:auto!important;bottom:auto!important;
+    z-index:2147483647!important;min-height:42px!important;padding:0 15px!important;
+    touch-action:manipulation!important;
+  }
+  html body.rm-telegram-runtime #rm-fullscreen-home-return[hidden] {display:none!important}
+  html body #main-mobile-nav.rm-bottom-nav {z-index:2147483000!important;pointer-events:auto!important}
+  html body #main-mobile-nav.rm-bottom-nav .rm-bottom-nav-item,
+  html body #main-mobile-nav.rm-bottom-nav .rm-bottom-nav-more-menu button {
+    pointer-events:auto!important;touch-action:manipulation!important;
+  }
+  html body #main-mobile-nav .rm-bottom-nav-mic .rm-bottom-nav-label,
+  html body #main-mobile-nav .rm-bottom-nav-mic::before,
+  html body #main-mobile-nav .rm-bottom-nav-mic::after {
+    display:none!important;content:none!important;
+  }
+}
+</style>
